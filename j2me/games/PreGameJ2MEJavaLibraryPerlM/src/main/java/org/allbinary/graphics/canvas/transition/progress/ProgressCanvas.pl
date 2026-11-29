@@ -37,7 +37,7 @@ sub _init_fields {
     $self->{paintable} = $self->{GAUGE_PAINTABLE};
     $self->{inProgress} = 0;
     $self->{IN_GAME_PROCESSOR} = do {
-        package org::allbinary::canvas::Processor::AnonymousN66866 { our @ISA = ('org::allbinary::canvas::Processor', 'java::lang::Object');
+        package org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866 { our @ISA = ('org::allbinary::canvas::Processor', 'java::lang::Object');
         
 
         # throws Exception
@@ -50,10 +50,10 @@ sub _init_fields {
             $self->{pathFindingThreadPool} = 'org::allbinary::thread::PathFindingThreadPool'->getInstance();
         }
         }
-        my $anonymous = 'org::allbinary::canvas::Processor::AnonymousN66866'->can('new') ? 'org::allbinary::canvas::Processor::AnonymousN66866'->new() : bless({}, 'org::allbinary::canvas::Processor::AnonymousN66866'); $anonymous->_init_anonymous_fields(); $anonymous
+        my $anonymous = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->can('new') ? 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->new() : bless({}, 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'); $anonymous->{jouter} = $self; $anonymous->_init_anonymous_fields(); $anonymous
     };
     $self->{inGameProcessor} = 'org::allbinary::canvas::Processor'->getInstance();
-    $self->{progressEndListener} = $org::allbinary::graphics::canvas::transition::progress::ProgressEndListener::instance;
+    $self->{progressEndListener} = ($org::allbinary::graphics::canvas::transition::progress::ProgressEndListener::instance // java::lang::Object::jstatic('org::allbinary::graphics::canvas::transition::progress::ProgressEndListener', 'instance'));
     $self->{backgroundLabel} = "Background AI Game Loading...";
     $self->{START_BACKGROUND} = "startBackground";
     $self->{ADD_PORTION} = "addPortion";
@@ -63,7 +63,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $title, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER, 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{EMPTY_CHILD_NAME_LIST}, 0);
+    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{EMPTY_CHILD_NAME_LIST}, 0);
     _init_fields($self);
         # super(...) made $self above
         $self->{backgroundBasicColor} = $backgroundBasicColor;
@@ -74,6 +74,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{gauge}->setHeight($font->getHeight() + 2);
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -82,6 +83,7 @@ sub updateMeasurement {
 
 sub init {
     my ($self, $gameMidlet) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::midlet::AllBinaryMidlet'))) && __PACKAGE__->can('SUPER::init');
         $self->{allbinaryMidlet} = $gameMidlet;
 }
 
@@ -89,22 +91,26 @@ sub init {
 # throws Exception
 sub update {
     my ($self, $graphics) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
 }
 
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
 }
 
 
 sub getMaxValue {
     my ($self) = @_;
+    return $self->SUPER::getMaxValue(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxValue');
         return $self->{maxValue};
 }
 
 
 sub start {
     my ($self) = @_;
+    return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START_METHOD_NAME});
         $self->setBackground(1);
         $self->{gauge}->setHeight(30);
@@ -119,6 +125,7 @@ sub start {
 
 sub startBackground {
     my ($self, $background) = @_;
+    return $self->SUPER::startBackground(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::startBackground');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{START_BACKGROUND});
         $self->setBackground($background);
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
@@ -132,7 +139,8 @@ sub startBackground {
 
 sub endActual {
     my ($self) = @_;
-        $self->{allbinaryMidlet}->commandAction('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{SHOW_GAME_CANVAS}, $javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
+    return $self->SUPER::endActual(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endActual');
+        $self->{allbinaryMidlet}->commandAction('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{SHOW_GAME_CANVAS}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
         $self->{inProgress} = 0;
         $self->inGame();
 }
@@ -140,6 +148,7 @@ sub endActual {
 
 sub inGame {
     my ($self) = @_;
+    return $self->SUPER::inGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::inGame');
         $self->{progressEndListener}->onEndEvent();
         $self->{inGameProcessor} = $self->{IN_GAME_PROCESSOR};
 }
@@ -147,6 +156,7 @@ sub inGame {
 
 sub end {
     my ($self) = @_;
+    return $self->SUPER::end(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::end');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
         $self->{gauge}->setValue($self->getMaxValue());
         $self->endActual();
@@ -156,6 +166,7 @@ sub end {
 
 sub endFromInitialLazyLoadingComplete {
     my ($self) = @_;
+    return $self->SUPER::endFromInitialLazyLoadingComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endFromInitialLazyLoadingComplete');
         $self->{progressEndListener}->onEndEvent();
         $self->{gauge}->setValue($self->getMaxValue());
         $self->{inGameProcessor} = $self->{IN_GAME_PROCESSOR};
@@ -164,6 +175,7 @@ sub endFromInitialLazyLoadingComplete {
 
 sub isInGame {
     my ($self) = @_;
+    return $self->SUPER::isInGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isInGame');
         if ($self->{inGameProcessor} == $self->{IN_GAME_PROCESSOR}) {
             return 1;
         }
@@ -173,19 +185,22 @@ sub isInGame {
 
 sub endIfPaintedSinceStart {
     my ($self) = @_;
+    return $self->SUPER::endIfPaintedSinceStart(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endIfPaintedSinceStart');
 }
 
 
 sub addEarlyPortion {
     my ($self, $value, $text, $index) = @_;
-        $self->setText('org::allbinary::logic::string::StringMaker'->new()->append($text)->append('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index)->toString())->toString());
+    return $self->SUPER::addEarlyPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addEarlyPortion');
+        $self->setText(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($text)->append(java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index)))));
         $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
 }
 
 
 sub addPortion {
     my ($self, $value, $text, $index) = @_;
-        $self->setText('org::allbinary::logic::string::StringMaker'->new()->append($text)->append('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index)->toString())->toString());
+    return $self->SUPER::addPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addPortion');
+        $self->setText(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($text)->append(java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index)))));
         'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{text}, $self, $self->{ADD_PORTION});
         $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
 }
@@ -193,6 +208,7 @@ sub addPortion {
 
 sub addNormalPortion {
     my ($self, $value, $text) = @_;
+    return $self->SUPER::addNormalPortion(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addNormalPortion');
         if ($self->{text} ne $text) {
             'org::allbinary::logic::communication::log::PreLogUtil'->put($text, $self, $self->{ADD_PORTION});
         }
@@ -203,6 +219,7 @@ sub addNormalPortion {
 
 sub setValue {
     my ($self, $value) = @_;
+    return $self->SUPER::setValue(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setValue');
         $self->{value} = $value;
         $self->{gauge}->setValue($value);
 }
@@ -210,12 +227,14 @@ sub setValue {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{paintable}->paint($graphics);
 }
 
 
 sub paint2 {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint2(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint2');
         $self->{myFontProcessor}->process($graphics);
         $graphics->setColor(int($self->{backgroundBasicColor}));
         $graphics->fillRect(0, 0, $self->{displayInfo}->getLastWidth(), $self->{displayInfo}->getLastHeight());
@@ -226,35 +245,41 @@ sub paint2 {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 
 sub getValue {
     my ($self) = @_;
+    return $self->SUPER::getValue(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getValue');
         return $self->{value};
 }
 
 
 sub setText {
     my ($self, $text) = @_;
+    return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
         $self->{text} = $text;
 }
 
 
 sub getText {
     my ($self) = @_;
+    return $self->SUPER::getText(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getText');
         return $self->{text};
 }
 
 
 sub setBackground {
     my ($self, $background) = @_;
+    return $self->SUPER::setBackground(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setBackground');
         $self->{background} = $background;
 }
 
 
 sub isBackground {
     my ($self) = @_;
+    return $self->SUPER::isBackground(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isBackground');
         return $self->{background};
 }
 

@@ -40,10 +40,11 @@ sub new {
 # throws Exception
 sub loadAll {
     my ($self, $abeClientInformation) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+    return $self->SUPER::loadAll(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::loadAll');
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
-            my $recordEnum = $recordStore->enumerateRecords($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER, $org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR, 1);
+            my $recordEnum = $recordStore->enumerateRecords(($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordFilter', 'NULL_RECORD_FILTER')), ($org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordComparator', 'NULL_RECORD_COMPARATOR')), 1);
             my $gameActionInputId = 0;
             my $inputId = 0;
             my $gameActionInput = undef;
@@ -59,8 +60,8 @@ sub loadAll {
             my $inputStream = undef;
             while ($recordEnum->hasNextElement()) {
                 my $id = $recordEnum->nextRecordId();
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $self->{logUtil}->putF($stringBuffer->append($self->{persistanceStrings}->{LOADING_ID})->appendint($id)->toString(), $self, $self->{persistanceStrings}->{LOAD_ALL});
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer->append($self->{persistanceStrings}->{LOADING_ID})->appendint($id)), $self, $self->{persistanceStrings}->{LOAD_ALL});
                 $recordAsBytes = $self->{tsUtil}->getRecord($recordStore, $id);
                 if (defined($recordAsBytes)) {
                     $byteArrayInputStream = 'java::io::ByteArrayInputStream'->new($recordAsBytes);
@@ -69,29 +70,29 @@ sub loadAll {
                     my $value = 0;
                     while ($inputStream->available() > 0) {
                         my $gameActionInputIdAsString = $inputStream->readUTF();
-                        $value = int($gameActionInputIdAsString);
+                        $value = java::lang::Object::jparse_int($gameActionInputIdAsString);
                         $gameActionInputId = $value;
                         $inputStream->readUTF();
-                        $value = int($inputStream->readUTF());
+                        $value = java::lang::Object::jparse_int($inputStream->readUTF());
                         $inputId = $value;
                         $gameActionInput = $gameKeyFactory->getGameKey($gameActionInputId);
                         $input = $inputFactory->getInstanceById($inputId);
                         if ($input == $inputFactory->{NO_INPUT} || !defined($gameActionInput)) {
-                            $stringBuffer->delete(0, $stringBuffer->length());
+                            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                             if ($input == $inputFactory->{NO_INPUT}) {
                                 $stringBuffer->append($self->{persistanceStrings}->{ERROR_LOADING_ID});
                                 $stringBuffer->appendlong($inputId);
                                 $stringBuffer->append($self->{persistanceStrings}->{GAME_ACTION_INPUT});
                                 $stringBuffer->appendlong($gameActionInputId);
-                                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $self->{persistanceStrings}->{LOAD_ALL});
+                                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $self->{persistanceStrings}->{LOAD_ALL});
                             }
                             if (!defined($gameActionInput)) {
-                                $stringBuffer->delete(0, $stringBuffer->length());
+                                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                                 $stringBuffer->append($self->{persistanceStrings}->{ERROR_LOADING});
                                 $stringBuffer->appendlong($gameActionInputId);
                                 $stringBuffer->append($self->{persistanceStrings}->{ID});
                                 $stringBuffer->appendlong($inputId);
-                                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $self->{persistanceStrings}->{LOAD_ALL});
+                                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $self->{persistanceStrings}->{LOAD_ALL});
                             }
                         } else {
                         }
@@ -116,10 +117,11 @@ sub loadAll {
 # throws Exception
 sub save {
     my ($self, $abeClientInformation, $hashtable) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+    return $self->SUPER::save(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::save');
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->append($self->{persistanceStrings}->{SAVING})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))->toString(), $self, $self->{commonStrings}->{SAVE});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer->append($self->{persistanceStrings}->{SAVING})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))), $self, $self->{commonStrings}->{SAVE});
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
             my $byteArrayOutputStream = 'java::io::ByteArrayOutputStream'->new();
             my $outputStream = 'java::io::DataOutputStream'->new($byteArrayOutputStream);
@@ -135,11 +137,11 @@ sub save {
                 $gameActionInput = $inputObjectArray->[$index];
                 $list = $hashtable->get($inputObjectArray->[$index]);
                 for (my $index2 = 0; $index2 < $list->size(); $index2++) {
-                    my $gameActionInputIdAsString = $smallIntegerSingletonFactory->getAt($gameActionInput->getId())->toString();
+                    my $gameActionInputIdAsString = java::lang::Object::jstring($smallIntegerSingletonFactory->getAt($gameActionInput->getId()));
                     $outputStream->writeUTF($gameActionInputIdAsString);
                     $outputStream->writeUTF($commonSeps->{EQUALS});
                     $input = $list->{objectArray}->[$index2];
-                    my $inputIdAsString = $smallIntegerSingletonFactory->getAt($input->getId())->toString();
+                    my $inputIdAsString = java::lang::Object::jstring($smallIntegerSingletonFactory->getAt($input->getId()));
                     $outputStream->writeUTF($inputIdAsString);
                 }
             }
@@ -156,10 +158,10 @@ sub save {
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::DataInputStream ();
-# use java::io::DataOutputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::DataInputStream ();
+use java::io::DataOutputStream ();
 use javax::microedition::rms::RecordEnumeration ();
 use javax::microedition::rms::RecordStore ();
 use org::allbinary::TsUtil ();

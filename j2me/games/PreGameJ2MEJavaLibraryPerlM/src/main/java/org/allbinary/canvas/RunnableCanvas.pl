@@ -27,8 +27,8 @@ sub _init_fields {
     $self->{stdUtil} = 'org::allbinary::logic::StdUtil'->getInstance();
     $self->{systemWrapper} = 'org::allbinary::logic::ABSystemWrapper'->getInstance();
     $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
-    $self->{thread} = $org::allbinary::thread::NullThread::NULL_THREAD;
-    $self->{currentThread} = $org::allbinary::thread::NullThread::NULL_THREAD;
+    $self->{thread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
+    $self->{currentThread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
     $self->{running} = 0 unless exists $self->{running};
     $self->{loopTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance()->{WAIT});
     $self->{runnableCanvasRefreshHelper} = 'org::allbinary::canvas::Processor'->getInstance();
@@ -52,7 +52,7 @@ sub new {
     my $self = $class->SUPER::new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN}, $childNameList);
     _init_fields($self);
         # super(...) made $self above
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("RunnableCanvas delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("RunnableCanvas delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{runnableCanvasRefreshHelper} = 'org::allbinary::canvas::RunnableCanvasRefreshHelper'->new($self);
         if (defined($commandListener)) {
             $self->initCommands($commandListener);
@@ -65,12 +65,14 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->{logUtil}->putF($self->{commonStrings}->{NOT_IMPLEMENTED}, $self, "initCommands");
 }
 
 
 sub isMainCanvas {
     my ($self) = @_;
+    return $self->SUPER::isMainCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isMainCanvas');
         if (defined($self->getCustomCommandListener())) {
             return 1;
         } else {
@@ -81,38 +83,41 @@ sub isMainCanvas {
 
 sub setThread {
     my ($self, $thread) = @_;
+    return $self->SUPER::setThread(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setThread');
         $self->{thread} = $thread;
 }
 
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{running} = $running;
-        if (!$self->{running}) {
-            $self->{thread} = $org::allbinary::thread::NullThread::NULL_THREAD;
+        if (!($self->{running})) {
+            $self->{thread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
             {; # synchronized ($self)
                 $self->{threadObjectUtil}->notifyObject($self);
             }
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{IS_RUNNING})->appendboolean($self->{running})->toString(), $self, $self->{SET_RUNNING});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{IS_RUNNING})->appendboolean($self->{running})), $self, $self->{SET_RUNNING});
 }
 
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         if ($self->{thread} == $self->{currentThread}) {
             return $self->{running};
         } else {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{THREAD});
             if (defined($self->{thread})) {
-                $stringBuffer->append($self->{thread}->toString());
+                $stringBuffer->append(java::lang::Object::jstring($self->{thread}));
             }
             $stringBuffer->append($self->{NOT_EQUAL});
             if (defined($self->{currentThread})) {
                 $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{currentThread}));
             }
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{IS_RUNNING});
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{IS_RUNNING});
             return 0;
         }
 }
@@ -120,38 +125,44 @@ sub isRunning {
 
 sub getLoopTimeHelperP {
     my ($self) = @_;
+    return $self->SUPER::getLoopTimeHelperP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLoopTimeHelperP');
         return $self->{loopTimeHelper};
 }
 
 
 sub setWait {
     my ($self, $wait) = @_;
+    return $self->SUPER::setWait(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWait');
         $self->{loopTimeHelper}->{delay} = $wait;
         $self->{pauseWait} = $wait * 3;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("setWait - delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("setWait - delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
 }
 
 
 sub getWait {
     my ($self) = @_;
+    return $self->SUPER::getWait(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWait');
         return $self->{loopTimeHelper}->{delay};
 }
 
 
 sub setCurrentThread {
     my ($self) = @_;
+    return $self->SUPER::setCurrentThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setCurrentThread');
         $self->{currentThread} = 'java::lang::Thread'->currentThread();
 }
 
 
 sub setCurrentThreadFake {
     my ($self) = @_;
+    return $self->SUPER::setCurrentThreadFake(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setCurrentThreadFake');
         $self->{currentThread} = $self->{thread};
 }
 
 
 sub showNotify {
     my ($self) = @_;
+    return $self->SUPER::showNotify(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showNotify');
         try {
             $self->stopWaiting();
         } catch ($e) {
@@ -163,6 +174,7 @@ sub showNotify {
 # throws Exception
 sub stopWaiting {
     my ($self) = @_;
+    return $self->SUPER::stopWaiting(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stopWaiting');
         $self->{notified} = 1;
         {; # synchronized ($self)
             $self->{threadObjectUtil}->notifyObject($self);
@@ -174,7 +186,8 @@ sub stopWaiting {
 # throws Exception
 sub waitOnNotify {
     my ($self, $wait) = @_;
-        if (!$self->{notified}) {
+    return $self->SUPER::waitOnNotify(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::waitOnNotify');
+        if (!($self->{notified})) {
             if ($wait > 0) {
                 $self->{threadObjectUtil}->waitObjectFor($self, $wait);
             } else {
@@ -187,12 +200,14 @@ sub waitOnNotify {
 # throws Exception
 sub processSleep {
     my ($self) = @_;
-        Time::HiRes::sleep(($self->{pauseWait}) / 1000);
+    return $self->SUPER::processSleep(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processSleep');
+        'java::lang::Thread'->sleep($self->{pauseWait});
 }
 
 
 sub isPausable {
     my ($self) = @_;
+    return $self->SUPER::isPausable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPausable');
         return 0;
 }
 
@@ -200,25 +215,27 @@ sub isPausable {
 # throws Exception
 sub processGameSleep {
     my ($self, $sleep) = @_;
-        Time::HiRes::sleep(($sleep) / 1000);
+    return $self->SUPER::processGameSleep(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processGameSleep');
+        'java::lang::Thread'->sleep($sleep);
 }
 
 
 # throws Exception
 sub processLoopSleep {
     my ($self) = @_;
+    return $self->SUPER::processLoopSleep(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processLoopSleep');
         $self->{runnableCanvasRefreshHelper}->process();
         if ($self->isPaused()) {
             my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($self->isRunning() && !$self->isSingleThread()) {
-                $stringMaker->delete(0, $stringMaker->length());
+            if ($self->isRunning() && !($self->isSingleThread())) {
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                 my $currentTimeMillis = $self->{systemWrapper}->currentTimeMillis();
-                $self->{logUtil}->putF($stringMaker->append($self->{START_PAUSE})->appendlong($currentTimeMillis)->append($self->{PAUSE_SLEEP})->appendlong($self->{pauseWait})->toString(), $self, $self->{PROCESS_LOOP_SLEEP});
-                while ($self->isPaused() && $self->isRunning() && !$self->isSingleThread()) {
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{START_PAUSE})->appendlong($currentTimeMillis)->append($self->{PAUSE_SLEEP})->appendlong($self->{pauseWait})), $self, $self->{PROCESS_LOOP_SLEEP});
+                while ($self->isPaused() && $self->isRunning() && !($self->isSingleThread())) {
                     $self->processSleep();
-                    if (!$self->isPausable()) {
-                        $stringMaker->delete(0, $stringMaker->length());
-                        $self->{logUtil}->putF($stringMaker->append($self->{END_PAUSE})->appendlong($currentTimeMillis)->toString(), $self, $self->{PROCESS_LOOP_SLEEP});
+                    if (!($self->isPausable())) {
+                        $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{END_PAUSE})->appendlong($currentTimeMillis)), $self, $self->{PROCESS_LOOP_SLEEP});
                         return;
                     }
                 }
@@ -236,12 +253,14 @@ sub processLoopSleep {
 
 sub isSingleThread {
     my ($self) = @_;
+    return $self->SUPER::isSingleThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isSingleThread');
         return 0;
 }
 
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         $self->setCurrentThread();
 }
 
@@ -249,11 +268,13 @@ sub run {
 # throws Exception
 sub end2 {
     my ($self) = @_;
+    return $self->SUPER::end2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::end2');
 }
 
 
 sub getType {
     my ($self) = @_;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
         return -1;
 }
 

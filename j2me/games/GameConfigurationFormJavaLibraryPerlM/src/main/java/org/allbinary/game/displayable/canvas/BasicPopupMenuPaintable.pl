@@ -56,6 +56,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $isOpenGL = $features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL});
@@ -63,13 +64,13 @@ sub updateMeasurement {
         my $BORDER = 0;
         if ('org::allbinary::J2MEUtil'->isHTML() || $isOpenGL) {
             $BORDER = 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font) / 2;
-        } elsif ('org::allbinary::AndroidUtil'->isAndroid() || 'org::allbinary::J2MEUtil'->isJ2SE() || $org::allbinary::game::layer::SWTUtil::isSWT) {
+        } elsif ('org::allbinary::AndroidUtil'->isAndroid() || 'org::allbinary::J2MEUtil'->isJ2SE() || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
             $BORDER = 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font);
         } else {
             $BORDER = 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font) * 2;
         }
         $self->{BORDER} = $BORDER;
-        $self->{heightOffset} = $self->{rectangle}->getHeight() - ($font->getHeight() * $org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME->length());
+        $self->{heightOffset} = $self->{rectangle}->getHeight() - ($font->getHeight() * java::lang::Object::jstring_call($org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME, 'length'));
         if ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed()) {
             $self->{heightOffset} -= $font->getHeight() + 2;
             if ('org::allbinary::AndroidUtil'->isAndroid()) {
@@ -86,6 +87,7 @@ sub updateMeasurement {
 # throws Exception
 sub init {
     my ($self, $rectangle) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->{rectangle} = $rectangle;
         my $width = $self->{rectangle}->getWidth();
         my $height = $self->{rectangle}->getHeight();
@@ -100,6 +102,7 @@ sub init {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $point = $self->{rectangle}->getPoint();
         my $x = $point->getX();

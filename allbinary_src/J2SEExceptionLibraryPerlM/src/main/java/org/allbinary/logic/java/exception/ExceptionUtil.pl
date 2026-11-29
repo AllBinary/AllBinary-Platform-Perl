@@ -48,8 +48,8 @@ sub getStackTrace {
         if (defined($e)) {
             my $byteArrayOutputStream = 'java::io::ByteArrayOutputStream'->new();
             my $printStream = 'java::io::PrintStream'->new($byteArrayOutputStream);
-            $e->printStackTrace($printStream);
-            my $output = $byteArrayOutputStream->toString();
+            $printStream->println($e);
+            my $output = java::lang::Object::jstring($byteArrayOutputStream);
             return ("" . $output);
         }
         return $self->{NONE};
@@ -57,8 +57,8 @@ sub getStackTrace {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::PrintStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::PrintStream ();
 
 1;
 

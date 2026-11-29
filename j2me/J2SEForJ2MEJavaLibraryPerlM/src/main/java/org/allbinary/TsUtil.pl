@@ -50,7 +50,7 @@ sub intBitsToFloat {
 
 sub hashCode {
     my ($self, $anyType) = @_;
-        return $anyType->hashCode();
+        return java::lang::Object::jhash($anyType);
 }
 
 
@@ -58,7 +58,7 @@ sub hashCode {
 sub waitFor {
     my ($self, $any, $timeoutMillis) = @_;
         my $anyType = $any;
-        $anyType->wait($timeoutMillis);
+        java::lang::Object::wait($anyType, $timeoutMillis);
 }
 
 
@@ -89,7 +89,7 @@ sub equalIgnoreCase {
 
 sub equalsNotstring {
     my ($self, $anyType, $object2) = @_;
-        return $anyType->equals($object2);
+        return java::lang::Object::jequals($anyType, $object2);
 }
 
 

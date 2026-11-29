@@ -19,6 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use POSIX ();
 use parent -norequire,'java::lang::Object';
+use overload 'int' => sub { $_[0]->intValue() }, fallback => 1;
 
 
 sub _init_fields {
@@ -71,13 +72,13 @@ sub new {
 
 sub intValue {
     my ($self) = @_;
-        return $self->{value};
+        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
 }
 
 
 sub toInt {
     my ($self) = @_;
-        return $self->{value};
+        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
 }
 
 
@@ -95,7 +96,7 @@ sub toString {
         $stringBuffer->appendshort($self->{blue});
         $stringBuffer->append(" Value: ");
         $stringBuffer->appendint($self->{value});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

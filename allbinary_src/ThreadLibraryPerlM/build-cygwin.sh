@@ -22,16 +22,9 @@ mkdir -p "$lib_dir" "$dependency_lib_dir"
 copy_modules() {
     local input_dir="$1"
     local output_dir="$2"
-    local source
-    local module
-    while IFS= read -r -d '' source; do
-        module="$output_dir/${source#"$input_dir"/}"
-        case "$module" in
-            *.pl) module="${module%.pl}.pm" ;;
-        esac
-        mkdir -p "$(dirname "$module")"
-        cp "$source" "$module"
-    done < <(find "$input_dir" -type f \( -name '*.pl' -o -name '*.pm' \) -print0)
+    # Stream the tree once. Forking mkdir and cp for each module takes minutes on Windows.
+    (cd "$input_dir" && find . -type f \( -name '*.pl' -o -name '*.pm' \) -print0 |
+        tar --null -T - --transform='s/\.pl$/.pm/' -cf -) | tar -xf - -C "$output_dir"
 }
 
 # Dependencies such as the jsinterop annotations are only used for checking the library modules. They are the source directories or the META-INF/perl/lib directories unpacked from dependency jars.
@@ -46,13 +39,17 @@ done
 
 copy_modules "$source_dir" "$lib_dir"
 
+perl_options=()
+if [[ -f "$dependency_lib_dir/java/lang/LongModulePath.pm" || -f "$lib_dir/java/lang/LongModulePath.pm" ]]; then
+    perl_options+=(-Mjava::lang::LongModulePath)
+fi
 compiled=0
 failures=()
 
 # Each module is loaded with require by its @INC path like use does. perl -c on the file would compile it a 2nd time when a module it uses uses it back and warn that every sub is redefined.
 # Like use, require also runs the module's top level code such as our $instance = ...->new().
 while IFS= read -r -d '' module; do
-    if "$perl" -I "$(cygpath -m "$lib_dir")" -I "$(cygpath -m "$dependency_lib_dir")" -e 'require $ARGV[0]; print STDERR "$ARGV[1] syntax OK\n";' "${module#"$lib_dir"/}" "$(cygpath -m "$module")"; then
+    if "$perl" -I "$(cygpath -m "$lib_dir")" -I "$(cygpath -m "$dependency_lib_dir")" "${perl_options[@]}" -e 'require $ARGV[0]; print STDERR "$ARGV[1] syntax OK\n";' "${module#"$lib_dir"/}" "$(cygpath -m "$module")"; then
         compiled=$((compiled + 1))
     else
         failures+=("$module")

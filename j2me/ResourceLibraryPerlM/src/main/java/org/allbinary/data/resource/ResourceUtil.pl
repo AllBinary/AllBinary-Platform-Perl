@@ -51,7 +51,7 @@ sub setLoadingPaths {
 
 sub setClassLoader {
     my ($self, $classLoader) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($classLoader))->toString(), $self, "setClassLoader");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($classLoader))), $self, "setClassLoader");
         $org::allbinary::data::resource::ResourceUtil::classLoader = $classLoader;
 }
 
@@ -63,7 +63,7 @@ sub getResourceAsStream {
         if (!defined($inputStream)) {
             $inputStream = $self->getResourceAsStreamAtStart($resource, 1);
             if (!defined($inputStream)) {
-                die ('org::allbinary::logic::string::StringMaker'->new()->append("Unable to obtain: ")->append($resource)->toString());
+                die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Unable to obtain: ")->append($resource)));
             }
         }
         return $inputStream;
@@ -76,7 +76,7 @@ sub getResourceAsStreamAtStart {
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $index = index($resource, $commonSeps->{COLON});
         my $resourcePath = substr($resource, $index + $startIndex);
-        my $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+        my $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
         if (defined($inputStream)) {
             return $inputStream;
         }
@@ -99,7 +99,7 @@ sub addResource {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use org::allbinary::logic::NullUtil ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::string::StringMaker ();
