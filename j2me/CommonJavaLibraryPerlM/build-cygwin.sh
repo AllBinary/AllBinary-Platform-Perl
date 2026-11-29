@@ -46,13 +46,54 @@ done
 
 copy_modules "$source_dir" "$lib_dir"
 
+# Windows Perl can reject a valid module when its full path reaches MAX_PATH.
+# Mirror only those files, preserving both the package hierarchy and @INC order.
+include_dirs=()
+check_dir=
+cleanup_check_dir() {
+    if [[ -n "$check_dir" && "$check_dir" == "$check_parent"/perl-check.* ]]; then
+        rm -rf -- "$check_dir"
+    fi
+}
+
+add_include_dir() {
+    local root="$1" label="$2" win_root relative short_root=
+    win_root="$(cygpath -am "$root")" || return 1
+    if [[ "$perl_os" == MSWin32 ]]; then
+        while IFS= read -r -d '' relative; do
+            relative="${relative#./}"
+            (( ${#win_root} + 1 + ${#relative} < 260 )) && continue
+            if [[ -z "$check_dir" ]]; then
+                check_dir="$(mktemp -d "$check_parent/perl-check.XXXXXXXX")" || return 1
+                trap cleanup_check_dir EXIT
+            fi
+            short_root="$check_dir/$label"
+            mkdir -p "$(dirname "$short_root/$relative")" || return 1
+            cp -- "$root/$relative" "$short_root/$relative" || return 1
+        done < <(cd "$root" && find . -type f -name '*.pm' -print0)
+    fi
+    if [[ -n "$short_root" ]]; then
+        include_dirs+=(-I "$(cygpath -am "$short_root")")
+    fi
+    include_dirs+=(-I "$win_root")
+}
+
+perl_os="$("$perl" -e 'print $^O')" || exit 1
+check_parent="${TMPDIR:-/tmp}"
+if [[ -d /cygdrive/g/c/Users/User/AppData/Local/Temp ]]; then
+    check_parent=/cygdrive/g/c/Users/User/AppData/Local/Temp
+fi
+check_parent="$(realpath -e "$check_parent")" || exit 1
+add_include_dir "$lib_dir" modules || exit 1
+add_include_dir "$dependency_lib_dir" dependencies || exit 1
+
 compiled=0
 failures=()
 
 # Each module is loaded with require by its @INC path like use does. perl -c on the file would compile it a 2nd time when a module it uses uses it back and warn that every sub is redefined.
 # Like use, require also runs the module's top level code such as our $instance = ...->new().
 while IFS= read -r -d '' module; do
-    if "$perl" -I "$(cygpath -m "$lib_dir")" -I "$(cygpath -m "$dependency_lib_dir")" -e 'require $ARGV[0]; print STDERR "$ARGV[1] syntax OK\n";' "${module#"$lib_dir"/}" "$(cygpath -m "$module")"; then
+    if "$perl" "${include_dirs[@]}" -e 'require $ARGV[0]; print STDERR "$ARGV[1] syntax OK\n";' "${module#"$lib_dir"/}" "$(cygpath -m "$module")"; then
         compiled=$((compiled + 1))
     else
         failures+=("$module")
