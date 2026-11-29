@@ -29,7 +29,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::GameKeyMappingFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::GameKeyMappingFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::GameKeyMappingFactory::instance = 'org::allbinary::game::input::GameKeyMappingFactory'->new();
         }
         return $org::allbinary::game::input::GameKeyMappingFactory::instance;

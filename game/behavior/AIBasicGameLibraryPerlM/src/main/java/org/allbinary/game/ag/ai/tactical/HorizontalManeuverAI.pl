@@ -40,6 +40,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $x = $ownerLayerInterface->getXP();
         if ($ownerLayerInterface->getXP() - $self->{currentSpeed} <= 0) {
@@ -58,15 +59,16 @@ sub processAI {
         }
         $ownerLayerInterface->setPosition($x, $ownerLayerInterface->getYP(), $ownerLayerInterface->getZP());
         if ($self->{currentRelativeAngle} == 0) {
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM0);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0')));
         } elsif ($self->{currentRelativeAngle} == 180) {
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_POUND);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_POUND // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_POUND')));
         }
 }
 
 
 sub reverse {
     my ($self) = @_;
+    return $self->SUPER::reverse(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reverse');
         if ($self->{currentRelativeAngle} == 180) {
             $self->{currentRelativeAngle} = 0;
         } elsif ($self->{currentRelativeAngle} == 0) {
@@ -77,6 +79,7 @@ sub reverse {
 
 sub accelerate {
     my ($self) = @_;
+    return $self->SUPER::accelerate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::accelerate');
         if ($self->{currentSpeed} < 20) {
             $self->{currentSpeed}++;
         }
@@ -85,6 +88,7 @@ sub accelerate {
 
 sub drop {
     my ($self) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $y = $ownerLayerInterface->getYP();
         if ($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight() > 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHeight()) {

@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::logic::visual::transform::info::Transform
 
 sub getWeblisketSession {
     my ($self) = @_;
+    return $self->SUPER::getWeblisketSession(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWeblisketSession');
     die "abstract method getWeblisketSession";
 }
 
 
 sub getPageContext {
     my ($self) = @_;
+    return $self->SUPER::getPageContext(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPageContext');
     die "abstract method getPageContext";
 }
 
 
 sub getPropertiesHashMap {
     my ($self) = @_;
+    return $self->SUPER::getPropertiesHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPropertiesHashMap');
     die "abstract method getPropertiesHashMap";
 }
 

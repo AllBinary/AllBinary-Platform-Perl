@@ -41,6 +41,7 @@ sub new {
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->{loopIndex} = 0;
 }
 

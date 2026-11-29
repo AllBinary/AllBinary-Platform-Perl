@@ -36,7 +36,7 @@ sub new {
         my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
         $self->{noMoneyGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NO_MONEY}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{WHITE}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
         $self->{newUnitGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NEW_UNIT}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{WHITE}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->getHashtable()->put($org::allbinary::game::layer::waypoint::WorkWaypoint::ID, $smallIntegerSingletonFactory->getAt(50));
+        $self->getHashtable()->put(($org::allbinary::game::layer::waypoint::WorkWaypoint::ID // java::lang::Object::jstatic('org::allbinary::game::layer::waypoint::WorkWaypoint', 'ID')), $smallIntegerSingletonFactory->getAt(50));
     return $self;
 }
 
@@ -44,6 +44,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
@@ -55,13 +56,15 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub processGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
+    return $self->SUPER::processGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processGameSpecific');
         $self->SUPER::process($layerManager);
         my $associatedRtsLayer2 = $associatedRtsLayer;
         my $geographicMapCellPositionArea = $associatedRtsLayer2->{geographicMapCellPositionAreaBase};
         my $geographicMapCellPosition = $geographicMapCellPositionArea->getNextSurroundingGeographicMapCellPosition();
-        $self->getHashtable()->put($org::allbinary::layer::Layer::ID, $associatedRtsLayer);
+        $self->getHashtable()->put(($org::allbinary::layer::Layer::ID // java::lang::Object::jstatic('org::allbinary::layer::Layer', 'ID')), $associatedRtsLayer);
         $self->getHashtable()->put($org::allbinary::game::input::form::UnitRTSFormInput::DECAL_ID, ($rtsPlayerLayerInterface)->getDecalBasicColor());
-        if ($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if (java::lang::Object::jsame($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = $self->getInstance($layerManager, $item, $geographicMapCellPosition);
         } else {
             my $selectedCellPoint = $geographicMapCellPosition->getPoint();
@@ -81,6 +84,7 @@ sub processGameSpecific {
 # throws Exception
 sub attemptBuild {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $layerInterface, $itemIndex) = @_;
+    return $self->SUPER::attemptBuild(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::attemptBuild');
         my $cost = $layerInterface->getCost();
         my $capital = $rtsPlayerLayerInterface->getCapital();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
@@ -90,23 +94,23 @@ sub attemptBuild {
         $stringBuffer->appendint($cost);
         $stringBuffer->append(" with ");
         $stringBuffer->appendint(int($capital->getTotalMoney()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "attemptBuild");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "attemptBuild");
         if ($cost <= $capital->getTotalMoney()) {
             $layerInterface->construct($rtsPlayerLayerInterface);
             $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::BuildingSound'->getInstance());
             $capital->removeMoney($cost);
             'org::allbinary::game::input::form::AssignWaypointsUtil'->getInstance()->set($layerInterface, $associatedRtsLayer);
-            $layerManager->appendAt($layerInterface, $org::allbinary::game::input::form::PlayersSingletonFactory::total);
+            $layerManager->appendAt($layerInterface, ($org::allbinary::game::input::form::PlayersSingletonFactory::total // java::lang::Object::jstatic('org::allbinary::game::input::form::PlayersSingletonFactory', 'total')));
             my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
             my $advancedPlayerOwnedRTSLayers = $advancedRTSPlayerLayerInterface->getAdvancedPlayerOwnedRTSLayers();
             $advancedPlayerOwnedRTSLayers->addUnit($layerInterface);
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{newUnitGameNotificationEvent});
             }
         } else {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
             }
         }

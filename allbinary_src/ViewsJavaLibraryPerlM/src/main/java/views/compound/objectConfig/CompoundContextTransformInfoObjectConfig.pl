@@ -66,6 +66,7 @@ sub _new4 {
 # throws Exception
 sub get {
     my ($self) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
         my $storeName = $self->getTransformInfoInterface()->getStoreName();
         my $httpTransformInfoInterface = $self->getTransformInfoInterface();
         my $templateNameOverride = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($httpTransformInfoInterface->getPropertiesHashMap()->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{PARTIAL}));
@@ -73,10 +74,10 @@ sub get {
         $stringBuffer->append($storeName);
         $stringBuffer->append($templateNameOverride);
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME);
-        my $rootComponentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($self->{abeClientInformation}, $stringBuffer->toString(), $self->getTransformInfoInterface());
+        $stringBuffer->append(($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME')));
+        my $rootComponentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($self->{abeClientInformation}, java::lang::Object::jstring($stringBuffer), $self->getTransformInfoInterface());
         my $viewVector = $self->getTransformDomNodes();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Root View Called with: " . $viewVector->size(), $self, "get(transformInfoInterface)");
         }
         my $rootView = $rootComponentInterface->view();
@@ -89,23 +90,23 @@ sub get {
             my $componentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($self->{abeClientInformation}, $objectConfigTransformInfoDomNode->getTransformInfoInterface()->getName(), $self->getTransformInfoInterface());
             my $replacementViewString = $componentInterface->view();
             $replacementViewString = 'org::allbinary::data::tree::dom::document::DocumentToNode'->convertDocumentToNodeString($replacementViewString);
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($startXMLHeader);
             $stringBuffer->append($replacementViewString);
             $stringBuffer->append($endXMLHeader);
-            my $templateValue = $stringBuffer->toString();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
+            my $templateValue = java::lang::Object::jstring($stringBuffer);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append("Replacing: ");
                 $stringBuffer->append($templateKey);
                 $stringBuffer->append(" with ");
                 $stringBuffer->append($templateValue);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "get()");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "get()");
             }
             my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new($templateKey, $templateValue);
             $rootView = $replace->all($rootView);
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("End: Result of a compound view: " . $rootView, $self, "get()");
         }
         return $rootView;
@@ -115,17 +116,18 @@ sub get {
 # throws Exception
 sub createInputStream {
     my ($self) = @_;
+    return $self->SUPER::createInputStream(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createInputStream');
         my $completeTemplateViewBytes = $self->get()->getBytes();
         my $bais = 'java::io::ByteArrayInputStream'->new($completeTemplateViewBytes);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Template: " . pack("C*", @{$completeTemplateViewBytes})->toString(), $self, "createInputStream()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Template: " . pack("C*", @{$completeTemplateViewBytes}), $self, "createInputStream()");
         }
         return $bais;
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::InputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::InputStream ();
 use org::allbinary::util::BasicArrayList ();
 use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::data::tree::dom::document::DocumentToNode ();

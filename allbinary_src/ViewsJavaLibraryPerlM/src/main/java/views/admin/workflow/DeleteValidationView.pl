@@ -33,7 +33,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{workFlowName} = $self->getPageContext()->getRequest()->getParameter('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME});
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Name: " . $self->{workFlowName}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
@@ -42,19 +42,20 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             if (!defined($self->{workFlowName})) {
                 return 0;
             }
             if (!defined('org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($self->{workFlowName}, $self->getWeblisketSession()->getStoreName()))) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("WorkFlow does not exist.", $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -64,20 +65,21 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             if (!defined($self->{workFlowName})) {
                 $stringBuffer->append("WorkFlow name is invalid<br />");
             }
             if (!defined('org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($self->{workFlowName}, $self->getWeblisketSession()->getStoreName()))) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("WorkFlow does not exist.", $self, "validationInfo()");
                 }
                 $stringBuffer->append("WorkFlow does not exist<br />");
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -87,12 +89,14 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -100,6 +104,7 @@ sub toValidationInfoNode {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

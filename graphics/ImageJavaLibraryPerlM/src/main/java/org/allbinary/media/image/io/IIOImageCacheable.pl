@@ -65,7 +65,7 @@ sub toString {
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append(ref($self));
         $stringBuffer->append(" Reusable IIOImage");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

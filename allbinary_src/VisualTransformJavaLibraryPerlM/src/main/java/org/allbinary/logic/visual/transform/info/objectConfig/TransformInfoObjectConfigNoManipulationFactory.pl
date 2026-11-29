@@ -50,7 +50,7 @@ sub getInstance_j2 {
             return 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($transformInfoInterface, 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data));
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Could Not Load Object Config", $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;
@@ -59,8 +59,8 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

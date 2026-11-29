@@ -30,7 +30,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN = 'org::allbinary::graphics::canvas::transition::progress::LazyProgressCanvas'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN;

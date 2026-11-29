@@ -33,26 +33,26 @@ sub new {
 # throws Exception
 sub saveImageFile {
     my ($self, $originalImageFile, $newImageFileName, $category, $mediaData, $newWidth, $newHeight) = @_;
-        if (!defined($originalImageFile) || !$originalImageFile->isFile()) {
+        if (!defined($originalImageFile) || !($originalImageFile->isFile())) {
             die ("Original Image File Does Not Exist.");
         }
         my $bufferedImage = 'org::allbinary::logic::visual::media::ImageIOUtil'->read($originalImageFile);
         if (!defined($bufferedImage)) {
             die ("Unable to find ImageReader for this file.");
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $hashMap = $self->getImageBufferPropertyHashMap($bufferedImage);
-            $self->{logUtil}->putF("Image Properties: " . $hashMap->toString(), $self, "saveImageFile()");
+            $self->{logUtil}->putF("Image Properties: " . java::lang::Object::jstring($hashMap), $self, "saveImageFile()");
         }
         my $imageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($category . $newImageFileName);
         $imageFile->createNewFile();
         my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
         my $newBufferedImage = $imageUtil->createBufferedImageForSave($bufferedImage, $newWidth, $newHeight);
         my $isWritten = 'org::allbinary::logic::visual::media::ImageIOUtil'->write($newBufferedImage, $mediaData->getName(), $imageFile);
-        if (!$isWritten) {
+        if (!($isWritten)) {
             die ("Unable to write.");
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Get Path: ");
@@ -68,10 +68,10 @@ sub saveImageFile {
             $stringBuffer->append("\nNew")->append($commonLabels->{HEIGHT_LABEL});
             $stringBuffer->appendint($newHeight);
             $stringBuffer->append("\nFile Length: ");
-            $stringBuffer->appendlong($originalImageFile->length());
+            $stringBuffer->appendlong(java::lang::Object::jstring_call($originalImageFile, 'length'));
             $stringBuffer->append("\nNew File Length: ");
-            $stringBuffer->appendlong($imageFile->length());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "saveImageFile()");
+            $stringBuffer->appendlong(java::lang::Object::jstring_call($imageFile, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "saveImageFile()");
         }
 }
 
@@ -83,7 +83,7 @@ sub getImageBufferPropertyHashMap {
         if (defined($propertyStringArray)) {
             for (my $index = 0; $index < scalar(@{$propertyStringArray}); $index++) {
                 my $propertyObject = $bufferedImage->getProperty($propertyStringArray->[$index]);
-                $hashMap->put($propertyStringArray->[$index], $propertyObject->toString());
+                $hashMap->put($propertyStringArray->[$index], java::lang::Object::jstring($propertyObject));
             }
         }
         return $hashMap;

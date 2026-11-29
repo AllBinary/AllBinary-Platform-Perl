@@ -44,7 +44,7 @@ sub getDistance {
     my ($self, $layerInterface, $layerInterface2) = @_;
         my $dx = ($layerInterface->getXP() + $layerInterface->getHalfWidth()) - ($layerInterface2->getXP() + $layerInterface2->getHalfWidth());
         my $dy = ($layerInterface->getYP() + $layerInterface->getHalfHeight()) - ($layerInterface2->getYP() + $layerInterface2->getHalfHeight());
-        return int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)));
+        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)))) & 0xffffffff));
 }
 
 
@@ -53,7 +53,7 @@ sub getDistance3D {
         my $dx = ($layerInterface->getXP() + $layerInterface->getHalfWidth()) - ($layerInterface2->getXP() + $layerInterface2->getHalfWidth());
         my $dy = ($layerInterface->getYP() + $layerInterface->getHalfHeight()) - ($layerInterface2->getYP() + $layerInterface2->getHalfHeight());
         my $dz = ($layerInterface->getZP() + $layerInterface->getHalfDepth()) - ($layerInterface2->getZP() + $layerInterface2->getHalfDepth());
-        return int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy) + ($dz * $dz)));
+        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy) + ($dz * $dz)))) & 0xffffffff));
 }
 
 
@@ -61,7 +61,7 @@ sub getDistanceAt {
     my ($self, $layerInterface, $point) = @_;
         my $dx = $layerInterface->getXP() - $point->getX();
         my $dy = $layerInterface->getYP() - $point->getY();
-        return int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)));
+        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)))) & 0xffffffff));
 }
 
 use java::lang::Object ();

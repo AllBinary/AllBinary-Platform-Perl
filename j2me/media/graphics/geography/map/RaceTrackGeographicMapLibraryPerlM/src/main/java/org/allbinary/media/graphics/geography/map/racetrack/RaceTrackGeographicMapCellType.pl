@@ -40,7 +40,8 @@ sub new {
 
 sub getTravelCost {
     my ($self) = @_;
-        return $self->{travelCost};
+    return $self->SUPER::getTravelCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTravelCost');
+        return unpack('l', pack('L', ($self->{travelCost}) & 0xffffffff));
 }
 
 use java::lang::Object ();

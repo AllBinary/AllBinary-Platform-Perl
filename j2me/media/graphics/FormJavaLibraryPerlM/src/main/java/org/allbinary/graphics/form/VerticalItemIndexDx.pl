@@ -38,7 +38,8 @@ sub new {
 # throws Exception
 sub getDx {
     my ($self, $index, $item, $dx, $dy) = @_;
-        return $self->{scrollCurrentSelectionForm}->getXVerticalForm($index, $item, $dx, $dy);
+    return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getDx');
+        return unpack('l', pack('L', ($self->{scrollCurrentSelectionForm}->getXVerticalForm($index, $item, $dx, $dy)) & 0xffffffff));
 }
 
 use java::lang::Object ();

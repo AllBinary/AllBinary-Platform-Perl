@@ -35,8 +35,8 @@ sub new {
     my ($class, $propertiesHashMap, $pageContext) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{WORKFLOW})) {
-            $self->{logUtil}->putF("Properties: " . $propertiesHashMap->toString(), $self, "BasicWorkFlow()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{WORKFLOW})) {
+            $self->{logUtil}->putF("Properties: " . java::lang::Object::jstring($propertiesHashMap), $self, "BasicWorkFlow()");
         }
         $self->{propertiesHashMap} = $propertiesHashMap;
         $self->{pageContext} = $pageContext;
@@ -67,15 +67,15 @@ sub getPageContext {
 # throws Exception
 sub process {
     my ($self) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{WORKFLOW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{WORKFLOW})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
         }
         if ($self->{validationDomNodeInterface}->isValid()) {
             $self->{pageContext}->getOut()->print($self->{validationDomNodeInterface}->view());
-            return ("" . ($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE));
+            return ("" . (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))));
         } else {
             $self->{pageContext}->getOut()->print($self->{validationDomNodeInterface}->validationInfo());
-            return ("" . ($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY));
+            return ("" . (($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))));
         }
 }
 

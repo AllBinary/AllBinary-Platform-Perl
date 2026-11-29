@@ -44,19 +44,19 @@ sub _new1 {
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{point} = 'java::awt::Point'->new();
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME, $node->getChildNodes());
+        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'NAME')), $node->getChildNodes());
         if (defined($actionNode)) {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS) == 0) {
+                if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'BUTTONS'))) == 0) {
                     my $buttons = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
                     $self->setButtonClicks(int(("" . ($buttons))));
-                } elsif ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE) == 0) {
-                    my $mouseXNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X, $childNode->getChildNodes());
+                } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE'))) == 0) {
+                    my $mouseXNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE_X')), $childNode->getChildNodes());
                     my $mouseXString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($mouseXNode);
                     my $mouseXInteger = ("" . ($mouseXString));
-                    my $mouseYNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y, $childNode->getChildNodes());
+                    my $mouseYNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE_Y')), $childNode->getChildNodes());
                     my $mouseYString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($mouseYNode);
                     my $mouseYInteger = ("" . ($mouseYString));
                     my $newPoint = 'java::awt::Point'->new(int($mouseXInteger), int($mouseYInteger));
@@ -88,39 +88,45 @@ sub _new0 {
 
 sub setPoint {
     my ($self, $point) = @_;
+    return $self->SUPER::setPoint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPoint');
         $self->{point} = $point;
 }
 
 
 sub getPoint {
     my ($self) = @_;
+    return $self->SUPER::getPoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPoint');
         return $self->{point};
 }
 
 
 sub getButtonClicks {
     my ($self) = @_;
-        return $self->{buttons};
+    return $self->SUPER::getButtonClicks(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getButtonClicks');
+        return unpack('l', pack('L', ($self->{buttons}) & 0xffffffff));
 }
 
 
 sub setButtonClicks {
     my ($self, $buttons) = @_;
+    return $self->SUPER::setButtonClicks(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setButtonClicks');
         $self->{buttons} = $buttons;
 }
 
 
 sub showDialog {
     my ($self) = @_;
+    return $self->SUPER::showDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showDialog');
         $self->{mouseActionScriptInputJPanel}->getMouseActionJDialog()->setVisible(1);
 }
 
 
 sub toHashMap {
     my ($self) = @_;
+    return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS, ("" . ($self->getButtonClicks())));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'BUTTONS')), ("" . ($self->getButtonClicks())));
+        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -128,13 +134,14 @@ sub toHashMap {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $node = $self->SUPER::toXmlNode($document);
-        my $mouseNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME, $self->toHashMap());
+        my $mouseNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'NAME')), $self->toHashMap());
         $node->appendChild($mouseNode);
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X, ("" . ($self->getPoint()->{x})));
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y, ("" . ($self->getPoint()->{y})));
-        $mouseNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE, $hashMap));
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE_X')), ("" . ($self->getPoint()->{x})));
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE_Y')), ("" . ($self->getPoint()->{y})));
+        $mouseNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE')), $hashMap));
         return $node;
 }
 
@@ -142,33 +149,35 @@ sub toXmlNode {
 # throws Exception
 sub process {
     my ($self, $frame) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         'org::allbinary::input::automation::actions::script::condition::processors::input::MouseInputAutomationProcessor'->process($self);
 }
 
 
 sub log {
     my ($self) = @_;
+    return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
         my $buttonStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $buttonStringBuffer->append("1: ");
         my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
-        if (($self->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) != 0) {
+        if (($self->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK'))) != 0) {
             $buttonStringBuffer->append($booleanFactory->{TRUE_STRING});
         } else {
             $buttonStringBuffer->append($booleanFactory->{FALSE_STRING});
         }
         $buttonStringBuffer->append(" 2: ");
-        if (($self->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) != 0) {
+        if (($self->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK'))) != 0) {
             $buttonStringBuffer->append($booleanFactory->{TRUE_STRING});
         } else {
             $buttonStringBuffer->append($booleanFactory->{FALSE_STRING});
         }
         $buttonStringBuffer->append(" 3: ");
-        if (($self->getButtonClicks() & $java::awt::event::InputEvent::BUTTON3_MASK) != 0) {
+        if (($self->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON3_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON3_MASK'))) != 0) {
             $buttonStringBuffer->append($booleanFactory->{TRUE_STRING});
         } else {
             $buttonStringBuffer->append($booleanFactory->{FALSE_STRING});
         }
-        $self->{logUtil}->putF("Input Type: " . $self->getInputRobotInterface()->getName() . " Point: " . $self->getPoint() . " Buttons Clicked: " . $buttonStringBuffer->toString(), $self, "log");
+        $self->{logUtil}->putF("Input Type: " . $self->getInputRobotInterface()->getName() . " Point: " . $self->getPoint() . " Buttons Clicked: " . java::lang::Object::jstring($buttonStringBuffer), $self, "log");
 }
 
 use java::lang::Object ();

@@ -47,18 +47,18 @@ sub turnAI {
         my $degrees = abs($directionAngle - $angle);
         if ($degrees < 180) {
             if ($angle > $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::LEFT;
+                $keyDirection = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
             } elsif ($angle < $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::RIGHT;
+                $keyDirection = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
             }
         } else {
             if ($angle > $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::RIGHT;
+                $keyDirection = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
             } elsif ($angle < $directionAngle) {
-                $keyDirection = $javax::microedition::lcdui::Canvas::LEFT;
+                $keyDirection = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
             }
         }
-        return $keyDirection;
+        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
 }
 
 
@@ -66,9 +66,9 @@ sub getAIKeyPressed {
     my ($self, $frame) = @_;
         my $angle = ((int($self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle(int($frame))) + 32768) % 65536 - 32768);
         if ($self->{angleInfo}->getAngle() != $angle) {
-            return $self->turnAI(int($frame));
+            return unpack('l', pack('L', ($self->turnAI(int($frame))) & 0xffffffff));
         } else {
-            return $javax::microedition::lcdui::Canvas::UP;
+            return unpack('l', pack('L', (($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))) & 0xffffffff));
         }
 }
 
@@ -78,16 +78,20 @@ sub getAIKeyPressedFromDirection {
         my $keyDirection = -1;
         my $angleIncrementInfo = $self->{angleInfo}->getAngleIncrementInfo();
         my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
-        if ($geographicMapDirectionData == $directionFactory->{DOWN}) {
+        if (java::lang::Object::jsame($geographicMapDirectionData, $directionFactory->{DOWN})
+            ) {
             $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{DOWN_FRAME});
-        } elsif ($geographicMapDirectionData == $directionFactory->{UP}) {
+        } elsif (java::lang::Object::jsame($geographicMapDirectionData, $directionFactory->{UP})
+            ) {
             $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{UP_FRAME});
-        } elsif ($geographicMapDirectionData == $directionFactory->{LEFT}) {
+        } elsif (java::lang::Object::jsame($geographicMapDirectionData, $directionFactory->{LEFT})
+            ) {
             $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{LEFT_FRAME});
-        } elsif ($geographicMapDirectionData == $directionFactory->{RIGHT}) {
+        } elsif (java::lang::Object::jsame($geographicMapDirectionData, $directionFactory->{RIGHT})
+            ) {
             $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{RIGHT_FRAME});
         }
-        return $keyDirection;
+        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
 }
 
 

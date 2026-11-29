@@ -77,11 +77,11 @@ sub load {
             for (my $index = 0; $index < $size; $index++) {
                 my $key = $objectArray->[$index];
                 my $value = $svg->opt($key);
-                if ($self->{shapeTypeFactory}->{KEY_LINE}->equals($key)) {
+                if (java::lang::Object::jequals($self->{shapeTypeFactory}->{KEY_LINE}, $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{LINE});
-                } elsif ($self->{shapeTypeFactory}->equals($key)) {
+                } elsif (java::lang::Object::jequals($self->{shapeTypeFactory}, $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{CIRCLE});
-                } elsif ($self->{shapeTypeFactory}->{KEY_RECT}->equals($key) || $self->{shapeTypeFactory}->{KEY_RECTANGLE}->equals($key)) {
+                } elsif (java::lang::Object::jequals($self->{shapeTypeFactory}->{KEY_RECT}, $key) || java::lang::Object::jequals($self->{shapeTypeFactory}->{KEY_RECTANGLE}, $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{RECTANGLE});
                 }
             }
@@ -97,7 +97,7 @@ sub addShapes {
     my ($self, $pointVector, $value, $shapeType) = @_;
         if ((Scalar::Util::blessed($value) && $value->isa('org::json::me::JSONArray'))) {
             my $array = $value;
-            my $size = $array->length();
+            my $size = java::lang::Object::jstring_call($array, 'length');
             for (my $index = 0; $index < $size; $index++) {
                 $self->addShape($pointVector, $array->opt($index), $shapeType);
             }
@@ -111,9 +111,11 @@ sub addShapes {
 sub addShape {
     my ($self, $pointVector, $value, $shapeType) = @_;
         my $shape = $self->asObject($value, $shapeType->getName());
-        if ($shapeType == $self->{shapeTypeFactory}->{LINE}) {
+        if (java::lang::Object::jsame($shapeType, $self->{shapeTypeFactory}->{LINE})
+            ) {
             $self->addLine($pointVector, $shape);
-        } elsif ($shapeType == $self->{shapeTypeFactory}->{CIRCLE}) {
+        } elsif (java::lang::Object::jsame($shapeType, $self->{shapeTypeFactory}->{CIRCLE})
+            ) {
             $self->addCircle($pointVector, $shape);
         } else {
             $self->addRectangle($pointVector, $shape);
@@ -181,7 +183,7 @@ sub readInt_j2 {
         if (!defined($value)) {
             die ($self->{ERROR_MISSING_KEY_PREFIX} . $key);
         }
-        return $self->toInt($value, $key);
+        return unpack('l', pack('L', ($self->toInt($value, $key)) & 0xffffffff));
 }
 
 
@@ -190,18 +192,18 @@ sub readInt_j3 {
         try {
             if ($anyType->has($key)) {
                 my $value = $anyType->get($key);
-                return $self->toInt($value, $key);
+                return unpack('l', pack('L', ($self->toInt($value, $key)) & 0xffffffff));
             }
         } catch ($e) {
             print(STDERR $e, "\n");
         }
-        return $defaultValue;
+        return unpack('l', pack('L', ($defaultValue) & 0xffffffff));
 }
 
 sub readInt {
     my ($invocant, @arguments) = @_;
-    return $invocant->readInt_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->readInt_j3(@arguments) if scalar(@arguments) == 3;
+    return readInt_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return readInt_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method readInt takes " . scalar(@arguments) . " arguments";
 }
 
@@ -209,10 +211,10 @@ sub readInt {
 sub toInt {
     my ($self, $value, $key) = @_;
         if ((Scalar::Util::blessed($value) && $value->isa('org::allbinary::animation::Number'))) {
-            return int(POSIX::floor(($value) + 0.5));
+            return unpack('l', pack('L', (int(POSIX::floor(($value) + 0.5))) & 0xffffffff));
         }
         if ((Scalar::Util::blessed($value) && $value->isa('String'))) {
-            return int(POSIX::floor(($value + 0) + 0.5));
+            return unpack('l', pack('L', (int(POSIX::floor(($value + 0) + 0.5))) & 0xffffffff));
         }
         die ($self->{ERROR_INVALID_NUMBER_PREFIX} . $key);
 }
@@ -255,7 +257,7 @@ sub main {
                 $stringBuilder->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA});
             }
         }
-        print($stringBuilder->toString(), "\n");
+        print(java::lang::Object::jstring($stringBuilder), "\n");
 }
 
 use java::lang::Object ();

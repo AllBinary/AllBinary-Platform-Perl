@@ -53,9 +53,9 @@ sub new {
         $self->initComponents();
         $self->{mouseActionScriptInputInterface} = $mouseActionScriptInputInterface;
         my $defaultComboBoxModel = 'javax::swing::DefaultComboBoxModel'->new();
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::TempInputRobotNames::LOW_NAME);
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::TempInputRobotNames::SYS_NAME);
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::InputRobot::NAME);
+        $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::TempInputRobotNames::LOW_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'LOW_NAME')));
+        $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::TempInputRobotNames::SYS_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'SYS_NAME')));
+        $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::InputRobot::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::InputRobot', 'NAME')));
         $self->{inputAutomationTypeJComboBox}->setModel($defaultComboBoxModel);
         $self->set();
     return $self;
@@ -64,14 +64,15 @@ sub new {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         my $inputTypeComboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
         $inputTypeComboBoxModel->setSelectedItem($self->{mouseActionScriptInputInterface}->getInputRobotInterface()->getName());
-        if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) != 0) {
+        if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK'))) != 0) {
             $self->{button1JCheckBox}->setSelected(1);
         } else {
             $self->{button1JCheckBox}->setSelected(0);
         }
-        if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) != 0) {
+        if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK'))) != 0) {
             $self->{button2JCheckBox}->setSelected(1);
         } else {
             $self->{button2JCheckBox}->setSelected(0);
@@ -86,9 +87,10 @@ sub set {
 # throws Exception
 sub updateInputType {
     my ($self) = @_;
+    return $self->SUPER::updateInputType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateInputType');
         my $comboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
         my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem))) {
             $self->{mouseActionScriptInputInterface}->setInputRobotInterface('org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($selectedItem));
         }
 }
@@ -97,38 +99,39 @@ sub updateInputType {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->updateInputType();
         $self->{mouseActionScriptInputInterface}->setTime(("" . ($self->{mouseDelayJTextField}->getText())));
         $self->{logUtil}->putF("Button State: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
         if ($self->{button1JCheckBox}->isSelected()) {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) == 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() | $java::awt::event::InputEvent::BUTTON1_MASK);
+            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK'))) == 0) {
+                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() | ($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK')));
                 $self->{logUtil}->putF("Button 1 Selected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
             }
         } else {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON1_MASK) != 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() ^ $java::awt::event::InputEvent::BUTTON1_MASK);
+            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK'))) != 0) {
+                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() ^ ($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK')));
                 $self->{logUtil}->putF("Button 1 Deselected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
             }
         }
         if ($self->{button2JCheckBox}->isSelected()) {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) == 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() | $java::awt::event::InputEvent::BUTTON2_MASK);
+            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK'))) == 0) {
+                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() | ($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK')));
                 $self->{logUtil}->putF("Button 2 Selected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
             }
         } else {
-            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & $java::awt::event::InputEvent::BUTTON2_MASK) != 0) {
-                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() ^ $java::awt::event::InputEvent::BUTTON2_MASK);
+            if (($self->{mouseActionScriptInputInterface}->getButtonClicks() & ($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK'))) != 0) {
+                $self->{mouseActionScriptInputInterface}->setButtonClicks($self->{mouseActionScriptInputInterface}->getButtonClicks() ^ ($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK')));
                 $self->{logUtil}->putF("Button 2 Deselected: " . $self->{mouseActionScriptInputInterface}->getButtonClicks(), $self, "update");
             }
         }
         my $mouseXString = $self->{mouseXJTextField}->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseXString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseXString)) {
-            $self->{mouseActionScriptInputInterface}->getPoint()->{x} = int($mouseXString);
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseXString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseXString)) {
+            $self->{mouseActionScriptInputInterface}->getPoint()->{x} = java::lang::Object::jparse_int($mouseXString);
         }
         my $mouseYString = $self->{mouseYJTextField}->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseYString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseYString)) {
-            $self->{mouseActionScriptInputInterface}->getPoint()->{y} = int($mouseYString);
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseYString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseYString)) {
+            $self->{mouseActionScriptInputInterface}->getPoint()->{y} = java::lang::Object::jparse_int($mouseYString);
         }
         $self->{mouseActionScriptInputInterface}->log();
 }
@@ -136,18 +139,21 @@ sub update {
 
 sub getMouseActionJDialog {
     my ($self) = @_;
+    return $self->SUPER::getMouseActionJDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMouseActionJDialog');
         return $self->{mouseActionJDialog};
 }
 
 
 sub setMouseActionJDialog {
     my ($self, $mouseActionJDialog) = @_;
+    return $self->SUPER::setMouseActionJDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMouseActionJDialog');
         $self->{mouseActionJDialog} = $mouseActionJDialog;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{mouseActionJDialog} = 'javax::swing::JDialog'->new();
         $self->{titleJLabel} = 'javax::swing::JLabel'->new();
         $self->{okJButton} = 'javax::swing::JButton'->new();
@@ -169,15 +175,15 @@ sub initComponents {
         $self->{titleJLabel}->setText("Mouse Input Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69875 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN69875 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
+                $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69875'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69875'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69875')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN69875'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN69875'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN69875'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel2}->setText("Buttons:");
         $self->{jLabel3}->setText("Move To:");
@@ -188,15 +194,15 @@ sub initComponents {
         $self->{button2JCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{button2JCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{button2JCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70380 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->button2JCheckBoxActionPerformed($evt);
+                $self->{jouter}->button2JCheckBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70380'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70380'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70380')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel4}->setText("x:");
         $self->{mouseXJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
@@ -207,36 +213,38 @@ sub initComponents {
         $self->{mouseDelayJTextField}->setText("100");
         my $mouseActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{mouseActionJDialog}->getContentPane());
         $self->{mouseActionJDialog}->getContentPane()->setLayout($mouseActionJDialogLayout);
-        $mouseActionJDialogLayout->setHorizontalGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{inputTypeJLabel})->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addGap(25, 25, 25))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{jLabel3})->addComponent($self->{jLabel6}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})))->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{mouseDelayJTextField}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 154, 32767)->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(45, 45, 45))->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{inputAutomationTypeJComboBox}, 0, 154, 32767))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{button1JCheckBox})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{button2JCheckBox}))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{okJButton}))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel4})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 5, 32767)->addComponent($self->{mouseXJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 59, $javax::swing::GroupLayout::PREFERRED_SIZE)))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel5})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{mouseYJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 62, 32767)))))->addContainerGap()));
-        $mouseActionJDialogLayout->setVerticalGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{inputTypeJLabel})->addComponent($self->{inputAutomationTypeJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{jLabel2}, $javax::swing::GroupLayout::PREFERRED_SIZE, 15, $javax::swing::GroupLayout::PREFERRED_SIZE)->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{button1JCheckBox})->addComponent($self->{button2JCheckBox})))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel6})->addComponent($self->{mouseDelayJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel3})->addComponent($self->{jLabel4})->addComponent($self->{jLabel5})->addComponent($self->{mouseYJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{mouseXJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{okJButton})->addContainerGap()));
+        $mouseActionJDialogLayout->setHorizontalGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{inputTypeJLabel})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addGap(25, 25, 25))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{jLabel3})->addComponent($self->{jLabel6}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})))->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{mouseDelayJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 154, 32767)->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(45, 45, 45))->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $mouseActionJDialogLayout->createSequentialGroup()->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{inputAutomationTypeJComboBox}, 0, 154, 32767))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{button1JCheckBox})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{button2JCheckBox}))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{okJButton}))->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel4})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 5, 32767)->addComponent($self->{mouseXJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 59, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel5})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{mouseYJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 62, 32767)))))->addContainerGap()));
+        $mouseActionJDialogLayout->setVerticalGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($mouseActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{inputTypeJLabel})->addComponent($self->{inputAutomationTypeJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{jLabel2}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 15, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{button1JCheckBox})->addComponent($self->{button2JCheckBox})))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel6})->addComponent($self->{mouseDelayJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($mouseActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel3})->addComponent($self->{jLabel4})->addComponent($self->{jLabel5})->addComponent($self->{mouseYJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{mouseXJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{okJButton})->addContainerGap()));
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{mouseActionJButton}->setText("Edit");
         $self->{mouseActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73409 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN73409 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->mouseActionJButtonActionPerformed($evt);
+                $self->{jouter}->mouseActionJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73409'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73409'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73409')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN73409'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN73409'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN73409'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Mouse:");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 36, 32767)->addComponent($self->{mouseActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{mouseActionJButton})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 36, 32767)->addComponent($self->{mouseActionJButton})));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{mouseActionJButton})));
 }
 
 
 sub button2JCheckBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::button2JCheckBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::button2JCheckBoxActionPerformed');
 }
 
 
 sub okJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         try {
             $self->update();
             $self->getMouseActionJDialog()->setVisible(0);
@@ -248,6 +256,7 @@ sub okJButtonActionPerformed {
 
 sub mouseActionJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::mouseActionJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseActionJButtonActionPerformed');
         $self->getMouseActionJDialog()->setVisible(1);
 }
 

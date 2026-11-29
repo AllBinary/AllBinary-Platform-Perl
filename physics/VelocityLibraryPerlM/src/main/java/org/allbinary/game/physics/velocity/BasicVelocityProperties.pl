@@ -163,7 +163,7 @@ sub toString {
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append($positionStrings->{Z_LABEL});
         $stringBuffer->append($stringUtil->toString($self->{velocityZBasicDecimal}));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

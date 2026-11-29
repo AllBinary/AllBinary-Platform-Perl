@@ -38,7 +38,7 @@ sub log {
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("S: ");
         $stringBuffer->appendint($self->{list}->size());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

@@ -98,10 +98,10 @@ sub toHashMap {
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $hashMap->putAll($self->getBasicPaymentType()->toHashMap());
         if (defined($self->{paymentTransactionInterfaceFactoryInterface})) {
-            $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE->toString(), ref($self->{paymentTransactionInterfaceFactoryInterface}));
+            $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'))), ref($self->{paymentTransactionInterfaceFactoryInterface}));
         }
         if (defined($self->{paymentProcessorInterfaceFactoryInterface})) {
-            $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTPROCESSORINTERFACEFACTORYINTERFACE->toString(), ref($self->{paymentProcessorInterfaceFactoryInterface}));
+            $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTPROCESSORINTERFACEFACTORYINTERFACE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'))), ref($self->{paymentProcessorInterfaceFactoryInterface}));
         }
         return $hashMap;
 }

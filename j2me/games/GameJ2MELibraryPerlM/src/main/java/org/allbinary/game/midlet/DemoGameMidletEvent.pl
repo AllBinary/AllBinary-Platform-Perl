@@ -38,18 +38,21 @@ sub new {
 
 sub init {
     my ($self, $anyType) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         $self->setSource($anyType);
 }
 
 
 sub setDemoGameMidletState {
     my ($self, $demoGameMidletState) = @_;
+    return $self->SUPER::setDemoGameMidletState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDemoGameMidletState');
         $self->{demoGameMidletState} = $demoGameMidletState;
 }
 
 
 sub getDemoGameMidletState {
     my ($self) = @_;
+    return $self->SUPER::getDemoGameMidletState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDemoGameMidletState');
         return $self->{demoGameMidletState};
 }
 

@@ -51,7 +51,8 @@ sub fire {
     my ($class, $evt) = @_;
         my $listeners = $listenerList->getListenerList();
         for (my $i = 0; $i < scalar(@{$listeners}); $i += 2) {
-            if ($listeners->[$i] == ref($listeners->[$i + 1])) {
+            if (java::lang::Object::jsame($listeners->[$i], ref($listeners->[$i + 1]))
+            ) {
                 if ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT) == 0) {
                     ($listeners->[$i + 1])->highlight($evt);
                 } elsif ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT) == 0) {

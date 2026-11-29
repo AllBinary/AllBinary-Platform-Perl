@@ -38,7 +38,8 @@ sub new {
 # throws Exception
 sub process {
     my ($self) = @_;
-        exit(0);
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
+        'java::lang::System'->exit(0);
 }
 
 use java::lang::Object ();

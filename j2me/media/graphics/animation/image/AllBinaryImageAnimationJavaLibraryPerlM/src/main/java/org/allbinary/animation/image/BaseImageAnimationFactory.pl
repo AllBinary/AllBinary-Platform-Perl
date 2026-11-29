@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
     $self->{sequenceArray} = undef unless exists $self->{sequenceArray};
     $self->{animationFactoryInitializationVisitor} = undef unless exists $self->{animationFactoryInitializationVisitor};
-    $self->{scaleProperties} = $org::allbinary::media::ScaleProperties::instance;
+    $self->{scaleProperties} = ($org::allbinary::media::ScaleProperties::instance // java::lang::Object::jstatic('org::allbinary::media::ScaleProperties', 'instance'));
 }
 
 
@@ -101,12 +101,12 @@ sub toString {
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
         $stringBuffer->appendint(int($self->{image}->getHeight()));
         $stringBuffer->append($commonSeps->{SPACE});
-        $stringBuffer->append($self->{animationFactoryInitializationVisitor}->toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self->{animationFactoryInitializationVisitor}));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

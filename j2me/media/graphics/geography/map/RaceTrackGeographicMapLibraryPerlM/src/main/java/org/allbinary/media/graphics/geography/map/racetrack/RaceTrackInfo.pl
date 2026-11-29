@@ -75,7 +75,7 @@ sub setName {
 
 sub getQualifyTime {
     my ($self) = @_;
-        return $self->{qualifyTime};
+        return unpack('l', pack('L', ($self->{qualifyTime}) & 0xffffffff));
 }
 
 
@@ -87,7 +87,7 @@ sub setQualifyTime {
 
 sub getWorstContinuePosition {
     my ($self) = @_;
-        return $self->{worstContinuePosition};
+        return unpack('l', pack('L', ($self->{worstContinuePosition}) & 0xffffffff));
 }
 
 
@@ -99,7 +99,7 @@ sub setWorstContinuePosition {
 
 sub getTotalLaps {
     my ($self) = @_;
-        return $self->{totalLaps};
+        return unpack('l', pack('L', ($self->{totalLaps}) & 0xffffffff));
 }
 
 

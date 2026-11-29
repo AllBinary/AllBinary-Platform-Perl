@@ -38,8 +38,9 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
-            my $paymentNode = $document->createElement($org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT);
+            my $paymentNode = $document->createElement(($org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'PAYMENT')));
             $document->appendChild($paymentNode);
             my $paymentVector = 'org::allbinary::data::tables::user::commerce::money::payment::PaymentEntityFactory'->getInstance()->getPaymentEntityInstance()->get($self->getWeblisketSession()->getUserName());
             my $size = $paymentVector->size();
@@ -49,7 +50,7 @@ sub toXmlNode {
             }
             return $paymentNode;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             die $e;
@@ -59,18 +60,20 @@ sub toXmlNode {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         $self->addDomNodeInterface($self);
 }
 
 
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
             my $error = "Failed to view Payment";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             return $error;

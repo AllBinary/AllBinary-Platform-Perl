@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::input::form::RTSFormInput';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{WAYPOINT_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new($org::allbinary::game::layer::NullRTSLayer::NULL_RTS_LAYER);
+    $self->{WAYPOINT_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new(($org::allbinary::game::layer::NullRTSLayer::NULL_RTS_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullRTSLayer', 'NULL_RTS_LAYER')));
     $self->{dragToSpotGameNotificationEvent} = undef unless exists $self->{dragToSpotGameNotificationEvent};
     $self->{spotTakenGameNotificationEvent} = undef unless exists $self->{spotTakenGameNotificationEvent};
     $self->{buildingCollisionGameNotificationEvent} = undef unless exists $self->{buildingCollisionGameNotificationEvent};
@@ -30,7 +30,7 @@ sub _init_fields {
     $self->{newWaypointGameNotificationEvent} = undef unless exists $self->{newWaypointGameNotificationEvent};
     $self->{noMoneyGameNotificationEvent} = undef unless exists $self->{noMoneyGameNotificationEvent};
     $self->{isPrimaryWaypointCreator} = undef unless exists $self->{isPrimaryWaypointCreator};
-    $self->{stickyAssociatedRtsLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+    $self->{stickyAssociatedRtsLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
 }
 
 
@@ -55,6 +55,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
@@ -70,9 +71,12 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub processAtPoint {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point) = @_;
+    return $self->SUPER::processAtPoint(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::processAtPoint');
         $self->SUPER::process($layerManager);
-        if ($self->isStickyItemSelected() || $associatedRtsLayer == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            if ($self->isStickyItemSelected() && $associatedRtsLayer == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if ($self->isStickyItemSelected() || java::lang::Object::jsame($associatedRtsLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
+            if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
                 my $geographicMapCompositeInterface = $layerManager;
                 my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
                 my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
@@ -81,12 +85,12 @@ sub processAtPoint {
                 my $geographicMapCellPosition = $geographicMapInterface->getCellPositionAtXY($x, $y);
                 $self->processCellPosition($rtsPlayerLayerInterface, $layerManager, $geographicMapCellPosition);
             } else {
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{dragToSpotGameNotificationEvent});
                 }
             }
         } else {
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{spotTakenGameNotificationEvent});
             }
         }
@@ -96,8 +100,10 @@ sub processAtPoint {
 # throws Exception
 sub processCellPosition {
     my ($self, $rtsPlayerLayerInterface, $layerManager, $geographicMapCellPosition) = @_;
+    return $self->SUPER::processCellPosition(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::processCellPosition');
         my $itemIndex = $self->getSelectedStickyItemIndex();
-        if ($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if (java::lang::Object::jsame($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = $self->getInstance($layerManager, $self->getSelectedStickyItem(), $geographicMapCellPosition);
         } else {
             my $cellPoint = $geographicMapCellPosition->getPoint();
@@ -114,18 +120,20 @@ sub processCellPosition {
 # throws Exception
 sub processStickyGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index) = @_;
+    return $self->SUPER::processStickyGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processStickyGameSpecific');
         $self->{logUtil}->putF("Set Sticking Item: " . $item, $self, "processSticky");
         $self->setSelectedStickyItem($item);
         $self->setSelectedStickyItemIndex($index);
         $self->setStickyItemSelected(1);
         $self->{stickyAssociatedRtsLayer} = $associatedRtsLayer;
-        $self->getHashtable()->put($org::allbinary::layer::Layer::ID, $associatedRtsLayer);
+        $self->getHashtable()->put(($org::allbinary::layer::Layer::ID // java::lang::Object::jstatic('org::allbinary::layer::Layer', 'ID')), $associatedRtsLayer);
 }
 
 
 # throws Exception
 sub attemptBuild {
     my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface, $itemIndex) = @_;
+    return $self->SUPER::attemptBuild(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::attemptBuild');
         $self->{logUtil}->putF("Layer: " . $layerInterface, $self, "attemptBuild");
         if (!defined($layerInterface)) {
             $self->{logUtil}->put("Layer was null", $self, "attemptBuild", ("Exception"));
@@ -135,7 +143,7 @@ sub attemptBuild {
         my $list = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
         if ('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->anyCellPositionWithDrop($list) || 'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->anyCellPositionWithDrop($list)) {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildingCollisionGameNotificationEvent});
             }
             return 0;
@@ -148,7 +156,7 @@ sub attemptBuild {
             $geographicMapCellType = $geographicMapInterface->getCellTypeAt($list->get($index));
             if ($raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellType)) {
                 $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{roadCollisionGameNotificationEvent});
                 }
                 return 0;
@@ -163,7 +171,7 @@ sub attemptBuild {
         $stringBuffer->appendint($cost);
         $stringBuffer->append(" with ");
         $stringBuffer->appendint(int($capital->getTotalMoney()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "attemptBuild");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "attemptBuild");
         if ($cost <= $capital->getTotalMoney()) {
             $layerInterface->construct($rtsPlayerLayerInterface);
             $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
@@ -179,13 +187,13 @@ sub attemptBuild {
             $layerManager->append($layerInterface);
             my $waypointAvancedRTSGameLayer = $waypointLayer;
             $rtsPlayerLayerInterface->add($waypointAvancedRTSGameLayer->getWaypointBehavior()->getWaypoint()->getSound());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{newWaypointGameNotificationEvent});
             }
             return 1;
         } else {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
             }
             return 0;
@@ -196,6 +204,7 @@ sub attemptBuild {
 # throws Exception
 sub addWayPoint {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::addWayPoint(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::waypoint::WaypointLayer'))) && __PACKAGE__->can('SUPER::addWayPoint');
         my $stickyAssociatedAdvandedRtsLayer = $self->{stickyAssociatedRtsLayer};
         my $list = $stickyAssociatedAdvandedRtsLayer->getWaypointBehavior()->getOwnedWaypointList();
         'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->destroyAndClear($list);

@@ -52,13 +52,13 @@ sub new {
     _init_fields($self);
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        $self->{UP_LEFT} = 'org::allbinary::direction::Direction'->new("UP LEFT", $stringBuffer->append($self->{UP}->getOtherName())->append($commonSeps->{SPACE})->append($self->{LEFT}->getOtherName())->toString(), 4, 0);
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $self->{UP_RIGHT} = 'org::allbinary::direction::Direction'->new("UP RIGHT", $stringBuffer->append($self->{UP}->getOtherName())->append($commonSeps->{SPACE})->append($self->{RIGHT}->getOtherName())->toString(), 5, 0);
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $self->{DOWN_LEFT} = 'org::allbinary::direction::Direction'->new("DOWN LEFT", $stringBuffer->append($self->{DOWN}->getOtherName())->append($commonSeps->{SPACE})->append($self->{LEFT}->getOtherName())->toString(), 6, 0);
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $self->{DOWN_RIGHT} = 'org::allbinary::direction::Direction'->new("DOWN RIGHT", $stringBuffer->append($self->{DOWN}->getOtherName())->append($commonSeps->{SPACE})->append($self->{RIGHT}->getOtherName())->toString(), 7, 0);
+        $self->{UP_LEFT} = 'org::allbinary::direction::Direction'->new("UP LEFT", java::lang::Object::jstring($stringBuffer->append($self->{UP}->getOtherName())->append($commonSeps->{SPACE})->append($self->{LEFT}->getOtherName())), 4, 0);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+        $self->{UP_RIGHT} = 'org::allbinary::direction::Direction'->new("UP RIGHT", java::lang::Object::jstring($stringBuffer->append($self->{UP}->getOtherName())->append($commonSeps->{SPACE})->append($self->{RIGHT}->getOtherName())), 5, 0);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+        $self->{DOWN_LEFT} = 'org::allbinary::direction::Direction'->new("DOWN LEFT", java::lang::Object::jstring($stringBuffer->append($self->{DOWN}->getOtherName())->append($commonSeps->{SPACE})->append($self->{LEFT}->getOtherName())), 6, 0);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+        $self->{DOWN_RIGHT} = 'org::allbinary::direction::Direction'->new("DOWN RIGHT", java::lang::Object::jstring($stringBuffer->append($self->{DOWN}->getOtherName())->append($commonSeps->{SPACE})->append($self->{RIGHT}->getOtherName())), 7, 0);
     return $self;
 }
 

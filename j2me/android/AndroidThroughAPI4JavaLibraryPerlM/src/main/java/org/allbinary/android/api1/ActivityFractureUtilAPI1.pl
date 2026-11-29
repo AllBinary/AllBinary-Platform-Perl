@@ -37,12 +37,14 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $activity) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
 }
 
 
 sub setFullScreen {
     my ($self, $activity) = @_;
-        $activity->getWindow()->setFlags($android::view::WindowManager::LayoutParams->{FLAG_FULLSCREEN}, $android::view::WindowManager::LayoutParams->{FLAG_FULLSCREEN});
+    return $self->SUPER::setFullScreen(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFullScreen');
+        $activity->getWindow()->setFlags(($android::view::WindowManager::LayoutParams // java::lang::Object::jstatic('android::view::WindowManager', 'LayoutParams'))->{FLAG_FULLSCREEN}, ($android::view::WindowManager::LayoutParams // java::lang::Object::jstatic('android::view::WindowManager', 'LayoutParams'))->{FLAG_FULLSCREEN});
 }
 
 use java::lang::Object ();

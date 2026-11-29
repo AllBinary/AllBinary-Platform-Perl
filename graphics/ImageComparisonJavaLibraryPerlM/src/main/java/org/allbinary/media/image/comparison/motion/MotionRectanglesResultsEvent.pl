@@ -40,18 +40,21 @@ sub new {
 
 sub getMotionRectangles {
     my ($self) = @_;
+    return $self->SUPER::getMotionRectangles(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMotionRectangles');
         return $self->{motionRectangles};
 }
 
 
 sub setMotionRectangles {
     my ($self, $motionRectangles) = @_;
+    return $self->SUPER::setMotionRectangles(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMotionRectangles');
         $self->{motionRectangles} = $motionRectangles;
 }
 
 
 sub getFrame {
     my ($self) = @_;
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
         return $self->{frame};
 }
 

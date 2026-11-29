@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable';
 sub _init_fields {
     my ($self) = @_;
     $self->{keyvalueDrawString} = undef unless exists $self->{keyvalueDrawString};
-    $self->{rtsLayerP} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+    $self->{rtsLayerP} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
     $self->{textLine2Y} = 0 unless exists $self->{textLine2Y};
 }
 
@@ -39,6 +39,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
         $self->{textLine2Y} = ($self->{y} + $font->getHeight());
@@ -47,6 +48,7 @@ sub updateMeasurement {
 
 sub updateSelectionInfo {
     my ($self) = @_;
+    return $self->SUPER::updateSelectionInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSelectionInfo');
         my $rtsLayer = $self->{rtsLayerP};
         $self->setName($rtsLayer->getName());
         $self->setAnimationInterface($rtsLayer->getVerticleBuildAnimationInterface());
@@ -56,18 +58,21 @@ sub updateSelectionInfo {
 
 sub setRtsLayer {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::setRtsLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::setRtsLayer');
         $self->{rtsLayerP} = $rtsLayer;
 }
 
 
 sub getRtsLayer {
     my ($self) = @_;
+    return $self->SUPER::getRtsLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRtsLayer');
         return $self->{rtsLayerP};
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
         $self->{keyvalueDrawString}->paint($graphics, $self->{textLine2Y});
         $self->getAnimationInterface()->paintXY($graphics, $self->{imageX}, $self->{y});

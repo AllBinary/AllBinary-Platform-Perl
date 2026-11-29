@@ -34,7 +34,7 @@ sub _init_fields {
     $self->{aboutBeginWidth} = 0 unless exists $self->{aboutBeginWidth};
     $self->{infoBeginWidth} = undef unless exists $self->{infoBeginWidth};
     $self->{developersBeginWidth} = undef unless exists $self->{developersBeginWidth};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
@@ -58,6 +58,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{charHeight} = $font->getHeight();
         $self->{aboutBeginWidth} = (POSIX::floor(($font->stringWidth($self->{ABOUT})) / (2 ** (1))));
@@ -75,12 +76,14 @@ sub updateMeasurement {
 
 sub getPaintableArrayInstance {
     my ($self) = @_;
+    return $self->SUPER::getPaintableArrayInstance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPaintableArrayInstance');
         return $self->{paintableArray};
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfoSingleton}->getLastHalfWidth();
         $graphics->drawString($self->{ABOUT}, $halfWidth - $self->{aboutBeginWidth}, 2 * $self->{charHeight}, $self->{anchor});

@@ -31,7 +31,7 @@ sub new {
     my ($class, $transformInfoInterface) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)");
         }
         $self->{transformInfoInterface} = $transformInfoInterface;
@@ -45,7 +45,7 @@ sub getRootInstance_j0 {
             my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'->new($self->{transformInfoInterface});
             return 'org::allbinary::business::category::Category'->new($categoryPropertiesFactoryInterface);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(String, int)", $e);
             }
             return undef;
@@ -60,7 +60,7 @@ sub getRootInstance_j1 {
             my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'->new($self->{transformInfoInterface}, $categoryPath);
             return 'org::allbinary::business::category::Category'->new($categoryPropertiesFactoryInterface, $level);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(String, int)", $e);
             }
             return undef;
@@ -69,21 +69,23 @@ sub getRootInstance_j1 {
 
 sub getRootInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getRootInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getRootInstance_j1(@arguments) if scalar(@arguments) == 1;
+    return getRootInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getRootInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::getRootInstance(@arguments) if __PACKAGE__->can('SUPER::getRootInstance');
     die "No method getRootInstance takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub getRootInstanceFromNode {
     my ($self, $node) = @_;
+    return $self->SUPER::getRootInstanceFromNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Node'))) && __PACKAGE__->can('SUPER::getRootInstanceFromNode');
         try {
             my $categoryPropertiesFactoryInterface = 'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'->new($self->{transformInfoInterface}, $node);
             my $categoryPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::business::category::CategoryUtil'->getNameFromNode($node), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
             my $level = 'org::allbinary::business::category::CategoryUtil'->getPathLevel($categoryPath);
             return 'org::allbinary::business::category::Category'->new($categoryPropertiesFactoryInterface, $level);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getInstance(String, int)", $e);
             }
             return undef;

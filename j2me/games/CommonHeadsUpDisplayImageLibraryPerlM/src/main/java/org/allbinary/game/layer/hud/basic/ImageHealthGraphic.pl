@@ -47,7 +47,8 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
-        $graphics->drawImage($self->{image}->[$self->{max}], $self->{x}, $self->{y}, $org::allbinary::graphics::Anchor::TOP_LEFT);
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
+        $graphics->drawImage($self->{image}->[$self->{max}], $self->{x}, $self->{y}, ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT')));
 }
 
 use java::lang::Object ();

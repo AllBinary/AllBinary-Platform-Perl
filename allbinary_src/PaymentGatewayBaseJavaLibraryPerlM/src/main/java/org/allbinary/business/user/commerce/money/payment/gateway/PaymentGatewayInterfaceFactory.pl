@@ -39,12 +39,12 @@ sub getInstance_j1_1 {
     my ($self, $httpServletRequest) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
                 $self->{logUtil}->putF("Getting", $self, $commonStrings->{GET_INSTANCE});
             }
             return $self->getInstance('org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap());
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getInstance(HttpServletRequest)", $e);
             }
             die $e;
@@ -56,7 +56,7 @@ sub getInstance_j1_1 {
 sub getInstance_j1_2 {
     my ($self, $paymentType) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $paymentType->getName());
+        $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))), $paymentType->getName());
         return $self->getInstance($hashMap);
 }
 
@@ -66,15 +66,15 @@ sub getInstance_j1_3 {
     my ($self, $hashMap) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         try {
-            my $gatewayName = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
+            my $gatewayName = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
             my $paymentType = 'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->get($gatewayName);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
                 $self->{logUtil}->putF("Getting PaymentGatewayInterface for PaymentType: " . $paymentType->getName() . " with: " . $hashMap, $self, $commonStrings->{GET_INSTANCE});
             }
             my $paymentGatewayInterfaceFactoryInterface = $paymentType->getPaymentGatewayInterfaceFactoryInterface();
             return $paymentGatewayInterfaceFactoryInterface->getInstance($hashMap);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;
@@ -83,15 +83,15 @@ sub getInstance_j1_3 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j1(@arguments) if scalar(@arguments) == 1;
+    return getInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 sub getInstance_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getInstance_j1_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getInstance_j1_3(@arguments);
+    return getInstance_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return getInstance_j1_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType'));
+    return getInstance_j1_3($invocant, @arguments);
 }
 
 use java::lang::Object ();

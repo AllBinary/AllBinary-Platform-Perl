@@ -53,22 +53,22 @@ sub init {
         $stringBuffer->append($pathString);
         $stringBuffer->append(" ClassLoader: ");
         $stringBuffer->append(ref($classLoader));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{INIT});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{INIT});
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
         if ($stringValidationUtil->isEmpty($pathString)) {
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("No Path Provided. Using Process Path: ");
             $stringBuffer->append($pathString);
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{EQUALS});
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
             $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{INIT});
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{INIT});
         }
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append("Webapp Path Set To: ");
         $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{INIT});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{INIT});
 }
 
 use java::lang::Object ();

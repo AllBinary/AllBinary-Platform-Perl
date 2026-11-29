@@ -38,12 +38,14 @@ sub new {
 
 sub getId {
     my ($self) = @_;
-        return $self->{id};
+    return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
+        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
 }
 
 
 sub setId {
     my ($self, $id) = @_;
+    return $self->SUPER::setId(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setId');
         $self->{id} = $id;
 }
 

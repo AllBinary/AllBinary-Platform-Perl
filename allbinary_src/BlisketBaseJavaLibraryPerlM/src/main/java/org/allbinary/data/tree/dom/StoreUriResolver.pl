@@ -46,21 +46,21 @@ sub resolve {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             my $transformInfoHttpStoreInterface = $self->{parentTransformInfoInterface};
             $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath())->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH})->append($transformInfoHttpStoreInterface->getStoreName())->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR})->append($href);
-            my $fileAbPath = 'org::allbinary::logic::io::path::AbFilePath'->new($stringBuffer->toString());
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XMLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
+            my $fileAbPath = 'org::allbinary::logic::io::path::AbFilePath'->new(java::lang::Object::jstring($stringBuffer));
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XMLLOGGING})) {
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($self->{uriResolverStrings}->{ATTEMPT});
                 $stringBuffer->append($href);
                 $stringBuffer->append($self->{uriResolverStrings}->{BASE});
                 $stringBuffer->append($base);
                 $stringBuffer->append($self->{uriResolverStrings}->{NEW_PATH});
-                $stringBuffer->append($fileAbPath->toString());
+                $stringBuffer->append(java::lang::Object::jstring($fileAbPath));
                 $stringBuffer->append($self->{uriResolverStrings}->{NOTE});
                 $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
                 $stringBuffer->append($self->{uriResolverStrings}->{URL_GLOBAL});
                 $stringBuffer->append($self->{uriResolverStrings}->{REQUIRED_EXTENSION});
                 $stringBuffer->append($self->{basicURIResolver}->getExtension());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{uriResolverStrings}->{RESOLVE});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{uriResolverStrings}->{RESOLVE});
             }
             return 'javax::xml::transform::stream::StreamSource'->new('org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION})->getInputStream($fileAbPath));
         } catch ($e) {

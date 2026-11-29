@@ -44,12 +44,12 @@ sub createLogFile {
     my ($class) = @_;
         try {
             $org::allbinary::log::FileLog::logFile = 'java::io::File'->new($logPath, $fileName);
-            if (!$org::allbinary::log::FileLog::firstTime) {
+            if (!($org::allbinary::log::FileLog::firstTime)) {
                 $org::allbinary::log::FileLog::fileOut = 'java::io::BufferedWriter'->new('java::io::FileWriter'->new($logFile));
             } else {
                 $org::allbinary::log::FileLog::firstTime = 0;
                 my $raFile = 'java::io::RandomAccessFile'->new($logFile, "rw");
-                $raFile->seek($raFile->length());
+                $raFile->seek(java::lang::Object::jstring_call($raFile, 'length'));
                 $org::allbinary::log::FileLog::fileOut = 'java::io::BufferedWriter'->new('java::io::FileWriter'->new($raFile->getFD()));
             }
             my $canWrite = $org::allbinary::log::FileLog::logFile->canWrite();
@@ -65,11 +65,11 @@ sub createLogFileBackup {
     my ($class) = @_;
         try {
             my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-            $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, $stringMaker->append($backupFileName)->append('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD})->appendint($backupIndex)->toString());
+            $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, java::lang::Object::jstring($stringMaker->append($backupFileName)->append('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD})->appendint($backupIndex)));
             while ($org::allbinary::log::FileLog::logFileBak->isFile()) {
                 $org::allbinary::log::FileLog::backupIndex++;
-                $stringMaker->delete(0, $stringMaker->length());
-                $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, $stringMaker->append($backupFileName)->append('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD})->appendint($backupIndex)->toString());
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, java::lang::Object::jstring($stringMaker->append($backupFileName)->append('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD})->appendint($backupIndex)));
             }
             my $line = "";
             my $tmpOut = 'java::io::BufferedWriter'->new('java::io::FileWriter'->new($logFileBak));
@@ -106,9 +106,9 @@ sub put_j4_1 {
                     return ("" . "Log File Creation Error");
                 }
             }
-            my $length = $org::allbinary::log::FileLog::logFile->length();
+            my $length = java::lang::Object::jstring_call($org::allbinary::log::FileLog::logFile, 'length');
             if ($length > $org::allbinary::log::FileLog::logLength) {
-                if (!(__PACKAGE__->createLogFileBackup()) || __PACKAGE__->createLogFile() == 0) {
+                if (!((__PACKAGE__->createLogFileBackup())) || __PACKAGE__->createLogFile() == 0) {
                     return ("" . "Couldn't Create a Backup file");
                 }
             }
@@ -148,9 +148,9 @@ sub put_j4_2 {
                     return ("" . "Log File Creation Error");
                 }
             }
-            my $length = $org::allbinary::log::FileLog::logFile->length();
+            my $length = java::lang::Object::jstring_call($org::allbinary::log::FileLog::logFile, 'length');
             if ($length > $org::allbinary::log::FileLog::logLength) {
-                if (!(__PACKAGE__->createLogFileBackup()) || __PACKAGE__->createLogFile() == 0) {
+                if (!((__PACKAGE__->createLogFileBackup())) || __PACKAGE__->createLogFile() == 0) {
                     return ("" . "Couldn't Create a Backup file");
                 }
             }
@@ -172,21 +172,21 @@ sub put_j4_2 {
 
 sub put {
     my ($invocant, @arguments) = @_;
-    return $invocant->put_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->put_j4(@arguments) if scalar(@arguments) == 4;
+    return put_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return put_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method put takes " . scalar(@arguments) . " arguments";
 }
 
 sub put_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->put_j3_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
-    return $invocant->put_j3_2(@arguments);
+    return put_j3_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
+    return put_j3_2($invocant, @arguments);
 }
 
 sub put_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->put_j4_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
-    return $invocant->put_j4_2(@arguments);
+    return put_j4_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
+    return put_j4_2($invocant, @arguments);
 }
 
 
@@ -197,11 +197,11 @@ sub getFilePath {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::BufferedReader ();
+use java::io::BufferedReader ();
 # use java::io::BufferedWriter ();
 use java::io::File ();
 # use java::io::FileReader ();
-# use java::io::FileWriter ();
+use java::io::FileWriter ();
 # use java::io::RandomAccessFile ();
 use org::allbinary::string::CommonSeps ();
 use org::allbinary::logic::string::StringUtil ();

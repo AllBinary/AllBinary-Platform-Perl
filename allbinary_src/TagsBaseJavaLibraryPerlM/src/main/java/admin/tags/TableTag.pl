@@ -36,7 +36,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
@@ -45,6 +45,7 @@ sub new {
 
 sub setIsSelected {
     my ($self, $enabled) = @_;
+    return $self->SUPER::setIsSelected(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setIsSelected');
         $self->{enabled} = $enabled;
 }
 
@@ -52,7 +53,8 @@ sub setIsSelected {
 # throws Exception
 sub isEnabled {
     my ($self) = @_;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{enabled})) {
+    return $self->SUPER::isEnabled(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isEnabled');
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{enabled}))) {
             if ('org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{enabled}) || ($self->{enabled} cmp "on") == 0) {
                 return 1;
             }
@@ -63,48 +65,56 @@ sub isEnabled {
 
 sub setTagHelperFactory {
     my ($self, $tagHelperFactoryInterface) = @_;
+    return $self->SUPER::setTagHelperFactory(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTagHelperFactory');
         $self->{tagHelperFactoryInterface} = $tagHelperFactoryInterface;
 }
 
 
 sub getTagHelperFactoryInterface {
     my ($self) = @_;
+    return $self->SUPER::getTagHelperFactoryInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTagHelperFactoryInterface');
         return $self->{tagHelperFactoryInterface};
 }
 
 
 sub setTagRequestHelperFactory {
     my ($self, $tagHelperFactoryInterface) = @_;
+    return $self->SUPER::setTagRequestHelperFactory(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTagRequestHelperFactory');
         $self->{tagRequestHelperFactoryInterface} = $tagHelperFactoryInterface;
 }
 
 
 sub getTagRequestHelperFactoryInterface {
     my ($self) = @_;
+    return $self->SUPER::getTagRequestHelperFactoryInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTagRequestHelperFactoryInterface');
         return $self->{tagRequestHelperFactoryInterface};
 }
 
 
 sub setCurrent {
     my ($self, $current) = @_;
+    return $self->SUPER::setCurrent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCurrent');
         $self->{current} = $current;
 }
 
 
 sub getCurrent {
     my ($self) = @_;
+    return $self->SUPER::getCurrent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrent');
         return $self->{current};
 }
 
 
 sub setTotal {
     my ($self, $total) = @_;
+    return $self->SUPER::setTotal(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTotal');
         $self->{total} = $total;
 }
 
 
 sub getTotal {
     my ($self) = @_;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
         return $self->{total};
 }
 
@@ -112,6 +122,7 @@ sub getTotal {
 # throws LicensingException
 sub drop {
     my ($self) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
         try {
             my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -120,7 +131,7 @@ sub drop {
             return $result;
         } catch ($e) {
             my $error = "Failed to drop table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{DROP}, $e);
             }
             return $error;
@@ -131,6 +142,7 @@ sub drop {
 # throws LicensingException
 sub create {
     my ($self) = @_;
+    return $self->SUPER::create(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::create');
         try {
             my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -139,7 +151,7 @@ sub create {
             return $result;
         } catch ($e) {
             my $error = "Failed to create table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create()", $e);
             }
             return $error;
@@ -150,6 +162,7 @@ sub create {
 # throws LicensingException
 sub restore {
     my ($self) = @_;
+    return $self->SUPER::restore(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::restore');
         try {
             my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -158,7 +171,7 @@ sub restore {
             return $result;
         } catch ($e) {
             my $error = "Failed to restore backup";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "restore()", $e);
             }
             return $error;
@@ -169,6 +182,7 @@ sub restore {
 # throws LicensingException
 sub backup {
     my ($self) = @_;
+    return $self->SUPER::backup(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::backup');
         try {
             my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -177,7 +191,7 @@ sub backup {
             return $result;
         } catch ($e) {
             my $error = "Failed to make backup";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "backup()", $e);
             }
             return $error;
@@ -188,6 +202,7 @@ sub backup {
 # throws LicensingException
 sub insert {
     my ($self) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::insert');
         try {
             my $helperClass = ref($self->{requestObject});
             my $method = $helperClass->getMethod("insert", undef);
@@ -195,7 +210,7 @@ sub insert {
             return $result;
         } catch ($e) {
             my $error = "Failed to insert";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "insert()", $e);
             }
             return $error;
@@ -206,6 +221,7 @@ sub insert {
 # throws LicensingException
 sub delete {
     my ($self) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::delete');
         try {
             my $helperClass = ref($self->{requestObject});
             my $method = $helperClass->getMethod($self->{commonStrings}->{delete}, undef);
@@ -213,7 +229,7 @@ sub delete {
             return $result;
         } catch ($e) {
             my $error = "Failed to delete";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
             }
             return $error;
@@ -224,6 +240,7 @@ sub delete {
 # throws LicensingException
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         try {
             my $helperClass = ref($self->{requestObject});
             my $method = $helperClass->getMethod("update", undef);
@@ -231,7 +248,7 @@ sub update {
             return $result;
         } catch ($e) {
             my $error = "Failed to update";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
             }
             return $error;
@@ -242,26 +259,27 @@ sub update {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                 my $request = $self->{pageContext}->getRequest();
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("TableTag Helper: ");
                 $stringBuffer->append(ref($self->getTagHelperFactoryInterface()));
                 $stringBuffer->append(" Request URI: ");
                 $stringBuffer->append($request->getRequestURI());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{tagStrings}->{DO_START_TAG});
             }
             if (defined($self->getTagRequestHelperFactoryInterface())) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                     $self->{logUtil}->putF("TableTag RequestHelper: " . ref($self->getTagRequestHelperFactoryInterface()), $self, $self->{tagStrings}->{DO_START_TAG});
                 }
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                     $self->{logUtil}->putF("TableTag RequestHelper: null", $self, $self->{tagStrings}->{DO_START_TAG});
                 }
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                 $self->{logUtil}->putF("TableTag this.getCommand(): " . $self->getCommand(), $self, $self->{tagStrings}->{DO_START_TAG});
             }
             if ($self->isEnabled()) {
@@ -276,54 +294,54 @@ sub doStartTag {
                     } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0 || $self->getCommand()->compareTo('org::allbinary::logic::communication::sql::SqlStrings'->getInstance()->{UPDATE}) == 0) {
                         $self->update();
                     }
-                    if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::BACKUP) == 0) {
+                    if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
                         my $output = $self->backup();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
-                        return java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY');
-                    } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::RESTORE) == 0) {
+                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 0xffffffff));
+                    } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
                         $self->getPropertiesHashMap()->put("current", $self->getCurrent());
                         $self->getPropertiesHashMap()->put("total", $self->getTotal());
                         my $output = $self->restore();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
-                        return java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY');
+                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 0xffffffff));
                     } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
                         my $output = $self->drop();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
-                        return java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY');
+                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 0xffffffff));
                     } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
                         my $output = $self->create();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
-                        return java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY');
+                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 0xffffffff));
                     } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
                         my $output = $self->insert();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
                     } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
                         my $output = $self->delete();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
                     } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
                         my $output = $self->update();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output . "<br />");
                         }
                     }
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::TableTag', 'EVAL_BODY_INCLUDE');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::TableTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

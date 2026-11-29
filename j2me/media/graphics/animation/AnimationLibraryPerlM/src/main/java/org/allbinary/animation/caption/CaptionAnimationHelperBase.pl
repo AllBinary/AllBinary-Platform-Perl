@@ -30,22 +30,26 @@ sub new {
 
 sub isShowing {
     my ($self) = @_;
+    return $self->SUPER::isShowing(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isShowing');
         return 0;
 }
 
 
 sub tick {
     my ($self) = @_;
+    return $self->SUPER::tick(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::tick');
 }
 
 
 sub update {
     my ($self, $message, $basicColor) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::update');
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
 }
 
 use java::lang::Object ();

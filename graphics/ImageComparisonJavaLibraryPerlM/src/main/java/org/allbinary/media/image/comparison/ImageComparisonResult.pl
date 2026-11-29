@@ -53,7 +53,8 @@ sub new {
         $self->setTolerance(0);
         my $imageHeight = $bufferedImage->getHeight();
         my $imageWidth = $bufferedImage->getWidth();
-        if ($bufferedImage->getHeight() != $bufferedImage2->getHeight()) {
+        if (!java::lang::Object::jsame($bufferedImage->getHeight(), $bufferedImage2->getHeight())
+            ) {
             $self->{isSameHeight} = 0;
             if ($imageHeight > $bufferedImage2->getHeight()) {
                 $imageHeight = $bufferedImage2->getHeight();
@@ -61,7 +62,8 @@ sub new {
         } else {
             $self->{isSameHeight} = 1;
         }
-        if ($bufferedImage->getWidth() != $bufferedImage2->getWidth()) {
+        if (!java::lang::Object::jsame($bufferedImage->getWidth(), $bufferedImage2->getWidth())
+            ) {
             $self->{isSameWidth} = 0;
             if ($imageWidth > $bufferedImage2->getWidth()) {
                 $imageWidth = $bufferedImage2->getWidth();
@@ -71,7 +73,7 @@ sub new {
         }
         $self->{imageWidth} = $imageWidth;
         $self->{imageHeight} = $imageHeight;
-        if (!$self->{isSameWidth} || !$self->{isSameHeight}) {
+        if (!($self->{isSameWidth}) || !($self->{isSameHeight})) {
             my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
             $self->{logUtil}->putF("Images were not the same size? Most likely a resolution change.", $self, $self->{commonStrings}->{CONSTRUCTOR});
             $self->{logUtil}->putF("1: " . $imageUtil->toString($bufferedImage), $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -104,7 +106,7 @@ sub getNonMatchingPixelVector {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("ImageComparisonInfo: ")->append($self->{name})->append(" Number Of Matching Pixels: ")->appendint($self->{pixelsThatMatch})->append("\nNumber Of Non-Matching Pixels: ")->appendint($self->getNonMatchingPixelVector()->size())->append("\nNumber Of Pixels Ignored: ")->appendint($self->{pixelsIgnored})->append("\nMatching Percentage: ")->appendfloat($self->getMatchingPercent())->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("ImageComparisonInfo: ")->append($self->{name})->append(" Number Of Matching Pixels: ")->appendint($self->{pixelsThatMatch})->append("\nNumber Of Non-Matching Pixels: ")->appendint($self->getNonMatchingPixelVector()->size())->append("\nNumber Of Pixels Ignored: ")->appendint($self->{pixelsIgnored})->append("\nMatching Percentage: ")->appendfloat($self->getMatchingPercent()));
 }
 
 
@@ -116,7 +118,7 @@ sub getBufferedImages {
 
 sub getTolerance {
     my ($self) = @_;
-        return $self->{tolerance};
+        return unpack('l', pack('L', ($self->{tolerance}) & 0xffffffff));
 }
 
 

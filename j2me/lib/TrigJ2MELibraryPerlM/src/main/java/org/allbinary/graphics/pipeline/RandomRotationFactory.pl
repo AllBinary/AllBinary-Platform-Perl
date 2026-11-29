@@ -53,7 +53,7 @@ sub getInstanceList {
 
 sub getNextRandomAngle {
     my ($self, $howMuch) = @_;
-        return $self->{myRandomFactory}->getNextInt($howMuch * 10);
+        return unpack('l', pack('L', ($self->{myRandomFactory}->getNextInt($howMuch * 10)) & 0xffffffff));
 }
 
 use java::lang::Object ();

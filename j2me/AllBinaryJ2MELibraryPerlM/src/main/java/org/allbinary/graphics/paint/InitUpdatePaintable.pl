@@ -31,11 +31,13 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
 }
 
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
 }
 
 use java::lang::Object ();

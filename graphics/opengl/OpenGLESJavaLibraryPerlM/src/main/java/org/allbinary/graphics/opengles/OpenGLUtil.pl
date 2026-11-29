@@ -42,9 +42,9 @@ sub getInstance {
 sub onSurfaceCreated_j1 {
     my ($self, $gl) = @_;
         try {
-            if (!$self->{created}) {
+            if (!($self->{created})) {
                 $self->{created} = 1;
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL} . 'org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance()->toString(), $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL} . java::lang::Object::jstring('org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance()), $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
             }
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);
@@ -64,8 +64,8 @@ sub onSurfaceCreated_j2 {
 
 sub onSurfaceCreated {
     my ($invocant, @arguments) = @_;
-    return $invocant->onSurfaceCreated_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->onSurfaceCreated_j2(@arguments) if scalar(@arguments) == 2;
+    return onSurfaceCreated_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return onSurfaceCreated_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method onSurfaceCreated takes " . scalar(@arguments) . " arguments";
 }
 
@@ -73,7 +73,7 @@ sub onSurfaceCreated {
 # throws Exception
 sub onSurfaceChanged {
     my ($self, $gl, $graphics) = @_;
-        if (!$self->{surfaceCreatedAndInitialized}) {
+        if (!($self->{surfaceCreatedAndInitialized})) {
             $graphics->init();
             $self->{surfaceCreatedAndInitialized} = 1;
         }
@@ -89,7 +89,8 @@ sub onSurfaceChanged {
 sub addImage {
     my ($self, $image) = @_;
         my $encapsulateImage = $self->{preResourceImageUtil}->encapsulate($image);
-        if ($encapsulateImage != $image) {
+        if (!java::lang::Object::jsame($encapsulateImage, $image)
+            ) {
             {; # synchronized ($self->{anyType})
                 $self->{list}->add($encapsulateImage);
             }
@@ -110,7 +111,7 @@ sub clear {
 sub addRunnable {
     my ($self, $runnable) = @_;
         {; # synchronized ($self->{lockObject})
-            if (!$self->{runnableList}->contains($runnable)) {
+            if (!($self->{runnableList}->contains($runnable))) {
                 $self->{runnableList}->add($runnable);
                 $self->{displayInfoSingleton}->add($self->{canvasStrings}->{SCALED_IMAGES});
             }

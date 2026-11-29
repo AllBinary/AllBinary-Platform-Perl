@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{point} = 'java::awt::Point'->new(0, 0);
     $self->{dimension} = 'java::awt::Dimension'->new(640, 480);
-    $self->{contextSensitiveHelpActionEvent} = 'java::awt::event::ActionEvent'->new('javax::swing::JLabel'->new(), $java::awt::event::ActionEvent::ACTION_FIRST, undef);
+    $self->{contextSensitiveHelpActionEvent} = 'java::awt::event::ActionEvent'->new('javax::swing::JLabel'->new(), ($java::awt::event::ActionEvent::ACTION_FIRST // java::lang::Object::jstatic('java::awt::event::ActionEvent', 'ACTION_FIRST')), undef);
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
 }
 
@@ -70,14 +70,14 @@ sub getHelpSet_j1_2 {
 
 sub getHelpSet {
     my ($invocant, @arguments) = @_;
-    return $invocant->getHelpSet_j1(@arguments) if scalar(@arguments) == 1;
+    return getHelpSet_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getHelpSet takes " . scalar(@arguments) . " arguments";
 }
 
 sub getHelpSet_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getHelpSet_j1_1(@arguments) if 1 && !ref($arguments[0]);
-    return $invocant->getHelpSet_j1_2(@arguments);
+    return getHelpSet_j1_1($invocant, @arguments) if 1 && !ref($arguments[0]);
+    return getHelpSet_j1_2($invocant, @arguments);
 }
 
 

@@ -59,12 +59,12 @@ sub setCalendarWithTime {
 
 sub setExpirationCalendar {
     my ($self, $calendar, $yearsString, $monthsString, $daysString, $hoursString, $minutesString, $secondsString) = @_;
-        my $year = $calendar->get($java::util::Calendar::YEAR) + int($yearsString);
-        my $month = $calendar->get($java::util::Calendar::MONTH) + int($monthsString);
-        my $day = $calendar->get($java::util::Calendar::DAY_OF_MONTH) + int($daysString);
-        my $hour = $calendar->get($java::util::Calendar::HOUR) + int($hoursString);
-        my $minute = $calendar->get($java::util::Calendar::MINUTE) + int($minutesString);
-        my $second = $calendar->get($java::util::Calendar::SECOND) + int($secondsString);
+        my $year = $calendar->get(($java::util::Calendar::YEAR // java::lang::Object::jstatic('java::util::Calendar', 'YEAR'))) + int($yearsString);
+        my $month = $calendar->get(($java::util::Calendar::MONTH // java::lang::Object::jstatic('java::util::Calendar', 'MONTH'))) + int($monthsString);
+        my $day = $calendar->get(($java::util::Calendar::DAY_OF_MONTH // java::lang::Object::jstatic('java::util::Calendar', 'DAY_OF_MONTH'))) + int($daysString);
+        my $hour = $calendar->get(($java::util::Calendar::HOUR // java::lang::Object::jstatic('java::util::Calendar', 'HOUR'))) + int($hoursString);
+        my $minute = $calendar->get(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE'))) + int($minutesString);
+        my $second = $calendar->get(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND'))) + int($secondsString);
         $calendar->set($year, $month, $day, $hour, $minute, $second);
 }
 

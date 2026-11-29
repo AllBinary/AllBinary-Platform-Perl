@@ -82,19 +82,19 @@ sub create_j1_2 {
 
 sub create {
     my ($invocant, @arguments) = @_;
-    return $invocant->create_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->create_j1(@arguments) if scalar(@arguments) == 1;
+    return create_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return create_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method create takes " . scalar(@arguments) . " arguments";
 }
 
 sub create_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->create_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->create_j1_2(@arguments);
+    return create_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'java::io::InputStream'));
+    return create_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::io::StringBufferInputStream ();
 # use javax::xml::parsers::DocumentBuilder ();
 # use javax::xml::parsers::DocumentBuilderFactory ();

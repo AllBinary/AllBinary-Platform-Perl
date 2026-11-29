@@ -39,7 +39,7 @@ sub isNight_j0 {
 sub getHourOfDay_j0 {
     my ($self) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
-        return $calendar->get($java::util::Calendar::HOUR_OF_DAY);
+        return unpack('l', pack('L', ($calendar->get(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')))) & 0xffffffff));
 }
 
 
@@ -53,13 +53,13 @@ sub getHourOfDay_j1 {
     my ($self, $timeInMillis) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
         $calendar->setTimeInMillis($timeInMillis);
-        return $calendar->get($java::util::Calendar::HOUR_OF_DAY);
+        return unpack('l', pack('L', ($calendar->get(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')))) & 0xffffffff));
 }
 
 sub getHourOfDay {
     my ($invocant, @arguments) = @_;
-    return $invocant->getHourOfDay_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getHourOfDay_j1(@arguments) if scalar(@arguments) == 1;
+    return getHourOfDay_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getHourOfDay_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getHourOfDay takes " . scalar(@arguments) . " arguments";
 }
 
@@ -72,8 +72,8 @@ sub isNight_j1 {
 
 sub isNight {
     my ($invocant, @arguments) = @_;
-    return $invocant->isNight_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->isNight_j1(@arguments) if scalar(@arguments) == 1;
+    return isNight_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return isNight_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method isNight takes " . scalar(@arguments) . " arguments";
 }
 
@@ -85,8 +85,8 @@ sub getNightOrDay_j1 {
 
 sub getNightOrDay {
     my ($invocant, @arguments) = @_;
-    return $invocant->getNightOrDay_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getNightOrDay_j1(@arguments) if scalar(@arguments) == 1;
+    return getNightOrDay_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getNightOrDay_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getNightOrDay takes " . scalar(@arguments) . " arguments";
 }
 

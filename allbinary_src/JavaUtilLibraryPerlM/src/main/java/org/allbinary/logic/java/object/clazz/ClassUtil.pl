@@ -63,7 +63,7 @@ sub viewAll_j2_2 {
             $stringBuffer->append('org::allbinary::logic::java::anyType::ConstructorUtil'->viewAll($myClass, $lineBreak));
             $stringBuffer->append($lineBreak);
             $stringBuffer->append('org::allbinary::logic::java::anyType::MethodUtil'->viewAll($myClass, $lineBreak));
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } else {
             return "Class Null";
         }
@@ -71,14 +71,14 @@ sub viewAll_j2_2 {
 
 sub viewAll {
     my ($invocant, @arguments) = @_;
-    return $invocant->viewAll_j2(@arguments) if scalar(@arguments) == 2;
+    return viewAll_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method viewAll takes " . scalar(@arguments) . " arguments";
 }
 
 sub viewAll_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->viewAll_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]);
-    return $invocant->viewAll_j2_2(@arguments);
+    return viewAll_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]);
+    return viewAll_j2_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

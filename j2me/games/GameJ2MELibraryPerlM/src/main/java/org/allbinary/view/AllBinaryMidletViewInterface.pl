@@ -12,18 +12,21 @@ use parent -norequire,'org::allbinary::midlet::MidletCompositeInterface','org::a
 
 sub onResume {
     my ($self) = @_;
+    return $self->SUPER::onResume(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onResume');
     die "abstract method onResume";
 }
 
 
 sub onPause {
     my ($self) = @_;
+    return $self->SUPER::onPause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onPause');
     die "abstract method onPause";
 }
 
 
 sub onDestroy {
     my ($self) = @_;
+    return $self->SUPER::onDestroy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onDestroy');
     die "abstract method onDestroy";
 }
 

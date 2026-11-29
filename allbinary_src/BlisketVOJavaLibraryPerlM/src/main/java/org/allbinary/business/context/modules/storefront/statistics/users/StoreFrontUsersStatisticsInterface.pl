@@ -25,12 +25,14 @@ use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
 
 sub getNumberOfUsers {
     my ($self) = @_;
+    return $self->SUPER::getNumberOfUsers(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNumberOfUsers');
     die "abstract method getNumberOfUsers";
 }
 
 
 sub getNumberOfUsersByRole {
     my ($self, $role) = @_;
+    return $self->SUPER::getNumberOfUsersByRole(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getNumberOfUsersByRole');
     die "abstract method getNumberOfUsersByRole";
 }
 

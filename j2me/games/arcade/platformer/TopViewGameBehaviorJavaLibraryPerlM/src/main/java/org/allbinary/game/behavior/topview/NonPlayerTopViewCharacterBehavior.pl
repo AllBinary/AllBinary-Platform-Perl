@@ -37,18 +37,21 @@ sub new {
 # throws Exception
 sub terrainEvent {
     my ($self, $layer, $direction, $x, $y, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition) = @_;
+    return $self->SUPER::terrainEvent(@_[1..$#_]) if (@_ != 8 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::direction::Direction')) || (defined($_[7]) && !UNIVERSAL::isa($_[7], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::terrainEvent');
         my $maxColumns = $geographicMapInterfaceArray->[0]->getAllBinaryTiledLayer()->getColumns();
         if ($geographicMapCellPosition->getColumn() > 0 && $geographicMapCellPosition->getColumn() < $maxColumns) {
-            my $nextTerrainGeographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+            my $nextTerrainGeographicMapCellPosition = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
             my $geographicMapCellPositionFactory = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory();
-            if ($direction == 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT}) {
+            if (java::lang::Object::jsame($direction, 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT})
+            ) {
                 $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt($geographicMapCellPosition->getColumn() - 1, $geographicMapCellPosition->getRow());
-            } elsif ($direction == 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT}) {
+            } elsif (java::lang::Object::jsame($direction, 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT})
+            ) {
                 $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt($geographicMapCellPosition->getColumn() + 1, $geographicMapCellPosition->getRow());
             }
             $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $nextTerrainGeographicMapCellPosition);
             my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-            if (!$hasSolidBlock) {
+            if (!($hasSolidBlock)) {
                 my $terrainEvent = 'org::allbinary::game::terrain::TerrainEventCircularStaticPool'->getInstance()->getNext($self->{CLIFF});
                 'org::allbinary::game::terrain::TerrainEventHandler'->getInstance($layer)->fireEvent($terrainEvent);
             }
@@ -58,6 +61,7 @@ sub terrainEvent {
 
 sub terrainMove {
     my ($self, $layer, $geographicMapInterfaceArray, $x, $y) = @_;
+    return $self->SUPER::terrainMove(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::terrainMove');
         $layer->moveDXY($x, $y);
 }
 

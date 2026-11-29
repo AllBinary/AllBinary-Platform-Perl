@@ -55,7 +55,7 @@ sub getDefaultConfiguration {
 sub create {
     my ($self, $width, $height) = @_;
         my $graphicsConfiguration = $self->getDefaultConfiguration();
-        return $graphicsConfiguration->createCompatibleImage($width, $height, $java::awt::Transparency::TRANSLUCENT);
+        return $graphicsConfiguration->createCompatibleImage($width, $height, ($java::awt::Transparency::TRANSLUCENT // java::lang::Object::jstatic('java::awt::Transparency', 'TRANSLUCENT')));
 }
 
 
@@ -133,12 +133,12 @@ sub createBufferedImageAllowTranslate {
             $ratioY = $heightRatio;
         }
         my $affineTransform = 'java::awt::geom::AffineTransform'->getScaleInstance($ratioX, $ratioY);
-        if (!$scale && $allowTranslate) {
+        if (!($scale) && $allowTranslate) {
             my $dx = ($newWidth - $width) / 2.0;
             my $dy = ($newHeight - $height) / 2.0;
             $affineTransform->translate($dx, $dy);
         }
-        my $newBufferedImage = 'java::awt::image::BufferedImage'->new($newWidth, $newHeight, $java::awt::image::BufferedImage::TYPE_INT_ARGB_PRE);
+        my $newBufferedImage = 'java::awt::image::BufferedImage'->new($newWidth, $newHeight, ($java::awt::image::BufferedImage::TYPE_INT_ARGB_PRE // java::lang::Object::jstatic('java::awt::image::BufferedImage', 'TYPE_INT_ARGB_PRE')));
         my $graphics = $newBufferedImage->createGraphics();
         $graphics->drawRenderedImage($bufferedImage, $affineTransform);
         return $newBufferedImage;
@@ -160,7 +160,7 @@ sub createBufferedImageWithLargerCanvas {
         my $dy = int($dy2 / 2);
         my $dx4 = int($dx2 / 4);
         my $dy4 = int($dy2 / 4);
-        my $newBufferedImage = 'java::awt::image::BufferedImage'->new($newWidth, $newHeight, $java::awt::image::BufferedImage::TYPE_INT_ARGB_PRE);
+        my $newBufferedImage = 'java::awt::image::BufferedImage'->new($newWidth, $newHeight, ($java::awt::image::BufferedImage::TYPE_INT_ARGB_PRE // java::lang::Object::jstatic('java::awt::image::BufferedImage', 'TYPE_INT_ARGB_PRE')));
         my $graphics = $newBufferedImage->createGraphics();
         $graphics->drawImage($bufferedImage, $dx4, $dy4, undef);
         return $newBufferedImage;
@@ -172,7 +172,7 @@ sub convertToBufferedImage {
         if (!defined($toolkitImage)) {
             return undef;
         }
-        my $bufferedImage = 'java::awt::image::BufferedImage'->new($toolkitImage->getWidth(undef), $toolkitImage->getHeight(undef), $java::awt::image::BufferedImage::TYPE_INT_ARGB);
+        my $bufferedImage = 'java::awt::image::BufferedImage'->new($toolkitImage->getWidth(undef), $toolkitImage->getHeight(undef), ($java::awt::image::BufferedImage::TYPE_INT_ARGB // java::lang::Object::jstatic('java::awt::image::BufferedImage', 'TYPE_INT_ARGB')));
         my $g2d = $bufferedImage->createGraphics();
         $g2d->drawImage($toolkitImage, 0, 0, undef);
         $g2d->dispose();
@@ -205,7 +205,7 @@ sub toString {
         $stringBuffer->appendint(int($bufferedImage->getHeight()));
         $stringBuffer->append(" Type: ");
         $stringBuffer->appendint(int($bufferedImage->getType()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

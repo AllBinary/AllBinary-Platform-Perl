@@ -44,6 +44,7 @@ sub new {
 
 sub fetchHighScores {
     my ($self, $gameInfo, $highScoresResultsListener) = @_;
+    return $self->SUPER::fetchHighScores(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::GameInfo'))) && __PACKAGE__->can('SUPER::fetchHighScores');
         $self->{logUtil}->putF("Getting No HighScores", $self, "fetchHighScores");
         $highScoresResultsListener->setHighScoresArray($self->{NO_HIGH_SCORES});
 }
@@ -51,6 +52,7 @@ sub fetchHighScores {
 
 sub createHighScoresHelper {
     my ($self) = @_;
+    return $self->SUPER::createHighScoresHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHighScoresHelper');
         return 'org::allbinary::game::score::HighScoresHelperBase'->new();
 }
 

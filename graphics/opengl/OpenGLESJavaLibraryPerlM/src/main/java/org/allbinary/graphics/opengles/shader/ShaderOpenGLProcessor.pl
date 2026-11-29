@@ -18,26 +18,31 @@ sub new {
 
 sub process0 {
     my ($self, $gl) = @_;
+    return $self->SUPER::process0(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process0');
 }
 
 
 sub process1 {
     my ($self, $gl) = @_;
+    return $self->SUPER::process1(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process1');
 }
 
 
 sub process {
     my ($self, $gl) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
 }
 
 
 sub process2 {
     my ($self, $gl) = @_;
+    return $self->SUPER::process2(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process2');
 }
 
 
 sub process3 {
     my ($self, $gl) = @_;
+    return $self->SUPER::process3(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process3');
 }
 
 use java::lang::Object ();

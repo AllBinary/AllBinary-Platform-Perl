@@ -41,6 +41,7 @@ sub new {
 
 sub init {
     my ($self, $sourceLayerInterface) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::init');
         $self->setCollided(0);
         $self->{collisionHelper}->setOwnerLayerInterface($sourceLayerInterface);
 }
@@ -48,8 +49,10 @@ sub init {
 
 sub isCollision {
     my ($self, $ownerLayer, $collisionLayer) = @_;
+    return $self->SUPER::isCollision(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::CollidableCompositeLayer'))) && __PACKAGE__->can('SUPER::isCollision');
         if ($self->{collisionHelper}->isCollidable($collisionLayer)) {
-            if ($ownerLayer->getGroupInterface()->[0] != $collisionLayer->getGroupInterface()->[0]) {
+            if (!java::lang::Object::jsame($ownerLayer->getGroupInterface()->[0], $collisionLayer->getGroupInterface()->[0])
+            ) {
                 return $self->SUPER::isCollision($ownerLayer, $collisionLayer);
             }
         }
@@ -60,6 +63,7 @@ sub isCollision {
 # throws Exception
 sub collide {
     my ($self, $ownerLayer, $collisionLayer) = @_;
+    return $self->SUPER::collide(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::CollidableCompositeLayer'))) && __PACKAGE__->can('SUPER::collide');
         $self->SUPER::collide($ownerLayer, $collisionLayer);
         $self->{collided} = 1;
 }
@@ -67,9 +71,11 @@ sub collide {
 
 sub isCollisionInterface {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
+    return $self->SUPER::isCollisionInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::isCollisionInterface');
         if ($self->{collisionHelper}->isCollidable($collidableInterfaceCompositeInterface)) {
             my $layerInterface = $collidableInterfaceCompositeInterface;
-            if ($ownerLayer->getGroupInterface()->[0] != $layerInterface->getGroupInterface()->[0]) {
+            if (!java::lang::Object::jsame($ownerLayer->getGroupInterface()->[0], $layerInterface->getGroupInterface()->[0])
+            ) {
                 if ($self->{layerCollisionUtil}->isCollision($ownerLayer, $layerInterface)) {
                     return 1;
                 }
@@ -82,6 +88,7 @@ sub isCollisionInterface {
 # throws Exception
 sub collideInterface {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
+    return $self->SUPER::collideInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::collideInterface');
         $self->{damageUtil}->process($ownerLayer, $collidableInterfaceCompositeInterface);
         $self->{collided} = 1;
 }
@@ -89,18 +96,21 @@ sub collideInterface {
 
 sub getCollisionTypeWith {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::getCollisionTypeWith(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getCollisionTypeWith');
         return 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance()->{COLLISION};
 }
 
 
 sub isCollided {
     my ($self) = @_;
+    return $self->SUPER::isCollided(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isCollided');
         return $self->{collided};
 }
 
 
 sub setCollided {
     my ($self, $collided) = @_;
+    return $self->SUPER::setCollided(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCollided');
         $self->{collided} = $collided;
 }
 

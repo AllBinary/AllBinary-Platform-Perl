@@ -45,7 +45,7 @@ sub new {
 sub getInstance_j3 {
     my ($self, $abeClientInformation, $hashMap, $pageContext) = @_;
         try {
-            my $className = $hashMap->get($org::allbinary::business::DynamicObjectData::NAME);
+            my $className = $hashMap->get(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')));
             my $params = [(undef) x (2)];
             my $classes = [(undef) x (2)];
             $classes->[0] = ref($hashMap);
@@ -55,7 +55,7 @@ sub getInstance_j3 {
             my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className, $classes, $params);
             return 'org::allbinary::logic::control::workflow::WorkFlowWrapper'->new($anyType);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getInstance(HashMap)", $e);
             }
@@ -76,7 +76,7 @@ sub getInstance_j2 {
                 die ("No WorkFlow ClassName");
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
@@ -86,9 +86,9 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

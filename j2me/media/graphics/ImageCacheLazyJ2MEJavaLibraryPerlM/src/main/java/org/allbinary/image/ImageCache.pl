@@ -56,6 +56,7 @@ sub new {
 
 sub firstProcess {
     my ($self) = @_;
+    return $self->SUPER::firstProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::firstProcess');
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $isHTML = 'org::allbinary::J2MEUtil'->isHTML();
         if ($isHTML) {
@@ -75,17 +76,19 @@ sub firstProcess {
 
 sub addListener {
     my ($self, $renderer) = @_;
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addListener');
 }
 
 
 # throws Exception
 sub waitForLoadNow {
     my ($self) = @_;
+    return $self->SUPER::waitForLoadNow(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::waitForLoadNow');
         if ($self->{firstTime}) {
             my $abToGBUtil = 'org::allbinary::game::canvas::ABToGBUtil'->getInstance();
             my $abCanvas = $abToGBUtil->{abCanvas};
-            while ($self->{loadNowList}->isEmpty() && (!$abCanvas->isInitialized() || ($abCanvas->isInitialized() && $self->{hasAnyLazyAnimationFactories})) && !$self->{progressEnded}) {
-                Time::HiRes::sleep((120) / 1000);
+            while ($self->{loadNowList}->isEmpty() && (!($abCanvas->isInitialized()) || ($abCanvas->isInitialized() && $self->{hasAnyLazyAnimationFactories})) && !($self->{progressEnded})) {
+                'java::lang::Thread'->sleep(120);
             }
             $self->{firstTime} = 0;
         }
@@ -95,6 +98,7 @@ sub waitForLoadNow {
 # throws Exception
 sub loadImageForAnimation {
     my ($self) = @_;
+    return $self->SUPER::loadImageForAnimation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadImageForAnimation');
         my $lazyImageRotationAnimation = undef;
         {; # synchronized ($self->{lock})
             if ($self->{loadNowList}->isEmpty()) {
@@ -138,7 +142,7 @@ sub loadImageForAnimation {
             }
             my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
             my $isHTML = 'org::allbinary::J2MEUtil'->isHTML();
-            if ($self->{loadNowList}->isEmpty() && (!$isHTML || $self->{firstTime})) {
+            if ($self->{loadNowList}->isEmpty() && (!($isHTML) || $self->{firstTime})) {
                 $progressCanvas->endFromInitialLazyLoadingComplete();
             } else {
                 if ($self->{totalLoaded} % 10 == 0) {
@@ -152,7 +156,8 @@ sub loadImageForAnimation {
 # throws Exception
 sub loadImages {
     my ($self) = @_;
-        while (!$self->{loadList}->isEmpty() || !$self->{loadNowList}->isEmpty()) {
+    return $self->SUPER::loadImages(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadImages');
+        while (!($self->{loadList}->isEmpty()) || !($self->{loadNowList}->isEmpty())) {
             $self->loadImageForAnimations();
             $self->loadNextImage();
         }
@@ -162,7 +167,8 @@ sub loadImages {
 # throws Exception
 sub loadImageForAnimations {
     my ($self) = @_;
-        while (!$self->{loadNowList}->isEmpty()) {
+    return $self->SUPER::loadImageForAnimations(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadImageForAnimations');
+        while (!($self->{loadNowList}->isEmpty())) {
             $self->loadImageForAnimation();
         }
 }
@@ -171,13 +177,14 @@ sub loadImageForAnimations {
 # throws Exception
 sub loadRemainingAnimations {
     my ($self) = @_;
-        while (!$self->{loadAfterList}->isEmpty() || !$self->{loadNowList}->isEmpty()) {
-            while (!$self->{loadNowList}->isEmpty()) {
+    return $self->SUPER::loadRemainingAnimations(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadRemainingAnimations');
+        while (!($self->{loadAfterList}->isEmpty()) || !($self->{loadNowList}->isEmpty())) {
+            while (!($self->{loadNowList}->isEmpty())) {
                 $self->loadImageForAnimation();
             }
             my $lazyImageRotationAnimation = undef;
             {; # synchronized ($self->{lock})
-                if (!$self->{loadAfterList}->isEmpty()) {
+                if (!($self->{loadAfterList}->isEmpty())) {
                     $lazyImageRotationAnimation = $self->{loadAfterList}->removeAt(0);
                 }
             }
@@ -191,6 +198,7 @@ sub loadRemainingAnimations {
 # throws Exception
 sub loadImageForLazyAnimation {
     my ($self, $lazyImageRotationAnimation) = @_;
+    return $self->SUPER::loadImageForLazyAnimation(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::image::LazyImageRotationAnimation'))) && __PACKAGE__->can('SUPER::loadImageForLazyAnimation');
         my $image = $lazyImageRotationAnimation->{animationInterfaceFactoryInterface}->getImage();
         if ($self->loadImage($image)) {
             $lazyImageRotationAnimation->setRealAnimation();
@@ -203,6 +211,7 @@ sub loadImageForLazyAnimation {
 # throws Exception
 sub loadNextImage {
     my ($self) = @_;
+    return $self->SUPER::loadNextImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadNextImage');
         my $image = undef;
         {; # synchronized ($self->{lock})
             if ($self->{loadList}->size() == 0) {
@@ -217,6 +226,7 @@ sub loadNextImage {
 # throws Exception
 sub loadImage {
     my ($self, $image) = @_;
+    return $self->SUPER::loadImage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::loadImage');
         if ($image->isReady()) {
             return 1;
         } else {
@@ -245,6 +255,7 @@ sub loadImage {
 # throws Exception
 sub init {
     my ($self, $image, $image2) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $image->init($image2->getImage());
 }
 
@@ -252,6 +263,7 @@ sub init {
 # throws Exception
 sub creatImage {
     my ($self, $key) = @_;
+    return $self->SUPER::creatImage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::creatImage');
         my $inputStream = $self->{resourceUtil}->getResourceAsStream($key);
         my $image = 'org::allbinary::image::ImageFactory'->getInstance()->createImageFromInputStream($inputStream);
         $image->setName($key);
@@ -262,9 +274,11 @@ sub creatImage {
 # throws Exception
 sub get {
     my ($self, $caller, $width, $height) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::get');
         my $foundIndex = $self->getIndexWH($width, $height);
         my $image = $self->getFromAvailable($foundIndex, $width, $height);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+        if (java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
             $self->{volume} += $width * $height;
             if ($self->{volume} > 32000) {
                 $self->{tsUtil}->gc();
@@ -288,18 +302,20 @@ sub get {
 # throws Exception
 sub getWithKey {
     my ($self, $key) = @_;
+    return $self->SUPER::getWithKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getWithKey');
         my $image = $self->getImage($key);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+        if (java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
             my $inputStream = undef;
             try {
                 $image = $self->createImageFromInputStream($key, $inputStream);
             } catch ($e) {
                 $self->{logUtil}->put("Exception: Trying Again After GC", $self, $self->{commonStrings}->{GET}, $e);
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("InputStream: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($inputStream))->toString(), $self, $self->{commonStrings}->{GET});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("InputStream: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($inputStream))), $self, $self->{commonStrings}->{GET});
                 $self->{tsUtil}->gc();
                 $self->{tsUtil}->gc();
                 $self->{logUtil}->putF('org::allbinary::system::Memory'->getInfo(), $self, $self->{commonStrings}->{GET});
-                Time::HiRes::sleep((100) / 1000);
+                'java::lang::Thread'->sleep(100);
                 $image = $self->createImageFromInputStream($key, $inputStream);
             }
             $self->{hashtable}->put($key, $image);
@@ -310,15 +326,16 @@ sub getWithKey {
 
 sub getIndex {
     my ($self, $key) = @_;
+    return $self->SUPER::getIndex(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getIndex');
         my $gdResources = 'org::allbinary::game::gd::resource::GDResources'->getInstance();
         my $resourceStringArray = $gdResources->{resourceStringArray};
         my $size = scalar(@{$resourceStringArray});
         for (my $index = 0; $index < $size; $index++) {
             if ($resourceStringArray->[$index] eq $key) {
-                return $index;
+                return unpack('l', pack('L', ($index) & 0xffffffff));
             }
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("unable to find key: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($key))->toString(), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("unable to find key: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($key))), $self, $self->{commonStrings}->{RUN});
         die ("RuntimeException");
 }
 
@@ -326,6 +343,7 @@ sub getIndex {
 # throws Exception
 sub createImageFromInputStream {
     my ($self, $key, $inputStream) = @_;
+    return $self->SUPER::createImageFromInputStream(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::createImageFromInputStream');
         my $gdLazyResources = 'org::allbinary::game::gd::resource::GDLazyResources'->getInstance();
         my $resourceStringArray = $gdLazyResources->{requiredResourcesBeforeLoadingArray};
         my $size = scalar(@{$resourceStringArray});
@@ -349,19 +367,22 @@ sub createImageFromInputStream {
 # throws Exception
 sub createImageLater {
     my ($self, $key, $width, $height) = @_;
+    return $self->SUPER::createImageLater(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::createImageLater');
         return 'javax::microedition::lcdui::Image'->createImageLater($key, $width, $height);
 }
 
 
 sub getAssociated {
     my ($self, $lazyImageRotationAnimation) = @_;
+    return $self->SUPER::getAssociated(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::image::LazyImageRotationAnimation'))) && __PACKAGE__->can('SUPER::getAssociated');
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         {; # synchronized ($self->{lock})
             my $lazyImageRotationAnimation2 = undef;
             my $size = $self->{loadAfterList}->size();
             for (my $index = 0; $index < $size; $index++) {
                 $lazyImageRotationAnimation2 = $self->{loadAfterList}->get($index);
-                if ($lazyImageRotationAnimation2->{instanceId} == $lazyImageRotationAnimation->{instanceId}) {
+                if (java::lang::Object::jsame($lazyImageRotationAnimation2->{instanceId}, $lazyImageRotationAnimation->{instanceId})
+            ) {
                     $list->add($lazyImageRotationAnimation2);
                 }
             }
@@ -376,6 +397,7 @@ sub getAssociated {
 
 sub add {
     my ($self, $lazyImageRotationAnimation) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::image::LazyImageRotationAnimation'))) && __PACKAGE__->can('SUPER::add');
         {; # synchronized ($self->{lock})
             $self->{loadAfterList}->add($lazyImageRotationAnimation);
         }
@@ -385,6 +407,7 @@ sub add {
 # throws Exception
 sub insertFirst {
     my ($self, $lazyImageRotationAnimation) = @_;
+    return $self->SUPER::insertFirst(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::image::LazyImageRotationAnimation'))) && __PACKAGE__->can('SUPER::insertFirst');
         if ($self->{loadNowList}->contains($lazyImageRotationAnimation)) {
         } else {
             {; # synchronized ($self->{lock})
@@ -398,6 +421,7 @@ sub insertFirst {
 
 sub progressEnded {
     my ($self) = @_;
+    return $self->SUPER::progressEnded(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::progressEnded');
         $self->{progressEnded} = 1;
 }
 
@@ -405,12 +429,14 @@ sub progressEnded {
 # throws Exception
 sub runTask {
     my ($self) = @_;
+    return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::runTask');
         $self->{processor}->process();
 }
 
 
 sub initProgress {
     my ($self) = @_;
+    return $self->SUPER::initProgress(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initProgress');
         if ($self->{firstTime}) {
             $self->{firstTime} = 0;
         }
@@ -419,6 +445,7 @@ sub initProgress {
 
 sub isLazy {
     my ($self) = @_;
+    return $self->SUPER::isLazy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLazy');
         return 1;
 }
 {
@@ -441,6 +468,7 @@ sub isLazy {
 
     sub process {
         my ($self) = @_;
+        return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
             $self->{jouter}->{concurrentImageLoadingProcessor}->runTask();
     }
     }
@@ -465,6 +493,7 @@ sub isLazy {
 
     sub process {
         my ($self) = @_;
+        return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
             my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
             $progressCanvas->endIfPaintedSinceStart();
     }
@@ -490,6 +519,7 @@ sub isLazy {
 
     sub process {
         my ($self) = @_;
+        return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
             my $size = $self->{jouter}->{gdResources}->{currentLayoutRequiredTotal};
             if ($size == 0) {
                 my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
@@ -522,6 +552,7 @@ sub isLazy {
 
     sub process {
         my ($self) = @_;
+        return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
             $self->{jouter}->firstProcess();
     }
     }
@@ -529,7 +560,7 @@ sub isLazy {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::J2MEUtil ();

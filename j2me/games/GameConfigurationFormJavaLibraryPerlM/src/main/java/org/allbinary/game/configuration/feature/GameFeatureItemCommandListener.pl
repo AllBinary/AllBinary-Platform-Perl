@@ -41,7 +41,7 @@ sub commandAction {
     my ($self, $command, $item) = @_;
         try {
             my $itemLabel = $item->getLabel();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($itemLabel)->toString(), $self, 'org::allbinary::midlet::MidletStrings'->getInstance()->{COMMAND_ACTION});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($itemLabel)), $self, 'org::allbinary::midlet::MidletStrings'->getInstance()->{COMMAND_ACTION});
             if ((Scalar::Util::blessed($item) && $item->isa('org::allbinary::game::configuration::GameConfigurationGauge'))) {
                 'org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->change($self->{gameOptionsForm}, $item);
             }

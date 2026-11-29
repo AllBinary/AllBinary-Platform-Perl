@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
 
 sub insert {
     my ($self, $userName, $order) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::business::user::commerce::inventory::order::Order'))) && __PACKAGE__->can('SUPER::insert');
     die "abstract method insert";
 }
 
 
 sub setStatus {
     my ($self, $orderId, $status) = @_;
+    return $self->SUPER::setStatus(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setStatus');
     die "abstract method setStatus";
 }
 
 
 sub setPaymentMethod {
     my ($self, $orderId, $status) = @_;
+    return $self->SUPER::setPaymentMethod(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setPaymentMethod');
     die "abstract method setPaymentMethod";
 }
 
@@ -43,6 +46,7 @@ sub setPaymentMethod {
 # throws Exception
 sub getStoreOrders {
     my ($self, $storeFrontInterface) = @_;
+    return $self->SUPER::getStoreOrders(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::context::modules::storefront::StoreFrontInterface'))) && __PACKAGE__->can('SUPER::getStoreOrders');
     die "abstract method getStoreOrders";
 }
 
@@ -62,8 +66,9 @@ sub getOrders_j3 {
 
 sub getOrders {
     my ($invocant, @arguments) = @_;
-    return $invocant->getOrders_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getOrders_j3(@arguments) if scalar(@arguments) == 3;
+    return getOrders_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getOrders_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::getOrders(@arguments) if __PACKAGE__->can('SUPER::getOrders');
     die "No method getOrders takes " . scalar(@arguments) . " arguments";
 }
 
@@ -71,6 +76,7 @@ sub getOrders {
 # throws Exception
 sub getOrder {
     my ($self, $id) = @_;
+    return $self->SUPER::getOrder(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getOrder');
     die "abstract method getOrder";
 }
 
@@ -78,6 +84,7 @@ sub getOrder {
 # throws Exception
 sub update {
     my ($self, $whereHashMap, $orderHashMap) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::update');
     die "abstract method update";
 }
 

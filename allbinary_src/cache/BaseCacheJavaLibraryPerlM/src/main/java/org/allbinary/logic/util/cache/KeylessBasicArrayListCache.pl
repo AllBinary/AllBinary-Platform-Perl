@@ -37,6 +37,7 @@ sub new {
 
 sub get {
     my ($self) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
         try {
             if ($self->{index} >= $self->{list}->size()) {
                 $self->addDefault();
@@ -52,6 +53,7 @@ sub get {
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         $self->SUPER::clear();
         my $basicArrayList = undef;
         for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
@@ -63,6 +65,7 @@ sub clear {
 
 sub log {
     my ($self) = @_;
+    return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("S: ");
         $stringBuffer->appendint($self->{list}->size());
@@ -73,7 +76,7 @@ sub log {
             $basicArrayList = ($self->{list}->{objectArray}->[$index]);
             $stringBuffer->appendint($basicArrayList->size());
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

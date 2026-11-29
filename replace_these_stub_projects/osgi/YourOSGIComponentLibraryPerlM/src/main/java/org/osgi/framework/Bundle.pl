@@ -30,8 +30,8 @@ sub start_j1 {
 
 sub start {
     my ($invocant, @arguments) = @_;
-    return $invocant->start_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->start_j1(@arguments) if scalar(@arguments) == 1;
+    return start_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return start_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method start takes " . scalar(@arguments) . " arguments";
 }
 

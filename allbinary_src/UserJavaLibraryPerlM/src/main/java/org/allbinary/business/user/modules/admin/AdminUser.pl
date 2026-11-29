@@ -46,6 +46,7 @@ sub _new1 {
 
 sub validateSession {
     my ($self, $weblisketSession) = @_;
+    return $self->SUPER::validateSession(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface'))) && __PACKAGE__->can('SUPER::validateSession');
         $self->SUPER::validateSession($weblisketSession);
         $self->updateSession($weblisketSession);
 }
@@ -53,6 +54,7 @@ sub validateSession {
 
 sub updateSession {
     my ($self, $weblisketSession) = @_;
+    return $self->SUPER::updateSession(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface'))) && __PACKAGE__->can('SUPER::updateSession');
         $weblisketSession->setStoreName($self->getPermissions());
 }
 

@@ -40,13 +40,14 @@ sub new {
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
         try {
             $self->SUPER::insert($values);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::staticpages::StaticPagesEntity', 'INSERT'));
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::staticpages::StaticPagesEntity', 'INSERT'), $e);
             }
         }
@@ -55,22 +56,25 @@ sub insert {
 
 sub getFile {
     my ($self, $store, $keywords) = @_;
+    return $self->SUPER::getFile(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFile');
         my $whereHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $whereHashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $store);
         $whereHashMap->put($self->{basicItemData}->{KEYWORDS}, $keywords);
-        my $file = $self->SUPER::getField($whereHashMap, $org::allbinary::logic::control::search::SearchData::PAGE);
+        my $file = $self->SUPER::getField($whereHashMap, ($org::allbinary::logic::control::search::SearchData::PAGE // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'PAGE')));
         return $file;
 }
 
 
 sub delete {
     my ($self, $keywords) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         $self->SUPER::deleteWhere($self->{basicItemData}->{KEYWORDS}, $keywords);
 }
 
 
 sub dropTable {
     my ($self) = @_;
+    return $self->SUPER::dropTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::dropTable');
         my $returnStr = $self->SUPER::dropTable();
         return $returnStr;
 }
@@ -78,20 +82,23 @@ sub dropTable {
 
 sub update {
     my ($self, $updatedValues) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::updateWhere($self->{basicItemData}->{KEYWORDS}, $updatedValues->get($self->{basicItemData}->{KEYWORDS}), $updatedValues);
 }
 
 
 sub createTableStatement {
     my ($self) = @_;
+    return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{TABLENAME})->append($self->{sqlStrings}->{START})->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME})->append($self->{sqlTypeStrings}->{SIXTY_CHAR_COLUMN_NOT_NULL})->append($self->{basicItemData}->{KEYWORDS})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($org::allbinary::logic::control::search::SearchData::PAGE)->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME})->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP})->append($self->{basicItemData}->{KEYWORDS})->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
+        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{TABLENAME})->append($self->{sqlStrings}->{START})->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME})->append($self->{sqlTypeStrings}->{SIXTY_CHAR_COLUMN_NOT_NULL})->append($self->{basicItemData}->{KEYWORDS})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::logic::control::search::SearchData::PAGE // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'PAGE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME})->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP})->append($self->{basicItemData}->{KEYWORDS})->append($self->{sqlStrings}->{END});
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub createTable {
     my ($self) = @_;
+    return $self->SUPER::createTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTable');
         return $self->SUPER::createTable($self->createTableStatement());
 }
 

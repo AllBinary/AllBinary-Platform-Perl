@@ -41,18 +41,21 @@ sub new {
 
 sub getIconLayer {
     my ($self) = @_;
+    return $self->SUPER::getIconLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getIconLayer');
         return $self->{iconLayer};
 }
 
 
 sub getAnimationInterface {
     my ($self) = @_;
+    return $self->SUPER::getAnimationInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationInterface');
         return $self->{animationInterface};
 }
 
 
 sub getPickedUpLayerType {
     my ($self) = @_;
+    return $self->SUPER::getPickedUpLayerType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPickedUpLayerType');
         return $self->{pickedUpLayerType};
 }
 

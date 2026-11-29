@@ -36,6 +36,7 @@ sub getInstance {
 
 sub process {
     my ($self, $display) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::eclipse::swt::widgets::Display'))) && __PACKAGE__->can('SUPER::process');
 }
 
 use java::lang::Object ();

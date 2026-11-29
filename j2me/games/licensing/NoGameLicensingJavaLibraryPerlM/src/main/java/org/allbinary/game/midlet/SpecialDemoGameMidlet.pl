@@ -31,11 +31,13 @@ sub new {
 
 sub initView {
     my ($self) = @_;
+    return $self->SUPER::initView(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initView');
 }
 
 
 sub preInit {
     my ($self) = @_;
+    return $self->SUPER::preInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::preInit');
         'org::allbinary::logic::system::security::licensing::LicenseServerInitFileUtil'->new()->init();
 }
 

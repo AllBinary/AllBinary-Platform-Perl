@@ -39,6 +39,7 @@ sub new {
 
 sub init {
     my ($self, $x, $y) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $self->{newLine}->[0]->[0] = $x;
         $self->{newLine}->[0]->[1] = $y;
         $self->{newLine}->[1]->[0] = $x;
@@ -51,6 +52,7 @@ sub init {
 
 sub setPosition {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::setPosition(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setPosition');
         $self->{newLine}->[0]->[0] = $self->{line}->[1]->[0];
         $self->{newLine}->[0]->[1] = $self->{line}->[1]->[1];
         $self->{newLine}->[1]->[0] = $x;
@@ -63,6 +65,7 @@ sub setPosition {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         my $currentLine = $self->{line};
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
         $graphics->drawLine($currentLine->[0]->[0], $currentLine->[0]->[1], $currentLine->[1]->[0], $currentLine->[1]->[1]);
@@ -71,17 +74,20 @@ sub paintXY {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
 }
 
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->SUPER::getBasicColorP();
 }
 
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->SUPER::setBasicColorP($basicColor);
 }
 

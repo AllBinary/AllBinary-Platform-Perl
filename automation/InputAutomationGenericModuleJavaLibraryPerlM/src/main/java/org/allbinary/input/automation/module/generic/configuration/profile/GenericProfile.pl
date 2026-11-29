@@ -37,7 +37,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
@@ -52,9 +52,9 @@ sub _new1_1 {
         $self->{logUtil}->putF("Name: " . $self->getName() . " Child Nodes: " . $nodeList->getLength(), $self, "Contructor");
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $profileNode = $nodeList->item($index);
-            if ($profileNode->getNodeName()->compareTo($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME) == 0) {
+            if ($profileNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData', 'NAME'))) == 0) {
                 my $genericProfileDataWorkerType = 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'->getInstance($profileNode);
-                $self->{logUtil}->putF("Adding GenericProfileDataWorkerType: " . $genericProfileDataWorkerType->toString(), $self, "Contructor");
+                $self->{logUtil}->putF("Adding GenericProfileDataWorkerType: " . java::lang::Object::jstring($genericProfileDataWorkerType), $self, "Contructor");
                 $self->{vector}->add($genericProfileDataWorkerType);
             }
         }
@@ -80,7 +80,7 @@ sub getGenericProfileDataWorkerTypeVector {
 
 sub add {
     my ($self, $genericProfileDataWorkerType) = @_;
-        if (!$self->{vector}->contains($genericProfileDataWorkerType)) {
+        if (!($self->{vector}->contains($genericProfileDataWorkerType))) {
             $self->{vector}->add($genericProfileDataWorkerType);
         }
 }
@@ -95,7 +95,7 @@ sub remove {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME, $self->{name});
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData', 'NAME')), $self->{name});
         my $size = $self->{vector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $genericProfileDataWorkerType = $self->{vector}->get($index);

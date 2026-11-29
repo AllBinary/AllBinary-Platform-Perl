@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::layer::geographic::map::MiniMapLaye
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{image} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{image} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
@@ -39,6 +39,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $aWidth = $self->{allBinaryTiledLayer}->getWidth();
         my $aHeight = $self->{allBinaryTiledLayer}->getHeight();
         $self->{image} = 'org::allbinary::image::PaintableToImageUtil'->getImage($self->{allBinaryTiledLayer}, $aWidth, $aHeight);
@@ -47,6 +48,7 @@ sub init {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $graphics->drawImage($self->{image}, $self->{x}, $self->{y}, $self->{anchor});
         $self->paintDots($graphics);
 }

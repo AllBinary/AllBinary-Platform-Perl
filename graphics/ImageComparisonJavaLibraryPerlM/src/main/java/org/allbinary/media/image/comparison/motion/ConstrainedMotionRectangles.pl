@@ -41,6 +41,7 @@ sub new {
 # throws Exception
 sub applyMotionRectangleConstraints {
     my ($self, $motionRectangles) = @_;
+    return $self->SUPER::applyMotionRectangleConstraints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::applyMotionRectangleConstraints');
         $self->{logUtil}->putF("Start - Size Before: " . $motionRectangles->getVector()->size(), $self, "applyMotionRectangleConstraints");
         my $bufferedImageArray = $motionRectangles->getImageComparisonResult()->getBufferedImages();
         my $bufferedImage = $bufferedImageArray->[1];
@@ -63,10 +64,10 @@ sub applyMotionRectangleConstraints {
                 next;
             }
             my $isValid = $self->getMotionRectangleConstraintsInterface()->isValid($self->getImageComparisonResult()->getFrameTwo(), $bufferedImage, $motionRectangle->getRectangle());
-            if (!$isValid) {
+            if (!($isValid)) {
                 next;
             }
-            if (!$isTooSmall && !$isAreaTooSmall && !$isTooBig && $isValid) {
+            if (!($isTooSmall) && !($isAreaTooSmall) && !($isTooBig) && $isValid) {
                 $vector->add($motionRectangle);
             }
         }
@@ -76,12 +77,14 @@ sub applyMotionRectangleConstraints {
 
 sub getMotionRectangleConstraintsInterface {
     my ($self) = @_;
+    return $self->SUPER::getMotionRectangleConstraintsInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMotionRectangleConstraintsInterface');
         return $self->{motionRectangleConstraintsInterface};
 }
 
 
 sub setMotionRectangleConstraintsInterface {
     my ($self, $motionRectangleConstraintsInterface) = @_;
+    return $self->SUPER::setMotionRectangleConstraintsInterface(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMotionRectangleConstraintsInterface');
         $self->{motionRectangleConstraintsInterface} = $motionRectangleConstraintsInterface;
 }
 

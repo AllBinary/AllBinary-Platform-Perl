@@ -47,7 +47,7 @@ sub _new0 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME);
+        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME')));
     return $self;
 }
 
@@ -85,7 +85,7 @@ sub write {
     my ($self) = @_;
         my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
         my $cryptFileWriter = 'org::allbinary::logic::control::crypt::file::CryptFileWriter'->new('org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{ENCRYPTED_EXTENSION});
-        $cryptFileWriter->write('org::allbinary::business::context::configuration::ContextConfigurationPathUtil'->getAbPath($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME), $contextConfigurationDomDocumentMapping->toXmlDoc());
+        $cryptFileWriter->write('org::allbinary::business::context::configuration::ContextConfigurationPathUtil'->getAbPath(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME'))), $contextConfigurationDomDocumentMapping->toXmlDoc());
 }
 
 

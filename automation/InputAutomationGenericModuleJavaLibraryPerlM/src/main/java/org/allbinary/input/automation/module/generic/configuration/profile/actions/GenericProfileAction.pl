@@ -40,7 +40,7 @@ sub _new2 {
     my ($class, $genericProfileActionJPanel, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $actionNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME, $node->getChildNodes());
+        my $actionNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')), $node->getChildNodes());
         if (defined($actionNameNode)) {
             $self->{name} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($actionNameNode);
         } else {
@@ -76,8 +76,8 @@ sub setName {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME, $self->{name});
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
+        $hashMap->put(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')), $self->{name});
+        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -85,7 +85,7 @@ sub toHashMap {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME, $self->toHashMap());
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')), $self->toHashMap());
         $node->appendChild($self->getGenericProfileActionScript()->toXmlNode($document));
         return $node;
 }

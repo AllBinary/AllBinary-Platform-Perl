@@ -41,14 +41,14 @@ sub toString {
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
         $stringBuffer->append($positionStrings->{X_LABEL});
-        $stringBuffer->append($self->{x}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{x}));
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Y_LABEL});
-        $stringBuffer->append($self->{y}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{y}));
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Z_LABEL});
-        $stringBuffer->append($self->{z}->toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self->{z}));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

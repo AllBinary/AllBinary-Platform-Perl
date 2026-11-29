@@ -29,8 +29,9 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::layer::CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::game::layer::CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER = 'org::allbinary::game::layer::CollidableCompositeLayer'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $org::allbinary::graphics::RectangleFactory::SINGLETON, $org::allbinary::view::ViewPositionBase::NULL_VIEW_POSITION, 'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'->getInstance());
+        if (java::lang::Object::jsame($org::allbinary::game::layer::CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
+            $org::allbinary::game::layer::CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER = 'org::allbinary::game::layer::CollidableCompositeLayer'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), ($org::allbinary::view::ViewPositionBase::NULL_VIEW_POSITION // java::lang::Object::jstatic('org::allbinary::view::ViewPositionBase', 'NULL_VIEW_POSITION')), 'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'->getInstance());
         }
         return $org::allbinary::game::layer::CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER;
 }
@@ -41,7 +42,8 @@ sub new {
     my $self = $class->SUPER::new($name, $layerInfo, $viewPosition);
     _init_fields($self);
         # super(...) made $self above
-        if ($collidableBaseBehaviorFactory != 'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'->getInstance()) {
+        if (!java::lang::Object::jsame($collidableBaseBehaviorFactory, 'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'->getInstance())
+            ) {
             $self->setCollidableInferface($collidableBaseBehaviorFactory->createBehavior());
         }
     return $self;
@@ -50,6 +52,7 @@ sub new {
 
 sub getArtificialIntelligenceInterface {
     my ($self) = @_;
+    return $self->SUPER::getArtificialIntelligenceInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getArtificialIntelligenceInterface');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
         return 'org::allbinary::ai::ArtificialIntelligence'->getInstance();
 }
@@ -57,36 +60,41 @@ sub getArtificialIntelligenceInterface {
 
 sub getCollidableInferface {
     my ($self) = @_;
+    return $self->SUPER::getCollidableInferface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCollidableInferface');
         return $self->{collidableInferface};
 }
 
 
 sub setCollidableInferface {
     my ($self, $collidableInferface) = @_;
+    return $self->SUPER::setCollidableInferface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::collision::CollidableBaseBehavior'))) && __PACKAGE__->can('SUPER::setCollidableInferface');
         $self->{collidableInferface} = $collidableInferface;
 }
 
 
 sub implmentsCollidableInterface {
     my ($self) = @_;
+    return $self->SUPER::implmentsCollidableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::implmentsCollidableInterface');
         return 1;
 }
 
 
 sub toStringAppend {
     my ($self, $stringBuffer) = @_;
+    return $self->SUPER::toStringAppend(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::string::StringMaker'))) && __PACKAGE__->can('SUPER::toStringAppend');
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         $self->SUPER::toStringAppend($stringBuffer);
         $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append($self->getCollidableInferface()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getCollidableInferface()));
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $self->toStringAppend($stringBuffer);
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

@@ -51,14 +51,14 @@ sub accept_j1_2 {
 
 sub accept {
     my ($invocant, @arguments) = @_;
-    return $invocant->accept_j1(@arguments) if scalar(@arguments) == 1;
+    return accept_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method accept takes " . scalar(@arguments) . " arguments";
 }
 
 sub accept_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->accept_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->accept_j1_2(@arguments);
+    return accept_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return accept_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

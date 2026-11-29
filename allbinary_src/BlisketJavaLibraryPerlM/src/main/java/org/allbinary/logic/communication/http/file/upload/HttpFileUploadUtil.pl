@@ -45,7 +45,7 @@ sub new {
 # throws Exception
 sub isValid {
     my ($self, $anyType) = @_;
-        if (defined($anyType) && !((Scalar::Util::blessed($anyType) && $anyType->isa('String')))) {
+        if (defined($anyType) && !(((Scalar::Util::blessed($anyType) && $anyType->isa('String'))))) {
             if ((Scalar::Util::blessed($anyType) && $anyType->isa('org::apache::commons::fileupload::FileItem'))) {
                 return 1;
             } else {
@@ -75,8 +75,8 @@ sub log_j1_1 {
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append("Size:");
         $stringBuffer->append(" Not Calculated Yet");
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTP})) {
-            $logUtil->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "log()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTP})) {
+            $logUtil->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "log()");
         }
 }
 
@@ -99,21 +99,21 @@ sub log_j1_2 {
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append("Size:");
         $stringBuffer->appendlong(int($fileItem->getSize()));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
-            $logUtil->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "log()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+            $logUtil->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "log()");
         }
 }
 
 sub log {
     my ($invocant, @arguments) = @_;
-    return $invocant->log_j1(@arguments) if scalar(@arguments) == 1;
+    return log_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method log takes " . scalar(@arguments) . " arguments";
 }
 
 sub log_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->log_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->log_j1_2(@arguments);
+    return log_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::apache::commons::fileupload::FileItemStream'));
+    return log_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

@@ -36,24 +36,28 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{initUpdatePaintable}->update();
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{initUpdatePaintable}->paint($graphics);
 }
 
 
 sub updateRTSLayerInfoInit {
     my ($self, $hudPaintable) = @_;
+    return $self->SUPER::updateRTSLayerInfoInit(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::InitUpdatePaintable'))) && __PACKAGE__->can('SUPER::updateRTSLayerInfoInit');
         $self->{initUpdatePaintable} = $hudPaintable;
 }
 
 
 sub updateRTSLayerInfoSelection {
     my ($self, $hudPaintable) = @_;
+    return $self->SUPER::updateRTSLayerInfoSelection(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateRTSLayerInfoSelection');
         $hudPaintable->updateSelectionInfo();
         $self->{initUpdatePaintable} = $hudPaintable;
 }

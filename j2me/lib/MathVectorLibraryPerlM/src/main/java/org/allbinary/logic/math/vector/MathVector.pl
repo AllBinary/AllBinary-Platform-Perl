@@ -46,7 +46,7 @@ sub getMagnitude {
 
 sub getDirection {
     my ($self) = @_;
-        return $self->{direction};
+        return unpack('l', pack('L', ($self->{direction}) & 0xffffffff));
 }
 
 

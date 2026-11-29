@@ -40,7 +40,7 @@ sub new {
 
 sub getAnchor {
     my ($self) = @_;
-        return $self->{anchor};
+        return unpack('l', pack('L', ($self->{anchor}) & 0xffffffff));
 }
 
 

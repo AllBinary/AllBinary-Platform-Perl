@@ -45,9 +45,10 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{xmlFileStatus} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::XML_FILE_STATUS);
-        $self->{optionXmlFile} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::OPTION_XML_FILE);
+        $self->{xmlFileStatus} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::XML_FILE_STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData', 'XML_FILE_STATUS')));
+        $self->{optionXmlFile} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::OPTION_XML_FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData', 'OPTION_XML_FILE')));
         $self->{timeEntered} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
         $self->{lastModified} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
 }
@@ -55,12 +56,13 @@ sub getFormData {
 
 sub getHashMap {
     my ($self) = @_;
+    return $self->SUPER::getHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHashMap');
         my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $values->put($self->{basicItemData}->{ID}, $self->{id});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::XML_FILE_STATUS, $self->{xmlFileStatus});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::OPTION_XML_FILE, $self->{optionXmlFile});
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::XML_FILE_STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData', 'XML_FILE_STATUS')), $self->{xmlFileStatus});
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData::OPTION_XML_FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::XmlOptionItemData', 'OPTION_XML_FILE')), $self->{optionXmlFile});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }
@@ -68,9 +70,10 @@ sub getHashMap {
 
 sub insert {
     my ($self) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::insert');
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
+            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
             my $values = 'org::allbinary::util::BasicArrayListD'->new();
             $values->add($self->{id});
             $values->add($self->{xmlFileStatus});
@@ -79,13 +82,13 @@ sub insert {
             $values->add($time);
             'org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory'->getInstance()->getXmlOptionItemsEntityInstance()->insert($values);
             my $success = "Successfully inserted " . $self->{id} . " into items table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "insert()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to insert " . $self->{id} . " into items table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
             }
             return $error;
@@ -95,16 +98,17 @@ sub insert {
 
 sub delete {
     my ($self) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::delete');
         try {
             'org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory'->getInstance()->getXmlOptionItemsEntityInstance()->delete($self->{id});
             my $success = "Successfully deleted";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "delete()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to delete";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
             }
             return $error;
@@ -114,17 +118,18 @@ sub delete {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         try {
             my $success = "Update Successful";
             my $values = $self->getHashMap();
             'org::allbinary::data::tables::user::commerce::inventory::item::options::XmlOptionItemsEntityFactory'->getInstance()->getXmlOptionItemsEntityInstance()->update($values);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)->toString(), $self, "update()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)), $self, "update()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to update: " . $self->{id};
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
             }
             return $error;

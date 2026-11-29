@@ -48,10 +48,10 @@ sub _new1 {
     my ($class, $hashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{ftpServer} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER);
-        $self->{ftpPath} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH);
-        $self->{ftpUserName} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME);
-        $self->{ftpPassword} = $hashMap->get($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD);
+        $self->{ftpServer} = $hashMap->get(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'SERVER')));
+        $self->{ftpPath} = $hashMap->get(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PATH')));
+        $self->{ftpUserName} = $hashMap->get(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'USERNAME')));
+        $self->{ftpPassword} = $hashMap->get(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PASSWORD')));
     return $self;
 }
 

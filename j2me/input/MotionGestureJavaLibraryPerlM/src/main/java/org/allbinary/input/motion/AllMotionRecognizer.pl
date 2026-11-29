@@ -48,10 +48,11 @@ sub new {
 # throws Exception
 sub processStartMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processStartMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processStartMotionEvent');
         if ($self->{touchButtonRecognizer}->pressTouchButtonInput($x, $y, $deviceId)) {
             $self->{touchButtonProcessing} = 1;
         }
-        if (!$self->{touchButtonProcessing}) {
+        if (!($self->{touchButtonProcessing})) {
             my $point = $org::allbinary::input::motion::AllMotionRecognizer::pointCircularPool->getNextInstance();
             $point->setX($x);
             $point->setY($y);
@@ -63,9 +64,10 @@ sub processStartMotionEvent {
 # throws Exception
 sub processEndMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processEndMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processEndMotionEvent');
         if ($self->{touchButtonRecognizer}->releaseTouchButtonInput($x, $y, $deviceId)) {
         }
-        if (!$self->{touchButtonProcessing}) {
+        if (!($self->{touchButtonProcessing})) {
             my $point = $org::allbinary::input::motion::AllMotionRecognizer::pointCircularPool->getNextInstance();
             $point->setX($x);
             $point->setY($y);
@@ -80,10 +82,11 @@ sub processEndMotionEvent {
 # throws Exception
 sub processDraggedMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processDraggedMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processDraggedMotionEvent');
         if ($self->{touchButtonProcessing}) {
             $self->{touchButtonRecognizer}->pressTouchButtonInput($x, $y, $deviceId);
         }
-        if (!$self->{touchButtonProcessing}) {
+        if (!($self->{touchButtonProcessing})) {
             my $point = $org::allbinary::input::motion::AllMotionRecognizer::pointCircularPool->getNextInstance();
             $point->setX($x);
             $point->setY($y);
@@ -95,6 +98,7 @@ sub processDraggedMotionEvent {
 # throws Exception
 sub processMovedMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processMovedMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processMovedMotionEvent');
         if ($x != $self->{lastX} || $y != $self->{lastY}) {
             $self->{lastX} = $x;
             $self->{lastY} = $y;
@@ -109,6 +113,7 @@ sub processMovedMotionEvent {
 # throws Exception
 sub processScrolledMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processScrolledMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processScrolledMotionEvent');
         my $point = $org::allbinary::input::motion::AllMotionRecognizer::pointCircularPool->getNextInstance();
         $point->setX($x);
         $point->setY($y);
@@ -118,6 +123,7 @@ sub processScrolledMotionEvent {
 
 sub getMotionGestureRecognizer {
     my ($self) = @_;
+    return $self->SUPER::getMotionGestureRecognizer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMotionGestureRecognizer');
         return $self->{motionGestureRecognizer};
 }
 

@@ -29,36 +29,42 @@ sub new {
 
 sub push {
     my ($self, $item) = @_;
+    return $self->SUPER::push(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::push');
         return $self->SUPER::push($item);
 }
 
 
 sub pop {
     my ($self) = @_;
+    return $self->SUPER::pop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pop');
         return $self->SUPER::pop();
 }
 
 
 sub peek {
     my ($self) = @_;
+    return $self->SUPER::peek(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::peek');
         return $self->SUPER::peek();
 }
 
 
 sub empty {
     my ($self) = @_;
+    return $self->SUPER::empty(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::empty');
         return $self->SUPER::empty();
 }
 
 
 sub search {
     my ($self, $obj) = @_;
-        return $self->SUPER::search($obj);
+    return $self->SUPER::search(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::search');
+        return unpack('l', pack('L', ($self->SUPER::search($obj)) & 0xffffffff));
 }
 
 
 sub removeElement {
     my ($self, $obj) = @_;
+    return $self->SUPER::removeElement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeElement');
         return $self->SUPER::removeElement($obj);
 }
 

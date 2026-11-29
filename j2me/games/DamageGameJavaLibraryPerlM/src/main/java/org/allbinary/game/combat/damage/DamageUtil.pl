@@ -57,12 +57,12 @@ sub debugDamage {
         if ($damage > 20000) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Collision ");
-            $stringBuffer->append($collidableInterfaceCompositeInterface1->toString());
+            $stringBuffer->append(java::lang::Object::jstring($collidableInterfaceCompositeInterface1));
             $stringBuffer->append(" with: ");
-            $stringBuffer->append($collidableInterfaceCompositeInterface->toString());
+            $stringBuffer->append(java::lang::Object::jstring($collidableInterfaceCompositeInterface));
             $stringBuffer->append(" damage: ");
             $stringBuffer->appendint($damage);
-            $self->{logUtil}->putF($stringBuffer->toString(), $collidableInterfaceCompositeInterface1, $self->{COLLIDE});
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $collidableInterfaceCompositeInterface1, $self->{COLLIDE});
         }
 }
 

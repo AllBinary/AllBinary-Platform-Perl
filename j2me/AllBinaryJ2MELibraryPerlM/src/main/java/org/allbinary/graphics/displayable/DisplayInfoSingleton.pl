@@ -131,11 +131,11 @@ sub setLastSize {
 sub setLastSizeForce {
     my ($self, $aLastWidth, $aLastHeight, $reason) = @_;
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($reason)->toString(), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($reason)), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
         my $aFullWidth = $aLastWidth;
         my $aFullHeight = $aLastHeight;
-        $stringMaker->delete(0, $stringMaker->length());
-        $self->{logUtil}->putF($stringMaker->append($self->{FULL_WIDTH})->appendint($aFullWidth)->append($self->{FULL_HEIGHT})->appendint($aFullHeight)->append($self->toString())->toString(), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
+        $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{FULL_WIDTH})->appendint($aFullWidth)->append($self->{FULL_HEIGHT})->appendint($aFullHeight)->append(java::lang::Object::jstring($self))), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
         my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
         if ($operatingSystemInterface->isOverScan()) {
             $aLastWidth = $aLastWidth * $operatingSystemInterface->getOverScanXPercent() / 100;
@@ -146,8 +146,8 @@ sub setLastSizeForce {
                 if ($aLastHeight > $self->{scaleLargestTo}) {
                     $self->{displayRatio} = $self->{scaleLargestTo} / $aLastHeight;
                     $self->{ratio} = $aLastHeight / $self->{scaleLargestTo};
-                    $stringMaker->delete(0, $stringMaker->length());
-                    $self->{logUtil}->putF($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT})->appendfloat($self->{displayRatio})->toString(), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
+                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT})->appendfloat($self->{displayRatio})), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
                     $aLastWidth = int(($aLastWidth * $self->{displayRatio}));
                     $aLastHeight = int(($aLastHeight * $self->{displayRatio}));
                     $self->{scalableListener}->scale($self->{ratio});
@@ -159,8 +159,8 @@ sub setLastSizeForce {
                 if ($aLastWidth > $self->{scaleLargestTo}) {
                     $self->{displayRatio} = $self->{scaleLargestTo} / $aLastWidth;
                     $self->{ratio} = $aLastWidth / $self->{scaleLargestTo};
-                    $stringMaker->delete(0, $stringMaker->length());
-                    $self->{logUtil}->putF($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE})->appendfloat($self->{displayRatio})->toString(), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
+                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE})->appendfloat($self->{displayRatio})), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
                     $aLastWidth = int(($aLastWidth * $self->{displayRatio}));
                     $aLastHeight = int(($aLastHeight * $self->{displayRatio}));
                     $self->{scalableListener}->scale($self->{ratio});
@@ -170,8 +170,8 @@ sub setLastSizeForce {
                 }
             }
         }
-        $stringMaker->delete(0, $stringMaker->length());
-        $self->{logUtil}->putF($stringMaker->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)->toString(), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
+        $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
         $self->{xOffset} = $aFullWidth - $aLastWidth;
         $self->{yOffset} = $aFullHeight - $aLastHeight;
         $self->{left} = $self->{scalableListener}->getLeft($self->{xOffset});
@@ -206,8 +206,8 @@ sub isPortrait {
 sub add {
     my ($self, $reason) = @_;
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF($stringMaker->append($self->{REASON})->append($reason)->toString(), $self, $self->{FIRE_METHOD_NAME});
-        $stringMaker->delete(0, $stringMaker->length());
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{REASON})->append($reason)), $self, $self->{FIRE_METHOD_NAME});
+        $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
         $self->{logUtil}->putF($self->toStringAppend($stringMaker), $self, $self->{FIRE_METHOD_NAME});
         $self->{list}->add($reason);
 }
@@ -247,13 +247,13 @@ sub update {
         my $aFullWidth = $aLastWidth;
         my $aFullHeight = $aLastHeight;
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($reason)->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)->append($self->{commonSeps}->{SPACE})->append($self->toString())->toString(), $self, $self->{commonStrings}->{UPDATE});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($reason)->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)->append($self->{commonSeps}->{SPACE})->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{UPDATE});
         if ($aLastWidth > 0 && $aLastHeight > 0) {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
             my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-            if (!$features->isDefault($openGLFeatureFactory->{OPENGL}) || $self->{last}->[$self->{WIDTH}] != $aLastWidth || $self->{last}->[$self->{HEIGHT}] != $aLastHeight) {
-                $stringMaker->delete(0, $stringMaker->length());
-                $self->{logUtil}->putF($stringMaker->append($self->{UPDATE_FROM_ORIENTATION_CHANGE})->toString(), $self, $self->{commonStrings}->{UPDATE});
+            if (!($features->isDefault($openGLFeatureFactory->{OPENGL})) || $self->{last}->[$self->{WIDTH}] != $aLastWidth || $self->{last}->[$self->{HEIGHT}] != $aLastHeight) {
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{UPDATE_FROM_ORIENTATION_CHANGE})), $self, $self->{commonStrings}->{UPDATE});
                 my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
                 if ($operatingSystemInterface->isOverScan()) {
                     $aLastWidth = $aLastWidth * $operatingSystemInterface->getOverScanXPercent() / 100;
@@ -264,8 +264,8 @@ sub update {
                         if ($aLastHeight > $self->{scaleLargestTo}) {
                             $self->{displayRatio} = $self->{scaleLargestTo} / $aLastHeight;
                             $self->{ratio} = $aLastHeight / $self->{scaleLargestTo};
-                            $stringMaker->delete(0, $stringMaker->length());
-                            $self->{logUtil}->putF($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT})->appendfloat($self->{displayRatio})->toString(), $self, $self->{commonStrings}->{UPDATE});
+                            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                            $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT})->appendfloat($self->{displayRatio})), $self, $self->{commonStrings}->{UPDATE});
                             $aLastWidth = int(($aLastWidth * $self->{displayRatio}));
                             $aLastHeight = int(($aLastHeight * $self->{displayRatio}));
                             $self->{scalableListener}->scale($self->{ratio});
@@ -277,8 +277,8 @@ sub update {
                         if ($aLastWidth > $self->{scaleLargestTo}) {
                             $self->{displayRatio} = $self->{scaleLargestTo} / $aLastWidth;
                             $self->{ratio} = $aLastWidth / $self->{scaleLargestTo};
-                            $stringMaker->delete(0, $stringMaker->length());
-                            $self->{logUtil}->putF($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE})->appendfloat($self->{displayRatio})->toString(), $self, $self->{commonStrings}->{UPDATE});
+                            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                            $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE})->appendfloat($self->{displayRatio})), $self, $self->{commonStrings}->{UPDATE});
                             $aLastWidth = int(($aLastWidth * $self->{displayRatio}));
                             $aLastHeight = int(($aLastHeight * $self->{displayRatio}));
                             $self->{scalableListener}->scale($self->{ratio});
@@ -288,8 +288,8 @@ sub update {
                         }
                     }
                 }
-                $stringMaker->delete(0, $stringMaker->length());
-                $self->{logUtil}->putF($stringMaker->append($self->{UPDATE_FROM_ORIENTATION_CHANGE})->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)->toString(), $self, $self->{commonStrings}->{UPDATE});
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{UPDATE_FROM_ORIENTATION_CHANGE})->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)), $self, $self->{commonStrings}->{UPDATE});
                 $self->{xOffset} = $aFullWidth - $aLastWidth;
                 $self->{yOffset} = $aFullHeight - $aLastHeight;
                 $self->{left} = $self->{scalableListener}->getLeft($self->{xOffset});
@@ -342,67 +342,67 @@ sub toStringAppend {
         $stringBuffer->appendint($self->{lastHalf}->[$self->{HEIGHT}]);
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append(($self->isPortrait() ? $self->{PORTRAIT} : $self->{LANDSCAPE}));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getTop {
     my ($self) = @_;
-        return $self->{top};
+        return unpack('l', pack('L', ($self->{top}) & 0xffffffff));
 }
 
 
 sub getLeft {
     my ($self) = @_;
-        return $self->{left};
+        return unpack('l', pack('L', ($self->{left}) & 0xffffffff));
 }
 
 
 sub getLastWidth {
     my ($self) = @_;
-        return $self->{last}->[$self->{WIDTH}];
+        return unpack('l', pack('L', ($self->{last}->[$self->{WIDTH}]) & 0xffffffff));
 }
 
 
 sub getLastHeight {
     my ($self) = @_;
-        return $self->{last}->[$self->{HEIGHT}];
+        return unpack('l', pack('L', ($self->{last}->[$self->{HEIGHT}]) & 0xffffffff));
 }
 
 
 sub getLastHalfWidth {
     my ($self) = @_;
-        return $self->{lastHalf}->[$self->{WIDTH}];
+        return unpack('l', pack('L', ($self->{lastHalf}->[$self->{WIDTH}]) & 0xffffffff));
 }
 
 
 sub getLastHalfHeight {
     my ($self) = @_;
-        return $self->{lastHalf}->[$self->{HEIGHT}];
+        return unpack('l', pack('L', ($self->{lastHalf}->[$self->{HEIGHT}]) & 0xffffffff));
 }
 
 
 sub getCustomLastWidth {
     my ($self) = @_;
-        return $self->{last}->[$self->{CUSTOM_WIDTH}];
+        return unpack('l', pack('L', ($self->{last}->[$self->{CUSTOM_WIDTH}]) & 0xffffffff));
 }
 
 
 sub getCustomLastHeight {
     my ($self) = @_;
-        return $self->{last}->[$self->{CUSTOM_HEIGHT}];
+        return unpack('l', pack('L', ($self->{last}->[$self->{CUSTOM_HEIGHT}]) & 0xffffffff));
 }
 
 
 sub getRawLastWidth {
     my ($self) = @_;
-        return $self->{last}->[$self->{WIDTH}];
+        return unpack('l', pack('L', ($self->{last}->[$self->{WIDTH}]) & 0xffffffff));
 }
 
 
 sub getRawLastHeight {
     my ($self) = @_;
-        return $self->{last}->[$self->{HEIGHT}];
+        return unpack('l', pack('L', ($self->{last}->[$self->{HEIGHT}]) & 0xffffffff));
 }
 
 
@@ -447,13 +447,13 @@ sub setOffset {
 
 sub getxOffset {
     my ($self) = @_;
-        return $self->{xOffset};
+        return unpack('l', pack('L', ($self->{xOffset}) & 0xffffffff));
 }
 
 
 sub getyOffset {
     my ($self) = @_;
-        return $self->{yOffset};
+        return unpack('l', pack('L', ($self->{yOffset}) & 0xffffffff));
 }
 
 use java::lang::Object ();

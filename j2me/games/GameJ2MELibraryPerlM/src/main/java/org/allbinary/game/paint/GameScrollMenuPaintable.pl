@@ -33,17 +33,20 @@ sub new {
 
 sub setState {
     my ($self, $state) = @_;
+    return $self->SUPER::setState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setState');
         $self->setCurrentStatePaintable($self->getMainDemoStatePaintable());
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
 }
 
 
 sub setColor {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setColor');
         my $mainGameDemoStatePaintable = $self->getMainDemoStatePaintable();
         my $formPaintable = $mainGameDemoStatePaintable->getMenuPaintableInterface();
         my $scrollSelectionForm = $formPaintable->getForm();

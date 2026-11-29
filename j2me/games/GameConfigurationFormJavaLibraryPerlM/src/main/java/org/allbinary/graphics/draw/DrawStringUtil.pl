@@ -25,7 +25,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::dr
 sub _init_fields {
     my ($self) = @_;
     $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 sub new {
@@ -48,7 +48,7 @@ sub drawCenterString {
         try {
             $graphics->drawSubstring($string, $offset, $length, $x - $width, $y, $self->{anchor});
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Exception: stringLength: ")->appendint(length($string))->append(" offset: ")->appendint($offset)->append(" currentLength: ")->appendint($length)->toString(), $self, "drawCenterString");
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Exception: stringLength: ")->appendint(length($string))->append(" offset: ")->appendint($offset)->append(" currentLength: ")->appendint($length)), $self, "drawCenterString");
         }
 }
 
@@ -73,7 +73,7 @@ sub drawCenterStrings {
                         $currentLength = $size - $offset;
                     }
                     if ($offset + $currentLength != $size) {
-                        while ($currentLength > 0 && $stringArray->[$index]->charAt($offset + $currentLength) ne " ") {
+                        while ($currentLength > 0 && java::lang::Object::jchar_at($stringArray->[$index], $offset + $currentLength) ne " ") {
                             $currentLength--;
                         }
                         if ($currentLength <= 4) {

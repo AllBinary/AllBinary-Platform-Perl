@@ -48,6 +48,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
         $self->{adjustedCostX} = $font->stringWidth($self->{DOLLAR});
@@ -57,12 +58,14 @@ sub updateMeasurement {
 
 sub onEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onTechEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onTechEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onTechEvent');
         try {
             $self->update();
         } catch ($e) {
@@ -75,6 +78,7 @@ sub onTechEvent {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{len} = 0;
         $self->{costString} = $self->{primitiveLongUtil}->getCharArray($self->{layerInterfaceFactoryInterface}->getCost());
         $self->{len} = $self->{primitiveLongUtil}->getCurrentTotalDigits();
@@ -83,6 +87,7 @@ sub update {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         $self->SUPER::paintXY($graphics, $x, $y);
         my $adjustedCostY = $self->{image}->getHeight() - $self->{fontHeight};

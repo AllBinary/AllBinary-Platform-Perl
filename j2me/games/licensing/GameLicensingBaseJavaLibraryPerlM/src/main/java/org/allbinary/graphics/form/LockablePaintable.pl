@@ -38,6 +38,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics, $currentIndex, $x, $y) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paint');
         if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked() && $currentIndex >= $self->getLockedIndex()) {
             $self->getAnimation()->paintXY($graphics, $x, $y);
         }
@@ -46,12 +47,14 @@ sub paint {
 
 sub getLockedIndex {
     my ($self) = @_;
-        return $self->{lockedIndex};
+    return $self->SUPER::getLockedIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLockedIndex');
+        return unpack('l', pack('L', ($self->{lockedIndex}) & 0xffffffff));
 }
 
 
 sub getAnimation {
     my ($self) = @_;
+    return $self->SUPER::getAnimation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimation');
         return $self->{animation};
 }
 

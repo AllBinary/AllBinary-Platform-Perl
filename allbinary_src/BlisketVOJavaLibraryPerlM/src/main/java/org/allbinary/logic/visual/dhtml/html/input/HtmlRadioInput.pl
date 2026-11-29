@@ -37,6 +37,7 @@ sub new {
 
 sub setSelected {
     my ($self) = @_;
+    return $self->SUPER::setSelected(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setSelected');
         $self->SUPER::addAttribute($self->{CHECKED}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
 }
 

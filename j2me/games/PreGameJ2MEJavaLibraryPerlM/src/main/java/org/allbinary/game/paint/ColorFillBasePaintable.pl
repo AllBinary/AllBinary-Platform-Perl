@@ -38,6 +38,7 @@ sub new {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
         $self->setColor(int($self->getBasicColorP()));
 }
@@ -45,24 +46,28 @@ sub setBasicColorP {
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 
 
 sub getColor {
     my ($self) = @_;
-        return $self->{colorP};
+    return $self->SUPER::getColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColor');
+        return unpack('l', pack('L', ($self->{colorP}) & 0xffffffff));
 }
 
 
 sub setColor {
     my ($self, $color) = @_;
+    return $self->SUPER::setColor(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setColor');
         $self->{colorP} = $color;
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
 }
 
 use java::lang::Object ();

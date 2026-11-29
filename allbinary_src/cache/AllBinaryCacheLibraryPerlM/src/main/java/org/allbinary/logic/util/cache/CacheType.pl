@@ -56,7 +56,7 @@ sub toString {
         $stringBuffer->append($self->getVendor());
         $stringBuffer->append(" Type: ");
         $stringBuffer->append($self->getType());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

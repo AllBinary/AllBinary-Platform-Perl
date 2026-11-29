@@ -43,25 +43,29 @@ sub new {
 
 sub getTireFrictionNominator {
     my ($self) = @_;
-        return $self->{TIRE_FRICTION_NOMINATOR};
+    return $self->SUPER::getTireFrictionNominator(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTireFrictionNominator');
+        return unpack('l', pack('L', ($self->{TIRE_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 
 sub getBrakeFrictionNominator {
     my ($self) = @_;
-        return $self->{BRAKE_FRICTION_NOMINATOR};
+    return $self->SUPER::getBrakeFrictionNominator(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBrakeFrictionNominator');
+        return unpack('l', pack('L', ($self->{BRAKE_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 
 sub getAirFrictionNominator {
     my ($self) = @_;
-        return $self->{AIR_FRICTION_NOMINATOR};
+    return $self->SUPER::getAirFrictionNominator(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAirFrictionNominator');
+        return unpack('l', pack('L', ($self->{AIR_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 
 sub getCrashFrictionNominator {
     my ($self) = @_;
-        return $self->{CRASH_FRICTION_NOMINATOR};
+    return $self->SUPER::getCrashFrictionNominator(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCrashFrictionNominator');
+        return unpack('l', pack('L', ($self->{CRASH_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 use java::lang::Object ();

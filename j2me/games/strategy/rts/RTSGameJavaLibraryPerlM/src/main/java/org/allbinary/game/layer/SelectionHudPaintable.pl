@@ -51,6 +51,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
         my $font = $graphics->getFont();
         $self->setHeight($commonButtons->{STANDARD_BUTTON_SIZE} + $font->getHeight());
@@ -60,6 +61,7 @@ sub updateMeasurement {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
         my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
         my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
@@ -73,46 +75,54 @@ sub update {
 
 sub updateSelectionInfo {
     my ($self) = @_;
+    return $self->SUPER::updateSelectionInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSelectionInfo');
 }
 
 
 sub updateInfo {
     my ($self) = @_;
+    return $self->SUPER::updateInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateInfo');
 }
 
 
 sub getPrimitiveLongUtil {
     my ($self) = @_;
+    return $self->SUPER::getPrimitiveLongUtil(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPrimitiveLongUtil');
         return $self->{primitiveLongUtil};
 }
 
 
 sub setAnimationInterface {
     my ($self, $animationInterface) = @_;
+    return $self->SUPER::setAnimationInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::Animation'))) && __PACKAGE__->can('SUPER::setAnimationInterface');
         $self->{animationInterface} = $animationInterface;
 }
 
 
 sub getAnimationInterface {
     my ($self) = @_;
+    return $self->SUPER::getAnimationInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationInterface');
         return $self->{animationInterface};
 }
 
 
 sub setName {
     my ($self, $name) = @_;
+    return $self->SUPER::setName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setName');
         $self->{name} = $name;
 }
 
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $self->{name};
 }
 
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
         $self->setColor(int($basicColor));
 }
@@ -120,48 +130,56 @@ sub setBasicColorP {
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 
 
 sub setColor {
     my ($self, $color) = @_;
+    return $self->SUPER::setColor(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setColor');
         $self->{color} = $color;
 }
 
 
 sub getColor {
     my ($self) = @_;
-        return $self->{color};
+    return $self->SUPER::getColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColor');
+        return unpack('l', pack('L', ($self->{color}) & 0xffffffff));
 }
 
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{width};
+    return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
+        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
 }
 
 
 sub setHeight {
     my ($self, $height) = @_;
+    return $self->SUPER::setHeight(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHeight');
         $self->{height} = $height;
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{height};
+    return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
+        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
 }
 
 
 sub getX {
     my ($self) = @_;
-        return $self->{x};
+    return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
+        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $graphics->setColor($self->{backgroundColor});
         $graphics->drawRect($self->getX(), $self->{y}, $self->getWidth(), $self->getHeight());

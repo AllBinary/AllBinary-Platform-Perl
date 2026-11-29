@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $rectangle) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::init($rectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{TEMP_HORIZONTAL_FORM});
 }
 

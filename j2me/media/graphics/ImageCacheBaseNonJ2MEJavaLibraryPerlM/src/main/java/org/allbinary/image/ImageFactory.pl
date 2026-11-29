@@ -65,14 +65,14 @@ sub createImageFromInputStream_j1 {
 
 sub createImageFromInputStream {
     my ($invocant, @arguments) = @_;
-    return $invocant->createImageFromInputStream_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->createImageFromInputStream_j1(@arguments) if scalar(@arguments) == 1;
+    return createImageFromInputStream_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return createImageFromInputStream_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method createImageFromInputStream takes " . scalar(@arguments) . " arguments";
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::lcdui::Image ();
 
 1;

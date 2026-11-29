@@ -28,7 +28,7 @@ sub _init_fields {
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
     $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
     $self->{inputMapping} = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->new();
-    $self->{inputMappingEventListenerInterface} = $org::allbinary::game::input::mapping::event::NullInputMappingEventListener::NULL_INPUT_MAPPING_EVENT_LISTENER;
+    $self->{inputMappingEventListenerInterface} = ($org::allbinary::game::input::mapping::event::NullInputMappingEventListener::NULL_INPUT_MAPPING_EVENT_LISTENER // java::lang::Object::jstatic('org::allbinary::game::input::mapping::event::NullInputMappingEventListener', 'NULL_INPUT_MAPPING_EVENT_LISTENER'));
     $self->{inputPersistance} = undef unless exists $self->{inputPersistance};
     $self->{inputMappingEvent} = 'org::allbinary::game::input::mapping::event::InputMappingEvent'->new($self);
 }
@@ -36,7 +36,8 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::mapping::PersistentInputMapping::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::mapping::PersistentInputMapping::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::mapping::PersistentInputMapping::instance = 'org::allbinary::game::input::mapping::PersistentInputMapping'->new('org::allbinary::game::configuration::persistance::GamePersistanceStrings'->getInstance()->{SAVED_INPUT_CONFIGURATION_RECORD_ID});
         }
         return $org::allbinary::game::input::mapping::PersistentInputMapping::instance;
@@ -54,7 +55,7 @@ sub new {
 
 sub getTotalMapped {
     my ($self) = @_;
-        return $self->getInputMapping()->getHashtable()->size();
+        return unpack('l', pack('L', ($self->getInputMapping()->getHashtable()->size()) & 0xffffffff));
 }
 
 
@@ -132,7 +133,7 @@ sub init {
         $stringBuffer->appendint($self->getTotalMapped());
         $stringBuffer->append(" to: ");
         $stringBuffer->appendint($totalMappedTo);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{INIT});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{INIT});
 }
 
 

@@ -24,7 +24,7 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::content::No
 sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{notificationManager} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService($android::content::Context::NOTIFICATION_SERVICE);
+    $self->{notificationManager} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService(($android::content::Context::NOTIFICATION_SERVICE // java::lang::Object::jstatic('android::content::Context', 'NOTIFICATION_SERVICE')));
     $self->{notificationBuilder} = undef unless exists $self->{notificationBuilder};
 }
 
@@ -43,7 +43,7 @@ sub new {
         if ($SDK_VERSION > 22) {
             $self->{notificationBuilder} = 'org::allbinary::content::NotificationBuilderAPI23'->new();
         } else {
-            $self->{notificationBuilder} = $org::allbinary::content::NotificationBuilder::NULL_NOTIFICATION_BUILDER;
+            $self->{notificationBuilder} = ($org::allbinary::content::NotificationBuilder::NULL_NOTIFICATION_BUILDER // java::lang::Object::jstatic('org::allbinary::content::NotificationBuilder', 'NULL_NOTIFICATION_BUILDER'));
         }
     return $self;
 }

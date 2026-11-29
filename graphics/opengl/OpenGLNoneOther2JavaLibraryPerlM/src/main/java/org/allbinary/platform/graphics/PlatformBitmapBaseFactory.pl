@@ -30,7 +30,7 @@ sub new {
 
 sub createBitmap {
     my ($self, $image) = @_;
-        return $org::allbinary::platform::graphics::PlatformBitmapBase::NULL_PLATFORM_BITMAP_BASE;
+        return ($org::allbinary::platform::graphics::PlatformBitmapBase::NULL_PLATFORM_BITMAP_BASE // java::lang::Object::jstatic('org::allbinary::platform::graphics::PlatformBitmapBase', 'NULL_PLATFORM_BITMAP_BASE'));
 }
 
 use java::lang::Object ();

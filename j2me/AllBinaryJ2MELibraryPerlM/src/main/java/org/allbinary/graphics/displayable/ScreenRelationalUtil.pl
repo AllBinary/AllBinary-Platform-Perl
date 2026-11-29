@@ -51,13 +51,13 @@ sub getScaleWHA {
 
 sub getScaledHeight {
     my ($self, $aWidth, $aHeight) = @_;
-        return int(($self->getScaleWH($aWidth, $aHeight) * $aHeight));
+        return unpack('l', pack('L', (int(($self->getScaleWH($aWidth, $aHeight) * $aHeight))) & 0xffffffff));
 }
 
 
 sub getScaledHeightAdd {
     my ($self, $aWidth, $aHeight, $add) = @_;
-        return int(($self->getScaleWHA($aWidth, $aHeight, $add) * $aHeight));
+        return unpack('l', pack('L', (int(($self->getScaleWHA($aWidth, $aHeight, $add) * $aHeight))) & 0xffffffff));
 }
 
 use java::lang::Object ();

@@ -11,7 +11,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::image::opengles::Ope
 sub _init_fields {
     my ($self) = @_;
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{gl} = $org::allbinary::device::NullGL10::NULL_GL10;
+    $self->{gl} = ($org::allbinary::device::NullGL10::NULL_GL10 // java::lang::Object::jstatic('org::allbinary::device::NullGL10', 'NULL_GL10'));
 }
 
 

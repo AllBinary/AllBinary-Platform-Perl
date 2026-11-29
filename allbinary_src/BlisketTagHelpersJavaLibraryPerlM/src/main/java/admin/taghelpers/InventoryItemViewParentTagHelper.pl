@@ -42,12 +42,13 @@ sub getInventoryItemView {
             $self->checkForValidationViewHelper($inventoryTag->getHelper());
             my $validationViewHelper = $inventoryTag->getHelper();
             my $viewObject = $validationViewHelper->getViewObject();
-            if ($viewObject->getTypeId() != $views::admin::inventory::InventoryItemView::TYPE_ID) {
+            if (!java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::InventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::InventoryItemView', 'TYPE_ID')))
+            ) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Must have ");
                 $stringBuffer->append("InventoryItemView and not: ");
                 $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die ($stringBuffer->toString());
+                die (java::lang::Object::jstring($stringBuffer));
             }
             return $viewObject;
         } else {
@@ -63,12 +64,13 @@ sub getDownloadableInventoryItemView {
             $self->checkForValidationViewHelper($inventoryTag->getHelper());
             my $validationViewHelper = $inventoryTag->getHelper();
             my $viewObject = $validationViewHelper->getViewObject();
-            if ($viewObject->getTypeId() != $views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID) {
+            if (!java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::download::DownloadableInventoryItemView', 'TYPE_ID')))
+            ) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Must have ");
                 $stringBuffer->append("DownloadableInventoryItemView and not: ");
                 $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die ($stringBuffer->toString());
+                die (java::lang::Object::jstring($stringBuffer));
             }
             return $viewObject;
         } else {
@@ -84,12 +86,14 @@ sub getRequestMapInterface {
             $self->checkForValidationViewHelper($inventoryTag->getHelper());
             my $validationViewHelper = $inventoryTag->getHelper();
             my $viewObject = $validationViewHelper->getViewObject();
-            if ($viewObject->getTypeId() != $views::admin::inventory::InventoryItemView::TYPE_ID && $viewObject->getTypeId() != $views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID) {
+            if (!java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::InventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::InventoryItemView', 'TYPE_ID')))
+             && !java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::download::DownloadableInventoryItemView', 'TYPE_ID')))
+            ) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Must have ");
                 $stringBuffer->append("specific TYPE_ID and not: ");
                 $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die ($stringBuffer->toString());
+                die (java::lang::Object::jstring($stringBuffer));
             }
             return $viewObject;
         } else {
@@ -101,13 +105,13 @@ sub getRequestMapInterface {
 # throws Exception
 sub checkForValidationViewHelper {
     my ($self, $helperObject) = @_;
-        if (!((Scalar::Util::blessed($helperObject) && $helperObject->isa('taghelpers::ValidationViewHelper')))) {
+        if (!(((Scalar::Util::blessed($helperObject) && $helperObject->isa('taghelpers::ValidationViewHelper'))))) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Must have ");
             $stringBuffer->append("ValidationViewHelper");
             $stringBuffer->append("and not: ");
             $stringBuffer->append(ref($helperObject));
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         }
 }
 

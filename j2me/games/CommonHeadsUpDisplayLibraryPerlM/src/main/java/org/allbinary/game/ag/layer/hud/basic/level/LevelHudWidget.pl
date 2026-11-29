@@ -57,6 +57,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{updateMaxWidth} = $font->getSize() * 4;
         $self->{offset} = $font->charsWidth($self->{levelString}, 0, scalar(@{$self->{levelString}})) + $font->getSize();
@@ -66,6 +67,7 @@ sub updateMeasurement {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{levelNumberCharArray} = $self->{primitiveLongUtil}->getCharArray($self->{level});
         $self->{levelNumberTotalDigits} = $self->{primitiveLongUtil}->getCurrentTotalDigits();
 }
@@ -73,6 +75,7 @@ sub update {
 
 sub setLevel {
     my ($self, $level) = @_;
+    return $self->SUPER::setLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLevel');
         $self->{level} = $level;
         $self->update();
 }
@@ -80,6 +83,7 @@ sub setLevel {
 
 sub nextLevel {
     my ($self) = @_;
+    return $self->SUPER::nextLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextLevel');
         $self->{level}++;
         $self->update();
 }
@@ -87,6 +91,7 @@ sub nextLevel {
 
 sub previousLevel {
     my ($self) = @_;
+    return $self->SUPER::previousLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousLevel');
         $self->{level}--;
         if ($self->{level} < 0) {
             $self->{level} = 0;
@@ -97,6 +102,7 @@ sub previousLevel {
 
 sub isComplete {
     my ($self) = @_;
+    return $self->SUPER::isComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isComplete');
         if ($self->{level} <= $self->{maxlevel}) {
             return 0;
         } else {
@@ -107,12 +113,14 @@ sub isComplete {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paintDX($graphics, $self->{levelString}, 0, scalar(@{$self->{levelString}}), $self->{levelNumberCharArray}, 0, $self->{levelNumberTotalDigits}, $self->{offset});
 }
 
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 use java::lang::Object ();

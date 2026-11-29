@@ -44,8 +44,9 @@ sub new {
 
 sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
         try {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{inputFactory}->{KEY_CODE_LABEL})->appendint($keyCode)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{inputFactory}->{DEVICE_ID_LABEL})->appendint($deviceId)->toString(), $self, $self->{gameInputStrings}->{KEY_PRESSED});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{inputFactory}->{KEY_CODE_LABEL})->appendint($keyCode)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{inputFactory}->{DEVICE_ID_LABEL})->appendint($deviceId)), $self, $self->{gameInputStrings}->{KEY_PRESSED});
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self->{allBinaryGameCanvas}, $input);
             $self->{downKeyEventHandler}->fireEventForGameKeyEvent($gameKeyEvent);
@@ -57,10 +58,11 @@ sub keyPressedByDevice {
 
 sub keyReleasedByDevice {
     my ($self, $canvas, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyReleasedByDevice(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::keyReleasedByDevice');
         try {
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             if ($self->{platformKeyFactory}->isEnter($input)) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{inputFactory}->{KEY_CODE_LABEL})->appendint($keyCode)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{inputFactory}->{DEVICE_ID_LABEL})->appendint($deviceId)->toString(), $self, $self->{gameInputStrings}->{KEY_RELEASED});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{inputFactory}->{KEY_CODE_LABEL})->appendint($keyCode)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{inputFactory}->{DEVICE_ID_LABEL})->appendint($deviceId)), $self, $self->{gameInputStrings}->{KEY_RELEASED});
                 my $gameKey = 'org::allbinary::game::input::GameKeyFactory'->getInstance()->{KEY_NUM0};
                 my $gameKeyEventSourceInterface = $canvas;
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($gameKeyEventSourceInterface, $gameKey);

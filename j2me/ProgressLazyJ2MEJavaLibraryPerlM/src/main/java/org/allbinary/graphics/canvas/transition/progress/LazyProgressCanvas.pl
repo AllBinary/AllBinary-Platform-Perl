@@ -31,6 +31,7 @@ sub new {
 
 sub start {
     my ($self) = @_;
+    return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
         $self->SUPER::start();
         $self->{hasPainted} = 0;
 }
@@ -38,6 +39,7 @@ sub start {
 
 sub end {
     my ($self) = @_;
+    return $self->SUPER::end(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::end');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
             $self->endActual();
@@ -52,12 +54,14 @@ sub end {
 
 sub inGame {
     my ($self) = @_;
+    return $self->SUPER::inGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::inGame');
         $self->{inGameProcessor} = 'org::allbinary::canvas::Processor'->getInstance();
 }
 
 
 sub endFromInitialLazyLoadingComplete {
     my ($self) = @_;
+    return $self->SUPER::endFromInitialLazyLoadingComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endFromInitialLazyLoadingComplete');
         $self->SUPER::endFromInitialLazyLoadingComplete();
         $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
 }
@@ -65,7 +69,9 @@ sub endFromInitialLazyLoadingComplete {
 
 sub endIfPaintedSinceStart {
     my ($self) = @_;
-        if ($self->{paintable} == $self->{GAUGE_PAINTABLE} && $self->{hasPainted}) {
+    return $self->SUPER::endIfPaintedSinceStart(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endIfPaintedSinceStart');
+        if (java::lang::Object::jsame($self->{paintable}, $self->{GAUGE_PAINTABLE})
+             && $self->{hasPainted}) {
             $self->endFromInitialLazyLoadingComplete();
         }
 }

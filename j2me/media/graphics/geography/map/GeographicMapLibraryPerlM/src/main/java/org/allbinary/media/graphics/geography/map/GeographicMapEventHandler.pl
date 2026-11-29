@@ -43,7 +43,8 @@ sub new {
 
 sub addListener {
     my ($self, $gameLayer) = @_;
-        if (!$self->{list}->contains($gameLayer)) {
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::addListener');
+        if (!($self->{list}->contains($gameLayer))) {
             $self->{list}->add($gameLayer);
         }
 }
@@ -51,6 +52,7 @@ sub addListener {
 
 sub removeAllListeners {
     my ($self) = @_;
+    return $self->SUPER::removeAllListeners(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllListeners');
         $self->{list}->clear();
         $self->SUPER::removeAllListeners();
 }
@@ -58,6 +60,7 @@ sub removeAllListeners {
 
 sub removeListener {
     my ($self, $eventListenerInterface) = @_;
+    return $self->SUPER::removeListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::removeListener');
         $self->{list}->remove($eventListenerInterface);
         $self->SUPER::removeListener($eventListenerInterface);
 }
@@ -65,6 +68,7 @@ sub removeListener {
 
 sub fireEvent {
     my ($self) = @_;
+    return $self->SUPER::fireEvent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::fireEvent');
         for (my $index = $self->{list}->size(); --$index >= 0; ) {
             try {
                 my $gameLayer = $self->{list}->get($index);

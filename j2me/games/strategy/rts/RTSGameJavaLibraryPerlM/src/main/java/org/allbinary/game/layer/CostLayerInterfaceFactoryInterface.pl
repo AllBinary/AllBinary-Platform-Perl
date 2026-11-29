@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::layer::LayerInterfaceFactoryInterface';
 # throws Exception
 sub getCost {
     my ($self) = @_;
+    return $self->SUPER::getCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCost');
     die "abstract method getCost";
 }
 

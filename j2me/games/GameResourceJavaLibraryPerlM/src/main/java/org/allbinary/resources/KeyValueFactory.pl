@@ -42,7 +42,7 @@ sub getInstance {
 
 sub get {
     my ($self, $key) = @_;
-        if (!$self->{MAP}->containsKey($key)) {
+        if (!($self->{MAP}->containsKey($key))) {
             return $key;
         }
         return $self->{MAP}->get($key);

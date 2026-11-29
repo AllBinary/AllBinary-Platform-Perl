@@ -38,24 +38,25 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
             my $basketInterface = $self->getWeblisketSession()->getOrder()->getBasket();
-            my $basketNode = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::BASKET);
-            my $totalNumberNode = $document->createElement($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS);
-            my $totalNumberTextNode = $document->createTextNode($basketInterface->getNumberOfItems()->toString());
+            my $basketNode = $document->createElement(($org::allbinary::business::user::commerce::inventory::basket::BasketData::BASKET // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'BASKET')));
+            my $totalNumberNode = $document->createElement(($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_ITEMS')));
+            my $totalNumberTextNode = $document->createTextNode(java::lang::Object::jstring($basketInterface->getNumberOfItems()));
             $totalNumberNode->appendChild($totalNumberTextNode);
-            my $totalWeightNode = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::TOTALWEIGHT);
-            my $totalWeightTextNode = $document->createTextNode($basketInterface->getTotalWeight()->toString());
+            my $totalWeightNode = $document->createElement(($org::allbinary::business::user::commerce::inventory::basket::BasketData::TOTALWEIGHT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'TOTALWEIGHT')));
+            my $totalWeightTextNode = $document->createTextNode(java::lang::Object::jstring($basketInterface->getTotalWeight()));
             $totalWeightNode->appendChild($totalWeightTextNode);
-            my $subTotalNode = $document->createElement($org::allbinary::business::user::commerce::inventory::basket::BasketData::SUBTOTAL);
-            my $subTotalTextNode = $document->createTextNode($basketInterface->getSubTotal()->toString());
+            my $subTotalNode = $document->createElement(($org::allbinary::business::user::commerce::inventory::basket::BasketData::SUBTOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'SUBTOTAL')));
+            my $subTotalTextNode = $document->createTextNode(java::lang::Object::jstring($basketInterface->getSubTotal()));
             $subTotalNode->appendChild($subTotalTextNode);
             $basketNode->appendChild($totalNumberNode);
             $basketNode->appendChild($totalWeightNode);
             $basketNode->appendChild($subTotalNode);
             return $basketNode;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             die $e;
@@ -65,6 +66,7 @@ sub toXmlNode {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         $self->addDomNodeInterface($self);
 }
 
@@ -72,11 +74,12 @@ sub addDomNodeInterfaces {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;

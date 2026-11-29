@@ -32,8 +32,8 @@ sub process_j3 {
 
 sub process {
     my ($invocant, @arguments) = @_;
-    return $invocant->process_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->process_j3(@arguments) if scalar(@arguments) == 3;
+    return process_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return process_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method process takes " . scalar(@arguments) . " arguments";
 }
 

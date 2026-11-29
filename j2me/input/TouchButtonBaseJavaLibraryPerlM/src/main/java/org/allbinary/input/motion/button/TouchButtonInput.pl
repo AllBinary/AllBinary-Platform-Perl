@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{gameKeyEventFactory} = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
     $self->{TOUCH_BUTTON_SOURCE_ID} = $self->{gameKeyEventFactory}->{TOUCH_BUTTON_SOURCE_ID};
-    $self->{gameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
+    $self->{gameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
 }
 
 
@@ -42,6 +42,7 @@ sub new {
 
 sub update {
     my ($self, $inputToGameKeyMapping) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::mapping::InputToGameKeyMapping'))) && __PACKAGE__->can('SUPER::update');
         try {
             my $gameKey = $inputToGameKeyMapping->getInstance($self->getId());
             $self->{gameKeyEvent} = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
@@ -54,12 +55,14 @@ sub update {
 
 sub getSourceId {
     my ($self) = @_;
-        return $self->{TOUCH_BUTTON_SOURCE_ID};
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
+        return unpack('l', pack('L', ($self->{TOUCH_BUTTON_SOURCE_ID}) & 0xffffffff));
 }
 
 
 sub getGameKeyEvent {
     my ($self) = @_;
+    return $self->SUPER::getGameKeyEvent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameKeyEvent');
         return $self->{gameKeyEvent};
 }
 

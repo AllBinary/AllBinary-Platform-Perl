@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactory','org::allbinary::game::layer::pickup::PickupProcessorInterface';
 
-tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub { $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY };
+tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub { ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -45,6 +45,7 @@ sub new {
 
 sub getTotal {
     my ($self) = @_;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
         return 1;
 }
 
@@ -58,6 +59,7 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $sourceLayerInterface) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::process');
         $self->{pool}->visit($sourceLayerInterface);
 }
 

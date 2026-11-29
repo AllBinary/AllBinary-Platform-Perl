@@ -45,7 +45,8 @@ sub new {
 
 sub putL {
     my ($self, $log) = @_;
-        if ($log == $org::allbinary::logic::communication::log::LogFactory::LOG) {
+        if (java::lang::Object::jsame($log, ($org::allbinary::logic::communication::log::LogFactory::LOG // java::lang::Object::jstatic('org::allbinary::logic::communication::log::LogFactory', 'LOG')))
+            ) {
             return;
         }
         my $exception = $log->getThrowable();

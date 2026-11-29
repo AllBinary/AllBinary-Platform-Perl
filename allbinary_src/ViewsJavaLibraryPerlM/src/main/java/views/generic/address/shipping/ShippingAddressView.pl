@@ -41,6 +41,7 @@ sub new {
 
 sub getRequest {
     my ($self) = @_;
+    return $self->SUPER::getRequest(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRequest');
         return $self->{request};
 }
 
@@ -48,12 +49,13 @@ sub getRequest {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
-            my $formNode = $document->createElement($org::allbinary::business::user::address::StreetAddressData::FORM);
+            my $formNode = $document->createElement(($org::allbinary::business::user::address::StreetAddressData::FORM // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'FORM')));
             $formNode->appendChild($self->{streetAddress}->toXmlNode($document));
             return $formNode;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             die $e;
@@ -63,6 +65,7 @@ sub toXmlNode {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         $self->addDomNodeInterface($self);
         $self->addDomNodeInterface('views::generic::address::StatesView'->new());
 }
@@ -71,11 +74,12 @@ sub addDomNodeInterfaces {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;

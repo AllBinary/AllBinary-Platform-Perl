@@ -29,7 +29,7 @@ sub new {
 
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-        my $direction = [$javax::microedition::lcdui::Canvas::LEFT];
+        my $direction = [($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))];
         return 'org::allbinary::game::ag::ai::SpinnerAI'->new($direction, $ownerLayerInterface, $gameInput);
 }
 

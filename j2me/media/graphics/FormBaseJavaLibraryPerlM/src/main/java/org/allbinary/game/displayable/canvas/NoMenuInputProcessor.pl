@@ -30,7 +30,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance(), -1, $javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
+    my $self = $class->SUPER::new('org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance(), -1, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
         # super(...) made $self above
     return $self;
 }
@@ -38,16 +38,19 @@ sub new {
 
 sub onDownGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onDownGameKeyEvent');
 }
 
 
 sub onUpGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onUpGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onUpGameKeyEvent');
 }
 
 
 sub onMotionGestureEvent {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::onMotionGestureEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::onMotionGestureEvent');
 }
 
 use java::lang::Object ();

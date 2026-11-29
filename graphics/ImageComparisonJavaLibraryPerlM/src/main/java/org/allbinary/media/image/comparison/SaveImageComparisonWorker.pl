@@ -71,7 +71,7 @@ sub run {
             $timeHelper->setStartTimeTNT();
             my $imageComparisonResultsEvent = $self->{imageComparisonInfoVector}->get(0);
             my $imageComparisonInfo = $imageComparisonResultsEvent->getImageComparisonResult();
-            $self->{logUtil}->putF($imageComparisonInfo->toString(), $self, $self->{commonStrings}->{RUN});
+            $self->{logUtil}->putF(java::lang::Object::jstring($imageComparisonInfo), $self, $self->{commonStrings}->{RUN});
             'org::allbinary::media::image::comparison::ComparisonImageInputOutput'->new()->save($imageComparisonInfo, $imageComparisonInfo->getFrameTwo());
             $self->{imageComparisonInfoVector}->remove($imageComparisonInfo);
             $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});

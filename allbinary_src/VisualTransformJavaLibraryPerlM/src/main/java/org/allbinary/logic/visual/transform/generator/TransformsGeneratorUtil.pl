@@ -44,12 +44,12 @@ sub new {
 # throws Exception
 sub generateComponentsFromObjectConfig_j3 {
     my ($self, $abeClientInformation, $transformInfoInterface, $group) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Started Group: " . $group, $self, "generateComponentsFromObjectConfig(2)");
         }
         my $transformInfoObjectConfigInterface = $transformInfoInterface->getObjectConfigInterface();
         my $result = $self->generateComponentsFromObjectConfig($abeClientInformation, $transformInfoObjectConfigInterface, $transformInfoInterface, $group);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("End Group: " . $group, $self, "generateComponentsFromObjectConfig(2)");
         }
         return $result;
@@ -59,17 +59,17 @@ sub generateComponentsFromObjectConfig_j3 {
 # throws Exception
 sub generateComponentsFromObjectConfig_j4 {
     my ($self, $abeClientInformation, $transformInfoObjectConfigInterface, $transformInfoInterface, $group) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Started Group: " . $group, $self, "generateComponentsFromObjectConfig()");
         }
         my $transformInfoObjectConfigComponentVector = $transformInfoObjectConfigInterface->getTransformsGroup($group);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Processing ");
             $stringBuffer->appendint($transformInfoObjectConfigComponentVector->size());
             $stringBuffer->append(" Components Group: ");
             $stringBuffer->append($group);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "generateComponentsFromObjectConfig()");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "generateComponentsFromObjectConfig()");
         }
         if ($transformInfoObjectConfigComponentVector->size() < 1) {
             die ("No Pages Generated For Template.");
@@ -79,20 +79,20 @@ sub generateComponentsFromObjectConfig_j4 {
             my $transformInfoObjectConfigComponent = $transformInfoObjectConfigComponentVector->get($index);
             'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'->getInstance()->generate($abeClientInformation, $transformInfoObjectConfigComponent, $transformInfoInterface);
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Done Group: " . $group, $self, "generateComponentsFromObjectConfig()");
         }
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("<!-- Generated all template views successfully for View: ");
         $stringBuffer->append($transformInfoInterface->getName());
         $stringBuffer->append("-->");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 sub generateComponentsFromObjectConfig {
     my ($invocant, @arguments) = @_;
-    return $invocant->generateComponentsFromObjectConfig_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->generateComponentsFromObjectConfig_j4(@arguments) if scalar(@arguments) == 4;
+    return generateComponentsFromObjectConfig_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return generateComponentsFromObjectConfig_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method generateComponentsFromObjectConfig takes " . scalar(@arguments) . " arguments";
 }
 

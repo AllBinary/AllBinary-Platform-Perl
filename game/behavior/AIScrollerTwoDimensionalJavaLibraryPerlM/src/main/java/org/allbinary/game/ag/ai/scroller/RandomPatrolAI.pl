@@ -38,6 +38,7 @@ sub new {
 
 sub updateRandomDistance {
     my ($self) = @_;
+    return $self->SUPER::updateRandomDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRandomDistance');
         $self->{currentDistance} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance()->getAbsoluteNextInt(int($self->{maxDistance}));
 }
 
@@ -45,10 +46,11 @@ sub updateRandomDistance {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         $self->SUPER::update();
         $self->SUPER::processKeyAI($self->{keyDirection});
         if ($self->{changedDirection}) {
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM1);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
             $self->updateRandomDistance();
             $self->{changedDirection} = 0;
         }
@@ -57,6 +59,7 @@ sub processAI {
 
 sub nextDirection {
     my ($self) = @_;
+    return $self->SUPER::nextDirection(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextDirection');
         $self->SUPER::nextDirection();
         $self->{changedDirection} = 1;
 }

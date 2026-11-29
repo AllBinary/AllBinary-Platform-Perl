@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::layer::NamedInterface';
 # throws Exception
 sub damage {
     my ($self, $damage, $damageType) = @_;
+    return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
     die "abstract method damage";
 }
 
@@ -32,6 +33,7 @@ sub damage {
 # throws Exception
 sub getDamage {
     my ($self, $damageType) = @_;
+    return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
     die "abstract method getDamage";
 }
 

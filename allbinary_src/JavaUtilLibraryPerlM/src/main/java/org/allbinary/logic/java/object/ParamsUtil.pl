@@ -36,7 +36,7 @@ sub viewParams {
                 $stringBuffer->append(" ");
                 $stringBuffer->append($params->[$index]->getName());
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } else {
             return "Params Null";
         }

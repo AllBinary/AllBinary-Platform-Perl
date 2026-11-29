@@ -59,19 +59,19 @@ sub updateMeasurement {
 
 sub getTotalVisited {
     my ($self) = @_;
-        return $self->{totalVisited};
+        return unpack('l', pack('L', ($self->{totalVisited}) & 0xffffffff));
 }
 
 
 sub getTotalNotVisited {
     my ($self) = @_;
-        return $self->getSize() - $self->{totalVisited};
+        return unpack('l', pack('L', ($self->getSize() - $self->{totalVisited}) & 0xffffffff));
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return $self->{list}->size();
+        return unpack('l', pack('L', ($self->{list}->size()) & 0xffffffff));
 }
 
 
@@ -90,7 +90,7 @@ sub trackAll {
 
 sub track {
     my ($self, $geographicMapCellPosition) = @_;
-        if (!$self->{list}->contains($geographicMapCellPosition)) {
+        if (!($self->{list}->contains($geographicMapCellPosition))) {
             $self->{list}->add($geographicMapCellPosition);
             $self->{visitedList}->add($self->{booleanFactory}->{FALSE});
         }
@@ -128,7 +128,8 @@ sub getFirstUnvisited {
         my $value = undef;
         for (my $index = 0; $index < $size; $index++) {
             $value = $self->{visitedList}->get($index);
-            if ($value == $self->{booleanFactory}->{FALSE}) {
+            if (java::lang::Object::jsame($value, $self->{booleanFactory}->{FALSE})
+            ) {
                 return $localList->get($index);
             }
         }
@@ -143,8 +144,9 @@ sub getFirstUnvisitedIndex {
         my $value = undef;
         for (my $index = 0; $index < $size; $index++) {
             $value = $self->{visitedList}->get($index);
-            if ($value == $self->{booleanFactory}->{FALSE}) {
-                return $index;
+            if (java::lang::Object::jsame($value, $self->{booleanFactory}->{FALSE})
+            ) {
+                return unpack('l', pack('L', ($index) & 0xffffffff));
             }
         }
         return 0;
@@ -159,7 +161,7 @@ sub getInPathButNotTracked {
         my $geographicMapCellPosition = undef;
         for (my $index = 0; $index < $size; $index++) {
             $geographicMapCellPosition = $pathList->get($index);
-            if (!$localList->contains($geographicMapCellPosition)) {
+            if (!($localList->contains($geographicMapCellPosition))) {
                 $inPathButNotTrackedList->add($geographicMapCellPosition);
             }
         }
@@ -172,7 +174,8 @@ sub isVisited {
         my $index = $self->{list}->indexOf($geographicMapCellPosition);
         if ($index != -1) {
             my $value = $self->{visitedList}->get($index);
-            if ($value == $self->{booleanFactory}->{TRUE}) {
+            if (java::lang::Object::jsame($value, $self->{booleanFactory}->{TRUE})
+            ) {
                 return 1;
             }
         } else {
@@ -188,7 +191,8 @@ sub visit {
         if ($index != -1) {
             $value = $self->{visitedList}->get($index);
             my $TRUE = $self->{booleanFactory}->{TRUE};
-            if ($value != $TRUE) {
+            if (!java::lang::Object::jsame($value, $TRUE)
+            ) {
                 $self->{visitedList}->set($index, $TRUE);
                 $self->{totalVisited}++;
                 return 1;
@@ -272,7 +276,7 @@ sub paintNotVisited {
             for (my $index = $size; --$index >= 0; ) {
                 $geographicMapCellPosition = $self->{list}->get($index);
                 $isCellVisitedBoolean = $localVisitedList->get($index);
-                if (!$isCellVisitedBoolean) {
+                if (!($isCellVisitedBoolean)) {
                     $self->paintNotVisitedRelativeToPoint($graphics, $geographicMapInterface->getAllBinaryTiledLayer(), $geographicMapCellPosition->getPoint());
                 }
             }

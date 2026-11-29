@@ -37,13 +37,14 @@ sub new {
 # throws Exception
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $helperClass = ref($self->getHelper());
             my $method = $helperClass->getMethod($self->{commonStrings}->{IS_VALID}, undef);
             my $result = $method->invoke($self->getHelper(), undef);
             return $result;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             die $e;
@@ -54,18 +55,19 @@ sub isValid {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             $self->setHelper();
             if ($self->isValid()) {
                 $self->SUPER::doStartTag();
-                return $self->{EVAL_BODY_INCLUDE};
+                return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
             } else {
                 $self->SUPER::doStartTag();
-                return $self->{SKIP_BODY};
+                return unpack('l', pack('L', ($self->{SKIP_BODY}) & 0xffffffff));
             }
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::XmlValidationTransformTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::XmlValidationTransformTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

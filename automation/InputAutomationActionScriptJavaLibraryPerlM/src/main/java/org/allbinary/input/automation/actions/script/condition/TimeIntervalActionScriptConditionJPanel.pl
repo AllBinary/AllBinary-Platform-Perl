@@ -49,6 +49,7 @@ sub new {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         $self->getTimeIntervalJTextField()->setText(("" . ($self->{timeIntervalActionScriptConditionInterface}->getTimeDelayHelper()->{delay})));
         $self->{timeIntervalActionScriptConditionInterface}->log();
 }
@@ -56,6 +57,7 @@ sub set {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{timeIntervalActionScriptConditionInterface}->getTimeDelayHelper()->{delay} = ("" . ($self->getTimeIntervalJTextField()->getText()));
         $self->{timeIntervalActionScriptConditionInterface}->log();
 }
@@ -63,30 +65,35 @@ sub update {
 
 sub getTimeIntervalJTextField {
     my ($self) = @_;
+    return $self->SUPER::getTimeIntervalJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTimeIntervalJTextField');
         return $self->{timeIntervalJTextField};
 }
 
 
 sub setTimeIntervalJTextField {
     my ($self, $timeIntervalJTextField) = @_;
+    return $self->SUPER::setTimeIntervalJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTimeIntervalJTextField');
         $self->{timeIntervalJTextField} = $timeIntervalJTextField;
 }
 
 
 sub getTimeIntervalActionJDialog {
     my ($self) = @_;
+    return $self->SUPER::getTimeIntervalActionJDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTimeIntervalActionJDialog');
         return $self->{timeIntervalActionJDialog};
 }
 
 
 sub setTimeIntervalActionJDialog {
     my ($self, $timeIntervalActionJDialog) = @_;
+    return $self->SUPER::setTimeIntervalActionJDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTimeIntervalActionJDialog');
         $self->{timeIntervalActionJDialog} = $timeIntervalActionJDialog;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{timeIntervalActionJDialog} = 'javax::swing::JDialog'->new();
         $self->{titleJLabel} = 'javax::swing::JLabel'->new();
         $self->{okJButton} = 'javax::swing::JButton'->new();
@@ -98,44 +105,45 @@ sub initComponents {
         $self->{titleJLabel}->setText("Time Interval Condition Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN67026 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN67026 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
+                $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN67026'->can('new') ? 'java::awt::event::ActionListener::AnonymousN67026'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN67026')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN67026'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN67026'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN67026'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel2}->setText("Time (ms):");
         my $timeIntervalActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{timeIntervalActionJDialog}->getContentPane());
         $self->{timeIntervalActionJDialog}->getContentPane()->setLayout($timeIntervalActionJDialogLayout);
-        $timeIntervalActionJDialogLayout->setHorizontalGroup($timeIntervalActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addGroup($timeIntervalActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addGroup($javax::swing::GroupLayout::Alignment->{LEADING}, $timeIntervalActionJDialogLayout->createSequentialGroup()->addGap(82, 82, 82)->addComponent($self->{okJButton}))->addGroup($javax::swing::GroupLayout::Alignment->{LEADING}, $timeIntervalActionJDialogLayout->createSequentialGroup()->addGap(32, 32, 32)->addGroup($timeIntervalActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addGap(16, 16, 16)->addComponent($self->{timeIntervalJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 85, 32767))->addComponent($self->{titleJLabel}))))->addContainerGap(36, 32767)));
-        $timeIntervalActionJDialogLayout->setVerticalGroup($timeIntervalActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addGap(20, 20, 20)->addGroup($timeIntervalActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel2})->addComponent($self->{timeIntervalJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addGap(15, 15, 15)->addComponent($self->{okJButton})->addContainerGap()));
+        $timeIntervalActionJDialogLayout->setHorizontalGroup($timeIntervalActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addGroup($timeIntervalActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, $timeIntervalActionJDialogLayout->createSequentialGroup()->addGap(82, 82, 82)->addComponent($self->{okJButton}))->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, $timeIntervalActionJDialogLayout->createSequentialGroup()->addGap(32, 32, 32)->addGroup($timeIntervalActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addGap(16, 16, 16)->addComponent($self->{timeIntervalJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 85, 32767))->addComponent($self->{titleJLabel}))))->addContainerGap(36, 32767)));
+        $timeIntervalActionJDialogLayout->setVerticalGroup($timeIntervalActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($timeIntervalActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addGap(20, 20, 20)->addGroup($timeIntervalActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel2})->addComponent($self->{timeIntervalJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addGap(15, 15, 15)->addComponent($self->{okJButton})->addContainerGap()));
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{timeIntervalActionJButton}->setText("Edit");
         $self->{timeIntervalActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68211 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN68211 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->timeIntervalActionJButtonActionPerformed($evt);
+                $self->{jouter}->timeIntervalActionJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68211'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68211'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68211')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN68211'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN68211'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN68211'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Time Interval:");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{timeIntervalActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{timeIntervalActionJButton})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{timeIntervalActionJButton})));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{timeIntervalActionJButton})));
 }
 
 
 sub okJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         $self->update();
         $self->getTimeIntervalActionJDialog()->setVisible(0);
 }
@@ -143,6 +151,7 @@ sub okJButtonActionPerformed {
 
 sub timeIntervalActionJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::timeIntervalActionJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::timeIntervalActionJButtonActionPerformed');
         $self->getTimeIntervalActionJDialog()->setVisible(1);
 }
 

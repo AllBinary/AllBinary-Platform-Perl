@@ -30,7 +30,7 @@ sub _init_fields {
     $self->{basicColor} = undef unless exists $self->{basicColor};
     $self->{topScoresWidth} = 0;
     $self->{fontHeight} = 0;
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
@@ -46,6 +46,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{topScoresWidth} = (POSIX::floor(($font->stringWidth($self->{text})) / (2 ** (1))));
         $self->{fontHeight} = $font->getHeight();
@@ -55,6 +56,7 @@ sub updateMeasurement {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLast()->[$self->{displayInfoSingleton}->{WIDTH}];
         $graphics->setColor(int($self->getBasicColorP()));
@@ -64,18 +66,21 @@ sub paint {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
 }
 
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 
 
 sub setText {
     my ($self, $text) = @_;
+    return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
         $self->{text} = $text;
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
@@ -83,6 +88,7 @@ sub setText {
 
 sub getText {
     my ($self) = @_;
+    return $self->SUPER::getText(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getText');
         return $self->{text};
 }
 

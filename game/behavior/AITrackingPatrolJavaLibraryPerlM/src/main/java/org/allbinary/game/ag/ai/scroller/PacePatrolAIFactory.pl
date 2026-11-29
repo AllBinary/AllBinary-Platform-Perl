@@ -30,7 +30,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-        $hashtable->put($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE, 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(220));
+        $hashtable->put(($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE // java::lang::Object::jstatic('org::allbinary::game::ag::ai::scroller::BasePatrolAI', 'MAX_DISTANCE')), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(220));
         return 'org::allbinary::game::ag::ai::scroller::PacePatrolAI'->new($hashtable, $ownerLayerInterface, $gameInput);
 }
 

@@ -45,6 +45,7 @@ sub new {
 
 sub updateColor {
     my ($self) = @_;
+    return $self->SUPER::updateColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateColor');
         my $colorBufferList = $self->{rectangle}->getVertices()->getColor4BufferList();
         my $size = $colorBufferList->size();
         for (my $index = $size; --$index >= 0; ) {
@@ -55,6 +56,7 @@ sub updateColor {
 
 sub updateSize {
     my ($self) = @_;
+    return $self->SUPER::updateSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSize');
         my $number3dBufferList = $self->{rectangle}->getVertices()->getPointsOnFacesNumber3dBufferList();
         my $width = $self->{x2};
         my $height = $self->{thickness} * 2;
@@ -77,6 +79,7 @@ sub updateSize {
 
 sub onHealthChange {
     my ($self, $newX2) = @_;
+    return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onHealthChange');
         $self->SUPER::onHealthChange($newX2);
         $self->updateColor();
         $self->updateSize();
@@ -85,6 +88,7 @@ sub onHealthChange {
 
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
+    return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
         my $openGLESGraphics = $graphics;
         my $gl = $openGLESGraphics->getGl10();
         my $viewPosition = $self->{allbinaryLayer}->getViewPosition();

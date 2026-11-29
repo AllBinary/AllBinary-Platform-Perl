@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::graphics::paint::PaintableInterface';
 # throws Exception
 sub up {
     my ($self) = @_;
+    return $self->SUPER::up(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::up');
     die "abstract method up";
 }
 
@@ -32,6 +33,7 @@ sub up {
 # throws Exception
 sub down {
     my ($self) = @_;
+    return $self->SUPER::down(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::down');
     die "abstract method down";
 }
 
@@ -39,6 +41,7 @@ sub down {
 # throws Exception
 sub right {
     my ($self) = @_;
+    return $self->SUPER::right(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::right');
     die "abstract method right";
 }
 
@@ -46,6 +49,7 @@ sub right {
 # throws Exception
 sub left {
     my ($self) = @_;
+    return $self->SUPER::left(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::left');
     die "abstract method left";
 }
 
@@ -53,6 +57,7 @@ sub left {
 # throws Exception
 sub strafeLeft {
     my ($self) = @_;
+    return $self->SUPER::strafeLeft(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::strafeLeft');
     die "abstract method strafeLeft";
 }
 
@@ -60,6 +65,7 @@ sub strafeLeft {
 # throws Exception
 sub strafeRight {
     my ($self) = @_;
+    return $self->SUPER::strafeRight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::strafeRight');
     die "abstract method strafeRight";
 }
 
@@ -67,6 +73,7 @@ sub strafeRight {
 # throws Exception
 sub fire {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::fire(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::fire');
     die "abstract method fire";
 }
 
@@ -74,6 +81,7 @@ sub fire {
 # throws Exception
 sub special1 {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::special1(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::special1');
     die "abstract method special1";
 }
 
@@ -81,6 +89,7 @@ sub special1 {
 # throws Exception
 sub special2 {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::special2(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::special2');
     die "abstract method special2";
 }
 
@@ -88,6 +97,7 @@ sub special2 {
 # throws Exception
 sub special3 {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::special3(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::special3');
     die "abstract method special3";
 }
 
@@ -95,6 +105,7 @@ sub special3 {
 # throws Exception
 sub special4 {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::special4(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::special4');
     die "abstract method special4";
 }
 
@@ -102,6 +113,7 @@ sub special4 {
 # throws Exception
 sub special5 {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::special5(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::special5');
     die "abstract method special5";
 }
 

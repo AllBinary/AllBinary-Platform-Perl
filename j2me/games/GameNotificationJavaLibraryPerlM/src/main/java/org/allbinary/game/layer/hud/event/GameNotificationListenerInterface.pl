@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onGameNotificationEvent {
     my ($self, $gameNotificationEvent) = @_;
+    return $self->SUPER::onGameNotificationEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onGameNotificationEvent');
     die "abstract method onGameNotificationEvent";
 }
 

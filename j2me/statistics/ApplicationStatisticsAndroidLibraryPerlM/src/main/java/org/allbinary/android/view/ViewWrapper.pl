@@ -37,12 +37,14 @@ sub new {
 
 sub invalidate {
     my ($self) = @_;
+    return $self->SUPER::invalidate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::invalidate');
         $self->{view}->invalidate();
 }
 
 
 sub postInvalidate {
     my ($self) = @_;
+    return $self->SUPER::postInvalidate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::postInvalidate');
         $self->{view}->postInvalidate();
 }
 

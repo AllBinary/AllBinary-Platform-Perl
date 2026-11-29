@@ -37,15 +37,16 @@ sub new {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::VIEW) == 0) {
+                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     $self->setName("Basic Shipping Address View");
                     $self->setObjectFile("views.generic.address.shipping.ViewShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::EDIT) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Basic Shipping Address View");
                     $self->setObjectFile("views.generic.address.shipping.EditShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::NEW) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
                     $self->setName("Basic Shipping Address View");
                     $self->setObjectFile("views.generic.address.shipping.NewShippingAddressesView");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
@@ -54,21 +55,21 @@ sub doStartTag {
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
                     $self->setName("Basic Shipping Address View");
                     $self->setObjectFile("views.generic.address.shipping.DeleteShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SELECT) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'SELECT'))) == 0) {
                     $self->setName("Basic Shipping Address View");
                     $self->setObjectFile("views.generic.address.shipping.SelectShippingAddressesView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SETTOBILLINGADDRESS) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::SETTOBILLINGADDRESS // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'SETTOBILLINGADDRESS'))) == 0) {
                     $self->setName("Basic Shipping Address View");
                     $self->setObjectFile("views.generic.address.shipping.SetShippingAddressesView");
                 } else {
                     die ("No Such View Command: " . $self->getCommand());
                 }
-                return $self->SUPER::doStartTag();
+                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
             }
             die ("Command Null");
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::generic::address::shipping::ShippingAddressTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::generic::address::shipping::ShippingAddressTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

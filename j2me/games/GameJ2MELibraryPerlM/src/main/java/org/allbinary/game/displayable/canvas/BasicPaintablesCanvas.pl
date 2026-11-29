@@ -40,6 +40,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{colorFillPaintable}->paint($graphics);
         $graphics->setColor($self->{foregroundColor});
         for (my $index = scalar(@{$self->{paintableArray}}) - 1; $index >= 0; $index--) {

@@ -34,8 +34,8 @@ sub new {
         # super(...) made $self above
         $self->setURIResolver('org::allbinary::data::tree::dom::StoreUriResolver'->new($self->getTransformInfoInterface(), $self->getURIResolver()));
         my $objectConfig = 'views::compound::objectConfig::CompoundContextTransformInfoObjectConfig'->new($self->{abeClientInformation}, $self->getTransformInfoInterface(), $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("\nObjectConfig: \n" . $objectConfig->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("\nObjectConfig: \n" . java::lang::Object::jstring($objectConfig), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         my $templateInputStream = $objectConfig->createInputStream();
         $self->setInputStream($templateInputStream);
@@ -43,7 +43,7 @@ sub new {
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use javax::xml::transform::URIResolver ();
 use org::allbinary::data::tree::dom::BasicUriResolver ();
 use org::allbinary::data::tree::dom::StoreUriResolver ();

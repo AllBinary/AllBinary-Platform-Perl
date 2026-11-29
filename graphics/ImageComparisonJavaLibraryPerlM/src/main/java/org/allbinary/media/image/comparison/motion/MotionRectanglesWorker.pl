@@ -42,6 +42,7 @@ sub new {
 
 sub onImageComparisonResultsEvent {
     my ($self, $imageComparisonResultsEvent) = @_;
+    return $self->SUPER::onImageComparisonResultsEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::comparison::ImageComparisonResultsEvent'))) && __PACKAGE__->can('SUPER::onImageComparisonResultsEvent');
         $self->{imageComparisonInfoVector}->add($imageComparisonResultsEvent);
         $self->run();
 }
@@ -49,24 +50,28 @@ sub onImageComparisonResultsEvent {
 
 sub onEvent {
     my ($self, $allBinaryEventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         $self->onImageComparisonResultsEvent($allBinaryEventObject);
 }
 
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         return $self->{running};
 }
 
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{running} = $running;
 }
 
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
@@ -74,7 +79,7 @@ sub run {
             $timeHelper->setStartTimeTNT();
             my $imageComparisonResultsEvent = $self->{imageComparisonInfoVector}->get(0);
             my $imageComparisonInfo = $imageComparisonResultsEvent->getImageComparisonResult();
-            $self->{logUtil}->putF($imageComparisonInfo->toString(), $self, $self->{commonStrings}->{RUN});
+            $self->{logUtil}->putF(java::lang::Object::jstring($imageComparisonInfo), $self, $self->{commonStrings}->{RUN});
             my $allMotionRectangles = 'org::allbinary::media::image::comparison::motion::AllMotionRectangles'->new($imageComparisonInfo);
             'org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton'->getInstance()->add('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'->new($allMotionRectangles, $imageComparisonInfo->getFrameTwo()));
             my $consolidatedMotionRectangles = 'org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles'->new($allMotionRectangles);

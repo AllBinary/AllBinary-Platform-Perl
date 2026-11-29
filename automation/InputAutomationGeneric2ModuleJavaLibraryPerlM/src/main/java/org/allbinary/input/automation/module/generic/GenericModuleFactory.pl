@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationFactory';
 
-tie our $NAME, 'java::lang::LazyStatic', sub { "Generic" . $org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END };
+tie our $NAME, 'java::lang::LazyStatic', sub { "Generic" . ($org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'MODULE_NAME_END')) };
 
 
 sub new {
@@ -33,6 +33,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInstance');
         my $genericProfile = ($self->getConfigurationJPanel())->getSelectedGenericProfile();
         my $inputAutomationActionInterface = 'org::allbinary::input::automation::module::generic::GenericInputAutomationAction'->new();
         return 'org::allbinary::input::automation::module::generic::GenericInputAutomationWorker'->new($inputAutomationActionInterface, $genericProfile, 'org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints'->new(), 'org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints'->new());

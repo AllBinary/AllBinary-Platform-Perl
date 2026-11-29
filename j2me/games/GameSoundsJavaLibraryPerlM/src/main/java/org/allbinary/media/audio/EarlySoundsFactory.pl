@@ -31,6 +31,7 @@ sub new {
 # throws Exception
 sub getSoundInterfaceArray {
     my ($self) = @_;
+    return $self->SUPER::getSoundInterfaceArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSoundInterfaceArray');
         my $soundInterfaceArray = [(undef) x (2)];
         my $index = 0;
         $soundInterfaceArray->[$index++] = 'org::allbinary::media::audio::SelectSound'->getInstance();

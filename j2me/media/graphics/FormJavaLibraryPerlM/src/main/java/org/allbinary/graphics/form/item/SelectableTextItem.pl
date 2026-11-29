@@ -31,12 +31,14 @@ sub new {
 
 sub isFocusable {
     my ($self) = @_;
+    return $self->SUPER::isFocusable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isFocusable');
         return 1;
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         my $stringComponent = $self->getLabelStringComponent();
         if (defined($stringComponent)) {

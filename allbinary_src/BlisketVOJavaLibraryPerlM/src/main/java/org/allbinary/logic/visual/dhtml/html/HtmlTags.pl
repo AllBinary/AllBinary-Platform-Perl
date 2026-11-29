@@ -49,7 +49,7 @@ sub add {
 
 sub size {
     my ($self) = @_;
-        return $self->{htmlTagVector}->size();
+        return unpack('l', pack('L', ($self->{htmlTagVector}->size()) & 0xffffffff));
 }
 
 use java::lang::Object ();

@@ -72,115 +72,115 @@ sub getFormData {
     my ($self, $hashMap) = @_;
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         my $empty = $stringUtil->{EMPTY_STRING};
-        $self->{storeName} = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}->toString());
-        $self->{name} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
-        $self->{enable} = $stringUtil->getNonNull($hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}->toString()));
-        $self->{paymentMethod} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD->toString()));
-        $self->{mode} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::MODE->toString()));
-        $self->{testProtocol} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPROTOCOL->toString()));
-        $self->{testServer} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTSERVER->toString()));
-        $self->{testPort} = $stringUtil->getNonNull($hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPORT->toString()));
-        $self->{testPath} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPATH->toString());
+        $self->{storeName} = $hashMap->get(java::lang::Object::jstring('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}));
+        $self->{name} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
+        $self->{enable} = $stringUtil->getNonNull($hashMap->get(java::lang::Object::jstring('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE})));
+        $self->{paymentMethod} = $stringUtil->getNonNull($hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'METHOD')))));
+        $self->{mode} = $stringUtil->getNonNull($hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::MODE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'MODE')))));
+        $self->{testProtocol} = $stringUtil->getNonNull($hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPROTOCOL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTPROTOCOL')))));
+        $self->{testServer} = $stringUtil->getNonNull($hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTSERVER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTSERVER')))));
+        $self->{testPort} = $stringUtil->getNonNull($hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPORT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTPORT')))));
+        $self->{testPath} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPATH // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTPATH'))));
         if (!defined($self->{testPath})) {
             $self->{testPath} = $empty;
         }
-        $self->{serverProtocol} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPROTOCOL->toString());
+        $self->{serverProtocol} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPROTOCOL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVERPROTOCOL'))));
         if (!defined($self->{serverProtocol})) {
             $self->{serverProtocol} = $empty;
         }
-        $self->{server} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVER->toString());
+        $self->{server} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVER'))));
         if (!defined($self->{server})) {
             $self->{server} = $empty;
         }
-        $self->{serverPort} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPORT->toString());
+        $self->{serverPort} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPORT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVERPORT'))));
         if (!defined($self->{serverPort})) {
             $self->{serverPort} = $empty;
         }
-        $self->{serverPath} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPATH->toString());
+        $self->{serverPath} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPATH // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVERPATH'))));
         if (!defined($self->{serverPath})) {
             $self->{serverPath} = $empty;
         }
-        $self->{userName} = $hashMap->get($org::allbinary::business::user::UserData::USERNAME->toString());
+        $self->{userName} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME'))));
         if (!defined($self->{userName})) {
             $self->{userName} = $empty;
         }
-        $self->{password} = $hashMap->get($org::allbinary::business::user::UserData::PASSWORD->toString());
+        $self->{password} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD'))));
         if (!defined($self->{password})) {
             $self->{password} = $empty;
         }
-        $self->{timeout} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TIMEOUT->toString());
+        $self->{timeout} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TIMEOUT'))));
         if (!defined($self->{timeout})) {
             $self->{timeout} = $empty;
         }
-        $self->{proxyProtocol} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPROTOCOL->toString());
+        $self->{proxyProtocol} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPROTOCOL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPROTOCOL'))));
         if (!defined($self->{proxyProtocol})) {
             $self->{proxyProtocol} = $empty;
         }
-        $self->{proxyServer} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYSERVER->toString());
+        $self->{proxyServer} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYSERVER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYSERVER'))));
         if (!defined($self->{proxyServer})) {
             $self->{proxyServer} = $empty;
         }
-        $self->{proxyPort} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPORT->toString());
+        $self->{proxyPort} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPORT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPORT'))));
         if (!defined($self->{proxyPort})) {
             $self->{proxyPort} = $empty;
         }
-        $self->{proxyPath} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPATH->toString());
+        $self->{proxyPath} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPATH // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPATH'))));
         if (!defined($self->{proxyPath})) {
             $self->{proxyPath} = $empty;
         }
-        $self->{proxyUserName} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYUSERNAME->toString());
+        $self->{proxyUserName} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYUSERNAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYUSERNAME'))));
         if (!defined($self->{proxyUserName})) {
             $self->{proxyUserName} = $empty;
         }
-        $self->{proxyPassword} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPASSWORD->toString());
+        $self->{proxyPassword} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPASSWORD'))));
         if (!defined($self->{proxyPassword})) {
             $self->{proxyPassword} = $empty;
         }
-        $self->{proxyTimeout} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYTIMEOUT->toString());
+        $self->{proxyTimeout} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYTIMEOUT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYTIMEOUT'))));
         if (!defined($self->{proxyTimeout})) {
             $self->{proxyTimeout} = $empty;
         }
-        $self->{special1} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1->toString());
+        $self->{special1} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL1'))));
         if (!defined($self->{special1})) {
             $self->{special1} = $empty;
         }
-        $self->{special2} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2->toString());
+        $self->{special2} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL2'))));
         if (!defined($self->{special2})) {
             $self->{special2} = $empty;
         }
-        $self->{special3} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3->toString());
+        $self->{special3} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL3'))));
         if (!defined($self->{special3})) {
             $self->{special3} = $empty;
         }
-        $self->{special4} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4->toString());
+        $self->{special4} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL4'))));
         if (!defined($self->{special4})) {
             $self->{special4} = $empty;
         }
-        $self->{special5} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5->toString());
+        $self->{special5} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL5'))));
         if (!defined($self->{special5})) {
             $self->{special5} = $empty;
         }
-        $self->{special6} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6->toString());
+        $self->{special6} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL6'))));
         if (!defined($self->{special6})) {
             $self->{special6} = $empty;
         }
-        $self->{special7} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7->toString());
+        $self->{special7} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL7'))));
         if (!defined($self->{special7})) {
             $self->{special7} = $empty;
         }
-        $self->{special8} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8->toString());
+        $self->{special8} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL8'))));
         if (!defined($self->{special8})) {
             $self->{special8} = $empty;
         }
-        $self->{special9} = $hashMap->get($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL9->toString());
+        $self->{special9} = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL9 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL9'))));
         if (!defined($self->{special9})) {
             $self->{special9} = $empty;
         }
-        $self->{lastModified} = $hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}->toString());
+        $self->{lastModified} = $hashMap->get(java::lang::Object::jstring('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}));
         if (!defined($self->{lastModified})) {
             $self->{lastModified} = $empty;
         }
-        $self->{timeEntered} = $hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}->toString());
+        $self->{timeEntered} = $hashMap->get(java::lang::Object::jstring('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}));
         if (!defined($self->{timeEntered})) {
             $self->{timeEntered} = $empty;
         }
@@ -607,63 +607,63 @@ sub toHashMap_j1 {
     my ($self, $isEncrypted) = @_;
         my $paymentGatewayHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $paymentGatewayHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enable});
-        $paymentGatewayHashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}->toString(), $self->{storeName});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $self->getName());
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD->toString(), $self->{paymentMethod});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::MODE->toString(), $self->{mode});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPROTOCOL->toString(), $self->{testProtocol});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTSERVER->toString(), $self->{testServer});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPORT->toString(), $self->{testPort});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPATH->toString(), $self->{testPath});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPROTOCOL->toString(), $self->{serverProtocol});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVER->toString(), $self->{server});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPORT->toString(), $self->{serverPort});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPATH->toString(), $self->{serverPath});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}), $self->{storeName});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))), $self->getName());
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'METHOD'))), $self->{paymentMethod});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::MODE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'MODE'))), $self->{mode});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPROTOCOL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTPROTOCOL'))), $self->{testProtocol});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTSERVER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTSERVER'))), $self->{testServer});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPORT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTPORT'))), $self->{testPort});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TESTPATH // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TESTPATH'))), $self->{testPath});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPROTOCOL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVERPROTOCOL'))), $self->{serverProtocol});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVER'))), $self->{server});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPORT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVERPORT'))), $self->{serverPort});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SERVERPATH // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SERVERPATH'))), $self->{serverPath});
         if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::USERNAME->toString(), $superCrypt->encrypt($self->{userName}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::PASSWORD->toString(), $superCrypt->encrypt($self->{password}));
+            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'CRYPTNUM')));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME'))), $superCrypt->encrypt($self->{userName}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD'))), $superCrypt->encrypt($self->{password}));
         } else {
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::USERNAME->toString(), $self->{userName});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::UserData::PASSWORD->toString(), $self->{password});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME'))), $self->{userName});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD'))), $self->{password});
         }
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TIMEOUT->toString(), $self->{timeout});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPROTOCOL->toString(), $self->{proxyProtocol});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYSERVER->toString(), $self->{proxyServer});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPORT->toString(), $self->{proxyPort});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPATH->toString(), $self->{proxyPath});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYUSERNAME->toString(), $self->{proxyUserName});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPASSWORD->toString(), $self->{proxyPassword});
-        $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYTIMEOUT->toString(), $self->{proxyTimeout});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'TIMEOUT'))), $self->{timeout});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPROTOCOL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPROTOCOL'))), $self->{proxyProtocol});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYSERVER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYSERVER'))), $self->{proxyServer});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPORT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPORT'))), $self->{proxyPort});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPATH // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPATH'))), $self->{proxyPath});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYUSERNAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYUSERNAME'))), $self->{proxyUserName});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYPASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYPASSWORD'))), $self->{proxyPassword});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PROXYTIMEOUT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PROXYTIMEOUT'))), $self->{proxyTimeout});
         if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1->toString(), $superCrypt->encrypt($self->{special1}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2->toString(), $superCrypt->encrypt($self->{special2}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3->toString(), $superCrypt->encrypt($self->{special3}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4->toString(), $superCrypt->encrypt($self->{special4}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5->toString(), $superCrypt->encrypt($self->{special5}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6->toString(), $superCrypt->encrypt($self->{special6}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7->toString(), $superCrypt->encrypt($self->{special7}));
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8->toString(), $superCrypt->encrypt($self->{special8}));
+            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'CRYPTNUM')));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL1'))), $superCrypt->encrypt($self->{special1}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL2'))), $superCrypt->encrypt($self->{special2}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL3'))), $superCrypt->encrypt($self->{special3}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL4'))), $superCrypt->encrypt($self->{special4}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL5'))), $superCrypt->encrypt($self->{special5}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL6'))), $superCrypt->encrypt($self->{special6}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL7'))), $superCrypt->encrypt($self->{special7}));
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL8'))), $superCrypt->encrypt($self->{special8}));
         } else {
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1->toString(), $self->{special1});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2->toString(), $self->{special2});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3->toString(), $self->{special3});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4->toString(), $self->{special4});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5->toString(), $self->{special5});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6->toString(), $self->{special6});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7->toString(), $self->{special7});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8->toString(), $self->{special8});
-            $paymentGatewayHashMap->put($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL9->toString(), $self->{special9});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL1 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL1'))), $self->{special1});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL2 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL2'))), $self->{special2});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL3 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL3'))), $self->{special3});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL4 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL4'))), $self->{special4});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL5 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL5'))), $self->{special5});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL6 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL6'))), $self->{special6});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL7 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL7'))), $self->{special7});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL8 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL8'))), $self->{special8});
+            $paymentGatewayHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::SPECIAL9 // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'SPECIAL9'))), $self->{special9});
         }
-        $paymentGatewayHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}->toString(), $self->{lastModified});
+        $paymentGatewayHashMap->put(java::lang::Object::jstring('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}), $self->{lastModified});
         return $paymentGatewayHashMap;
 }
 
 sub toHashMap {
     my ($invocant, @arguments) = @_;
-    return $invocant->toHashMap_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->toHashMap_j1(@arguments) if scalar(@arguments) == 1;
+    return toHashMap_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return toHashMap_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method toHashMap takes " . scalar(@arguments) . " arguments";
 }
 
@@ -691,7 +691,7 @@ sub toVector_j1 {
         $updateVector->add($self->{serverPort});
         $updateVector->add($self->{serverPath});
         if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
+            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'CRYPTNUM')));
             $updateVector->add($superCrypt->encrypt($self->{userName}));
             $updateVector->add($superCrypt->encrypt($self->{password}));
         } else {
@@ -707,7 +707,7 @@ sub toVector_j1 {
         $updateVector->add($self->{proxyPassword});
         $updateVector->add($self->{proxyTimeout});
         if ($isEncrypted) {
-            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM);
+            my $superCrypt = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::CRYPTNUM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'CRYPTNUM')));
             $updateVector->add($superCrypt->encrypt($self->{special1}));
             $updateVector->add($superCrypt->encrypt($self->{special2}));
             $updateVector->add($superCrypt->encrypt($self->{special3}));
@@ -733,8 +733,8 @@ sub toVector_j1 {
 
 sub toVector {
     my ($invocant, @arguments) = @_;
-    return $invocant->toVector_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->toVector_j1(@arguments) if scalar(@arguments) == 1;
+    return toVector_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return toVector_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method toVector takes " . scalar(@arguments) . " arguments";
 }
 

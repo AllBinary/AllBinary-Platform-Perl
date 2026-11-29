@@ -49,10 +49,10 @@ sub add {
         my $groupCommonFactory = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($groupCommonFactory->{ADDING_LABEL});
-        $stringBuffer->append($groupInterface->toString());
+        $stringBuffer->append(java::lang::Object::jstring($groupInterface));
         $stringBuffer->append($groupCommonFactory->{TO_LABEL});
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{groupInterface}));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{ADD});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{ADD});
         $self->{list}->add($groupInterface);
 }
 

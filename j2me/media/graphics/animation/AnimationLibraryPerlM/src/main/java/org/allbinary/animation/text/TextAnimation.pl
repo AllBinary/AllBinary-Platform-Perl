@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
     $self->{textArrayP} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{ONE_EMPTY_STRING_ARRAY};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{fontHeight} = 0;
     $self->{offsetY} = 0;
     $self->{textChangeListener} = 'org::allbinary::animation::text::TextChangeListener'->getInstance();
@@ -44,6 +44,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
         my $adjustedFontHeight = int(-($self->{fontHeight} * 2.00));
@@ -57,11 +58,13 @@ sub updateMeasurement {
 # throws Exception
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         $self->paintXYNoUpdate($graphics, $x, $y);
 }
@@ -69,6 +72,7 @@ sub paintXY {
 
 sub paintXYNoUpdate {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXYNoUpdate(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXYNoUpdate');
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
         my $size = scalar(@{$self->{textArrayP}});
         for (my $index = 0; $index < $size; $index++) {
@@ -79,6 +83,7 @@ sub paintXYNoUpdate {
 
 sub setTextWithOnMeasure {
     my ($self, $text, $textChangeListener) = @_;
+    return $self->SUPER::setTextWithOnMeasure(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setTextWithOnMeasure');
         $self->setText($text);
         $self->{textChangeListener} = $textChangeListener;
 }
@@ -86,6 +91,7 @@ sub setTextWithOnMeasure {
 
 sub setText {
     my ($self, $text) = @_;
+    return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         if (length($text) > 0) {
             my $index = 0;
@@ -121,13 +127,15 @@ sub setText {
 
 sub getTextArray {
     my ($self) = @_;
+    return $self->SUPER::getTextArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTextArray');
         return $self->{textArrayP};
 }
 
 
 sub getFontHeight {
     my ($self) = @_;
-        return $self->{fontHeight};
+    return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
+        return unpack('l', pack('L', ($self->{fontHeight}) & 0xffffffff));
 }
 
 use java::lang::Object ();

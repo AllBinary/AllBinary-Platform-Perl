@@ -37,25 +37,29 @@ sub new {
 
 sub update {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::update($rtsLayer);
-        $self->setCost('org::allbinary::logic::string::StringMaker'->new()->append($self->getUpgradeCost())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->getDownGradeCost())->toString());
+        $self->setCost(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->getUpgradeCost())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->getDownGradeCost())));
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $graphics->drawString($self->getCost(), $self->{upgradableRTSLayerHudPaintable}->{textX}, $self->{upgradableRTSLayerHudPaintable}->{costY}, 0);
 }
 
 
 sub setCost {
     my ($self, $cost) = @_;
+    return $self->SUPER::setCost(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCost');
         $self->{cost} = $cost;
 }
 
 
 sub getCost {
     my ($self) = @_;
+    return $self->SUPER::getCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCost');
         return $self->{cost};
 }
 

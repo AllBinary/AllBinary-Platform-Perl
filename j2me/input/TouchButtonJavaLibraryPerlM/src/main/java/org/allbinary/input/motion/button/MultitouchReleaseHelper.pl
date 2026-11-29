@@ -32,12 +32,14 @@ sub new {
 # throws Exception
 sub release {
     my ($self, $touchButtonInput, $deviceId) = @_;
+    return $self->SUPER::release(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::release');
         my $cancelTouchButtonInput = 'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'->getInstance()->getCancel($touchButtonInput);
         my $nextTouchButtonInput = undef;
         my $gameKeyEvent = undef;
         for (my $index = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->size() - 1; $index >= 0; $index--) {
             $nextTouchButtonInput = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->get($index);
-            if ($cancelTouchButtonInput == $nextTouchButtonInput) {
+            if (java::lang::Object::jsame($cancelTouchButtonInput, $nextTouchButtonInput)
+            ) {
                 $gameKeyEvent = $nextTouchButtonInput->getGameKeyEvent();
                 $self->{touchButtonRecognizer}->{upGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{touchButtonRecognizer}->{upGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);

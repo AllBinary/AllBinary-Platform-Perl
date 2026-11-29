@@ -49,6 +49,7 @@ sub new {
 # throws Exception
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->{storeName} = $self->{weblisketSession}->getStoreName();
         $self->{modifyingStoreFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new($self->{request});
 }
@@ -56,17 +57,18 @@ sub getFormData {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         try {
             my $success = "Updated Successfully";
             my $hashMapData = $self->{modifyingStoreFrontInterface}->toHashMap();
             'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance()->update($hashMapData);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "update()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to update storefronts table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
             }
             return $error;
@@ -77,6 +79,7 @@ sub update {
 # throws Exception
 sub sendStoreCreatedEmails {
     my ($self) = @_;
+    return $self->SUPER::sendStoreCreatedEmails(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::sendStoreCreatedEmails');
         my $storeManagerEmailSubject = "Store Manager Nofification For Store: " . $self->{modifyingStoreFrontInterface}->getName();
         my $adminEmailSubject = "Admin Notification For Store: " . $self->{modifyingStoreFrontInterface}->getName();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
@@ -93,35 +96,36 @@ sub sendStoreCreatedEmails {
         $stringBuffer->append("\n\n");
         $stringBuffer->append("UserName: ");
         $stringBuffer->append($self->{weblisketSession}->getUserName());
-        my $adminEmailTextBody = $stringBuffer->toString();
+        my $adminEmailTextBody = java::lang::Object::jstring($stringBuffer);
         my $adminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($adminEmailSubject, $adminEmailTextBody);
         my $storeAdminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($self->{modifyingStoreFrontInterface}, $storeManagerEmailSubject, $adminEmailTextBody);
         my $storeAdminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($storeAdminBasicEmailInfo);
         my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED);
-        my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED, $self->{abeClientInformation}, $self->{modifyingStoreFrontInterface});
-        $storeAdminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED, $storeAdminEmailInfo);
-        $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED, $adminEmailInfo);
+        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, ($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STORECREATED')));
+        my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STORECREATED')), $self->{abeClientInformation}, $self->{modifyingStoreFrontInterface});
+        $storeAdminUserEmailEventHandler->receiveEmailInfo(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STORECREATED')), $storeAdminEmailInfo);
+        $adminUserEmailEventHandler->receiveEmailInfo(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STORECREATED // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STORECREATED')), $adminEmailInfo);
 }
 
 
 sub install {
     my ($self) = @_;
+    return $self->SUPER::install(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::install');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Intall StoreFront Successfully: ");
             $stringBuffer->appendint(int(int($self->{portion}->getCurrent())));
             $stringBuffer->append(" of ");
             $stringBuffer->appendint(int(int($self->{portion}->getTotal())));
-            my $success = $stringBuffer->toString();
+            my $success = java::lang::Object::jstring($stringBuffer);
             $self->{modifyingStoreFrontInterface}->install(int($self->{portion}->getCurrent()), int($self->{portion}->getTotal()));
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "install()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to Install storefront";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "install()", $e);
             }
             return $error;
@@ -131,17 +135,18 @@ sub install {
 
 sub insert {
     my ($self) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::insert');
         try {
             my $success = "Added Successfully";
             my $values = $self->{modifyingStoreFrontInterface}->toVector();
             'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance()->insert($values);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "insert()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to add storefront";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "insert()", $e);
             }
             return $error;
@@ -151,16 +156,17 @@ sub insert {
 
 sub delete {
     my ($self) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::delete');
         try {
             my $success = "Delete Successfully";
             'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntityFactory'->getInstance()->getStoreFrontsEntityInstance()->delete($self->{storeName});
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "delete()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to delete storefronts table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
             }
             return $error;

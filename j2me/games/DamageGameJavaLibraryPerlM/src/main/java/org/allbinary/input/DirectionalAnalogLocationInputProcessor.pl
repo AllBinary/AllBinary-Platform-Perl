@@ -25,12 +25,12 @@ sub _init_fields {
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{inputProcessorArray} = undef unless exists $self->{inputProcessorArray};
     $self->{gameKeyFactory} = 'org::allbinary::game::input::GameKeyFactory'->getInstance();
-    $self->{leftGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
-    $self->{rightGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
-    $self->{upGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
-    $self->{downGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
-    $self->{leftTriggerGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
-    $self->{rightTriggerGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
+    $self->{leftGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
+    $self->{rightGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
+    $self->{upGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
+    $self->{downGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
+    $self->{leftTriggerGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
+    $self->{rightTriggerGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
 }
 
 
@@ -56,6 +56,7 @@ sub new {
 
 sub process {
     my ($self, $allbinaryLayerManager, $analogLocationInput) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::analog::AnalogLocationInput'))) && __PACKAGE__->can('SUPER::process');
         try {
             my $customGPoint = undef;
             $customGPoint = $analogLocationInput->getCustomGPoint();
@@ -88,6 +89,7 @@ sub process {
 
 sub getSourceId {
     my ($self) = @_;
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
         return 0;
 }
 

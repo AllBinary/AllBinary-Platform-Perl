@@ -56,13 +56,15 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{num} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET);
+        $self->{num} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ITEMTOTALINBASKET')));
 }
 
 
 sub addItemToBasket {
     my ($self) = @_;
+    return $self->SUPER::addItemToBasket(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addItemToBasket');
         try {
             if (defined($self->{id}) && defined($self->{num})) {
                 my $basket = $self->{weblisketSession}->getOrder()->getBasket();
@@ -71,12 +73,12 @@ sub addItemToBasket {
                 }
                 $basket->addItem($self->{id}, $self->{num});
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF("Successfully added item to Basket", $self, "addItemToBasket()");
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "addItemToBasket()", $e);
             }
             return 0;
@@ -86,17 +88,18 @@ sub addItemToBasket {
 
 sub removeItemFromBasket {
     my ($self) = @_;
+    return $self->SUPER::removeItemFromBasket(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeItemFromBasket');
         try {
             if (defined($self->{id})) {
                 my $basket = $self->{weblisketSession}->getOrder()->getBasket();
                 $basket->removeItem($self->{id});
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF("Successfully removed item from Basket", $self, "removeItemFromBasket()");
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removeItemFromBasket()", $e);
             }
             return 0;
@@ -106,17 +109,18 @@ sub removeItemFromBasket {
 
 sub adjustBasket {
     my ($self) = @_;
+    return $self->SUPER::adjustBasket(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::adjustBasket');
         try {
             my $basket = $self->{weblisketSession}->getOrder()->getBasket();
             if (defined($self->{id}) && defined($self->{num})) {
                 $basket->adjustItem($self->{id}, $self->{num});
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF("Successfull Adjusted Basket", $self, "adjustBasket()");
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "adjustBasket()", $e);
             }
             return 0;

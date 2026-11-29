@@ -36,14 +36,14 @@ sub getTotalDigits {
             $digits = int($digits / 10);
             $total++;
         }
-        return $total;
+        return unpack('l', pack('L', ($total) & 0xffffffff));
 }
 
 
 sub sqrt {
     my ($self, $value) = @_;
         if ($value <= 1) {
-            return $value;
+            return unpack('l', pack('L', ($value) & 0xffffffff));
         }
         my $accumulated = POSIX::floor(($value) / (2 ** (1)));
         my $result = POSIX::floor((($accumulated + (int($value / $accumulated)))) / (2 ** (1)));
@@ -52,7 +52,7 @@ sub sqrt {
             $result = POSIX::floor((($accumulated + (int($value / $accumulated)))) / (2 ** (1)));
             last unless ($accumulated > $result);
         }
-        return $accumulated;
+        return unpack('l', pack('L', ($accumulated) & 0xffffffff));
 }
 
 
@@ -74,7 +74,7 @@ sub sqrtd {
 
 sub abs {
     my ($self, $value) = @_;
-        return (($value < 0) ? -$value : $value);
+        return unpack('l', pack('L', ((($value < 0) ? -$value : $value)) & 0xffffffff));
 }
 
 
@@ -86,13 +86,13 @@ sub abslong {
 
 sub min {
     my ($self, $value, $value2) = @_;
-        return (($value <= $value2) ? $value : $value2);
+        return unpack('l', pack('L', ((($value <= $value2) ? $value : $value2)) & 0xffffffff));
 }
 
 
 sub max {
     my ($self, $value, $value2) = @_;
-        return (($value >= $value2) ? $value : $value2);
+        return unpack('l', pack('L', ((($value >= $value2) ? $value : $value2)) & 0xffffffff));
 }
 
 use java::lang::Object ();

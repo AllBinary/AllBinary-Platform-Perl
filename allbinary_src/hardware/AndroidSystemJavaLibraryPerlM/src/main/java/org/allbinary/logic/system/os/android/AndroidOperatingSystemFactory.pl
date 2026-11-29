@@ -62,7 +62,7 @@ sub getOperatingSystemInstance {
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->put("Failed to get OperatingSystem returning NoOperatingSystem", $self, $commonStrings->{GET_INSTANCE}, $e);
-            return $org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM;
+            return ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
         }
 }
 

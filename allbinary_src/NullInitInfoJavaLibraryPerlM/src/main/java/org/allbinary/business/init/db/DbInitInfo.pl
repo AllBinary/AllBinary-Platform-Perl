@@ -32,6 +32,7 @@ sub new {
 
 sub getUrl {
     my ($self) = @_;
+    return $self->SUPER::getUrl(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUrl');
         my $url = $self->SUPER::getUrl();
         'org::allbinary::logic::communication::log::PreLogUtil'->put("Url: " . $url, $self, "getUrl");
         return $url;
@@ -41,17 +42,20 @@ sub getUrl {
 # throws Exception
 sub write {
     my ($self) = @_;
+    return $self->SUPER::write(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::write');
 }
 
 
 # throws Exception
 sub load {
     my ($self) = @_;
+    return $self->SUPER::load(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::load');
 }
 
 
 sub setHasRead {
     my ($self, $value) = @_;
+    return $self->SUPER::setHasRead(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHasRead');
 }
 
 use java::lang::Object ();

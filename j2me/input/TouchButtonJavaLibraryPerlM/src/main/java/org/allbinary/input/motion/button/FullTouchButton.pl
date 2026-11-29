@@ -39,6 +39,7 @@ sub new {
 
 sub updateRectangle {
     my ($self) = @_;
+    return $self->SUPER::updateRectangle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRectangle');
         try {
             my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
             my $x = $self->{rawRectangle}->getWidth() * $self->{cellPositionP}->getColumn();

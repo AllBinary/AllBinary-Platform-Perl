@@ -45,13 +45,13 @@ sub process {
             'org::allbinary::util::HashtableUtil'->getInstance()->putAll($highScore->getGameInfo()->toHashtable(), $hashtable);
             $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{CUSTOMER_USER_NAME}, "None");
             $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{DISPLAY_NAME}, $highScore->getName());
-            $hashtable->put($gameInfoData->{SOFTWARE_INFORMATION}, $remoteHighScores->getSoftwareInformation()->toString());
-            $hashtable->put($remoteHighScores->{ASCENDING}, $remoteHighScores->getAscending()->toString());
+            $hashtable->put($gameInfoData->{SOFTWARE_INFORMATION}, java::lang::Object::jstring($remoteHighScores->getSoftwareInformation()));
+            $hashtable->put($remoteHighScores->{ASCENDING}, java::lang::Object::jstring($remoteHighScores->getAscending()));
             my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
             $hashtable->put($displayInfoSingleton->{ORIENTATION}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->toStringb($displayInfoSingleton->isPortrait()));
-            $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{GAME_CONFIGURATION}, 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->toString());
+            $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{GAME_CONFIGURATION}, java::lang::Object::jstring('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()));
             $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{SCORE}, ("" . ($highScore->getScore())));
-            if ($org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient::isOnline) {
+            if (($org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient::isOnline // java::lang::Object::jstatic('org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient', 'isOnline'))) {
                 my $resultHashtable = 'org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient'->new($abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process")->get($hashtable, $self->{noCrypt});
                 $remoteHighScores->update($resultHashtable);
             }

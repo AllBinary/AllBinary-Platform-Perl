@@ -31,7 +31,7 @@ sub new {
 
 sub getFrictionDenominator {
     my ($class) = @_;
-        return $org::allbinary::game::physics::friction::FrictionData::FRICTION_DENOMINATOR;
+        return unpack('l', pack('L', ($org::allbinary::game::physics::friction::FrictionData::FRICTION_DENOMINATOR) & 0xffffffff));
 }
 
 use java::lang::Object ();

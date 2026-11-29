@@ -39,6 +39,7 @@ sub new {
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $value;
 }
 
@@ -46,22 +47,23 @@ sub setStoreName {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::BACKUP) != 0 && $self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::RESTORE) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{DROP}) != 0) {
+                    if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) != 0 && $self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{DROP}) != 0) {
                         my $parentTag = $self->getParent();
                         'admin::tags::ParentInventoryTagHelper'->getInstance()->isValid($self, $parentTag);
-                        $self->getPropertiesHashMap()->put($admin::tags::AbTagData::PARENT, $parentTag);
+                        $self->getPropertiesHashMap()->put(($admin::tags::AbTagData::PARENT // java::lang::Object::jstatic('admin::tags::AbTagData', 'PARENT')), $parentTag);
                         $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
                     }
-                    return $self->SUPER::doStartTag();
+                    return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::InventoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::InventoryTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::InventoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::InventoryTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $cacheType, $cachePolicy) = @_;
-        die ("No such " . $cacheType->toString());
+        die ("No such " . java::lang::Object::jstring($cacheType));
 }
 
 use java::lang::Object ();

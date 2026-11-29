@@ -48,37 +48,37 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->{x};
+        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->{y};
+        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->{z};
+        return unpack('l', pack('L', ($self->{z}) & 0xffffffff));
 }
 
 
 sub getRawX {
     my ($self) = @_;
-        return $self->{x};
+        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
 }
 
 
 sub getRawY {
     my ($self) = @_;
-        return $self->{y};
+        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
 }
 
 
 sub getRawZ {
     my ($self) = @_;
-        return $self->{z};
+        return unpack('l', pack('L', ($self->{z}) & 0xffffffff));
 }
 
 
@@ -101,7 +101,7 @@ sub toStringStatic {
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Z_LABEL});
         $stringBuffer->appendint($z);
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

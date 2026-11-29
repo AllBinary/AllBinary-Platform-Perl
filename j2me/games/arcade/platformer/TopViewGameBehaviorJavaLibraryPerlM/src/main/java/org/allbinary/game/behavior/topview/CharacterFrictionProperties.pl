@@ -41,19 +41,22 @@ sub new {
 
 sub getWATER_FRICTION_NOMINATOR {
     my ($self) = @_;
-        return $self->{WATER_FRICTION_NOMINATOR};
+    return $self->SUPER::getWATER_FRICTION_NOMINATOR(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWATER_FRICTION_NOMINATOR');
+        return unpack('l', pack('L', ($self->{WATER_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 
 sub getAIR_FRICTION_NOMINATOR {
     my ($self) = @_;
-        return $self->{AIR_FRICTION_NOMINATOR};
+    return $self->SUPER::getAIR_FRICTION_NOMINATOR(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAIR_FRICTION_NOMINATOR');
+        return unpack('l', pack('L', ($self->{AIR_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 
 sub getCOLLISION_FRICTION_NOMINATOR {
     my ($self) = @_;
-        return $self->{COLLISION_FRICTION_NOMINATOR};
+    return $self->SUPER::getCOLLISION_FRICTION_NOMINATOR(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCOLLISION_FRICTION_NOMINATOR');
+        return unpack('l', pack('L', ($self->{COLLISION_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 use java::lang::Object ();

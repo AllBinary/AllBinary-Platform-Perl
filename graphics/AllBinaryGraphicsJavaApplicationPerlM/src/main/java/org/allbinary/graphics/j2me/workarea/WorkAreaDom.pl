@@ -34,12 +34,12 @@ sub new {
     my ($class, $document) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $workAreaNodeList = $document->getElementsByTagName($WORKAREA);
+        my $workAreaNodeList = $document->getElementsByTagName($org::allbinary::graphics::j2me::workarea::WorkAreaDom::WORKAREA);
         if (defined($workAreaNodeList)) {
             my $numberOfworkAreas = $workAreaNodeList->getLength();
             if ($numberOfworkAreas == 1) {
                 my $numberOfNodes = $workAreaNodeList->getLength();
-                my $nameNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($NAME, $workAreaNodeList->item(0)->getChildNodes());
+                my $nameNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::WorkAreaDom::NAME, $workAreaNodeList->item(0)->getChildNodes());
                 my $nameTextNode = $nameNode->getFirstChild();
                 $self->{name} = $nameTextNode->getNodeValue();
             } else {

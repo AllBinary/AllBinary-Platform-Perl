@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onDisplayChangeEvent {
     my ($self, $displayChangeEvent) = @_;
+    return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
     die "abstract method onDisplayChangeEvent";
 }
 

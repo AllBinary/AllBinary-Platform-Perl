@@ -31,22 +31,26 @@ sub new {
 
 sub getMultiplayerBehavior {
     my ($self) = @_;
-        return $org::allbinary::game::multiplayer::layer::MultiplayerBehavior::NULL_MULTIPLAYER_BEHAVIOR;
+    return $self->SUPER::getMultiplayerBehavior(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMultiplayerBehavior');
+        return ($org::allbinary::game::multiplayer::layer::MultiplayerBehavior::NULL_MULTIPLAYER_BEHAVIOR // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::MultiplayerBehavior', 'NULL_MULTIPLAYER_BEHAVIOR'));
 }
 
 
 sub setPingInfo {
     my ($self, $show) = @_;
+    return $self->SUPER::setPingInfo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPingInfo');
 }
 
 
 sub setFiring {
     my ($self, $firing) = @_;
+    return $self->SUPER::setFiring(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFiring');
 }
 
 
 sub getFiring {
     my ($self) = @_;
+    return $self->SUPER::getFiring(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFiring');
         return 0;
 }
 

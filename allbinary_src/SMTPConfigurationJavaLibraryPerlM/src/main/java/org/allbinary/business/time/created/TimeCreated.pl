@@ -36,7 +36,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $time) = @_;
-    my $self = $class->SUPER::new(int($time));
+    my $self = $class->SUPER::new(java::lang::Object::jparse_int($time));
         # super(...) made $self above
     return $self;
 }

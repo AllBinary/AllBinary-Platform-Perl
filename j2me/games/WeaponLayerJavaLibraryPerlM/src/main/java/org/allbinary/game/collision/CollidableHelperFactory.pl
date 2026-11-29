@@ -30,9 +30,9 @@ sub new {
 sub getInstance {
     my ($class) = @_;
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{COLLISIONS_WITH_SOURCE})) {
-            return 'org::allbinary::game::collision::CollisionHelper'->new($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER);
+            return 'org::allbinary::game::collision::CollisionHelper'->new(($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')));
         } else {
-            return 'org::allbinary::game::collision::SourceCollisionHelper'->new($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER);
+            return 'org::allbinary::game::collision::SourceCollisionHelper'->new(($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')));
         }
 }
 

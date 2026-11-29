@@ -58,8 +58,8 @@ sub new {
         $self->initComponents();
         $self->{keyActionScriptInputInterface} = $keyActionScriptInputInterface;
         my $defaultComboBoxModel = 'javax::swing::DefaultComboBoxModel'->new();
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME);
-        $defaultComboBoxModel->addElement($org::allbinary::input::automation::robot::InputRobot::NAME);
+        $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'DX_NAME')));
+        $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::InputRobot::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::InputRobot', 'NAME')));
         $self->{inputAutomationTypeJComboBox}->setModel($defaultComboBoxModel);
         $self->{keyNameJComboBox}->setModel('org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory'->getInstance());
         $self->{keyIntegerJComboBox}->setModel('org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory'->getInstance());
@@ -83,6 +83,7 @@ sub new {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         my $inputTypeComboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
         $inputTypeComboBoxModel->setSelectedItem($self->{keyActionScriptInputInterface}->getInputRobotInterface()->getName());
         $self->{textJTextField}->setText($self->{keyActionScriptInputInterface}->getText());
@@ -95,9 +96,10 @@ sub set {
 # throws Exception
 sub updateInputType {
     my ($self) = @_;
+    return $self->SUPER::updateInputType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateInputType');
         my $comboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
         my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem))) {
             $self->{keyActionScriptInputInterface}->setInputRobotInterface('org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($selectedItem));
         }
 }
@@ -105,9 +107,10 @@ sub updateInputType {
 
 sub getSelectedKey {
     my ($self) = @_;
+    return $self->SUPER::getSelectedKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedKey');
         my $comboBoxModel = $self->{keyNameJComboBox}->getModel();
         my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem))) {
             return 'org::allbinary::input::KeySingletonFactory'->getHashtable()->get($selectedItem);
         }
         return undef;
@@ -116,6 +119,7 @@ sub getSelectedKey {
 
 sub updateKeys {
     my ($self) = @_;
+    return $self->SUPER::updateKeys(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateKeys');
         my $text = $self->{textJTextField}->getText();
         $self->{keyActionScriptInputInterface}->setText($text);
 }
@@ -124,6 +128,7 @@ sub updateKeys {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->updateInputType();
         $self->updateKeys();
         $self->{keyActionScriptInputInterface}->setTime(int(("" . ($self->{timeJTextField}->getText()))));
@@ -133,18 +138,21 @@ sub update {
 
 sub getKeyActionJDialog {
     my ($self) = @_;
+    return $self->SUPER::getKeyActionJDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKeyActionJDialog');
         return $self->{keyActionJDialog};
 }
 
 
 sub setKeyActionJDialog {
     my ($self, $keyActionJDialog) = @_;
+    return $self->SUPER::setKeyActionJDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setKeyActionJDialog');
         $self->{keyActionJDialog} = $keyActionJDialog;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{keyActionJDialog} = 'javax::swing::JDialog'->new();
         $self->{titleJLabel} = 'javax::swing::JLabel'->new();
         $self->{addKeyJLabel} = 'javax::swing::JLabel'->new();
@@ -168,19 +176,19 @@ sub initComponents {
         $self->{keyActionJButton} = 'javax::swing::JButton'->new();
         $self->{jLabel1} = 'javax::swing::JLabel'->new();
         $self->{keyActionJDialog}->setMinimumSize('java::awt::Dimension'->new(255, 280));
-        $self->{titleJLabel}->setHorizontalAlignment($javax::swing::SwingConstants::CENTER);
+        $self->{titleJLabel}->setHorizontalAlignment(($javax::swing::SwingConstants::CENTER // java::lang::Object::jstatic('javax::swing::SwingConstants', 'CENTER')));
         $self->{titleJLabel}->setText("Keyboard Input Options");
         $self->{addKeyJLabel}->setText("Add Key:");
         $self->{keyNameJComboBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69196 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->keyNameJComboBoxActionPerformed($evt);
+                $self->{jouter}->keyNameJComboBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69196'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69196'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69196')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{timeJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
         $self->{holdTimeJLabel}->setText("Hold Time (ms):");
@@ -193,126 +201,127 @@ sub initComponents {
         $self->{pressJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{pressJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{pressJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69723 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69723 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->pressJRadioButtonActionPerformed($evt);
+                $self->{jouter}->pressJRadioButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69723'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69723'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69723')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69723'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69723'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69723'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{releaseJRadioButton}->setText("Release");
         $self->{releaseJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{releaseJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{releaseJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69980 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69980 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->releaseJRadioButtonActionPerformed($evt);
+                $self->{jouter}->releaseJRadioButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69980'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69980'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69980')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69980'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69980'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69980'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{normalJRadioButton}->setSelected(1);
         $self->{normalJRadioButton}->setText("Normal");
         $self->{normalJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{normalJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{normalJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70267 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70267 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->normalJRadioButtonActionPerformed($evt);
+                $self->{jouter}->normalJRadioButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70267'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70267'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70267')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70267'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70267'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70267'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{simultaneousJRadioButton}->setSelected(1);
         $self->{simultaneousJRadioButton}->setText("Simultaneous");
         $self->{simultaneousJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{simultaneousJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{simultaneousJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70554 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70554 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->simultaneousJRadioButtonActionPerformed($evt);
+                $self->{jouter}->simultaneousJRadioButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70554'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70554'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70554')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70554'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70554'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70554'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{sequenceJRadioButton}->setText("Sequence");
         $self->{sequenceJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{sequenceJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{sequenceJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70811 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70811 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->sequenceJRadioButtonActionPerformed($evt);
+                $self->{jouter}->sequenceJRadioButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70811'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70811'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70811')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70811'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70811'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70811'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{okJButton}->setText("OK");
-        $self->{okJButton}->setHorizontalTextPosition($javax::swing::SwingConstants::CENTER);
+        $self->{okJButton}->setHorizontalTextPosition(($javax::swing::SwingConstants::CENTER // java::lang::Object::jstatic('javax::swing::SwingConstants', 'CENTER')));
         $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70992 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70992 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
+                $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70992'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70992'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70992')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70992'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70992'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70992'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jPanel1}->add($self->{okJButton});
         $self->{keyIntegerJComboBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71138 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN71138 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->keyIntegerJComboBoxActionPerformed($evt);
+                $self->{jouter}->keyIntegerJComboBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71138'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71138'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71138')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN71138'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN71138'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN71138'); $anonymous->{jouter} = $self; $anonymous
         });
         my $keyActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{keyActionJDialog}->getContentPane());
         $self->{keyActionJDialog}->getContentPane()->setLayout($keyActionJDialogLayout);
-        $keyActionJDialogLayout->setHorizontalGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($keyActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($keyActionJDialogLayout->createSequentialGroup()->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING}, 0)->addComponent($self->{addKeyJLabel}, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{inputTypeJLabel}, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addComponent($self->{inputAutomationTypeJComboBox}, 0, 148, 32767)->addComponent($self->{textJTextField}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 148, 32767)->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{keyNameJComboBox}, 0, 101, 32767)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{keyIntegerJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, 41, $javax::swing::GroupLayout::PREFERRED_SIZE))))->addComponent($self->{testJLabel}, $javax::swing::GroupLayout::PREFERRED_SIZE, 60, $javax::swing::GroupLayout::PREFERRED_SIZE)->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{normalJRadioButton})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{pressJRadioButton})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{releaseJRadioButton})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 48, $javax::swing::GroupLayout::PREFERRED_SIZE))->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{holdTimeJLabel})->addGap(22, 22, 22)->addComponent($self->{timeJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 113, 32767))->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{delayBetweenJLabel})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 15, 32767)->addComponent($self->{delayJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 68, $javax::swing::GroupLayout::PREFERRED_SIZE))->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{simultaneousJRadioButton})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{sequenceJRadioButton})))->addContainerGap())->addComponent($self->{titleJLabel}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 229, 32767)->addComponent($self->{jPanel1}, $javax::swing::GroupLayout::DEFAULT_SIZE, 229, 32767));
-        $keyActionJDialogLayout->setVerticalGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{inputTypeJLabel})->addComponent($self->{inputAutomationTypeJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{addKeyJLabel})->addComponent($self->{keyIntegerJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{keyNameJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{testJLabel})->addComponent($self->{textJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{pressJRadioButton})->addComponent($self->{normalJRadioButton})->addComponent($self->{releaseJRadioButton}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{holdTimeJLabel})->addComponent($self->{timeJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{delayBetweenJLabel})->addComponent($self->{delayJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{simultaneousJRadioButton})->addComponent($self->{sequenceJRadioButton}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jPanel1}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addContainerGap()));
+        $keyActionJDialogLayout->setHorizontalGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($keyActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($keyActionJDialogLayout->createSequentialGroup()->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, 0)->addComponent($self->{addKeyJLabel}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{inputTypeJLabel}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addComponent($self->{inputAutomationTypeJComboBox}, 0, 148, 32767)->addComponent($self->{textJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 148, 32767)->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{keyNameJComboBox}, 0, 101, 32767)->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{keyIntegerJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 41, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))))->addComponent($self->{testJLabel}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 60, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{normalJRadioButton})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{pressJRadioButton})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{releaseJRadioButton})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 48, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{holdTimeJLabel})->addGap(22, 22, 22)->addComponent($self->{timeJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 113, 32767))->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{delayBetweenJLabel})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 15, 32767)->addComponent($self->{delayJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 68, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{simultaneousJRadioButton})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{sequenceJRadioButton})))->addContainerGap())->addComponent($self->{titleJLabel}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 229, 32767)->addComponent($self->{jPanel1}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 229, 32767));
+        $keyActionJDialogLayout->setVerticalGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($keyActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{inputTypeJLabel})->addComponent($self->{inputAutomationTypeJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{addKeyJLabel})->addComponent($self->{keyIntegerJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{keyNameJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{testJLabel})->addComponent($self->{textJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{pressJRadioButton})->addComponent($self->{normalJRadioButton})->addComponent($self->{releaseJRadioButton}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{holdTimeJLabel})->addComponent($self->{timeJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{delayBetweenJLabel})->addComponent($self->{delayJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($keyActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{simultaneousJRadioButton})->addComponent($self->{sequenceJRadioButton}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jPanel1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addContainerGap()));
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{keyActionJButton}->setText("Edit");
         $self->{keyActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74410 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN74410 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->keyActionJButtonActionPerformed($evt);
+                $self->{jouter}->keyActionJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN74410'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74410'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74410')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN74410'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN74410'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN74410'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Key:");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 49, 32767)->addComponent($self->{keyActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{keyActionJButton})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 49, 32767)->addComponent($self->{keyActionJButton})));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{keyActionJButton})));
 }
 
 
 sub prependText {
     my ($self, $integer) = @_;
+    return $self->SUPER::prependText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::prependText');
         if (defined($integer)) {
             my $newKey = "&#" . ("" . ($integer)) . ";";
             $self->{textJTextField}->setText($newKey . $self->{textJTextField}->getText());
@@ -322,6 +331,7 @@ sub prependText {
 
 sub keyIntegerJComboBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::keyIntegerJComboBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyIntegerJComboBoxActionPerformed');
         $self->{keyIntegerJComboBox}->getSelectedIndex();
         $self->{keyNameJComboBox}->setSelectedIndex($self->{keyIntegerJComboBox}->getSelectedIndex());
 }
@@ -329,6 +339,7 @@ sub keyIntegerJComboBoxActionPerformed {
 
 sub sequenceJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::sequenceJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::sequenceJRadioButtonActionPerformed');
         if ($self->{sequenceJRadioButton}->isSelected()) {
             $self->{delayJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE});
             $self->{simultaneousJRadioButton}->setSelected(0);
@@ -338,6 +349,7 @@ sub sequenceJRadioButtonActionPerformed {
 
 sub simultaneousJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::simultaneousJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::simultaneousJRadioButtonActionPerformed');
         if ($self->{simultaneousJRadioButton}->isSelected()) {
             $self->{delayJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
             $self->{sequenceJRadioButton}->setSelected(0);
@@ -347,6 +359,7 @@ sub simultaneousJRadioButtonActionPerformed {
 
 sub keyNameJComboBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::keyNameJComboBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyNameJComboBoxActionPerformed');
         my $integer = $self->getSelectedKey();
         $self->prependText($integer);
         $self->{keyIntegerJComboBox}->setSelectedIndex($self->{keyNameJComboBox}->getSelectedIndex());
@@ -355,6 +368,7 @@ sub keyNameJComboBoxActionPerformed {
 
 sub okJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         try {
             $self->update();
             $self->getKeyActionJDialog()->setVisible(0);
@@ -366,12 +380,14 @@ sub okJButtonActionPerformed {
 
 sub keyActionJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::keyActionJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyActionJButtonActionPerformed');
         $self->getKeyActionJDialog()->setVisible(1);
 }
 
 
 sub normalJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::normalJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::normalJRadioButtonActionPerformed');
         if ($self->{normalJRadioButton}->isSelected()) {
             $self->{keyActionScriptInputInterface}->setNormal();
             $self->{pressJRadioButton}->setSelected(0);
@@ -382,6 +398,7 @@ sub normalJRadioButtonActionPerformed {
 
 sub releaseJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::releaseJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::releaseJRadioButtonActionPerformed');
         if ($self->{releaseJRadioButton}->isSelected()) {
             $self->{keyActionScriptInputInterface}->setRelease(1);
             $self->{keyActionScriptInputInterface}->setPress(0);
@@ -393,6 +410,7 @@ sub releaseJRadioButtonActionPerformed {
 
 sub pressJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::pressJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::pressJRadioButtonActionPerformed');
         if ($self->{pressJRadioButton}->isSelected()) {
             $self->{keyActionScriptInputInterface}->setPress(1);
             $self->{keyActionScriptInputInterface}->setRelease(0);

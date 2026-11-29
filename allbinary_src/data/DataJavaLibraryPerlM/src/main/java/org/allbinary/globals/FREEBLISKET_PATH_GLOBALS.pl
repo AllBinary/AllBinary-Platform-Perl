@@ -51,28 +51,28 @@ sub new {
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("install");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{INSTALLPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{INSTALLPATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
         $stringBuffer->append("views");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{XSLPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{XSLPATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{XSLPATH});
         $stringBuffer->append("configuration");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{CONFIGURATIONPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{CONFIGURATIONPATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{CONFIGURATIONPATH});
         $stringBuffer->append("user");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{USERCONFIGURATIONPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{USERCONFIGURATIONPATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{CONFIGURATIONPATH});
         $stringBuffer->append("context");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{CONTEXTCONFIGURATIONPATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{CONTEXTCONFIGURATIONPATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
     return $self;
 }
 

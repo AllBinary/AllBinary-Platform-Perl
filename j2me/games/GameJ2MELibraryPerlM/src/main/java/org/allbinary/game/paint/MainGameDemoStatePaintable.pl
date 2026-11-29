@@ -39,6 +39,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{menuPaintableInterface}->paint($graphics);
         $self->{ownershipPaintableInterface}->paint($graphics);
 }
@@ -46,12 +47,14 @@ sub paint {
 
 sub getOwnershipPaintableInterface {
     my ($self) = @_;
+    return $self->SUPER::getOwnershipPaintableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOwnershipPaintableInterface');
         return $self->{ownershipPaintableInterface};
 }
 
 
 sub getMenuPaintableInterface {
     my ($self) = @_;
+    return $self->SUPER::getMenuPaintableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMenuPaintableInterface');
         return $self->{menuPaintableInterface};
 }
 

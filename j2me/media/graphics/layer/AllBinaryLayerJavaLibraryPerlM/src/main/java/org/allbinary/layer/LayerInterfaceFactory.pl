@@ -52,8 +52,8 @@ sub init {
 sub getNexInstance {
     my ($self, $hashtable, $x, $y, $z) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{HASHTABLE_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))->toString(), $self, $commonStrings->{GET_INSTANCE});
-        my $typeInteger = $hashtable->get($org::allbinary::layer::Layer::ID);
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{HASHTABLE_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))), $self, $commonStrings->{GET_INSTANCE});
+        my $typeInteger = $hashtable->get(($org::allbinary::layer::Layer::ID // java::lang::Object::jstatic('org::allbinary::layer::Layer', 'ID')));
         my $layerInterfaceFactoryInterface = $self->{list}->{objectArray}->[int($typeInteger) - 1];
         return $layerInterfaceFactoryInterface->getNextInstance($hashtable, $x, $y, $z);
 }

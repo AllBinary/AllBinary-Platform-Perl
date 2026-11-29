@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onGameEnd {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onGameEnd(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onGameEnd');
     die "abstract method onGameEnd";
 }
 

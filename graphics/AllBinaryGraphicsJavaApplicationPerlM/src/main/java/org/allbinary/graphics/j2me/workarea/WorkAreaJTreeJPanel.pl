@@ -52,23 +52,25 @@ sub new {
 
 sub add {
     my ($self, $treeNode) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         $self->{rootTreeNode}->add($treeNode);
 }
 
 
 sub updateTree {
     my ($self) = @_;
+    return $self->SUPER::updateTree(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTree');
         $self->{workAreaJTree} = 'javax::swing::JTree'->new($self->{rootTreeNode});
         $self->{workAreaJTree}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66826 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN66826 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->workAreaJTreeMousePressed($evt);
+                $self->{jouter}->workAreaJTreeMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN66826'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66826'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66826')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN66826'->can('new') ? 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN66826'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN66826'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{workAreaPropertiesJPanel}->removeAll();
         $self->{workAreaPropertiesJPanel}->add($self->{workAreaJTree});
@@ -101,25 +103,27 @@ sub getNode_j1_2 {
 
 sub getNode {
     my ($invocant, @arguments) = @_;
-    return $invocant->getNode_j1(@arguments) if scalar(@arguments) == 1;
+    return getNode_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::getNode(@arguments) if __PACKAGE__->can('SUPER::getNode');
     die "No method getNode takes " . scalar(@arguments) . " arguments";
 }
 
 sub getNode_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getNode_j1_1(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
-    return $invocant->getNode_j1_2(@arguments);
+    return getNode_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
+    return getNode_j1_2($invocant, @arguments);
 }
 
 
 # throws Exception
 sub deselectAll {
     my ($self) = @_;
+    return $self->SUPER::deselectAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deselectAll');
         my $size = $self->{highlightedBasicArrayList}->size();
         $self->{logUtil}->putF("size: " . $size, $self, "deselectAll");
         for (my $index = 0; $index < $size; $index++) {
             my $node = $self->{highlightedBasicArrayList}->get($index);
-            'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT, $node)));
+            'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DESELECT')), $node)));
         }
         $self->{highlightedBasicArrayList}->clear();
 }
@@ -128,28 +132,32 @@ sub deselectAll {
 # throws Exception
 sub selectGraphicItem {
     my ($self, $node) = @_;
+    return $self->SUPER::selectGraphicItem(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::selectGraphicItem');
         $self->{highlightedBasicArrayList}->add($node);
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT, $node)));
+        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'SELECT')), $node)));
 }
 
 
 # throws Exception
 sub removeGraphicItem {
     my ($self, $node) = @_;
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE, $node)));
+    return $self->SUPER::removeGraphicItem(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeGraphicItem');
+        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DELETE')), $node)));
 }
 
 
 # throws Exception
 sub removeCanvas {
     my ($self, $node) = @_;
-        'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DELETE, $node)));
+    return $self->SUPER::removeCanvas(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeCanvas');
+        'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DELETE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DELETE')), $node)));
 }
 
 
 # throws Exception
 sub remove {
     my ($self, $treePath) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $node = $self->getNode($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
@@ -180,17 +188,18 @@ sub copy_j1 {
         my $node = $self->getNode($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DUPLICATE, $node)));
+                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DUPLICATE')), $node)));
             } else {
-                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE, $node)));
+                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DUPLICATE')), $node)));
             }
         }
 }
 
 sub copy {
     my ($invocant, @arguments) = @_;
-    return $invocant->copy_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->copy_j1(@arguments) if scalar(@arguments) == 1;
+    return copy_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return copy_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::copy(@arguments) if __PACKAGE__->can('SUPER::copy');
     die "No method copy takes " . scalar(@arguments) . " arguments";
 }
 
@@ -198,12 +207,13 @@ sub copy {
 # throws Exception
 sub rotate {
     my ($self, $treePath, $angle) = @_;
+    return $self->SUPER::rotate(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::rotate');
         my $node = $self->getNode($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::ROTATE, $angle, $node)));
+                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'ROTATE')), $angle, $node)));
             } else {
-                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE, $angle, $node)));
+                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'ROTATE')), $angle, $node)));
             }
         }
 }
@@ -211,6 +221,7 @@ sub rotate {
 
 sub getRootTreeNode {
     my ($self) = @_;
+    return $self->SUPER::getRootTreeNode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRootTreeNode');
         return $self->{rootTreeNode};
 }
 
@@ -229,14 +240,16 @@ sub expand_j1 {
 
 sub expand {
     my ($invocant, @arguments) = @_;
-    return $invocant->expand_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->expand_j1(@arguments) if scalar(@arguments) == 1;
+    return expand_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return expand_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::expand(@arguments) if __PACKAGE__->can('SUPER::expand');
     die "No method expand takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{itemJPopupMenu} = 'javax::swing::JPopupMenu'->new();
         $self->{deleteJMenuItem} = 'javax::swing::JMenuItem'->new();
         $self->{copyJMenuItem} = 'javax::swing::JMenuItem'->new();
@@ -244,7 +257,7 @@ sub initComponents {
         $self->{itemJScrollPane1} = 'javax::swing::JScrollPane'->new();
         $self->{workAreaPropertiesJPanel} = 'javax::swing::JPanel'->new();
         $self->{itemJPopupMenu}->addPopupMenuListener(do {
-            package javax::swing::event::PopupMenuListener::AnonymousN69996 { our @ISA = ('javax::swing::event::PopupMenuListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN69996 { our @ISA = ('javax::swing::event::PopupMenuListener', 'java::lang::Object');
             
 
             sub popupMenuCanceled {
@@ -254,67 +267,67 @@ sub initComponents {
 
             sub popupMenuWillBecomeInvisible {
                 my ($self, $evt) = @_;
-                $self->itemJPopupMenuPopupMenuWillBecomeInvisible($evt);
+                $self->{jouter}->itemJPopupMenuPopupMenuWillBecomeInvisible($evt);
             }
             
 
             sub popupMenuWillBecomeVisible {
                 my ($self, $evt) = @_;
-                $self->itemJPopupMenuPopupMenuWillBecomeVisible($evt);
+                $self->{jouter}->itemJPopupMenuPopupMenuWillBecomeVisible($evt);
             }
             }
-            'javax::swing::event::PopupMenuListener::AnonymousN69996'->can('new') ? 'javax::swing::event::PopupMenuListener::AnonymousN69996'->new() : bless({}, 'javax::swing::event::PopupMenuListener::AnonymousN69996')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN69996'->can('new') ? 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN69996'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN69996'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{deleteJMenuItem}->setText("Delete");
         $self->{deleteJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70244 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70244 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->deleteJMenuItemMousePressed($evt);
+                $self->{jouter}->deleteJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN70244'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70244'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70244')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70244'->can('new') ? 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70244'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70244'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{itemJPopupMenu}->add($self->{deleteJMenuItem});
         $self->{copyJMenuItem}->setText("Copy");
         $self->{copyJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70420 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70420 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->copyJMenuItemMousePressed($evt);
+                $self->{jouter}->copyJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN70420'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70420'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70420')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70420'->can('new') ? 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70420'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70420'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{itemJPopupMenu}->add($self->{copyJMenuItem});
         $self->{rotateJMenuItem}->setText("Rotate 45*");
         $self->{rotateJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70596 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70596 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->rotateJMenuItemMousePressed($evt);
+                $self->{jouter}->rotateJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN70596'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70596'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70596')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70596'->can('new') ? 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70596'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70596'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{itemJPopupMenu}->add($self->{rotateJMenuItem});
         $self->setLayout('java::awt::GridLayout'->new(1, 1));
         $self->{workAreaPropertiesJPanel}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70780 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70780 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->workAreaPropertiesJPanelMousePressed($evt);
+                $self->{jouter}->workAreaPropertiesJPanelMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN70780'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70780'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70780')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70780'->can('new') ? 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70780'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70780'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{workAreaPropertiesJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{itemJScrollPane1}->setViewportView($self->{workAreaPropertiesJPanel});
@@ -324,6 +337,7 @@ sub initComponents {
 
 sub rotateJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::rotateJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::rotateJMenuItemMousePressed');
         try {
             my $treePath = $self->{workAreaJTree}->getSelectionPath();
             $self->rotate($treePath, 45);
@@ -338,11 +352,13 @@ sub rotateJMenuItemMousePressed {
 
 sub workAreaJTreeMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::workAreaJTreeMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::workAreaJTreeMousePressed');
         try {
             my $selectedTreePathArray = $self->{workAreaJTree}->getSelectionPaths();
             my $list = $self->getNode($selectedTreePathArray);
             if ($list->size() > 0) {
-                if (($evt->getModifiers() & $evt->{BUTTON3_MASK}) == $evt->{BUTTON3_MASK}) {
+                if (java::lang::Object::jsame(($evt->getModifiers() & $evt->{BUTTON3_MASK}), $evt->{BUTTON3_MASK})
+            ) {
                     for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
                         my $defaultMutableTreeNode = $list->get($index);
                         if ((Scalar::Util::blessed($defaultMutableTreeNode->getUserObject()) && $defaultMutableTreeNode->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
@@ -352,12 +368,13 @@ sub workAreaJTreeMousePressed {
                         }
                     }
                 }
-                if (($evt->getModifiers() & $evt->{BUTTON1_MASK}) == $evt->{BUTTON1_MASK}) {
+                if (java::lang::Object::jsame(($evt->getModifiers() & $evt->{BUTTON1_MASK}), $evt->{BUTTON1_MASK})
+            ) {
                     $self->deselectAll();
                     for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
                         my $defaultMutableTreeNode = $list->get($index);
                         if ((Scalar::Util::blessed($defaultMutableTreeNode->getUserObject()) && $defaultMutableTreeNode->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::SELECT, $defaultMutableTreeNode)));
+                            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::SELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'SELECT')), $defaultMutableTreeNode)));
                         } else {
                             $self->selectGraphicItem($defaultMutableTreeNode);
                         }
@@ -372,16 +389,19 @@ sub workAreaJTreeMousePressed {
 
 sub itemJPopupMenuPopupMenuWillBecomeInvisible {
     my ($self, $evt) = @_;
+    return $self->SUPER::itemJPopupMenuPopupMenuWillBecomeInvisible(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::itemJPopupMenuPopupMenuWillBecomeInvisible');
 }
 
 
 sub itemJPopupMenuPopupMenuWillBecomeVisible {
     my ($self, $evt) = @_;
+    return $self->SUPER::itemJPopupMenuPopupMenuWillBecomeVisible(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::itemJPopupMenuPopupMenuWillBecomeVisible');
 }
 
 
 sub copyJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::copyJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::copyJMenuItemMousePressed');
         try {
             $self->copy();
         } catch ($e) {
@@ -392,6 +412,7 @@ sub copyJMenuItemMousePressed {
 
 sub deleteJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::deleteJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::deleteJMenuItemMousePressed');
         try {
             my $selectedTreePathArray = $self->{workAreaJTree}->getSelectionPaths();
             for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
@@ -409,6 +430,7 @@ sub deleteJMenuItemMousePressed {
 
 sub workAreaPropertiesJPanelMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::workAreaPropertiesJPanelMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::workAreaPropertiesJPanelMousePressed');
 }
 
 use java::lang::Object ();

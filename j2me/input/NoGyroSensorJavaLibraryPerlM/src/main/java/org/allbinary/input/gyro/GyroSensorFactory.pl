@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $allBinaryGyroSensor, 'java::lang::LazyStatic', sub { $org::allbinary::input::gyro::AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR };
+tie our $allBinaryGyroSensor, 'java::lang::LazyStatic', sub { ($org::allbinary::input::gyro::AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR // java::lang::Object::jstatic('org::allbinary::input::gyro::AllBinaryOrientationSensor', 'NULL_ALLBINARY_ORIENTATION_SENSOR')) };
 
 sub new {
     my ($class) = @_;

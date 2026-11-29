@@ -20,7 +20,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::thread::ThreadPool';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ImageThreadPool'->new("ImageLoader", 1, $org::allbinary::thread::ThreadPool::NORMAL_PRIORITY) };
+tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ImageThreadPool'->new("ImageLoader", 1, ($org::allbinary::thread::ThreadPool::NORMAL_PRIORITY // java::lang::Object::jstatic('org::allbinary::thread::ThreadPool', 'NORMAL_PRIORITY'))) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -45,17 +45,20 @@ sub new {
 
 sub runTask {
     my ($self, $task) = @_;
+    return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::runTask');
         $self->SUPER::runTask($task);
 }
 
 
 sub startTask {
     my ($self, $task) = @_;
+    return $self->SUPER::startTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::startTask');
 }
 
 
 sub completedTask {
     my ($self, $task) = @_;
+    return $self->SUPER::completedTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::completedTask');
 }
 
 use java::lang::Object ();

@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::data::tables::TableMappingInterface','org
 
 sub getOrderHistory {
     my ($self) = @_;
+    return $self->SUPER::getOrderHistory(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOrderHistory');
     die "abstract method getOrderHistory";
 }
 

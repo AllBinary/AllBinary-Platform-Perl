@@ -55,57 +55,59 @@ sub new {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         do {
-            package java::lang::Thread::AnonymousN66461 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN66461 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
                 my ($self) = @_;
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 try {
-                    my $imageProcessorInput = $self->getImageProcessorInput();
+                    my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
                     for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-                        $self->{result} = 'org::allbinary::media::image::MirrorImageUtil'->getInstance()->getImage($bufferedImageArray->[$index], $self->{verticleJCheckBox}->isSelected(), $self->{horizontalJCheckBox}->isSelected());
+                        $self->{jouter}->{result} = 'org::allbinary::media::image::MirrorImageUtil'->getInstance()->getImage($bufferedImageArray->[$index], $self->{jouter}->{verticleJCheckBox}->isSelected(), $self->{jouter}->{horizontalJCheckBox}->isSelected());
                         my $file = $imageProcessorInput->getFiles()->[$index];
-                        if ($self->{writeOverOriginalJRadioButton}->isSelected()) {
-                        } elsif ($self->{renameJRadioButton}->isSelected()) {
+                        if ($self->{jouter}->{writeOverOriginalJRadioButton}->isSelected()) {
+                        } elsif ($self->{jouter}->{renameJRadioButton}->isSelected()) {
                             my $filePath = $file->getAbsolutePath();
-                            my $extensionIndex = index($filePath, $self->{imageStrings}->{PNG_EXTENSION});
-                            $filePath = substr($filePath, 0, ($extensionIndex) - (0)) . "_mirror" . $self->{imageStrings}->{PNG_EXTENSION};
-                            $logUtil->putF("Renamed File: " . $filePath, $self, $self->{commonStrings}->{RUN});
+                            my $extensionIndex = index($filePath, $self->{jouter}->{imageStrings}->{PNG_EXTENSION});
+                            $filePath = substr($filePath, 0, ($extensionIndex) - (0)) . "_mirror" . $self->{jouter}->{imageStrings}->{PNG_EXTENSION};
+                            $logUtil->putF("Renamed File: " . $filePath, $self, $self->{jouter}->{commonStrings}->{RUN});
                             $file = 'java::io::File'->new($filePath);
                         }
-                        my $isWritten = 'javax::imageio::ImageIO'->write($self->{result}, $self->{imageStrings}->{PNG}, $file);
-                        $logUtil->putF("File: " . $file . " Wrote: " . $isWritten, $self, $self->{commonStrings}->{RUN});
-                        $self->getParent()->repaint();
+                        my $isWritten = 'javax::imageio::ImageIO'->write($self->{jouter}->{result}, $self->{jouter}->{imageStrings}->{PNG}, $file);
+                        $logUtil->putF("File: " . $file . " Wrote: " . $isWritten, $self, $self->{jouter}->{commonStrings}->{RUN});
+                        $self->{jouter}->getParent()->repaint();
                     }
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN66461'->can('new') ? 'java::lang::Thread::AnonymousN66461'->new() : bless({}, 'java::lang::Thread::AnonymousN66461')
+            my $anonymous = 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN66461'->can('new') ? 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN66461'->new() : bless({}, 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN66461'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jLayeredPane1} = 'javax::swing::JLayeredPane'->new();
         $self->{buttonGroup} = 'javax::swing::ButtonGroup'->new();
         $self->{jPanel1} = do {
-            package javax::swing::JPanel::AnonymousN67682 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN67682 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
             
 
             sub paint {
                 my ($self, $graphics) = @_;
-                if (defined($self->{result})) {
-                    $graphics->drawImage($self->{result}, 0, 0, $self->{result}->getWidth(undef), $self->{result}->getHeight(undef), undef);
+                if (defined($self->{jouter}->{result})) {
+                    $graphics->drawImage($self->{jouter}->{result}, 0, 0, $self->{jouter}->{result}->getWidth(undef), $self->{jouter}->{result}->getHeight(undef), undef);
                 }
             }
             }
-            'javax::swing::JPanel::AnonymousN67682'->can('new') ? 'javax::swing::JPanel::AnonymousN67682'->new() : bless({}, 'javax::swing::JPanel::AnonymousN67682')
+            my $anonymous = 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN67682'->can('new') ? 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN67682'->new() : bless({}, 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN67682'); $anonymous->{jouter} = $self; $anonymous
         };
         $self->{jPanel2} = 'javax::swing::JPanel'->new();
         $self->{horizontalJCheckBox} = 'javax::swing::JCheckBox'->new();
@@ -117,8 +119,8 @@ sub initComponents {
         $self->{jLabel2} = 'javax::swing::JLabel'->new();
         my $jPanel1Layout = 'org::jdesktop::layout::GroupLayout'->new($self->{jPanel1});
         $self->{jPanel1}->setLayout($jPanel1Layout);
-        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add(0, 522, 32767));
-        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add(0, 230, 32767));
+        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add(0, 522, 32767));
+        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add(0, 230, 32767));
         $self->{horizontalJCheckBox}->setSelected(1);
         $self->{horizontalJCheckBox}->setText("Horizontal");
         $self->{horizontalJCheckBox}->setEnabled(0);
@@ -126,64 +128,68 @@ sub initComponents {
         $self->{verticleJCheckBox}->setEnabled(0);
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68717 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68717 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->generateJButtonActionPerformed($evt);
+                $self->{jouter}->generateJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68717'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68717'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68717')
+            my $anonymous = 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68717'->can('new') ? 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68717'->new() : bless({}, 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68717'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{renameJRadioButton}->setText("Save As filename_mirror");
         $self->{renameJRadioButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68856 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68856 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->renameJRadioButtonActionPerformed($evt);
+                $self->{jouter}->renameJRadioButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68856'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68856'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68856')
+            my $anonymous = 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68856'->can('new') ? 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68856'->new() : bless({}, 'org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68856'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{writeOverOriginalJRadioButton}->setText("Write Over Original");
         my $jPanel2Layout = 'org::jdesktop::layout::GroupLayout'->new($self->{jPanel2});
         $self->{jPanel2}->setLayout($jPanel2Layout);
-        $jPanel2Layout->setHorizontalGroup($jPanel2Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($jPanel2Layout->createSequentialGroup()->addContainerGap($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->add($self->{verticleJCheckBox})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{UNRELATED})->add($self->{horizontalJCheckBox})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{writeOverOriginalJRadioButton})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{UNRELATED})->add($self->{renameJRadioButton})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{generateJButton})->add(37, 37, 37)));
-        $jPanel2Layout->setVerticalGroup($jPanel2Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($jPanel2Layout->createSequentialGroup()->add($jPanel2Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{BASELINE})->add($self->{horizontalJCheckBox})->add($self->{verticleJCheckBox})->add($self->{writeOverOriginalJRadioButton})->add($self->{renameJRadioButton})->add($self->{generateJButton}))->addContainerGap()));
+        $jPanel2Layout->setHorizontalGroup($jPanel2Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($jPanel2Layout->createSequentialGroup()->addContainerGap((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)->add($self->{verticleJCheckBox})->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'UNRELATED') }))->add($self->{horizontalJCheckBox})->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($self->{writeOverOriginalJRadioButton})->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'UNRELATED') }))->add($self->{renameJRadioButton})->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($self->{generateJButton})->add(37, 37, 37)));
+        $jPanel2Layout->setVerticalGroup($jPanel2Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($jPanel2Layout->createSequentialGroup()->add($jPanel2Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE') }))->add($self->{horizontalJCheckBox})->add($self->{verticleJCheckBox})->add($self->{writeOverOriginalJRadioButton})->add($self->{renameJRadioButton})->add($self->{generateJButton}))->addContainerGap()));
         $self->{jLabel2}->setText("Results:");
         my $jPanel3Layout = 'org::jdesktop::layout::GroupLayout'->new($self->{jPanel3});
         $self->{jPanel3}->setLayout($jPanel3Layout);
-        $jPanel3Layout->setHorizontalGroup($jPanel3Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($jPanel3Layout->createSequentialGroup()->add($self->{jLabel2})->addContainerGap(433, 32767)));
-        $jPanel3Layout->setVerticalGroup($jPanel3Layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($self->{jLabel2}));
+        $jPanel3Layout->setHorizontalGroup($jPanel3Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($jPanel3Layout->createSequentialGroup()->add($self->{jLabel2})->addContainerGap(433, 32767)));
+        $jPanel3Layout->setVerticalGroup($jPanel3Layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($self->{jLabel2}));
         my $layout = 'org::jdesktop::layout::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, $layout->createSequentialGroup()->addContainerGap()->add($self->{jPanel3}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addContainerGap())->add($self->{jPanel1}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->add($layout->createSequentialGroup()->add($self->{jPanel2}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->addContainerGap($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($layout->createSequentialGroup()->add($self->{jPanel2}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, 25, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{jPanel3}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addPreferredGap($org::allbinary::image::gui::org::jdesktop->{layout}->{LayoutStyle}->{RELATED})->add($self->{jPanel1}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::image::gui::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
+        $layout->setHorizontalGroup($layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }), $layout->createSequentialGroup()->addContainerGap()->add($self->{jPanel3}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)->addContainerGap())->add($self->{jPanel1}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)->add($layout->createSequentialGroup()->add($self->{jPanel2}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)->addContainerGap((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)));
+        $layout->setVerticalGroup($layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($layout->createSequentialGroup()->add($self->{jPanel2}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), 25, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($self->{jPanel3}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($self->{jPanel1}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)));
 }
 
 
 sub generateJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::generateJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::generateJButtonActionPerformed');
         $self->process();
 }
 
 
 sub renameJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::renameJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::renameJRadioButtonActionPerformed');
 }
 
 
 sub getImageProcessorInput {
     my ($self) = @_;
+    return $self->SUPER::getImageProcessorInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImageProcessorInput');
         return $self->{imageProcessorInput};
 }
 
 
 sub setImageProcessorInput {
     my ($self, $imageProcessorInput) = @_;
+    return $self->SUPER::setImageProcessorInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageProcessorInput'))) && __PACKAGE__->can('SUPER::setImageProcessorInput');
         $self->{imageProcessorInput} = $imageProcessorInput;
 }
 

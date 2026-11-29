@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
     $self->{INSTRUCTIONS} = "(Right = Next Track, Left = Previous Track)";
     $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{fontHeight} = 0;
 }
 
@@ -42,6 +42,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -50,26 +51,29 @@ sub updateMeasurement {
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->addListener($self);
 }
 
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeListener($self);
 }
 
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $list = $self->getGameKeyEventList();
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->{objectArray}->[$index];
             my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
-            if ($key == $javax::microedition::lcdui::Canvas::RIGHT) {
+            if ($key == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))) {
                 $self->getHighScoresCanvas()->getGameInfo()->nextGameLevel();
-            } elsif ($key == $javax::microedition::lcdui::Canvas::LEFT) {
+            } elsif ($key == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))) {
                 $self->getHighScoresCanvas()->getGameInfo()->previousGameLevel();
             }
             $self->getHighScoresCanvas()->executeUpdate();
@@ -80,6 +84,7 @@ sub update {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLastWidth();
         my $topScoresWidth = (POSIX::floor(($graphics->getFont()->stringWidth($self->{INSTRUCTIONS})) / (2 ** (1))));

@@ -67,14 +67,14 @@ sub count {
                 $count++;
             }
         }
-        return $count;
+        return unpack('l', pack('L', ($count) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self, $anyType) = @_;
         if (defined($anyType)) {
-            return $anyType->toString();
+            return java::lang::Object::jstring($anyType);
         } else {
             return $self->{NULL_STRING};
         }

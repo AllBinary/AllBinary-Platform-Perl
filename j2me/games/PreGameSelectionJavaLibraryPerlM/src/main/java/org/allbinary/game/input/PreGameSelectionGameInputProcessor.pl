@@ -49,6 +49,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->getPlayerGameInput()->update();
 }
 
@@ -56,20 +57,21 @@ sub process {
 # throws Exception
 sub onInput {
     my ($self, $list) = @_;
+    return $self->SUPER::onInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::onInput');
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->get($index);
             my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
-            if ($key == $javax::microedition::lcdui::Canvas::LEFT || $key == $javax::microedition::lcdui::Canvas::RIGHT || $key == $javax::microedition::lcdui::Canvas::UP || $key == $javax::microedition::lcdui::Canvas::DOWN) {
+            if ($key == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')) || $key == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')) || $key == ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')) || $key == ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))) {
                 if ($self->{inputTimeHelper}->isTimeTNT()) {
                     'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
                     $self->getPreGameSelectorPaintable()->getPreGameSelectionForm()->processInputKey($key);
                     last;
                 }
-            } elsif ($key == $javax::microedition::lcdui::Canvas::KEY_NUM0) {
+            } elsif ($key == ($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))) {
                 my $selectedIndex = $self->{preGameSelectorPaintable}->getPreGameSelectionForm()->getSelectedIndex();
-                if ($selectedIndex < $self->{lockedIndex} || !'org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked()) {
-                    if (!$self->{abRunnable}->isRunning()) {
+                if ($selectedIndex < $self->{lockedIndex} || !('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked())) {
+                    if (!($self->{abRunnable}->isRunning())) {
                         $self->{abRunnable}->setRunning(1);
                         'org::allbinary::thread::ThreadObjectUtil'->getInstance()->processThread($self->{abRunnable});
                     }
@@ -85,6 +87,7 @@ sub onInput {
 
 sub getPreGameSelectorPaintable {
     my ($self) = @_;
+    return $self->SUPER::getPreGameSelectorPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPreGameSelectorPaintable');
         return $self->{preGameSelectorPaintable};
 }
 
@@ -92,22 +95,26 @@ sub getPreGameSelectorPaintable {
 # throws Exception
 sub processInput {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
 }
 
 
 sub initInputProcessors {
     my ($self) = @_;
+    return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
 }
 
 
 sub getName {
     my ($self) = @_;
-        return $self->toString();
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
+        return java::lang::Object::jstring($self);
 }
 
 
 sub getPlayerGameInput {
     my ($self) = @_;
+    return $self->SUPER::getPlayerGameInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPlayerGameInput');
         return $self->{playerGameInput};
 }
 {
@@ -137,6 +144,7 @@ sub getPlayerGameInput {
 
     sub run {
         my ($self) = @_;
+        return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
             try {
                 $self->setRunning(1);
                 'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());

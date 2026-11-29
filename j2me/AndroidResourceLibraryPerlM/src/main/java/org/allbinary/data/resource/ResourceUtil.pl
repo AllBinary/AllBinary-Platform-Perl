@@ -72,8 +72,9 @@ sub setContext {
 sub getResourceId {
     my ($self, $resource) = @_;
         my $value = $self->{hashMap}->get($resource);
-        if ('org::allbinary::debug::DebugFactory'->getInstance() != 'org::allbinary::debug::NoDebug'->getInstance()) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))->toString(), $self, "getResourceId");
+        if (!java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+            ) {
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))), $self, "getResourceId");
         }
         return $value;
 }
@@ -81,10 +82,11 @@ sub getResourceId {
 
 sub addResource {
     my ($self, $resource, $value) = @_;
-        if ('org::allbinary::debug::DebugFactory'->getInstance() != 'org::allbinary::debug::NoDebug'->getInstance()) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))->toString(), $self, "addResource");
+        if (!java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+            ) {
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))), $self, "addResource");
             if ($self->containsDuplicate($resource, $value)) {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::string::StringMaker'->new()->append("Found Duplicate Resource: ")->append($resource)->toString(), $self);
+                'org::allbinary::logic::communication::log::ForcedLogUtil'->log(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Found Duplicate Resource: ")->append($resource)), $self);
             }
         }
         $self->{hashMap}->put($resource, $value);
@@ -97,8 +99,10 @@ sub containsDuplicate {
         for (my $index = scalar(@{$objectArray}); --$index >= 0; ) {
             my $integer = $self->{hashMap}->get($objectArray->[$index]);
             if ($resource ne $objectArray->[$index]) {
-                if ($value != $integer) {
-                    if (int($value) == int($integer)) {
+                if (!java::lang::Object::jsame($value, $integer)
+            ) {
+                    if (java::lang::Object::jsame(int($value), int($integer))
+            ) {
                         return 1;
                     }
                 }
@@ -110,7 +114,7 @@ sub containsDuplicate {
 
 sub setResources {
     my ($self, $resources) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($resources))->toString(), $self, "setResources");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($resources))), $self, "setResources");
         $self->{resources} = $resources;
 }
 
@@ -130,7 +134,7 @@ sub getResourceAsStream {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use android::app::Activity ();
 # use android::content::Context ();
 # use android::content::res::Resources ();

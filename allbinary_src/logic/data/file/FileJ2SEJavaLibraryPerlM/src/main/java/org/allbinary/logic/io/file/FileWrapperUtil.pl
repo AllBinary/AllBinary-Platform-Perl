@@ -48,7 +48,7 @@ sub wrapFile {
             return 'org::allbinary::logic::io::file::AbFile'->new($file);
         } catch ($e) {
             'org::allbinary::logic::communication::log::PreLogUtil'->putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", $e);
-            return $org::allbinary::logic::io::file::AbFile::NULL_FILE;
+            return ($org::allbinary::logic::io::file::AbFile::NULL_FILE // java::lang::Object::jstatic('org::allbinary::logic::io::file::AbFile', 'NULL_FILE'));
         }
 }
 

@@ -47,11 +47,11 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $filePath) = @_;
-        my $lineNumberReader = $org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE;
+        my $lineNumberReader = ($org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE // java::lang::Object::jstatic('org::allbinary::logic::io::NullCloseable', 'NULL_CLOSEABLE'));
         try {
             $lineNumberReader = $self->get($filePath);
         } catch ($e) {
-            $self->{logUtil}->put("Hardware Data: " . $self->toString(), $self, $self->{commonStrings}->{INIT}, $e);
+            $self->{logUtil}->put("Hardware Data: " . java::lang::Object::jstring($self), $self, $self->{commonStrings}->{INIT}, $e);
             die $e;
         } finally {
             if (defined($lineNumberReader)) {
@@ -89,10 +89,10 @@ sub toString {
         my $size = $self->{componentInterfaceVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $componentInterface = $self->{componentInterfaceVector}->get($index);
-            $stringBuilder->append($componentInterface->toString());
+            $stringBuilder->append(java::lang::Object::jstring($componentInterface));
             $stringBuilder->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         }
-        return $stringBuilder->toString();
+        return java::lang::Object::jstring($stringBuilder);
 }
 
 

@@ -40,14 +40,15 @@ sub new {
 # throws Exception
 sub getStoreFrontInterface {
     my ($self, $name) = @_;
+    return $self->SUPER::getStoreFrontInterface(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getStoreFrontInterface');
         my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $keysAndValues->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $name);
         my $storeHashMap = $self->SUPER::getRow($keysAndValues);
         if (!defined($storeHashMap)) {
             die ("No Such Store: " . $name);
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
-            $self->{logUtil}->putF("StoreFront: " . $storeHashMap->toString(), $self, "getStore()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
+            $self->{logUtil}->putF("StoreFront: " . java::lang::Object::jstring($storeHashMap), $self, "getStore()");
         }
         return 'org::allbinary::business::context::modules::storefronts::BasicStoreFront'->new($storeHashMap);
 }

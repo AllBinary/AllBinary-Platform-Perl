@@ -34,7 +34,7 @@ sub process {
     my ($class, $keyActionScriptInputInterface) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $keyActionScriptInputInterface->toString(), "KeyInputAutomationProcessor", $commonStrings->{PROCESS});
+        $logUtil->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . java::lang::Object::jstring($keyActionScriptInputInterface), "KeyInputAutomationProcessor", $commonStrings->{PROCESS});
         my $inputRobotInterface = $keyActionScriptInputInterface->getInputRobotInterface();
         my $integer = $keyActionScriptInputInterface->getKeyArray();
         if ($keyActionScriptInputInterface->getDelayBetweenKeys() == 0) {
@@ -43,7 +43,7 @@ sub process {
                     $inputRobotInterface->keyPress($integer->[$index]);
                 }
             }
-            Time::HiRes::sleep(($keyActionScriptInputInterface->getTime()) / 1000);
+            'java::lang::Thread'->sleep($keyActionScriptInputInterface->getTime());
             for (my $index = scalar(@{$keyActionScriptInputInterface->getKeyArray()}) - 1; $index >= 0; $index--) {
                 if ($keyActionScriptInputInterface->isRelease()) {
                     $inputRobotInterface->keyRelease($integer->[$index]);
@@ -54,15 +54,15 @@ sub process {
                 if ($keyActionScriptInputInterface->isPress()) {
                     $inputRobotInterface->keyPress($integer->[$index]);
                 }
-                Time::HiRes::sleep(($keyActionScriptInputInterface->getTime()) / 1000);
+                'java::lang::Thread'->sleep($keyActionScriptInputInterface->getTime());
                 if ($keyActionScriptInputInterface->isRelease()) {
                     $inputRobotInterface->keyRelease($integer->[$index]);
                 }
                 my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new($keyActionScriptInputInterface->getDelayBetweenKeys());
                 my $toLong = 0;
-                while (!$timeHelper->isTimeTNT() || $toLong > 6000) {
+                while (!($timeHelper->isTimeTNT()) || $toLong > 6000) {
                     $toLong++;
-                    Time::HiRes::sleep((50) / 1000);
+                    'java::lang::Thread'->sleep(50);
                 }
             }
         }

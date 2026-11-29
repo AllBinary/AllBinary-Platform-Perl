@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimationInterface','or
 
 sub getAngleInfoP {
     my ($self) = @_;
+    return $self->SUPER::getAngleInfoP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngleInfoP');
     die "abstract method getAngleInfoP";
 }
 
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
     die "abstract method nextRotation";
 }
 
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
     die "abstract method previousRotation";
 }
 

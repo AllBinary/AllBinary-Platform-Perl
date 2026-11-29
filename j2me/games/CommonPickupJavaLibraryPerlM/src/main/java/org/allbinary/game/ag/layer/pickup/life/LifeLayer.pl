@@ -31,11 +31,13 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
 }
 
 
 sub visit {
     my ($self, $lifeInterface) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::ag::life::Life'))) && __PACKAGE__->can('SUPER::visit');
         $lifeInterface->add(((int(1) + 32768) % 65536 - 32768));
 }
 

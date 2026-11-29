@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::game::input::GameKeyEventSourceInterface'
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
     die "abstract method open";
 }
 
@@ -31,6 +32,7 @@ sub open {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
     die "abstract method close";
 }
 

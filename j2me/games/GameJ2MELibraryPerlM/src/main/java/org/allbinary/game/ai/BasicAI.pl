@@ -46,6 +46,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -53,6 +54,7 @@ sub processAI {
 # throws Exception
 sub processKeyAI {
     my ($self, $key) = @_;
+    return $self->SUPER::processKeyAI(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processKeyAI');
         if ($key != -1) {
             $self->{gameInput}->add($self->{gameKeyEventFactory}->getInstanceForKey($self, $key));
         }
@@ -61,47 +63,54 @@ sub processKeyAI {
 
 sub setLastKey {
     my ($self, $lastKey) = @_;
+    return $self->SUPER::setLastKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLastKey');
         $self->{lastKey} = $lastKey;
 }
 
 
 sub getLastKey {
     my ($self) = @_;
-        return $self->{lastKey};
+    return $self->SUPER::getLastKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastKey');
+        return unpack('l', pack('L', ($self->{lastKey}) & 0xffffffff));
 }
 
 
 sub getOwnerLayerInterface {
     my ($self) = @_;
+    return $self->SUPER::getOwnerLayerInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOwnerLayerInterface');
         return $self->{ownerLayerInterface};
 }
 
 
 sub getGameInput {
     my ($self) = @_;
+    return $self->SUPER::getGameInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameInput');
         return $self->{gameInput};
 }
 
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return ref($self);
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         $stringBuffer->append($self->getName());
         $stringBuffer->append(" LastKey: ");
         $stringBuffer->append('org::allbinary::game::displayable::canvas::CanvasUtil'->getKeyName($self->getLastKey()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getSourceId {
     my ($self) = @_;
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
         return 1;
 }
 

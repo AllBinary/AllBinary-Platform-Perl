@@ -32,8 +32,9 @@ sub _init_fields {
 
 sub getNullCommandForm {
     my ($class) = @_;
-        if ($org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM = 'org::allbinary::graphics::displayable::screen::CommandForm'->new($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+        if (java::lang::Object::jsame($org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
+            $org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM = 'org::allbinary::graphics::displayable::screen::CommandForm'->new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM;
 }
@@ -56,11 +57,13 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
 }
 
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "open");
 }
 
@@ -68,6 +71,7 @@ sub open {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CLOSE});
 }
 
@@ -75,18 +79,21 @@ sub close {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{repaintProcessor}->process();
 }
 
 
 sub getSourceId {
     my ($self) = @_;
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
         return 0;
 }
 
 
 sub addCommand {
     my ($self, $command) = @_;
+    return $self->SUPER::addCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addCommand');
         $self->{commandStack}->push($command);
         $self->SUPER::addCommand($command);
 }
@@ -94,6 +101,7 @@ sub addCommand {
 
 sub removeAllCommands {
     my ($self) = @_;
+    return $self->SUPER::removeAllCommands(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllCommands');
         my $size = $self->{commandStack}->size();
         for (my $index = 0; $index < $size; $index++) {
             $self->SUPER::removeCommand($self->{commandStack}->pop());

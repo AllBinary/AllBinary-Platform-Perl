@@ -31,20 +31,21 @@ sub new {
 # throws IOException
 sub read_j0 {
     my ($self) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 # throws IOException
 sub read_j3 {
     my ($self, $cbuf, $off, $len) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 sub read {
     my ($invocant, @arguments) = @_;
-    return $invocant->read_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->read_j3(@arguments) if scalar(@arguments) == 3;
+    return read_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return read_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::read(@arguments) if __PACKAGE__->can('SUPER::read');
     die "No method read takes " . scalar(@arguments) . " arguments";
 }
 
@@ -52,6 +53,7 @@ sub read {
 # throws IOException
 sub ready {
     my ($self) = @_;
+    return $self->SUPER::ready(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::ready');
         return 0;
 }
 
@@ -59,12 +61,14 @@ sub ready {
 # throws IOException
 sub skip {
     my ($self, $n) = @_;
+    return $self->SUPER::skip(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::skip');
         return 0;
 }
 
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 use java::lang::Object ();

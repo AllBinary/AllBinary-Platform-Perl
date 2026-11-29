@@ -39,12 +39,12 @@ sub sendJspTagRedirect {
     my ($class, $pageContext, $e) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
                 $logUtil->put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", $e);
             }
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{ERRORPAGE});
         } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
                 $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", $e);
             }
             die ("JspTagException");
@@ -57,12 +57,12 @@ sub sendServletRedirect {
     my ($class, $pageContext, $e) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
                 $logUtil->put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", $e);
             }
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{ERRORPAGE});
         } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
                 $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", $e);
             }
             die ("ServletException");
@@ -75,12 +75,12 @@ sub sendJspTagLicensingRedirect {
     my ($class, $pageContext, $e) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
                 $logUtil->put("Licensing Exception", "AbResponseHandler", "sendJspTagLicensingRedirect()", $e);
             }
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{LICENSEERRORPAGE});
         } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
                 $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendJspTagLicensingRedirect", $e);
             }
             die ("JspTagException");
@@ -93,12 +93,12 @@ sub sendServletLicensingRedirect {
     my ($class, $pageContext, $e) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGERROR})) {
                 $logUtil->put("Licensing Exception", "AbResponseHandler", "sendServletLicensingRedirect()", $e);
             }
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendRedirect($pageContext, 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{LICENSEERRORPAGE});
         } catch ($e2) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LICENSINGERROR})) {
                 $logUtil->put("Exception in Redirect Handling", "AbResponseHandler", "sendServletLicensingRedirect", $e);
             }
             die ("ServletException");

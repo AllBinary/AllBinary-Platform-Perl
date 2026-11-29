@@ -49,22 +49,22 @@ sub getTaxRate {
         my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH} . $self->{storeFrontInterface}->getName() . $self->{STATETAXPATH}, $self->{STATETAXFILE});
         my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($fileAbPath);
         $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
             $self->{logUtil}->putF("Tax Doc: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document}), $self, "getTaxRate");
         }
         my $state = $self->{streetAddress}->getState();
         my $country = $self->{streetAddress}->getCountry();
         $state = uc($state);
-        my $nodeList = $self->{document}->getElementsByTagName($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME);
+        my $nodeList = $self->{document}->getElementsByTagName(($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::tax::components::TaxData', 'NAME')));
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $node = $nodeList->item($index);
             my $taxNodeChildren = $node->getChildNodes();
-            my $streetAddressNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::NAME, $taxNodeChildren);
+            my $streetAddressNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')), $taxNodeChildren);
             my $taxableStreetAddress = 'org::allbinary::business::user::address::StreetAddress'->new($streetAddressNode);
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (!$stringValidationUtil->isEmpty($country) && !$stringValidationUtil->isEmpty($taxableStreetAddress->getCountry()) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {
+            if (!($stringValidationUtil->isEmpty($country)) && !($stringValidationUtil->isEmpty($taxableStreetAddress->getCountry())) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {
                 if (defined($state) && defined($taxableStreetAddress->getState()) && ($state cmp $taxableStreetAddress->getState()) == 0) {
-                    my $rateNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::commerce::money::tax::components::TaxData::RATE, $taxNodeChildren);
+                    my $rateNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::commerce::money::tax::components::TaxData::RATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::tax::components::TaxData', 'RATE')), $taxNodeChildren);
                     my $taxRate = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($rateNode);
                     my $taxRateFloat = $taxRate * .01;
                     return $taxRateFloat;
@@ -83,17 +83,17 @@ sub isValid {
             my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH} . $self->{storeFrontInterface}->getName() . $self->{STATETAXPATH}, $self->{STATETAXFILE});
             my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($fileAbPath);
             $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
                 $self->{logUtil}->putF("Tax Doc: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document}), $self, $self->{commonStrings}->{IS_VALID});
             }
             my $country = $self->{streetAddress}->getCountry();
             my $rootNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
-            my $nodeList = $self->{document}->getElementsByTagName($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME);
+            my $nodeList = $self->{document}->getElementsByTagName(($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::tax::components::TaxData', 'NAME')));
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $node = $nodeList->item($index);
                 my $taxNodeChildren = $node->getChildNodes();
-                my $streetAddressNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::address::StreetAddressData::NAME, $taxNodeChildren);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
+                my $streetAddressNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')), $taxNodeChildren);
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("StreetAddress Node: ");
                     $stringBuffer->append($streetAddressNode->getNodeName());
@@ -101,14 +101,14 @@ sub isValid {
                     $stringBuffer->append($streetAddressNode->getNodeValue());
                     $stringBuffer->append(" Number Of Children: ");
                     $stringBuffer->appendint(int($streetAddressNode->getChildNodes()->getLength()));
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{IS_VALID});
                 }
                 my $taxableStreetAddress = 'org::allbinary::business::user::address::StreetAddress'->new($streetAddressNode);
                 my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-                if (!$stringValidationUtil->isEmpty($country) && !$stringValidationUtil->isEmpty($taxableStreetAddress->getCountry()) && $taxableStreetAddress->getCountry()->compareTo($self->{ALL}) == 0) {
+                if (!($stringValidationUtil->isEmpty($country)) && !($stringValidationUtil->isEmpty($taxableStreetAddress->getCountry())) && $taxableStreetAddress->getCountry()->compareTo($self->{ALL}) == 0) {
                     return 1;
                 }
-                if (!$stringValidationUtil->isEmpty($country) && !$stringValidationUtil->isEmpty($taxableStreetAddress->getCountry()) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {
+                if (!($stringValidationUtil->isEmpty($country)) && !($stringValidationUtil->isEmpty($taxableStreetAddress->getCountry())) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {
                     my $state = $self->{streetAddress}->getState();
                     if (defined($state)) {
                         return 1;
@@ -117,7 +117,7 @@ sub isValid {
             }
             return 0;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;

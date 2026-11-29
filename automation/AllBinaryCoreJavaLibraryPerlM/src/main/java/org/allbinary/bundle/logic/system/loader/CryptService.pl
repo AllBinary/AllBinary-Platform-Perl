@@ -58,7 +58,8 @@ sub showLicenseDialog {
             my $basicTextJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new(("" . $e));
             try {
                 my $abeLicenseInterface = 'org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'->getInstance()->getLicenseInstance($abeClientInformation);
-                if ($abeLicenseInterface != 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance()) {
+                if (!java::lang::Object::jsame($abeLicenseInterface, 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance())
+            ) {
                     if ($abeLicenseInterface->isValid()) {
                         $basicTextJDialog->setText("Subscription Invalid");
                     }
@@ -74,8 +75,8 @@ sub showLicenseDialog {
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::InputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::InputStream ();
 use org::allbinary::globals::Globals ();
 use org::allbinary::globals::URLGLOBALS ();
 use org::allbinary::gui::dialog::BasicTextJDialog ();

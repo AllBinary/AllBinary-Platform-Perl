@@ -53,7 +53,7 @@ sub waitForImage {
 sub isReady {
     my ($self, $image, $name, $timeDelayHelper) = @_;
         my $playnImage = $image;
-        if (!$playnImage->getImage()->isReady() && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
+        if (!($playnImage->getImage()->isReady()) && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
             if ($timeDelayHelper->isTime()) {
                 die ("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
             }
@@ -67,7 +67,7 @@ sub isReady {
 sub waitForATime {
     my ($self, $image, $name, $timeDelayHelper) = @_;
         my $playnImage = $image;
-        while (!$playnImage->getImage()->isReady() && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
+        while (!($playnImage->getImage()->isReady()) && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
             if ($timeDelayHelper->isTime()) {
                 die ("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
             }

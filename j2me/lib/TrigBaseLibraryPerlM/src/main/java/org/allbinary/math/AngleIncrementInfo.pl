@@ -49,7 +49,7 @@ sub new {
 
 sub getFrameAngle {
     my ($self, $frame) = @_;
-        return $self->{frameUtil}->getFrameAngle($frame, $self->{angleIncrement});
+        return unpack('l', pack('L', ($self->{frameUtil}->getFrameAngle($frame, $self->{angleIncrement})) & 0xffffffff));
 }
 
 
@@ -61,7 +61,7 @@ sub getAngleIncrement {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($org::allbinary::math::AngleIncrementInfo::INCREMENT)->appendshort($self->{angleIncrement})->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($org::allbinary::math::AngleIncrementInfo::INCREMENT)->appendshort($self->{angleIncrement}));
 }
 
 
@@ -80,7 +80,7 @@ sub getClosestGeneralDirection {
         if (int($self->{RIGHT_FRAME}) - $angle < int($closestDirection) - $angle) {
             $closestDirection = $self->{RIGHT_FRAME};
         }
-        return int($closestDirection);
+        return unpack('l', pack('L', (int($closestDirection)) & 0xffffffff));
 }
 
 use java::lang::Object ();

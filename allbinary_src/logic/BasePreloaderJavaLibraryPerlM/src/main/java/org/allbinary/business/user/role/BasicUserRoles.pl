@@ -47,7 +47,7 @@ sub getRole {
         my $size = $roleVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $userRole = $roleVector->get($index);
-            if (($role cmp $userRole->toString()) == 0) {
+            if (($role cmp java::lang::Object::jstring($userRole)) == 0) {
                 return $userRole;
             }
         }

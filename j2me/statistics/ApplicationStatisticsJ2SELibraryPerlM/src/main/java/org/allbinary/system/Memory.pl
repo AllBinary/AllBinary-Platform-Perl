@@ -37,7 +37,7 @@ sub getInfo {
         $stringBuffer->appendlong(int('java::lang::Runtime'->getRuntime()->maxMemory()));
         $stringBuffer->append(" Total: ");
         $stringBuffer->appendlong(int('java::lang::Runtime'->getRuntime()->totalMemory()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

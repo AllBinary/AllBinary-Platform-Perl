@@ -57,7 +57,7 @@ sub getShippingInterface {
             }
         }
         my $error = "Error Finding Shipping: " . $name;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SHIPPINGERROR})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SHIPPINGERROR})) {
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "getShippingInterface(String name)");
         }
         die ($error);

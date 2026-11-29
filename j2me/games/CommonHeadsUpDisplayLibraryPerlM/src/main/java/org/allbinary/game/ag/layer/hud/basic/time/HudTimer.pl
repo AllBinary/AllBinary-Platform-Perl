@@ -96,7 +96,7 @@ sub getTimeChars {
 
 sub getCurrentTotalDigits {
     my ($self) = @_;
-        return $self->{totalDigits};
+        return unpack('l', pack('L', ($self->{totalDigits}) & 0xffffffff));
 }
 
 use java::lang::Object ();

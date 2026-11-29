@@ -55,13 +55,13 @@ sub new {
         for (my $index = 0; $index < scalar(@{$writerFileTypes}); $index++) {
             $self->{writerFileTypesHashMap}->put($writerFileTypes->[$index], $RESIZABLE_MEDIA);
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Supported Media Readers: ");
-            $stringBuffer->append($self->{readerFileTypesHashMap}->toString());
+            $stringBuffer->append(java::lang::Object::jstring($self->{readerFileTypesHashMap}));
             $stringBuffer->append(" Writers: ");
-            $stringBuffer->append($self->{writerFileTypesHashMap}->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            $stringBuffer->append(java::lang::Object::jstring($self->{writerFileTypesHashMap}));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -128,8 +128,8 @@ sub isMedia_j3 {
 
 sub isMedia {
     my ($invocant, @arguments) = @_;
-    return $invocant->isMedia_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->isMedia_j3(@arguments) if scalar(@arguments) == 3;
+    return isMedia_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return isMedia_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method isMedia takes " . scalar(@arguments) . " arguments";
 }
 

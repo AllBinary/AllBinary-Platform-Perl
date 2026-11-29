@@ -34,6 +34,7 @@ sub new {
 
 sub isValid {
     my ($self, $frame, $bufferedImage, $rectangle) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::isValid');
         return 1;
 }
 

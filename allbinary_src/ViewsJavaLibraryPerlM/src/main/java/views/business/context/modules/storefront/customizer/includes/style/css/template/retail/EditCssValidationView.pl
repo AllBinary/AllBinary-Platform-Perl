@@ -37,13 +37,14 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $document = 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->getViewDataForComponentsInObjectConfig($self->getTransformInfoInterface());
             $self->{styleValidationInterface} = 'org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::EditCssStyleValidation'->new($document);
             my $isValid = $self->{styleValidationInterface}->isValid();
             return $isValid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -53,12 +54,13 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{styleValidationInterface}->validationInfo());
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Getting Validation Info";
@@ -68,12 +70,14 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -81,6 +85,7 @@ sub toValidationInfoNode {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

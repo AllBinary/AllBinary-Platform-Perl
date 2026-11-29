@@ -56,7 +56,7 @@ sub getRepeatLikelyhoodIntegerArray {
 
 sub getMax {
     my ($self) = @_;
-        return $self->{max};
+        return unpack('l', pack('L', ($self->{max}) & 0xffffffff));
 }
 
 

@@ -61,7 +61,7 @@ sub getUpdated {
         $stringBuffer->append(" Counted: ");
         $stringBuffer->appendint($countedBasicArrayList->size());
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{GET_INSTANCE});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE});
         my $newPartInterfaceArray = [(undef) x ($self->{list}->size())];
         my $newSize = scalar(@{$newPartInterfaceArray});
         for (my $index = 0; $index < $newSize; $index++) {

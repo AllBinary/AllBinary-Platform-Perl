@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $level) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         $self->initImageCache('org::allbinary::image::ImageCacheFactory'->getInstance(), $level);
 }
 
@@ -45,6 +46,7 @@ sub init {
 # throws Exception
 sub initImageCache {
     my ($self, $imageCache, $level) = @_;
+    return $self->SUPER::initImageCache(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::image::ImageCache'))) && __PACKAGE__->can('SUPER::initImageCache');
         if ($self->isInitialized()) {
             return;
         }
@@ -54,6 +56,7 @@ sub initImageCache {
 
 sub isLoadingLevel {
     my ($self, $level) = @_;
+    return $self->SUPER::isLoadingLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isLoadingLevel');
         my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
         if ($level == $resourceLoadingLevelFactory->{LOAD_TOUCH}->getLevel()) {
             return 1;
@@ -65,7 +68,8 @@ sub isLoadingLevel {
 
 sub isFeature {
     my ($self) = @_;
-        if (!'org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+    return $self->SUPER::isFeature(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isFeature');
+        if (!('org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
             return 1;
         } else {
             return 0;

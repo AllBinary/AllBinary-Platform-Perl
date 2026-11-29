@@ -41,18 +41,20 @@ sub new {
 
 sub update {
     my ($self, $lapInfo) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::hud::LapInfo'))) && __PACKAGE__->can('SUPER::update');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{LAP_STR});
         $stringBuffer->appendint(int($lapInfo->getCurrentLap()));
         $stringBuffer->append($self->{OF_STR});
         $stringBuffer->appendint(int($lapInfo->getTotalLaps()));
-        $self->{string} = $stringBuffer->toString();
+        $self->{string} = java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paintString($graphics, $self->{string});
 }
 

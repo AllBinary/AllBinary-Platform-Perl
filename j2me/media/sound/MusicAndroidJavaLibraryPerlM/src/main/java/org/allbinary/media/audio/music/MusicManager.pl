@@ -84,7 +84,7 @@ sub show {
         for (my $index = $self->{songList}->size(); --$index >= 0; ) {
             my $sound = $self->{songList}->get($index);
             my $duration = int($sound->getDuration());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($sound->getResource())->append($self->{FOR})->appendlong($duration)->toString(), $self, $self->{commonStrings}->{PROCESS});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($sound->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
         }
 }
 
@@ -93,14 +93,15 @@ sub startNewSong {
     my ($self) = @_;
         try {
             $self->{resourceUtil}->getContext()->stopService($self->{currentIntent});
-            if ($self->{nextSongSound} == 'org::allbinary::media::audio::NoSound'->getInstance()) {
+            if (java::lang::Object::jsame($self->{nextSongSound}, 'org::allbinary::media::audio::NoSound'->getInstance())
+            ) {
                 $self->{currentSongSound} = $self->{basicArrayListUtil}->getRandom($self->{songList});
             } else {
                 $self->{currentSongSound} = $self->{nextSongSound};
                 $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
             }
             my $duration = int($self->{currentSongSound}->getDuration());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{FOR})->appendlong($duration)->toString(), $self, $self->{commonStrings}->{PROCESS});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
             $self->{timeDelayHelper}->{delay} = $duration;
             $self->{currentIntent}->putExtra($self->{musicStrings}->{SONG_EXTRA}, int($self->{resourceUtil}->getResourceId($self->{currentSongSound}->getResource())));
             $self->{currentIntent}->putExtra($self->{musicStrings}->{LEFT_VOLUME}, $self->{leftVolume});

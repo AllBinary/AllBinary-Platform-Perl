@@ -41,6 +41,7 @@ sub new {
 
 sub getInstance {
     my ($self, $geographicMapInterface) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::getInstance');
         return 'org::allbinary::game::media::graphics::geography::map::racetrack::PathFinderGraphHackVisitor'->new($geographicMapInterface, $self->{edgeMinimum}, $self->{minPathWeight}, $self->{maxPathWeight});
 }
 

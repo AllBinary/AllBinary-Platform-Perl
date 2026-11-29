@@ -39,6 +39,7 @@ sub new {
 
 sub setValue {
     my ($self, $value) = @_;
+    return $self->SUPER::setValue(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setValue');
         $self->{value} = $value;
 }
 
@@ -46,6 +47,7 @@ sub setValue {
 # throws LicensingException
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         try {
             my $anyType = 'admin::taghelpers::ShippingAddressHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -61,6 +63,7 @@ sub set {
 # throws LicensingException
 sub setToBillingAddress {
     my ($self) = @_;
+    return $self->SUPER::setToBillingAddress(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setToBillingAddress');
         try {
             my $anyType = 'admin::taghelpers::ShippingAddressHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -76,23 +79,24 @@ sub setToBillingAddress {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SELECT) == 0) {
+                    if ($self->getCommand()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'SELECT'))) == 0) {
                         $self->set();
-                        return $self->{EVAL_BODY_INCLUDE};
-                    } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::address::ShippingAddressData::SETTOBILLINGADDRESS) == 0) {
+                        return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
+                    } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::SETTOBILLINGADDRESS // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'SETTOBILLINGADDRESS'))) == 0) {
                         $self->setToBillingAddress();
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                     }
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::ShippingAddressTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::ShippingAddressTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::ShippingAddressTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::ShippingAddressTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

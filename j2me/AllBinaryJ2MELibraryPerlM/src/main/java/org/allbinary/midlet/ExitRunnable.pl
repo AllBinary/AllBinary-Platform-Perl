@@ -46,7 +46,7 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
             $self->{midlet}->destroyAppInRunnable(0, $self->{isProgress});
-            $self->{midlet}->setDisplay($javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
+            $self->{midlet}->setDisplay(($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
             $self->{midlet}->notifyDestroyed();
             $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
             $self->{processor}->process();

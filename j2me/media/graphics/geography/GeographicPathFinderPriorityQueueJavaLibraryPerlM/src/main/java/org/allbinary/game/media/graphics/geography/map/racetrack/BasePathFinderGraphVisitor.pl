@@ -45,12 +45,14 @@ sub new {
 # throws Exception
 sub visit {
     my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 4 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::visit');
 }
 
 
 # throws Exception
 sub fixPath {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
+    return $self->SUPER::fixPath(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::fixPath');
         my $startPathFindingNode = undef;
         for (my $index = $startPathFindingNodeList->size() - 1; $index >= 0; $index--) {
             $startPathFindingNode = $startPathFindingNodeList->get($index);
@@ -62,12 +64,14 @@ sub fixPath {
 
 sub isValid {
     my ($self, $graphPath) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isValid');
         return 0;
 }
 
 
 sub getInvalidReason {
     my ($self, $graphPath) = @_;
+    return $self->SUPER::getInvalidReason(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInvalidReason');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
 }
 

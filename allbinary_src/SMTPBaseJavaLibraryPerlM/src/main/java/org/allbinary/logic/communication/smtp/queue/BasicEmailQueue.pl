@@ -48,6 +48,7 @@ sub getInstance {
 # throws Exception
 sub offer {
     my ($self, $emailInterface) = @_;
+    return $self->SUPER::offer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::smtp::EmailInterface'))) && __PACKAGE__->can('SUPER::offer');
         $self->offer($emailInterface);
         $self->post($emailInterface);
         return 1;
@@ -67,8 +68,9 @@ sub remove_j0 {
 
 sub remove {
     my ($invocant, @arguments) = @_;
-    return $invocant->remove_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->remove_j0(@arguments) if scalar(@arguments) == 0;
+    return remove_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return remove_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return $invocant->SUPER::remove(@arguments) if __PACKAGE__->can('SUPER::remove');
     die "No method remove takes " . scalar(@arguments) . " arguments";
 }
 
@@ -76,6 +78,7 @@ sub remove {
 # throws Exception
 sub post {
     my ($self, $emailInterface) = @_;
+    return $self->SUPER::post(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::smtp::EmailInterface'))) && __PACKAGE__->can('SUPER::post');
         if ($self->send($emailInterface)) {
             $self->remove($emailInterface);
             $self->processAllUnsent();
@@ -86,6 +89,7 @@ sub post {
 # throws Exception
 sub processAllUnsent {
     my ($self) = @_;
+    return $self->SUPER::processAllUnsent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processAllUnsent');
         my $size = $self->{queueVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $emailInterface = $self->{queueVector}->get($index);
@@ -99,17 +103,18 @@ sub processAllUnsent {
 
 sub send {
     my ($self, $emailInterface) = @_;
+    return $self->SUPER::send(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::smtp::EmailInterface'))) && __PACKAGE__->can('SUPER::send');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
                 $self->{logUtil}->putF("Sending: " . $emailInterface->log(), $self, "send");
             }
             'javax::mail::Transport'->send($emailInterface->getMimeMessage());
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
                 $self->{logUtil}->putF("Email Send Debug: " . $emailInterface->getDebugInfo(), $self, "send");
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
                 $self->{logUtil}->put("Failed Email Send Debug: " . $emailInterface->getDebugInfo(), $self, "send", $e);
             }
             return 0;

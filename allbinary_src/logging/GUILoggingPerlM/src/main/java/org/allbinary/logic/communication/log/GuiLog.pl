@@ -105,21 +105,21 @@ sub put_j4_2 {
 
 sub put {
     my ($invocant, @arguments) = @_;
-    return $invocant->put_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->put_j4(@arguments) if scalar(@arguments) == 4;
+    return put_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return put_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method put takes " . scalar(@arguments) . " arguments";
 }
 
 sub put_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->put_j3_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
-    return $invocant->put_j3_2(@arguments);
+    return put_j3_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
+    return put_j3_2($invocant, @arguments);
 }
 
 sub put_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->put_j4_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
-    return $invocant->put_j4_2(@arguments);
+    return put_j4_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
+    return put_j4_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

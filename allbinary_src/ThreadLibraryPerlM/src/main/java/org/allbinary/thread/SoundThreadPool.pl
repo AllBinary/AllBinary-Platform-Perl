@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ThreadPool'->new("Sound", 1, $org::allbinary::thread::ThreadPool::NORMAL_PRIORITY) };
+tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ThreadPool'->new("Sound", 1, ($org::allbinary::thread::ThreadPool::NORMAL_PRIORITY // java::lang::Object::jstatic('org::allbinary::thread::ThreadPool', 'NORMAL_PRIORITY'))) };
 
 sub new {
     my ($class) = @_;

@@ -29,8 +29,8 @@ sub _init_fields {
     $self->{maxDistance} = undef unless exists $self->{maxDistance};
     $self->{currentDistance} = undef unless exists $self->{currentDistance};
     $self->{xTotalDistance} = 0 unless exists $self->{xTotalDistance};
-    $self->{lastKeyDirection} = $javax::microedition::lcdui::Canvas::RIGHT;
-    $self->{keyDirection} = $javax::microedition::lcdui::Canvas::RIGHT;
+    $self->{lastKeyDirection} = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
+    $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
 }
 
 
@@ -47,6 +47,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->updateTotalDistance();
         $self->changeDirectionIfReachedPacingAreaMax();
 }
@@ -54,6 +55,7 @@ sub update {
 
 sub updateTotalDistance {
     my ($self) = @_;
+    return $self->SUPER::updateTotalDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTotalDistance');
         my $velocityInterfaceCompositeInterface = $self->getOwnerLayerInterface();
         my $velocityProperties = $velocityInterfaceCompositeInterface->getVelocityProperties();
         $self->{xTotalDistance} += $velocityProperties->getVelocityXBasicDecimalP()->getScaled();
@@ -62,6 +64,7 @@ sub updateTotalDistance {
 
 sub changeDirectionIfReachedPacingAreaMax {
     my ($self) = @_;
+    return $self->SUPER::changeDirectionIfReachedPacingAreaMax(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::changeDirectionIfReachedPacingAreaMax');
         my $mathUtil = 'org::allbinary::logic::math::MathUtil'->getInstance();
         my $totalDistance = $mathUtil->abs($self->{xTotalDistance});
         if ($totalDistance > $self->{currentDistance}) {
@@ -72,12 +75,13 @@ sub changeDirectionIfReachedPacingAreaMax {
 
 sub nextDirection {
     my ($self) = @_;
-        if ($self->{lastKeyDirection} == $javax::microedition::lcdui::Canvas::LEFT) {
-            $self->{keyDirection} = $javax::microedition::lcdui::Canvas::RIGHT;
+    return $self->SUPER::nextDirection(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextDirection');
+        if ($self->{lastKeyDirection} == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))) {
+            $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
             $self->{lastKeyDirection} = $self->{keyDirection};
             $self->{xTotalDistance} = 0;
-        } elsif ($self->{lastKeyDirection} == $javax::microedition::lcdui::Canvas::RIGHT) {
-            $self->{keyDirection} = $javax::microedition::lcdui::Canvas::LEFT;
+        } elsif ($self->{lastKeyDirection} == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))) {
+            $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
             $self->{lastKeyDirection} = $self->{keyDirection};
             $self->{xTotalDistance} = 0;
         }
@@ -86,6 +90,7 @@ sub nextDirection {
 
 sub disable {
     my ($self) = @_;
+    return $self->SUPER::disable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::disable');
 }
 
 use java::lang::Object ();

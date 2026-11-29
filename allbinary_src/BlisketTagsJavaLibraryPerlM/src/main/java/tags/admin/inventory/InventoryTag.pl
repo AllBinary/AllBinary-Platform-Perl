@@ -31,9 +31,10 @@ sub new {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::VIEW) == 0) {
+                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     die ("No Such View Command: " . $self->getCommand());
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
                     $self->setName("Add Inventory Item Validation View");
@@ -41,10 +42,10 @@ sub doStartTag {
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
                     $self->setName("Delete Inventory Item Validation View");
                     $self->setObjectFile("views.admin.inventory.DeleteFileValidationView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::EDIT) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Edit Inventory Item Validation View");
                     $self->setObjectFile("views.admin.inventory.EditValidationView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::NEW) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
                     $self->setName("New Inventory Item Validation View");
                     $self->setObjectFile("views.admin.inventory.NewValidationView");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
@@ -53,12 +54,12 @@ sub doStartTag {
                 } else {
                     die ("No Such View Command: " . $self->getCommand());
                 }
-                return $self->SUPER::doStartTag();
+                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
             }
             die ("Command Null");
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::admin::inventory::InventoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::admin::inventory::InventoryTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

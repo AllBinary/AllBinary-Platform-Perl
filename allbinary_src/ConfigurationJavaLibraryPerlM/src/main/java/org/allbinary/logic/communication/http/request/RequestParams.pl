@@ -89,7 +89,7 @@ sub getMap {
 sub toXmlNode {
     my ($self, $document) = @_;
         try {
-            my $node = $document->createElement($org::allbinary::logic::communication::http::request::RequestData::REQUEST);
+            my $node = $document->createElement(($org::allbinary::logic::communication::http::request::RequestData::REQUEST // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::RequestData', 'REQUEST')));
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             my $keys = $self->{map}->keySet();
             my $keyArray = $keys->toArray();
@@ -97,13 +97,13 @@ sub toXmlNode {
             for (my $i = 0; $i < $size; $i++) {
                 my $key = $keyArray->[$i];
                 my $values = $self->{map}->get($key);
-                $stringBuffer->delete(0, $stringBuffer->length());
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($self->{KEY});
                 $stringBuffer->append($key);
                 $stringBuffer->append($self->{VALUE});
                 $stringBuffer->append($values->[0]);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "toXmlNode(document)");
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::http::request::RequestData::PARAMETER, ("" . $key), ("" . $values->[0])));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "toXmlNode(document)");
+                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::communication::http::request::RequestData::PARAMETER // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::RequestData', 'PARAMETER')), ("" . $key), ("" . $values->[0])));
             }
             return $node;
         } catch ($e) {
@@ -126,12 +126,12 @@ sub toHashMap {
             my $values = $self->{map}->get($key);
             $hashMap->put(("" . $key), ("" . $values->[0]));
         }
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append("RequestParams: ");
-        $stringBuffer->append($self->{map}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{map}));
         $stringBuffer->append("\ntoHashMap: ");
-        $stringBuffer->append($hashMap->toString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "toHashMap()");
+        $stringBuffer->append(java::lang::Object::jstring($hashMap));
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "toHashMap()");
         return $hashMap;
 }
 

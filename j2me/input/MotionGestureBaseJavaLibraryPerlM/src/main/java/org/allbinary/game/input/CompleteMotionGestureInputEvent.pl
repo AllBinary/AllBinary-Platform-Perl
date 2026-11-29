@@ -46,24 +46,28 @@ sub new {
 
 sub setName {
     my ($self, $name) = @_;
+    return $self->SUPER::setName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setName');
         $self->{name} = $name;
 }
 
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $self->{name};
 }
 
 
 sub setMotionGestureInput {
     my ($self, $motionGestureInput) = @_;
+    return $self->SUPER::setMotionGestureInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::MotionGestureInput'))) && __PACKAGE__->can('SUPER::setMotionGestureInput');
         $self->{motionGestureInput} = $motionGestureInput;
 }
 
 
 sub getMotionGestureInput {
     my ($self) = @_;
+    return $self->SUPER::getMotionGestureInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMotionGestureInput');
         return $self->{motionGestureInput};
 }
 

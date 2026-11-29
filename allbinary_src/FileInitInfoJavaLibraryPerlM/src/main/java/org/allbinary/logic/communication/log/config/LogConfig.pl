@@ -135,7 +135,7 @@ sub getDoc {
         $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
         $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
         $stringBuffer->append($self->getFileName());
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile($stringBuffer->toString());
+        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
         my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileLocalInputStream'->new($file));
         return $document;
 }

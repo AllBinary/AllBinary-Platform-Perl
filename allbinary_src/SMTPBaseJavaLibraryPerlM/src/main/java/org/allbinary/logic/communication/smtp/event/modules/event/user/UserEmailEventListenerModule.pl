@@ -48,8 +48,8 @@ sub onEmailSendFailure {
 # throws Exception
 sub onEmailSendRequest {
     my ($self, $emailEvent) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF("Add Email To Que For Sending: " . $emailEvent->toString(), $self, "onEmailSendRequest");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+            $self->{logUtil}->putF("Add Email To Que For Sending: " . java::lang::Object::jstring($emailEvent), $self, "onEmailSendRequest");
         }
         my $to = $self->{userInterface}->getMainEmail();
         my $email = 'org::allbinary::logic::communication::smtp::BasicEmail'->new($emailEvent->getEmailInfo(), $to);

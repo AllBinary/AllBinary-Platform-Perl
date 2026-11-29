@@ -60,24 +60,24 @@ sub save_j2 {
     my ($self, $motionRectangles, $frame) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $filePathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer->append($org::allbinary::input::automation::ImageOutputData::SAVE_PATH);
+        $filePathStringBuffer->append(($org::allbinary::input::automation::ImageOutputData::SAVE_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::ImageOutputData', 'SAVE_PATH')));
         $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($frame))));
         $filePathStringBuffer->append("_");
         $filePathStringBuffer->append($motionRectangles->getName());
         my $filePathStringBuffer1 = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer1->append($filePathStringBuffer->toString());
+        $filePathStringBuffer1->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer1->append("_1");
         $filePathStringBuffer1->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
         my $filePathStringBuffer2 = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer2->append($filePathStringBuffer->toString());
+        $filePathStringBuffer2->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer2->append("_2");
         $filePathStringBuffer2->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
         my $filePathStringBuffer3 = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer3->append($filePathStringBuffer->toString());
+        $filePathStringBuffer3->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer3->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
-        $self->{logUtil}->putF("Motion Image File Path 1: " . $filePathStringBuffer1->toString(), $self, $commonStrings->{SAVE});
-        $self->{logUtil}->putF("Motion Image File Path 2: " . $filePathStringBuffer2->toString(), $self, $commonStrings->{SAVE});
-        $self->{logUtil}->putF("Motion Image File Path 2: " . $filePathStringBuffer3->toString(), $self, $commonStrings->{SAVE});
+        $self->{logUtil}->putF("Motion Image File Path 1: " . java::lang::Object::jstring($filePathStringBuffer1), $self, $commonStrings->{SAVE});
+        $self->{logUtil}->putF("Motion Image File Path 2: " . java::lang::Object::jstring($filePathStringBuffer2), $self, $commonStrings->{SAVE});
+        $self->{logUtil}->putF("Motion Image File Path 2: " . java::lang::Object::jstring($filePathStringBuffer3), $self, $commonStrings->{SAVE});
         my $bufferedImageCacheables = [(undef) x ($self->{NUMBER_OF_IMAGES})];
         my $imageComparisonInfo = $motionRectangles->getImageComparisonResult();
         my $originalBufferedImage = $imageComparisonInfo->getBufferedImages()->[0];
@@ -101,24 +101,24 @@ sub save_j2 {
             my $motionRectangle = $rectangelList->get($index2);
             my $rectangle = $motionRectangle->getRectangle();
             for (my $index = 0; $index < $self->{NUMBER_OF_IMAGES}; $index++) {
-                $bufferedImageGraphicsArray->[$index]->setColor($java::awt::Color::ORANGE);
+                $bufferedImageGraphicsArray->[$index]->setColor(($java::awt::Color::ORANGE // java::lang::Object::jstatic('java::awt::Color', 'ORANGE')));
                 $bufferedImageGraphicsArray->[$index]->drawRect($rectangle->{x}, $rectangle->{y}, $rectangle->{width}, $rectangle->{height});
             }
         }
         my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
         if ($self->{NUMBER_OF_IMAGES} > 1) {
-            $imagePersistanceUtil->saveWithImageIO($filePathStringBuffer1->toString(), $bufferedImageCacheables->[1]->getBufferedImage());
+            $imagePersistanceUtil->saveWithImageIO(java::lang::Object::jstring($filePathStringBuffer1), $bufferedImageCacheables->[1]->getBufferedImage());
         }
-        $imagePersistanceUtil->saveWithImageIO($filePathStringBuffer2->toString(), $bufferedImageCacheables->[0]->getBufferedImage());
+        $imagePersistanceUtil->saveWithImageIO(java::lang::Object::jstring($filePathStringBuffer2), $bufferedImageCacheables->[0]->getBufferedImage());
         if ($self->{NUMBER_OF_IMAGES} > 2) {
-            $imagePersistanceUtil->saveWithImageIO($filePathStringBuffer3->toString(), $bufferedImageCacheables->[2]->getBufferedImage());
+            $imagePersistanceUtil->saveWithImageIO(java::lang::Object::jstring($filePathStringBuffer3), $bufferedImageCacheables->[2]->getBufferedImage());
         }
 }
 
 sub save {
     my ($invocant, @arguments) = @_;
-    return $invocant->save_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->save_j2(@arguments) if scalar(@arguments) == 2;
+    return save_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return save_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method save takes " . scalar(@arguments) . " arguments";
 }
 

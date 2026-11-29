@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::input::automation::module::InputAutomatio
 # throws Exception
 sub attack {
     my ($self, $rectangle) = @_;
+    return $self->SUPER::attack(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::attack');
     die "abstract method attack";
 }
 
@@ -32,6 +33,7 @@ sub attack {
 # throws Exception
 sub target {
     my ($self, $rectangle) = @_;
+    return $self->SUPER::target(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::target');
     die "abstract method target";
 }
 

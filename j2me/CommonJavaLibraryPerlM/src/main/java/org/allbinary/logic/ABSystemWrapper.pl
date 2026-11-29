@@ -37,7 +37,7 @@ sub getInstance {
 
 sub arraycopy {
     my ($self, $src, $srcPos, $dest, $destPos, $length) = @_;
-        @{$dest}[$destPos .. $destPos + $length - 1] = @{$src}[$srcPos .. $srcPos + $length - 1];
+        java::lang::System::arraycopy($src, $srcPos, $dest, $destPos, $length);
 }
 
 

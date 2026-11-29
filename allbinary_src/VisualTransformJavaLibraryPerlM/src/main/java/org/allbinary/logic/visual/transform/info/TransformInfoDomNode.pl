@@ -38,13 +38,13 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
 sub _new2 {
     my ($class, @arguments) = @_;
-    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]);
+    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface')) && !ref($arguments[1]);
     return _new2_2($class, @arguments);
 }
 
@@ -53,7 +53,7 @@ sub _new1_1 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Constructing TransformInfo From TransformInfoDomNode: " . $node->getNodeName(), $self, "TransformInfoDomNode(Node node)");
         }
         my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
@@ -62,14 +62,14 @@ sub _new1_1 {
         my $name = $attrNode->getValue();
         my $nodeList = $node->getChildNodes();
         if ($nodeList->getLength() > 1) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Constructing Complete TransformInfo Node For: ");
                 $stringBuffer->append($name);
                 $stringBuffer->append(" with ");
                 $stringBuffer->appendint(int($nodeList->getLength()));
                 $stringBuffer->append(" children");
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "TransformInfoObjectConfigComponent(Node node)");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "TransformInfoObjectConfigComponent(Node node)");
             }
             my $objectFileNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($transformInfoData->{OBJECTFILENAME}, $nodeList);
             my $objectFileName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($objectFileNameNode);
@@ -81,14 +81,14 @@ sub _new1_1 {
             my $dataFileName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($dataFileNameNode);
             $self->{transformInfoInterface} = 'org::allbinary::logic::visual::transform::info::TransformInfo'->new($name, $objectFileName, $objectConfigFileName, $templateFileName, $dataFileName);
         } else {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Constructing Partial TransformInfo Node For: ");
                 $stringBuffer->append($name);
                 $stringBuffer->append(" with ");
                 $stringBuffer->appendint(int($nodeList->getLength()));
                 $stringBuffer->append(" children");
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "TransformInfoObjectConfigComponent(Node node)");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "TransformInfoObjectConfigComponent(Node node)");
             }
             $self->{transformInfoInterface} = 'org::allbinary::logic::visual::transform::info::TransformInfo'->new($name);
         }
@@ -150,8 +150,8 @@ sub getReplaceKey {
         $stringBuffer->append("<transform:component name=\"");
         $stringBuffer->append("body");
         $stringBuffer->append("\"/>");
-        my $key = $stringBuffer->toString();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        my $key = java::lang::Object::jstring($stringBuffer);
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Component Key: " . $key, $self, "getReplaceKey()");
         }
         return $key;

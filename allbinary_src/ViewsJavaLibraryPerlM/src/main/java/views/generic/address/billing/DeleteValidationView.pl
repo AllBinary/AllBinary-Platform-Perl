@@ -32,13 +32,14 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-        $self->{value} = $httpTransformInfoInterface->getPageContext()->getRequest()->getParameter($org::allbinary::business::user::address::StreetAddressData::ID);
+        $self->{value} = $httpTransformInfoInterface->getPageContext()->getRequest()->getParameter(($org::allbinary::business::user::address::StreetAddressData::ID // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'ID')));
     return $self;
 }
 
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         if (defined($self->getWeblisketSession()->getUserName())) {
             return 0;
         }
@@ -53,18 +54,21 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         return $self->{streetAddress}->validationInfo();
 }
 
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -72,6 +76,7 @@ sub toValidationInfoNode {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

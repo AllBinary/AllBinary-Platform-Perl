@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{i_random} = 0;
     $self->{inputProbability} = undef unless exists $self->{inputProbability};
     $self->{visitor} = undef unless exists $self->{visitor};
-    $self->{keyArray} = [$javax::microedition::lcdui::Canvas::UP, $javax::microedition::lcdui::Canvas::DOWN, $javax::microedition::lcdui::Canvas::LEFT, $javax::microedition::lcdui::Canvas::RIGHT, $javax::microedition::lcdui::Canvas::KEY_NUM1, $javax::microedition::lcdui::Canvas::KEY_NUM7, $javax::microedition::lcdui::Canvas::KEY_NUM9];
+    $self->{keyArray} = [($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')), ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN')), ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')), ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')), ($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')), ($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7')), ($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9'))];
     $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
 }
 
@@ -44,6 +44,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         if ($self->{inputProbability}->getTimeDelayHelper()->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
             $self->{i_random} = $self->{myRandomFactory}->getAbsoluteNextInt($self->{inputProbability}->getMax());
             my $repeat = 0;
@@ -51,7 +52,7 @@ sub processAI {
             if ($self->getLastKey() != -1 && int($repeatLikelyhoodIntegerArray->[$self->getLastKey()]) >= $self->{i_random}) {
                 $repeat = 1;
             }
-            if (!$repeat) {
+            if (!($repeat)) {
                 my $likelyhoodIntegerArray = $self->{inputProbability}->getLikelyhoodIntegerArray();
                 $self->{i_random} = $self->{myRandomFactory}->getAbsoluteNextInt($self->{inputProbability}->getMax());
                 my $size = scalar(@{$self->{keyArray}});

@@ -36,16 +36,21 @@ sub getAll {
         my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth(), $layerInterface->getYP());
         my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP(), $layerInterface->getYP() + $layerInterface->getHeight());
         my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth(), $layerInterface->getYP() + $layerInterface->getHeight());
-        if ($topLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (!java::lang::Object::jsame($topLeftGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+            ) {
             $reusableList->add($topLeftGeographicMapCellPosition);
         }
-        if ($topRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && $topLeftGeographicMapCellPosition != $topRightGeographicMapCellPosition) {
+        if (!java::lang::Object::jsame($topRightGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && !java::lang::Object::jsame($topLeftGeographicMapCellPosition, $topRightGeographicMapCellPosition)
+            ) {
             $reusableList->add($topRightGeographicMapCellPosition);
         }
-        if ($bottomLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomLeftGeographicMapCellPosition)) {
+        if (!java::lang::Object::jsame($bottomLeftGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && !($reusableList->contains($bottomLeftGeographicMapCellPosition))) {
             $reusableList->add($bottomLeftGeographicMapCellPosition);
         }
-        if ($bottomRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomRightGeographicMapCellPosition)) {
+        if (!java::lang::Object::jsame($bottomRightGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && !($reusableList->contains($bottomRightGeographicMapCellPosition))) {
             $reusableList->add($bottomRightGeographicMapCellPosition);
         }
         return $reusableList;
@@ -60,16 +65,21 @@ sub getAllDXY {
         my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth() + $dx, $layerInterface->getYP() + $dy);
         my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $dx, $layerInterface->getYP() + $layerInterface->getHeight() + $dy);
         my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth() + $dx, $layerInterface->getYP() + $layerInterface->getHeight() + $dy);
-        if ($topLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (!java::lang::Object::jsame($topLeftGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+            ) {
             $reusableList->add($topLeftGeographicMapCellPosition);
         }
-        if ($topRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && $topLeftGeographicMapCellPosition != $topRightGeographicMapCellPosition) {
+        if (!java::lang::Object::jsame($topRightGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && !java::lang::Object::jsame($topLeftGeographicMapCellPosition, $topRightGeographicMapCellPosition)
+            ) {
             $reusableList->add($topRightGeographicMapCellPosition);
         }
-        if ($bottomLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomLeftGeographicMapCellPosition)) {
+        if (!java::lang::Object::jsame($bottomLeftGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && !($reusableList->contains($bottomLeftGeographicMapCellPosition))) {
             $reusableList->add($bottomLeftGeographicMapCellPosition);
         }
-        if ($bottomRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomRightGeographicMapCellPosition)) {
+        if (!java::lang::Object::jsame($bottomRightGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && !($reusableList->contains($bottomRightGeographicMapCellPosition))) {
             $reusableList->add($bottomRightGeographicMapCellPosition);
         }
         return $reusableList;

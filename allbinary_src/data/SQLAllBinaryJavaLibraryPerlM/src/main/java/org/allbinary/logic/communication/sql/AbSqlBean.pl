@@ -49,25 +49,25 @@ sub getField_j3 {
         $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
         $stringBuffer->append($value);
         $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-        my $sqlStatement = $stringBuffer->toString();
+        my $sqlStatement = java::lang::Object::jstring($stringBuffer);
         try {
             my $field = $self->{stringUtil}->{EMPTY_STRING};
             my $rset = $self->executeSQLStatement($sqlStatement);
             while ($rset->next()) {
                 $field = $rset->getString($requestedField);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
                     $stringBuffer->append($sqlStatement);
                     $stringBuffer->append($self->{sqlStrings}->{FIELD_VALUE});
                     $stringBuffer->append($field);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_FIELD});
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_GET_FIELD});
                 }
                 return $field;
             }
             return undef;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_FIELD}, $e);
             }
             return $self->{FAILED_SQL_STATEMENT} . $sqlStatement;
@@ -101,24 +101,24 @@ sub getField_j2 {
                     $stringBuffer->append($self->{sqlStrings}->{AND});
                 }
             }
-            my $sqlStatement = $stringBuffer->toString();
+            my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             my $rset = $self->executeSQLStatement($sqlStatement);
             while ($rset->next()) {
                 $field = $rset->getString($requestedField);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});
                     $stringBuffer->append($sqlStatement);
                     $stringBuffer->append($self->{sqlStrings}->{FIELD_VALUE});
                     $stringBuffer->append($field);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_GET_FIELD});
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_GET_FIELD});
                 }
                 return $field;
             }
             return undef;
         } catch ($e) {
-            my $sqlStatement = $stringBuffer->toString();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            my $sqlStatement = java::lang::Object::jstring($stringBuffer);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_GET_FIELD}, $e);
             }
             return $self->{FAILED_SQL_STATEMENT} . $sqlStatement;
@@ -127,14 +127,16 @@ sub getField_j2 {
 
 sub getField {
     my ($invocant, @arguments) = @_;
-    return $invocant->getField_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->getField_j2(@arguments) if scalar(@arguments) == 2;
+    return getField_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return getField_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::getField(@arguments) if __PACKAGE__->can('SUPER::getField');
     die "No method getField takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub isSubsetOfEntry {
     my ($self, $key, $value, $columnsAndValues) = @_;
+    return $self->SUPER::isSubsetOfEntry(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::isSubsetOfEntry');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT});
         try {
@@ -144,7 +146,7 @@ sub isSubsetOfEntry {
             $stringBuffer->append($key);
             for (my $i = 0; $i < $size; $i++) {
                 $stringBuffer->append($self->{commonSeps}->{SPACE});
-                $stringBuffer->append($keyArray->[$i]->toString());
+                $stringBuffer->append(java::lang::Object::jstring($keyArray->[$i]));
             }
             $stringBuffer->append($self->{sqlStrings}->{FROM});
             $stringBuffer->append($self->getTableName());
@@ -153,7 +155,7 @@ sub isSubsetOfEntry {
             $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
             $stringBuffer->append($value);
             $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-            my $sqlStatement = $stringBuffer->toString();
+            my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             my $rset = $self->executeSQLStatement($sqlStatement);
             my $columnName = undef;
             my $field = undef;
@@ -161,21 +163,21 @@ sub isSubsetOfEntry {
                 my $keyArray2 = $columnsAndValues->keySet()->toArray();
                 my $size2 = scalar(@{$keyArray2});
                 for (my $i = 0; $i < $size2; $i++) {
-                    $columnName = $keyArray2->[$i]->toString();
-                    $field = $rset->getObject($columnName)->toString();
+                    $columnName = java::lang::Object::jstring($keyArray2->[$i]);
+                    $field = java::lang::Object::jstring($rset->getObject($columnName));
                     if (($field cmp $columnsAndValues->get($columnName)) != 0) {
-                        return $org::allbinary::globals::GLOBALS2::NOTASUBSET;
+                        return ($org::allbinary::globals::GLOBALS2::NOTASUBSET // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NOTASUBSET'));
                     }
                 }
             }
             if ($rset->getRow() != 1) {
-                return $org::allbinary::globals::GLOBALS2::NOTASUBSET;
+                return ($org::allbinary::globals::GLOBALS2::NOTASUBSET // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NOTASUBSET'));
             } else {
-                return $org::allbinary::globals::GLOBALS2::ISASUBSET;
+                return ($org::allbinary::globals::GLOBALS2::ISASUBSET // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'ISASUBSET'));
             }
         } catch ($e) {
-            my $sqlStatement = $stringBuffer->toString();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            my $sqlStatement = java::lang::Object::jstring($stringBuffer);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_IS_SUBSET_OF_ENTRY}, $e);
             }
             return $self->{FAILED_SQL_STATEMENT} . $sqlStatement;

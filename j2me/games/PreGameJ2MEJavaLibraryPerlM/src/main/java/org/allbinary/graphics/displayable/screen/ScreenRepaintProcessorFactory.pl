@@ -37,7 +37,7 @@ sub new {
 
 sub create {
     my ($self, $displayable) = @_;
-        if (!'org::allbinary::J2MEUtil'->isJ2ME()) {
+        if (!('org::allbinary::J2MEUtil'->isJ2ME())) {
             return 'org::allbinary::graphics::displayable::screen::ScreenRepaintProcessor'->new($displayable);
         } else {
             return 'org::allbinary::canvas::Processor'->getInstance();

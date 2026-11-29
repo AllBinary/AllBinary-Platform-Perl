@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 sub _init_fields {
     my ($self) = @_;
     $self->{allBinaryGameCanvas} = 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance();
-    $self->{allBinaryLayerInterface} = $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+    $self->{allBinaryLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
 }
 
 
@@ -39,37 +39,42 @@ sub new {
 
 sub getAllBinaryGameCanvas {
     my ($self) = @_;
+    return $self->SUPER::getAllBinaryGameCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAllBinaryGameCanvas');
         return $self->{allBinaryGameCanvas};
 }
 
 
 sub getLayerInterface {
     my ($self) = @_;
+    return $self->SUPER::getLayerInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerInterface');
         return $self->{allBinaryLayerInterface};
 }
 
 
 sub setAllBinaryGameCanvas {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::setAllBinaryGameCanvas(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::displayable::canvas::AllBinaryGameCanvas'))) && __PACKAGE__->can('SUPER::setAllBinaryGameCanvas');
         $self->{allBinaryGameCanvas} = $allBinaryGameCanvas;
 }
 
 
 sub setLayerInterfaceForCircularStaticPool {
     my ($self, $allBinaryLayerInterface) = @_;
+    return $self->SUPER::setLayerInterfaceForCircularStaticPool(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::setLayerInterfaceForCircularStaticPool');
         $self->{allBinaryLayerInterface} = $allBinaryLayerInterface;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("DestroyedEvent: \n");
         $stringBuffer->append("AllBinaryLayerInterface: ");
-        $stringBuffer->append($self->{allBinaryLayerInterface}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{allBinaryLayerInterface}));
         $stringBuffer->append("\nAllBinaryGameCanvas: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getAllBinaryGameCanvas()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

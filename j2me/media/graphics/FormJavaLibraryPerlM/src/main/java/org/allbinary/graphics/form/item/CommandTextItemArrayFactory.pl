@@ -44,8 +44,8 @@ sub getInstance {
         my $textItem = undef;
         my $priorityLimit = 7;
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $isLargeEnoughDisplayForBigMenu = ($displayInfo->isPortrait() && $displayInfo->getLastHeight() >= 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{MEDIUM_WIDTH}) || (!$displayInfo->isPortrait() && $displayInfo->getLastWidth() >= 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{MEDIUM_WIDTH});
-        if (!$isLargeEnoughDisplayForBigMenu && $size > 3) {
+        my $isLargeEnoughDisplayForBigMenu = ($displayInfo->isPortrait() && $displayInfo->getLastHeight() >= 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{MEDIUM_WIDTH}) || (!($displayInfo->isPortrait()) && $displayInfo->getLastWidth() >= 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{MEDIUM_WIDTH});
+        if (!($isLargeEnoughDisplayForBigMenu) && $size > 3) {
             $priorityLimit = 3;
         }
         my $command = undef;
@@ -54,7 +54,7 @@ sub getInstance {
             if ($command->getPriority() < $priorityLimit) {
                 my $aBoolean = $self->{visitorInterface}->visit($command);
                 if ($aBoolean) {
-                    $textItem = 'org::allbinary::graphics::form::item::CommandTextItem'->new($command, $javax::microedition::lcdui::ImageItem::LAYOUT_DEFAULT, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $backgroundBasicColor, $foregroundBasicColor);
+                    $textItem = 'org::allbinary::graphics::form::item::CommandTextItem'->new($command, ($javax::microedition::lcdui::ImageItem::LAYOUT_DEFAULT // java::lang::Object::jstatic('javax::microedition::lcdui::ImageItem', 'LAYOUT_DEFAULT')), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $backgroundBasicColor, $foregroundBasicColor);
                     $self->{list}->add($textItem);
                 }
             }

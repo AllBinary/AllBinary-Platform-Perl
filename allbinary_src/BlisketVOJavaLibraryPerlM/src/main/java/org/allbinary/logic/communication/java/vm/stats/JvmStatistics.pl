@@ -145,55 +145,55 @@ sub getTotalMemoryMegabytesLong {
 
 sub getFreeMemoryBytesString {
     my ($self) = @_;
-        return $self->getFreeMemoryBytesLong()->toString();
+        return java::lang::Object::jstring($self->getFreeMemoryBytesLong());
 }
 
 
 sub getFreeMemoryKilobytesString {
     my ($self) = @_;
-        return $self->getFreeMemoryKilobytesLong()->toString();
+        return java::lang::Object::jstring($self->getFreeMemoryKilobytesLong());
 }
 
 
 sub getFreeMemoryMegabytesString {
     my ($self) = @_;
-        return $self->getFreeMemoryMegabytesLong()->toString();
+        return java::lang::Object::jstring($self->getFreeMemoryMegabytesLong());
 }
 
 
 sub getMaxMemoryBytesString {
     my ($self) = @_;
-        return $self->getMaxMemoryBytesLong()->toString();
+        return java::lang::Object::jstring($self->getMaxMemoryBytesLong());
 }
 
 
 sub getMaxMemoryKilobytesString {
     my ($self) = @_;
-        return $self->getMaxMemoryKilobytesLong()->toString();
+        return java::lang::Object::jstring($self->getMaxMemoryKilobytesLong());
 }
 
 
 sub getMaxMemoryMegabytesString {
     my ($self) = @_;
-        return $self->getMaxMemoryMegabytesLong()->toString();
+        return java::lang::Object::jstring($self->getMaxMemoryMegabytesLong());
 }
 
 
 sub getTotalMemoryBytesString {
     my ($self) = @_;
-        return $self->getTotalMemoryBytesLong()->toString();
+        return java::lang::Object::jstring($self->getTotalMemoryBytesLong());
 }
 
 
 sub getTotalMemoryKilobytesString {
     my ($self) = @_;
-        return $self->getTotalMemoryKilobytesLong()->toString();
+        return java::lang::Object::jstring($self->getTotalMemoryKilobytesLong());
 }
 
 
 sub getTotalMemoryMegabytesString {
     my ($self) = @_;
-        return $self->getTotalMemoryMegabytesLong()->toString();
+        return java::lang::Object::jstring($self->getTotalMemoryMegabytesLong());
 }
 
 
@@ -211,7 +211,7 @@ sub getNumberOfThreadsLong {
 
 sub getNumberOfThreadsString {
     my ($self) = @_;
-        return $self->getNumberOfThreadsLong()->toString();
+        return java::lang::Object::jstring($self->getNumberOfThreadsLong());
 }
 
 

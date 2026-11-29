@@ -45,6 +45,7 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->{storeName} = $self->{request}->getParameter('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
         $self->{searchParams} = 'org::allbinary::logic::control::search::SearchParams'->new($self->{request});
 }
@@ -53,8 +54,9 @@ sub getFormData {
 # throws Exception
 sub email {
     my ($self) = @_;
+    return $self->SUPER::email(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::email');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
                 $self->{logUtil}->putF("Generated Static Pages Notification Email", $self, "email");
             }
             my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{storeName});
@@ -64,12 +66,12 @@ sub email {
             my $storeAdminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::StoreEmailInfo'->new($storeFrontInterface, $adminEmailSubject, $adminEmailTextBody);
             my $storeAdminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($storeAdminBasicEmailInfo);
             my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-            my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES);
-            my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES, $self->{abeClientInformation}, $storeFrontInterface);
-            $storeAdminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES, $storeAdminEmailInfo);
-            $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES, $adminEmailInfo);
+            my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, ($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES')));
+            my $storeAdminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::StoreAdminUserEmailEventHandlerSingletons'->getInstance()->getInstance(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES')), $self->{abeClientInformation}, $storeFrontInterface);
+            $storeAdminUserEmailEventHandler->receiveEmailInfo(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES')), $storeAdminEmailInfo);
+            $adminUserEmailEventHandler->receiveEmailInfo(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::STOREGENERATINGSTATICPAGES // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES')), $adminEmailInfo);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "email", $e);
             }
         }
@@ -78,18 +80,19 @@ sub email {
 
 sub generateStaticPages {
     my ($self) = @_;
+    return $self->SUPER::generateStaticPages(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::generateStaticPages');
         try {
             my $contentType = 'org::allbinary::logic::communication::http::AcceptableResponseGenerator'->getInstance()->get($self->{request});
             my $searchRequest = 'org::allbinary::logic::control::search::SearchRequest'->new(undef, $self->{searchParams}, $self->{xslFile}, $contentType, $self->getPropertiesHashMap(), $self->getPageContext());
             my $success = 'views::admin::inventory::listings::ProductListingFactory'->getInstance($searchRequest)->generateAll($self->{storeName});
             $self->email();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "generateStaticPages()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to generate staticpages table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateStaticPages()", $e);
             }
             return $error;
@@ -99,19 +102,20 @@ sub generateStaticPages {
 
 sub makePublic {
     my ($self) = @_;
+    return $self->SUPER::makePublic(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::makePublic');
         try {
             my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->{storeName});
             my $fromAbPath = 'org::allbinary::logic::io::path::AbPath'->new($storeFrontInterface->getTestHtmlPath() + $storeFrontInterface->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
             my $toAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $storeFrontInterface->getName() . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR} . $storeFrontInterface->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
             'org::allbinary::logic::io::file::FileUtil'->getInstance()->copy($fromAbPath, $toAbPath);
             my $success = "Made Public";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "makePublic()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to makePublic";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "makePublic()", $e);
             }
             return $error;

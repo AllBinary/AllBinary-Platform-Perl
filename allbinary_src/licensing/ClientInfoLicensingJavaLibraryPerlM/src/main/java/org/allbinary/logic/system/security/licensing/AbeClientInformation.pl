@@ -38,6 +38,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         try {
             $self->setOperatingSystemInterface('org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance());
             my $licenseInitInfo = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->read();
@@ -49,7 +50,7 @@ sub init {
                 $self->setLicenseId($NONE);
             }
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Special Name: ")->append($self->getSpecialName())->toString(), $self, $commonStrings->{CONSTRUCTOR});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Special Name: ")->append($self->getSpecialName())), $self, $commonStrings->{CONSTRUCTOR});
         } catch ($e) {
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();

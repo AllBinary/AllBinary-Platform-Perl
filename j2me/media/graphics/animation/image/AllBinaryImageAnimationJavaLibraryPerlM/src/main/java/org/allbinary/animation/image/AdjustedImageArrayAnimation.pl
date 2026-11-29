@@ -40,6 +40,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $self->setDx($dx);
         $self->setDy($dy);
 }
@@ -47,31 +48,36 @@ sub init {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->SUPER::paintXY($graphics, $x + $self->{dx}, $y + $self->{dy});
 }
 
 
 sub setDx {
     my ($self, $dx) = @_;
+    return $self->SUPER::setDx(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDx');
         $self->{dx} = $dx;
 }
 
 
 sub getDx {
     my ($self) = @_;
-        return $self->{dx};
+    return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDx');
+        return unpack('l', pack('L', ($self->{dx}) & 0xffffffff));
 }
 
 
 sub setDy {
     my ($self, $dy) = @_;
+    return $self->SUPER::setDy(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDy');
         $self->{dy} = $dy;
 }
 
 
 sub getDy {
     my ($self) = @_;
-        return $self->{dy};
+    return $self->SUPER::getDy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDy');
+        return unpack('l', pack('L', ($self->{dy}) & 0xffffffff));
 }
 
 use java::lang::Object ();

@@ -59,7 +59,7 @@ sub getInstance_j1_2 {
     my ($self, $graphicItemNodeList) = @_;
         my $numberOfItems = $graphicItemNodeList->size();
         my $graphicItemHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
+        if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
         }
         for (my $index = 0; $index < $numberOfItems; $index++) {
             my $graphicItem = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemBuilder'->getInstance($graphicItemNodeList->get($index));
@@ -70,15 +70,15 @@ sub getInstance_j1_2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j1(@arguments) if scalar(@arguments) == 1;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 sub getInstance_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j1_1(@arguments) if 1 && !ref($arguments[0]);
-    return $invocant->getInstance_j1_2(@arguments);
+    return getInstance_j1_1($invocant, @arguments) if 1 && !ref($arguments[0]);
+    return getInstance_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

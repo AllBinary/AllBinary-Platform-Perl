@@ -63,14 +63,14 @@ sub addListener_j1_2 {
 
 sub addListener {
     my ($invocant, @arguments) = @_;
-    return $invocant->addListener_j1(@arguments) if scalar(@arguments) == 1;
+    return addListener_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method addListener takes " . scalar(@arguments) . " arguments";
 }
 
 sub addListener_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->addListener_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->addListener_j1_2(@arguments);
+    return addListener_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::util::BasicArrayList'));
+    return addListener_j1_2($invocant, @arguments);
 }
 
 

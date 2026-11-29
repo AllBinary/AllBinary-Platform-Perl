@@ -37,6 +37,7 @@ sub getInstance {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $gameAdState = 'org::allbinary::business::advertisement::GameAdStateFactory'->getInstance()->getCurrentInstance();
         $gameAdState->playingAdState();
 }
@@ -44,6 +45,7 @@ sub init {
 
 sub pause {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::pause(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::pause');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AS_GAME_THREAD})) {
             my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
@@ -54,6 +56,7 @@ sub pause {
 
 sub unPause {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::unPause(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::unPause');
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AS_GAME_THREAD})) {
             my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
             $currentDisplayableFactory->setRunnable($allBinaryGameCanvas->{gameRunnable});
@@ -65,6 +68,7 @@ sub unPause {
 # throws Exception
 sub updateTouch {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::updateTouch(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateTouch');
         $allBinaryGameCanvas->updateTouch2();
 }
 
@@ -72,6 +76,7 @@ sub updateTouch {
 # throws Exception
 sub updateScreenButtonPaintable {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::updateScreenButtonPaintable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateScreenButtonPaintable');
         $allBinaryGameCanvas->updateScreenButtonPaintable2();
 }
 
@@ -79,12 +84,14 @@ sub updateScreenButtonPaintable {
 # throws Exception
 sub setGameState {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::setGameState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setGameState');
         $allBinaryGameCanvas->updateGameState();
 }
 
 
 sub removeAllGameKeyInputListeners {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::removeAllGameKeyInputListeners(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeAllGameKeyInputListeners');
         $allBinaryGameCanvas->removeAllGameKeyInputListeners2();
 }
 
@@ -92,6 +99,7 @@ sub removeAllGameKeyInputListeners {
 # throws Exception
 sub updateEndGameProcessor {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::updateEndGameProcessor(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateEndGameProcessor');
         $allBinaryGameCanvas->updateEndGameProcessor2();
 }
 
@@ -99,6 +107,7 @@ sub updateEndGameProcessor {
 # throws Exception
 sub buildGame {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::buildGame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::buildGame');
         $allBinaryGameCanvas->buildGame2();
 }
 
@@ -106,6 +115,7 @@ sub buildGame {
 # throws Exception
 sub run {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::run');
         $allBinaryGameCanvas->run2();
 }
 
@@ -113,6 +123,7 @@ sub run {
 # throws Exception
 sub setHighScore {
     my ($self, $abeClientInformation, $allBinaryGameCanvas, $name, $score, $autoSubmit, $isLast) = @_;
+    return $self->SUPER::setHighScore(@_[1..$#_]) if (@_ != 7 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::setHighScore');
         $allBinaryGameCanvas->setHighScore2($abeClientInformation, $name, $score, $autoSubmit, $isLast);
 }
 

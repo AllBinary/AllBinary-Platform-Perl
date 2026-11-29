@@ -43,7 +43,7 @@ sub new {
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{width};
+        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
 }
 
 
@@ -55,7 +55,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{height};
+        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
 }
 
 
@@ -79,7 +79,7 @@ sub setPoints {
 
 sub getTotalFrames {
     my ($self) = @_;
-        return $self->{totalFrames};
+        return unpack('l', pack('L', ($self->{totalFrames}) & 0xffffffff));
 }
 
 

@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub processAnalog {
     my ($self, $allbinaryLayerManager, $gameKeyEvent, $xAnalogValue) = @_;
+    return $self->SUPER::processAnalog(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::processAnalog');
         $self->{collidableDestroyableDamageableLayer}->rightAnalog($xAnalogValue);
 }
 

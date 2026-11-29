@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::android::And
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{version} = int($android::os::Build::VERSION->{SDK});
+    $self->{version} = java::lang::Object::jparse_int(($android::os::Build::VERSION // java::lang::Object::jstatic('android::os::Build', 'VERSION'))->{SDK});
 }
 
 sub new {
@@ -42,7 +42,7 @@ sub getInstance {
 
 sub getVersion {
     my ($self) = @_;
-        return $self->{version};
+        return unpack('l', pack('L', ($self->{version}) & 0xffffffff));
 }
 
 use java::lang::Object ();

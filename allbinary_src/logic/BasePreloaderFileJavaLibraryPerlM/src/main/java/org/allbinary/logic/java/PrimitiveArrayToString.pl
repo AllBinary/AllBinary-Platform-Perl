@@ -33,7 +33,7 @@ sub toString {
         for (my $index = 0; $index < scalar(@{$floats}); $index++) {
             $stringBuffer->appendfloat($floats->[$index]);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

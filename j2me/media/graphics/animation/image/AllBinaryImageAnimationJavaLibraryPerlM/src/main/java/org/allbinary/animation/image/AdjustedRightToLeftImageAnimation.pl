@@ -40,6 +40,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $self->{dx} = $dx;
         $self->{dy} = $dy;
 }
@@ -47,6 +48,7 @@ sub init {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->SUPER::paintXY($graphics, $x + $self->{dx}, $y + $self->{dy});
 }
 

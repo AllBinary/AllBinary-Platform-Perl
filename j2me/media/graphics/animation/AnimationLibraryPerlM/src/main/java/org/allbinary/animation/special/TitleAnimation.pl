@@ -66,6 +66,7 @@ sub new {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         my $currentTime = $self->{systemWrapper}->currentTimeMillis();
         my $totalTimeElapsed = $currentTime - $self->{lastFrameStartTime};
         my $indexedAnimationBehavior = $self->getAnimationBehavior();
@@ -81,6 +82,7 @@ sub nextFrame {
 
 sub isComplete {
     my ($self) = @_;
+    return $self->SUPER::isComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isComplete');
         my $indexedAnimationBehavior = $self->getAnimationBehavior();
         if ($indexedAnimationBehavior->{loopTotal} == -1 || $indexedAnimationBehavior->{loopIndex} < $indexedAnimationBehavior->{loopTotal} || $self->getFrame() != 0) {
             return 0;
@@ -92,29 +94,34 @@ sub isComplete {
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return $self->{animationInterfaceArray}->[0]->getSize();
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
+        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getSize()) & 0xffffffff));
 }
 
 
 sub getFrame {
     my ($self) = @_;
-        return $self->{animationInterfaceArray}->[0]->getFrame();
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
+        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getFrame()) & 0xffffffff));
 }
 
 
 sub setFrame {
     my ($self, $frame) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         for (my $index = 0; $index < $self->{sizeP}; $index++) {
             $self->{animationInterfaceArray}->[$index]->setFrame($frame);
         }
@@ -123,12 +130,14 @@ sub setFrame {
 
 sub setLastFrame {
     my ($self) = @_;
+    return $self->SUPER::setLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setLastFrame');
         $self->setFrame($self->getSize() - 1);
 }
 
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->setLastFrame();
         my $indexedAnimationBehavior = ($self->getAnimationBehavior());
         $indexedAnimationBehavior->reset();
@@ -137,6 +146,7 @@ sub reset {
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
         for (my $index = 0; $index < $self->{sizeP}; $index++) {
             $self->{animationInterfaceArray}->[$index]->previousFrame();
         }
@@ -145,6 +155,7 @@ sub previousFrame {
 
 sub paintFrameXY {
     my ($self, $graphics, $frame, $x, $y) = @_;
+    return $self->SUPER::paintFrameXY(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintFrameXY');
         $self->setFrame($frame);
         $self->paintXY($graphics, $x, $y);
 }
@@ -152,6 +163,7 @@ sub paintFrameXY {
 
 sub paintXY {
     my ($self, $graphics, $ax, $ay) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         my $x = 0;
         if ($self->{widthP} != (-2147483648)) {
             $x = (($self->{displayInfoSingleton}->getLastWidth() - $self->{widthP}) / 2);
@@ -161,7 +173,8 @@ sub paintXY {
         for (my $index = 0; $index < $self->{sizeP}; $index++) {
             $deltaX = $self->{dxArray}->[$index] + $x;
             $deltaY = $self->{dyArray}->[$index] + $self->{y};
-            if ($self->{basicColorArray}->[$index] != $self->{CLEAR_COLOR}) {
+            if (!java::lang::Object::jsame($self->{basicColorArray}->[$index], $self->{CLEAR_COLOR})
+            ) {
                 $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->{basicColorArray}->[$index]);
             }
             $self->{animationInterfaceArray}->[$index]->paintXY($graphics, $deltaX, $deltaY);

@@ -40,6 +40,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{defaultStringWidth} = 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, 2);
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -48,17 +49,20 @@ sub updateMeasurement {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
 }
 
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{baseRefreshHelperCharArray} = 'org::allbinary::canvas::GameStatisticsFactory'->getInstance()->to2DCharArray();
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $graphics->setColor($self->{RED});
         my $charArray = undef;

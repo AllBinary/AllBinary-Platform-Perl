@@ -88,7 +88,7 @@ sub setColor {
 sub changeColor {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
         if ($self->{features}->isFeature('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            if ($image->getType() >= $org::allbinary::image::opengles::OpenGLESImage::TYPE) {
+            if ($image->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
                 my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($image);
                 $openGLESImage->{imageProcessor} = 'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'->getInstance();
                 $openGLESImage->{openGLESImageProperties}->{redf} = $basicColor->getRedComponent();
@@ -133,7 +133,7 @@ sub changeColor {
 sub setAlpha {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $alphaInt) = @_;
         if ($self->{features}->isFeature('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            if ($image->getType() >= $org::allbinary::image::opengles::OpenGLESImage::TYPE) {
+            if ($image->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
                 my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($image);
                 $openGLESImage->{imageProcessor} = 'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'->getInstance();
                 $openGLESImage->{openGLESImageProperties}->{alphaf} = ($alphaInt) / 255;
@@ -199,7 +199,7 @@ use org::allbinary::image::opengles::OpenGLESImage ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::communication::log::PreLogUtil ();
-# use org::eclipse::swt::graphics::ImageData ();
+BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
 use org::microemu::device::swt::SwtImmutableImage ();
 use org::microemu::device::swt::SwtMutableImage ();
 use org::allbinary::media::image::ImageCopyUtil ();

@@ -20,7 +20,7 @@ no warnings 'experimental::try';
 use Time::HiRes ();
 use parent -norequire,'org::allbinary::thread::ThreadPool';
 
-tie our $THREAD_POOL, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ThreadPool'->new("Primary", 1, $org::allbinary::thread::ThreadPool::NORMAL_PRIORITY) };
+tie our $THREAD_POOL, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ThreadPool'->new("Primary", 1, ($org::allbinary::thread::ThreadPool::NORMAL_PRIORITY // java::lang::Object::jstatic('org::allbinary::thread::ThreadPool', 'NORMAL_PRIORITY'))) };
 
 
 sub getInstance {
@@ -39,20 +39,23 @@ sub new {
 
 sub runTask {
     my ($self, $task) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))->appendlong(int(int(Time::HiRes::time() * 1000)))->toString(), $self, $self->{threadPoolStrings}->{ADD_TASK});
+    return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::runTask');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))->appendlong(int(int(Time::HiRes::time() * 1000)))), $self, $self->{threadPoolStrings}->{ADD_TASK});
         $self->SUPER::runTask($task);
 }
 
 
 sub startTask {
     my ($self, $task) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{threadPoolStrings}->{START_TASK})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))->toString(), $self, $self->{commonStrings}->{RUN});
+    return $self->SUPER::startTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::startTask');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{threadPoolStrings}->{START_TASK})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))), $self, $self->{commonStrings}->{RUN});
 }
 
 
 sub completedTask {
     my ($self, $task) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{threadPoolStrings}->{COMPLETE_TASK})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))->toString(), $self, $self->{commonStrings}->{RUN});
+    return $self->SUPER::completedTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::completedTask');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{threadPoolStrings}->{COMPLETE_TASK})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))), $self, $self->{commonStrings}->{RUN});
 }
 
 use java::lang::Object ();

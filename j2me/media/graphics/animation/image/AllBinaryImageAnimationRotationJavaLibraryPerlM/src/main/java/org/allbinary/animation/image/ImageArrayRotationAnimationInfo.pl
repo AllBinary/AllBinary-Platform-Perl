@@ -69,7 +69,7 @@ sub setTotalAngle {
 
 sub getTotalAngle {
     my ($self) = @_;
-        return $self->{totalAngle};
+        return unpack('l', pack('L', ($self->{totalAngle}) & 0xffffffff));
 }
 
 
@@ -81,7 +81,7 @@ sub setDx {
 
 sub getDx {
     my ($self) = @_;
-        return $self->{dx};
+        return unpack('l', pack('L', ($self->{dx}) & 0xffffffff));
 }
 
 
@@ -93,7 +93,7 @@ sub setDy {
 
 sub getDy {
     my ($self) = @_;
-        return $self->{dy};
+        return unpack('l', pack('L', ($self->{dy}) & 0xffffffff));
 }
 
 use java::lang::Object ();

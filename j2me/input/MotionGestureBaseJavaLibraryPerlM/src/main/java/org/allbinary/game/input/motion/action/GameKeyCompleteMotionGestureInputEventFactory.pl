@@ -49,7 +49,7 @@ sub add {
 
 sub updateAll {
     my ($self) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->appendint($self->{eventList}->size())->toString(), $self, "updateAll");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->appendint($self->{eventList}->size())), $self, "updateAll");
         for (my $index = $self->{eventList}->size() - 1; $index >= 0; $index--) {
             my $gameKeyCompleteMotionGestureInputEvent = $self->{eventList}->{objectArray}->[$index];
             $gameKeyCompleteMotionGestureInputEvent->update();

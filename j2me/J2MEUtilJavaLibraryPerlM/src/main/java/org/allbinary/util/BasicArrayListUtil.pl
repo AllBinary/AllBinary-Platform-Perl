@@ -51,7 +51,7 @@ sub getRandom {
 
 sub getRandomIndex {
     my ($self, $list) = @_;
-        return $self->{myRandomFactory}->getAbsoluteNextInt($list->size());
+        return unpack('l', pack('L', ($self->{myRandomFactory}->getAbsoluteNextInt($list->size())) & 0xffffffff));
 }
 
 
@@ -82,7 +82,7 @@ sub log {
             $stringBuffer->append($S_LABEL);
             $stringBuffer->appendint($usedList->size());
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -106,7 +106,7 @@ sub main {
         $list->add($commonPhoneStrings->{EIGHT});
         $list->add($commonPhoneStrings->{NINE});
         'org::allbinary::util::BasicArrayListUtil'->getInstance()->reverse($list);
-        print($list->toString(), "\n");
+        print(java::lang::Object::jstring($list), "\n");
 }
 
 use java::lang::Object ();

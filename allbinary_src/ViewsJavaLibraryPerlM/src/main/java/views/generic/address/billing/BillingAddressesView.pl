@@ -41,23 +41,25 @@ sub new {
 
 sub getRequest {
     my ($self) = @_;
+    return $self->SUPER::getRequest(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRequest');
         return $self->{request};
 }
 
 
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
-            my $billingAddressesNode = $document->createElement($org::allbinary::business::user::address::BillingAddressData::MULTIPLE);
+            my $billingAddressesNode = $document->createElement(($org::allbinary::business::user::address::BillingAddressData::MULTIPLE // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'MULTIPLE')));
             my $size = $self->{streetAddresses}->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $streetAddress = $self->{streetAddresses}->get($index);
                 $billingAddressesNode->appendChild($streetAddress->toXmlNode($document));
             }
-            $billingAddressesNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::address::StreetAddressData::NUMBEROFADDRESSES, $self->{streetAddresses}->size()->toString()));
+            $billingAddressesNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::address::StreetAddressData::NUMBEROFADDRESSES // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NUMBEROFADDRESSES')), java::lang::Object::jstring($self->{streetAddresses}->size())));
             return $billingAddressesNode;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             return undef;
@@ -67,6 +69,7 @@ sub toXmlNode {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         $self->addDomNodeInterface($self);
 }
 
@@ -74,11 +77,12 @@ sub addDomNodeInterfaces {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;

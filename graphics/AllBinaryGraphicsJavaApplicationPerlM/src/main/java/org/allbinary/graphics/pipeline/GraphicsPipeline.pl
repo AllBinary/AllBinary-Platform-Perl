@@ -34,6 +34,7 @@ sub new {
 # throws Exception
 sub rotateTheta {
     my ($self, $aTheta) = @_;
+    return $self->SUPER::rotateTheta(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::rotateTheta');
         my $newVector = 'org::allbinary::util::BasicArrayListD'->new();
         my $size = $self->{pointBasicArrayList}->size();
         for (my $index = 0; $index < $size; $index++) {

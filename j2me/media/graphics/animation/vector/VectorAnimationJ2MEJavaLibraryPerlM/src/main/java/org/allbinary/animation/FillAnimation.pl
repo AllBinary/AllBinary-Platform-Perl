@@ -30,8 +30,10 @@ sub new {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
+        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -43,8 +45,10 @@ sub setBasicColorP {
 
 sub changeBasicColor {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
+        if (!defined($self->getChangeBasicColor()) || !java::lang::Object::jsame(int($self->getChangeBasicColor()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::changeBasicColor($basicColor);
@@ -56,6 +60,7 @@ sub changeBasicColor {
 
 sub setAlpha {
     my ($self, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlpha');
         my $changed = 0;
         if ($self->{alphaP} != $alpha) {
             $changed = 1;
@@ -69,21 +74,25 @@ sub setAlpha {
 
 sub setScale {
     my ($self, $scaleX, $scaleY) = @_;
+    return $self->SUPER::setScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setScale');
 }
 
 
 sub setMaxScale {
     my ($self, $maxScaleX, $maxScaleY) = @_;
+    return $self->SUPER::setMaxScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setMaxScale');
 }
 
 
 sub updateModifiers {
     my ($self) = @_;
+    return $self->SUPER::updateModifiers(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateModifiers');
 }
 
 
 sub paint {
     my ($self, $g) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $g->drawRGB($self->{pixelBuffer}, 0, $self->{width}, 0, 0, $self->{width}, $self->{height}, 1);
 }
 

@@ -45,7 +45,7 @@ sub new {
 sub process_j2_1 {
     my ($self, $bufferedImageArray, $colorRangeInterface) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $colorRangeInterface->toString(), $self, $commonStrings->{PROCESS});
+        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . java::lang::Object::jstring($colorRangeInterface), $self, $commonStrings->{PROCESS});
         my $imageAnalysisResultsArray = [(undef) x (scalar(@{$bufferedImageArray}))];
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
             $imageAnalysisResultsArray->[$index] = 'org::allbinary::media::image::analysis::ImageAnalysis'->process($bufferedImageArray->[$index], $colorRangeInterface);
@@ -83,14 +83,14 @@ sub process_j2_2 {
 
 sub process {
     my ($invocant, @arguments) = @_;
-    return $invocant->process_j2(@arguments) if scalar(@arguments) == 2;
+    return process_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method process takes " . scalar(@arguments) . " arguments";
 }
 
 sub process_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->process_j2_1(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY') && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->process_j2_2(@arguments);
+    return process_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY') && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::media::image::analysis::ColorRangeInterface'));
+    return process_j2_2($invocant, @arguments);
 }
 
 

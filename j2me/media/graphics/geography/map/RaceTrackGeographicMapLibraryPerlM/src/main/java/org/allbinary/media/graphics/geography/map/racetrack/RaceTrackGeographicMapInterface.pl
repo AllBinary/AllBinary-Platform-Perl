@@ -24,24 +24,28 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::Geograph
 
 sub getRaceTrackInfo {
     my ($self) = @_;
+    return $self->SUPER::getRaceTrackInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRaceTrackInfo');
     die "abstract method getRaceTrackInfo";
 }
 
 
 sub setRaceTrackInfo {
     my ($self, $aRaceTrackInfo) = @_;
+    return $self->SUPER::setRaceTrackInfo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRaceTrackInfo');
     die "abstract method setRaceTrackInfo";
 }
 
 
 sub getRaceTrackData {
     my ($self) = @_;
+    return $self->SUPER::getRaceTrackData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRaceTrackData');
     die "abstract method getRaceTrackData";
 }
 
 
 sub setRaceTrackData {
     my ($self, $raceTrackData) = @_;
+    return $self->SUPER::setRaceTrackData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRaceTrackData');
     die "abstract method setRaceTrackData";
 }
 

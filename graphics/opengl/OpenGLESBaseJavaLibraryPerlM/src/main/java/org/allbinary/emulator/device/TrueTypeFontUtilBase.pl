@@ -78,7 +78,7 @@ sub getAsTextureSize {
         } elsif ($textureSize <= 1024) {
             $textureSize = 1024;
         }
-        return $textureSize;
+        return unpack('l', pack('L', ($textureSize) & 0xffffffff));
 }
 
 
@@ -95,13 +95,13 @@ sub getCellSize {
         } elsif ($cellSize <= 256) {
             $cellSize = 256;
         }
-        return $cellSize;
+        return unpack('l', pack('L', ($cellSize) & 0xffffffff));
 }
 
 
 sub getYOffset {
     my ($self) = @_;
-        return (($self->{scale} - 1) * $self->{cellSize});
+        return unpack('l', pack('L', ((($self->{scale} - 1) * $self->{cellSize})) & 0xffffffff));
 }
 
 use java::lang::Object ();

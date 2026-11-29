@@ -50,6 +50,7 @@ sub new {
 
 sub getCanvasSurface {
     my ($self, $image) = @_;
+    return $self->SUPER::getCanvasSurface(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getCanvasSurface');
         my $htmlImage = $image;
         my $canvasImage = $htmlImage->getImage();
         my $playN = 'playn::core::PlayN'->getInstance();
@@ -62,8 +63,10 @@ sub getCanvasSurface {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
+        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -75,6 +78,7 @@ sub setBasicColorP {
 
 sub setAlpha {
     my ($self, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlpha');
         my $changed = 0;
         if ($self->{alphaP} != $alpha) {
             $changed = 1;
@@ -89,6 +93,7 @@ sub setAlpha {
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
         $self->SUPER::nextRotation();
         $self->updateImage();
 }
@@ -96,6 +101,7 @@ sub nextRotation {
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
         $self->SUPER::previousRotation();
         $self->updateImage();
 }
@@ -103,6 +109,7 @@ sub previousRotation {
 
 sub updateImage {
     my ($self) = @_;
+    return $self->SUPER::updateImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateImage');
         my $canvasSurface = $self->{canvasSurfaceArray}->[$self->{bufferedImageIndex}];
         $canvasSurface->save();
         $self->{imageRotationUtil}->rotateImageCanvasSurfaceClear($self->{originalImage}, $self->{twoImages}->[$self->{bufferedImageIndex}], $canvasSurface, $self->{angleInfo}->getAngle() + 90);
@@ -115,6 +122,7 @@ sub updateImage {
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->SUPER::setFrame($index);
         $self->updateImage();
 }
@@ -122,6 +130,7 @@ sub setFrame {
 
 sub swap {
     my ($self) = @_;
+    return $self->SUPER::swap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::swap');
         $self->{imageToShow} = $self->{twoImages}->[$self->{bufferedImageIndex}];
         if ($self->{bufferedImageIndex} == 0) {
             $self->{bufferedImageIndex} = 1;
@@ -133,6 +142,7 @@ sub swap {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $graphics->drawImage($self->{imageToShow}, $x, $y, $self->{anchor});
 }
 

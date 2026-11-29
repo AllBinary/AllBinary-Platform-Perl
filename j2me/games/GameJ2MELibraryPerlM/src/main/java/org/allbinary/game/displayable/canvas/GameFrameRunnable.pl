@@ -40,12 +40,13 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             my $allBinaryGameCanvas = $self->{allBinaryGameCanvas};
             $allBinaryGameCanvas->getLoopTimeHelperP()->setStartTime($self->{gameTickTimeDelayHelper}->setStartTime());
             $self->{gameTickDisplayInfoSingleton}->update();
             $allBinaryGameCanvas->processGame();
-            if (!$allBinaryGameCanvas->isRunning() || $allBinaryGameCanvas->isPaused()) {
+            if (!($allBinaryGameCanvas->isRunning()) || $allBinaryGameCanvas->isPaused()) {
                 $allBinaryGameCanvas->notifyDonePainting();
             }
         } catch ($e) {

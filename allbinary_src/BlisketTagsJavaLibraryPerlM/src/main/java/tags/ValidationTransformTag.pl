@@ -40,6 +40,7 @@ sub new {
 
 sub setXsl {
     my ($self, $value) = @_;
+    return $self->SUPER::setXsl(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setXsl');
         $self->{xslFile} = $value;
         $self->setTemplateFile($self->{xslFile});
 }
@@ -47,6 +48,7 @@ sub setXsl {
 
 sub setLogic {
     my ($self, $logic) = @_;
+    return $self->SUPER::setLogic(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLogic');
         $self->{logic} = $logic;
 }
 
@@ -54,13 +56,14 @@ sub setLogic {
 # throws Exception
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $helperClass = ref($self->getHelper());
             my $method = $helperClass->getMethod($self->{commonStrings}->{IS_VALID}, undef);
             my $result = $method->invoke($self->getHelper(), undef);
             return $result;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             die $e;
@@ -71,13 +74,14 @@ sub isValid {
 # throws Exception
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $addressHelperClass = ref($self->getHelper());
             my $method = $addressHelperClass->getMethod("validationInfo", undef);
             my $result = $method->invoke($self->getHelper(), undef);
             return $result;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "validationInfo()", $e);
             }
             die $e;
@@ -88,8 +92,9 @@ sub validationInfo {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 my $request = $self->{pageContext}->getRequest();
                 $stringBuffer->append("ValidationViewTag Start For: ");
@@ -98,55 +103,56 @@ sub doStartTag {
                 $stringBuffer->append($self->getObjectFile());
                 $stringBuffer->append("\nRequest URI: ");
                 $stringBuffer->append($request->getRequestURI());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{tagStrings}->{DO_START_TAG});
             }
             $self->setHelper();
             if ($self->isValid()) {
                 $self->SUPER::doStartTag();
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("View File: ");
                     $stringBuffer->append($self->getObjectFile());
                     $stringBuffer->append("\nLogic includes body if true=");
                     $stringBuffer->appendboolean($self->{logic});
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{tagStrings}->{DO_START_TAG});
                 }
                 if ($self->{logic}) {
-                    return java::lang::Object::jstatic('tags::ValidationTransformTag', 'EVAL_BODY_INCLUDE');
+                    return unpack('l', pack('L', (java::lang::Object::jstatic('tags::ValidationTransformTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
                 } else {
-                    return java::lang::Object::jstatic('tags::ValidationTransformTag', 'SKIP_BODY');
+                    return unpack('l', pack('L', (java::lang::Object::jstatic('tags::ValidationTransformTag', 'SKIP_BODY')) & 0xffffffff));
                 }
             } else {
                 $self->{pageContext}->getOut()->print($self->validationInfo());
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("View File: ");
                     $stringBuffer->append($self->getObjectFile());
                     $stringBuffer->append("\nisValid()=false");
                     $stringBuffer->append("\nLogic skips body if true=");
                     $stringBuffer->appendboolean($self->{logic});
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{tagStrings}->{DO_START_TAG});
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{tagStrings}->{DO_START_TAG});
                 }
                 if ($self->{logic}) {
-                    return java::lang::Object::jstatic('tags::ValidationTransformTag', 'SKIP_BODY');
+                    return unpack('l', pack('L', (java::lang::Object::jstatic('tags::ValidationTransformTag', 'SKIP_BODY')) & 0xffffffff));
                 } else {
-                    return java::lang::Object::jstatic('tags::ValidationTransformTag', 'EVAL_BODY_INCLUDE');
+                    return unpack('l', pack('L', (java::lang::Object::jstatic('tags::ValidationTransformTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
                 }
             }
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::ValidationTransformTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::ValidationTransformTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 
 
 sub doEndTag {
     my ($self) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+    return $self->SUPER::doEndTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doEndTag');
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
             $self->{logUtil}->putF("Tag Ended", $self, "doEndTag");
         }
         $self->{logic} = 1;
-        return $self->SUPER::doEndTag();
+        return unpack('l', pack('L', ($self->SUPER::doEndTag()) & 0xffffffff));
 }
 
 use java::lang::Object ();

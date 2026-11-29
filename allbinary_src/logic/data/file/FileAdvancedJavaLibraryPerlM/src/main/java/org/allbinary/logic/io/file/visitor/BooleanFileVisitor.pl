@@ -32,7 +32,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->setFilterStringBasicArrayList($filterStringBasicArrayList);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Filter BasicArrayList: " . $self->getFilterStringBasicArrayList()->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put("Filter BasicArrayList: " . java::lang::Object::jstring($self->getFilterStringBasicArrayList()), $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
 }
 
@@ -77,15 +77,15 @@ sub visit_j2 {
 
 sub visit {
     my ($invocant, @arguments) = @_;
-    return $invocant->visit_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->visit_j2(@arguments) if scalar(@arguments) == 2;
+    return visit_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return visit_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method visit takes " . scalar(@arguments) . " arguments";
 }
 
 sub visit_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->visit_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->visit_j1_2(@arguments);
+    return visit_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return visit_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

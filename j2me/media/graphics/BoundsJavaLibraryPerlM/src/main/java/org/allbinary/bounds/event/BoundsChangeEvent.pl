@@ -31,6 +31,7 @@ sub new {
 
 sub getRectangle {
     my ($self) = @_;
+    return $self->SUPER::getRectangle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRectangle');
         return $self->getSource();
 }
 

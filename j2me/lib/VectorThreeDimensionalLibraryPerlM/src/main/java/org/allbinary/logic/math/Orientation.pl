@@ -54,12 +54,12 @@ sub toString {
     my ($self) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Y: ");
-        $stringBuffer->append($self->{yaw}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{yaw}));
         $stringBuffer->append(" P: ");
-        $stringBuffer->append($self->{pitch}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{pitch}));
         $stringBuffer->append(" R: ");
-        $stringBuffer->append($self->{roll}->toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self->{roll}));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

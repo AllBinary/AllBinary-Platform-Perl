@@ -44,12 +44,12 @@ sub new {
 # throws Exception
 sub getEventHandler {
     my ($self, $abeClientInformation, $userEmailEventNameData, $userVector) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Returning UserEmailEventHandler for ");
             $stringBuffer->appendint($userVector->size());
             $stringBuffer->append(" users.");
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "getEventHandler");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getEventHandler");
         }
         my $userEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'->new();
         $userEmailEventHandler->addListener('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'->new());

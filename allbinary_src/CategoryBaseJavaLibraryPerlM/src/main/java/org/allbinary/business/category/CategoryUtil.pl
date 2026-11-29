@@ -30,8 +30,8 @@ sub new {
 
 sub getPathLevel {
     my ($class, $categoryPath) = @_;
-        my $count = 'org::apache::commons::lang3::StringUtils'->countMatches($categoryPath->toString(), 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        return $count;
+        my $count = 'org::apache::commons::lang3::StringUtils'->countMatches(java::lang::Object::jstring($categoryPath), 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        return unpack('l', pack('L', ($count) & 0xffffffff));
 }
 
 

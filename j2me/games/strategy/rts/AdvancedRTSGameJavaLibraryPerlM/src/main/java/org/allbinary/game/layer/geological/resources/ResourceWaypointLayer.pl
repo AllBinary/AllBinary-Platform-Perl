@@ -31,6 +31,7 @@ sub new {
 
 sub createHudPaintable {
     my ($self) = @_;
+    return $self->SUPER::createHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHudPaintable');
         my $rtsLayerHudPaintable = 'org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintableSingleton'->getInstance();
         $rtsLayerHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
         $rtsLayerHudPaintable->setRtsLayer($self);
@@ -40,6 +41,7 @@ sub createHudPaintable {
 
 sub getHudPaintable {
     my ($self) = @_;
+    return $self->SUPER::getHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHudPaintable');
         my $rtsLayerHudPaintable = 'org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintableSingleton'->getInstance();
         return $rtsLayerHudPaintable;
 }

@@ -20,7 +20,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::configuration::ApplicationConfiguration::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::configuration::ApplicationConfiguration::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::configuration::ApplicationConfiguration::instance = 'org::allbinary::configuration::ApplicationConfiguration'->new();
         }
         return $org::allbinary::configuration::ApplicationConfiguration::instance;
@@ -47,7 +48,7 @@ sub read {
         $self->setFullscreen(1);
         $self->setProgressBarView(0);
         $self->setShowTitleBar(0);
-        $self->{logUtil}->putF("Read Configuration: " . $self->toString(), $self, "read");
+        $self->{logUtil}->putF("Read Configuration: " . java::lang::Object::jstring($self), $self, "read");
 }
 
 
@@ -60,10 +61,11 @@ sub write {
 # throws Exception
 sub update {
     my ($self, $gameFeature) = @_;
-        if ($gameFeature == 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN}) {
+        if (java::lang::Object::jsame($gameFeature, 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN})
+            ) {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
             if ($features->isFeature($gameFeature)) {
-                if (!$self->isFullscreen()) {
+                if (!($self->isFullscreen())) {
                     $self->setFullscreen(1);
                     $self->write();
                 }
@@ -122,7 +124,7 @@ sub toString {
         $stringBuffer->appendboolean($self->isProgressBarView());
         $stringBuffer->append(" isShowTitleBar: ");
         $stringBuffer->appendboolean($self->isShowTitleBar());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

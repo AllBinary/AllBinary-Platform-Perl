@@ -31,7 +31,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::input::AllBinarySensorManager::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::input::AllBinarySensorManager::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::input::AllBinarySensorManager::instance = 'org::allbinary::input::AllBinarySensorManager'->new();
         }
         return $org::allbinary::input::AllBinarySensorManager::instance;

@@ -28,7 +28,7 @@ sub _init_fields {
     $self->{max} = 0 unless exists $self->{max};
     $self->{xArray} = undef unless exists $self->{xArray};
     $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
-    $self->{timeDelayHelper} = $org::allbinary::time::NoTimeDelayHelper::SINGLETON;
+    $self->{timeDelayHelper} = ($org::allbinary::time::NoTimeDelayHelper::SINGLETON // java::lang::Object::jstatic('org::allbinary::time::NoTimeDelayHelper', 'SINGLETON'));
     $self->{slowBeatTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(1280);
     $self->{mediumBeatTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(640);
     $self->{fastBeatTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(320);
@@ -55,6 +55,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         if (defined($self->{xArray})) {
             for (my $index = 0; $index < scalar(@{$self->{xArray}}); $index++) {
                 $self->{xArray}->[$index] = $self->getX() + ($index * 16);
@@ -65,6 +66,7 @@ sub update {
 
 sub setX {
     my ($self, $x) = @_;
+    return $self->SUPER::setX(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setX');
         $self->SUPER::setX($x);
         $self->update();
 }
@@ -72,8 +74,9 @@ sub setX {
 
 sub onHealthChange {
     my ($self) = @_;
+    return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onHealthChange');
         $self->{max} = ($self->{healthInterface}->getHealth() / $self->{healthScale});
-        $self->{timeDelayHelper} = $org::allbinary::time::NoTimeDelayHelper::SINGLETON;
+        $self->{timeDelayHelper} = ($org::allbinary::time::NoTimeDelayHelper::SINGLETON // java::lang::Object::jstatic('org::allbinary::time::NoTimeDelayHelper', 'SINGLETON'));
         if ($self->{max} <= 1 && $self->{healthInterface}->isAlive()) {
             $self->{max} = 1;
             if ($self->{healthScale} - $self->{healthInterface}->getHealth() > int(($self->{healthScale} * 2) / 3)) {
@@ -89,6 +92,7 @@ sub onHealthChange {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         for (my $index = 0; $index < $self->{max}; $index++) {
             if ($self->{timeDelayHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
@@ -100,6 +104,7 @@ sub paint {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 use java::lang::Object ();

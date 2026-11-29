@@ -36,8 +36,8 @@ sub generateAll_j1 {
 
 sub generateAll {
     my ($invocant, @arguments) = @_;
-    return $invocant->generateAll_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->generateAll_j1(@arguments) if scalar(@arguments) == 1;
+    return generateAll_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return generateAll_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method generateAll takes " . scalar(@arguments) . " arguments";
 }
 

@@ -68,7 +68,7 @@ sub removeListeners {
 
 sub addListenerSingleThreaded {
     my ($self, $eventListenerInterface) = @_;
-        if (!$self->{eventListenerInterfaceList}->contains($eventListenerInterface)) {
+        if (!($self->{eventListenerInterfaceList}->contains($eventListenerInterface))) {
             $self->{eventListenerInterfaceList}->add($eventListenerInterface);
         }
 }
@@ -76,7 +76,7 @@ sub addListenerSingleThreaded {
 
 sub addListenerInterface {
     my ($self, $eventListenerInterface) = @_;
-        if (!$self->{eventListenerInterfaceList}->contains($eventListenerInterface)) {
+        if (!($self->{eventListenerInterfaceList}->contains($eventListenerInterface))) {
             $self->{eventListenerInterfaceList}->add($eventListenerInterface);
         }
 }
@@ -135,13 +135,13 @@ sub toString {
             try {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $stringBuffer->append($self->{eventStrings}->{LISTENER_LABEL});
-                $stringBuffer->append($eventListenerInterface->toString());
+                $stringBuffer->append(java::lang::Object::jstring($eventListenerInterface));
             } catch ($e) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{TOSTRING}, $e);
             }
             $index++;
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

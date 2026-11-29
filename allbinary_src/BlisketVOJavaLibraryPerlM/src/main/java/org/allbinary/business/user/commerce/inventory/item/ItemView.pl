@@ -42,7 +42,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
         my $hashMap = $self->{itemInterface}->toHashMap();
         my $keySet = $hashMap->keySet();
-        my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::item::ItemData::ITEM);
+        my $node = $document->createElement(($org::allbinary::business::user::commerce::inventory::item::ItemData::ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::ItemData', 'ITEM')));
         my $basicItemView = 'org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($self->{itemInterface}, $self->{vector});
         $node->appendChild($basicItemView->toXmlNode($document));
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
@@ -54,7 +54,7 @@ sub toXmlNode {
             $value = $stringUtil->getNonNull($value);
             $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
         }
-        my $shippingAddressNode = $document->createElement($org::allbinary::business::user::address::StreetAddressData::NAME);
+        my $shippingAddressNode = $document->createElement(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')));
         $shippingAddressNode->appendChild($self->{itemInterface}->getShippingAddress()->toXmlNode($document));
         return $node;
 }

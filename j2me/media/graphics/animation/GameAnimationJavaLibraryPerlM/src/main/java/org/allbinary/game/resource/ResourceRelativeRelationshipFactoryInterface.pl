@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::game::configuration::feature::GameFeature
 # throws Exception
 sub getResourceRelativeRelationshipList {
     my ($self, $resource) = @_;
+    return $self->SUPER::getResourceRelativeRelationshipList(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getResourceRelativeRelationshipList');
     die "abstract method getResourceRelativeRelationshipList";
 }
 
@@ -32,6 +33,7 @@ sub getResourceRelativeRelationshipList {
 # throws Exception
 sub addResourceRelativeRelationship {
     my ($self, $resource, $relativeRelationship) = @_;
+    return $self->SUPER::addResourceRelativeRelationship(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::RelativeRelationship'))) && __PACKAGE__->can('SUPER::addResourceRelativeRelationship');
     die "abstract method addResourceRelativeRelationship";
 }
 

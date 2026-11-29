@@ -36,6 +36,7 @@ sub getInstance {
 
 sub getInstanceForDevice {
     my ($self, $deviceId) = @_;
+    return $self->SUPER::getInstanceForDevice(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstanceForDevice');
         my $playerInputId = $self->{playerInputIdFactory}->getPlayerForDevice($deviceId);
         return $org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray->[$playerInputId];
 }
@@ -43,6 +44,7 @@ sub getInstanceForDevice {
 
 sub getInstanceForPlayer {
     my ($self, $playerInputId) = @_;
+    return $self->SUPER::getInstanceForPlayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstanceForPlayer');
         return $org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray->[$playerInputId];
 }
 
@@ -57,6 +59,7 @@ sub new {
 
 sub removeAllListeners {
     my ($self) = @_;
+    return $self->SUPER::removeAllListeners(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllListeners');
         $self->SUPER::removeAllListeners();
         for (my $index = scalar(@{$org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray}) - 1; $index >= 0; $index--) {
             $org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray->[$index]->removeAllListeners();
@@ -66,6 +69,7 @@ sub removeAllListeners {
 
 sub removeListenerSingleThreaded {
     my ($self, $eventListenerInterface) = @_;
+    return $self->SUPER::removeListenerSingleThreaded(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::removeListenerSingleThreaded');
         $self->SUPER::removeListenerSingleThreaded($eventListenerInterface);
         for (my $index = scalar(@{$org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray}) - 1; $index >= 0; $index--) {
             $org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray->[$index]->removeListenerSingleThreaded($eventListenerInterface);
@@ -75,6 +79,7 @@ sub removeListenerSingleThreaded {
 
 sub removeListener {
     my ($self, $eventListenerInterface) = @_;
+    return $self->SUPER::removeListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::removeListener');
         $self->SUPER::removeListener($eventListenerInterface);
         for (my $index = scalar(@{$org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray}) - 1; $index >= 0; $index--) {
             $org::allbinary::game::input::event::UpGameKeyEventHandler::instanceArray->[$index]->removeListener($eventListenerInterface);

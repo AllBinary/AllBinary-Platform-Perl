@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $abeClientInformation, $softwareInformation, $gameInfo, $heading, $columnTwoHeading, $ascending, $preload) = @_;
-    my $self = $class->SUPER::new($gameInfo->toString(), $heading, $columnTwoHeading);
+    my $self = $class->SUPER::new(java::lang::Object::jstring($gameInfo), $heading, $columnTwoHeading);
     _init_fields($self);
         # super(...) made $self above
         $self->{abeClientInformation} = $abeClientInformation;
@@ -73,12 +73,14 @@ sub getInstancePreload {
 
 sub addHighScore {
     my ($self, $newHighScore) = @_;
+    return $self->SUPER::addHighScore(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::score::HighScore'))) && __PACKAGE__->can('SUPER::addHighScore');
         'org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessorFactory'->getInstance()->process($self, $self->{abeClientInformation}, $newHighScore);
 }
 
 
 sub update {
     my ($self, $hashtable) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::update');
         $self->getList()->clear();
         my $vector = $hashtable->get('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{HIGH_SCORES});
         if (defined($vector)) {
@@ -87,12 +89,12 @@ sub update {
                 my $highScoreVector = $vector->get($index);
                 my $displayName = $highScoreVector->get(0);
                 my $score = $highScoreVector->get(1);
-                my $longScore = int($score);
+                my $longScore = java::lang::Object::jparse_int($score);
                 my $highScore = 'org::allbinary::game::score::HighScore'->new(-1, $displayName, undef, $longScore);
                 $self->getList()->add($highScore);
             }
         } else {
-            my $NEXT_ELEMENT = 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append("Element: ")->toString();
+            my $NEXT_ELEMENT = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append("Element: "));
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             my $enumeration = $hashtable->elements();
             my $nextElement = undef;
@@ -106,18 +108,21 @@ sub update {
 
 sub setAscending {
     my ($self, $ascending) = @_;
+    return $self->SUPER::setAscending(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAscending');
         $self->{ascending} = $ascending;
 }
 
 
 sub getAscending {
     my ($self) = @_;
+    return $self->SUPER::getAscending(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAscending');
         return $self->{ascending};
 }
 
 
 sub getSoftwareInformation {
     my ($self) = @_;
+    return $self->SUPER::getSoftwareInformation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSoftwareInformation');
         return $self->{softwareInformation};
 }
 

@@ -49,8 +49,9 @@ sub new {
 
 sub getUrl {
     my ($self) = @_;
+    return $self->SUPER::getUrl(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUrl');
         my $url = $self->SUPER::getUrl();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
             'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{httpData}->{URL_LABEL} . $url, $self, $self->{GET_URL});
         }
         return $url;
@@ -60,6 +61,7 @@ sub getUrl {
 # throws Exception
 sub write {
     my ($self) = @_;
+    return $self->SUPER::write(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::write');
         my $PATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $self->{PACKAGE}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         $self->{directory}->create($PATH);
         my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $self->{PACKAGE}, $self->{initFileName});
@@ -87,8 +89,8 @@ sub write {
                 'org::allbinary::logic::io::StreamUtil'->getInstance()->close($dataOutputStream);
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Failed Write: " . $FILEABPATH->toString(), $self, "write", $e);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Failed Write: " . java::lang::Object::jstring($FILEABPATH), $self, "write", $e);
             }
         }
 }
@@ -97,6 +99,7 @@ sub write {
 # throws Exception
 sub load {
     my ($self) = @_;
+    return $self->SUPER::load(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::load');
         my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $self->{PACKAGE}, $self->{initFileName});
         try {
             my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
@@ -124,13 +127,13 @@ sub load {
                 }
             } else {
                 $self->{hasRead} = 0;
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("Not a File - Failed Loading: " . $FILEABPATH->toString(), $self, $self->{commonStrings}->{LOAD});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+                    'org::allbinary::logic::communication::log::PreLogUtil'->put("Not a File - Failed Loading: " . java::lang::Object::jstring($FILEABPATH), $self, $self->{commonStrings}->{LOAD});
                 }
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Failed Loading: " . $FILEABPATH->toString(), $self, $self->{commonStrings}->{LOAD}, $e);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+                'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Failed Loading: " . java::lang::Object::jstring($FILEABPATH), $self, $self->{commonStrings}->{LOAD}, $e);
             }
         }
 }
@@ -138,19 +141,21 @@ sub load {
 
 sub setHasRead {
     my ($self, $value) = @_;
+    return $self->SUPER::setHasRead(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHasRead');
         $self->{hasRead} = $value;
 }
 
 
 sub updateIfNeeded {
     my ($self) = @_;
+    return $self->SUPER::updateIfNeeded(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateIfNeeded');
         try {
-            if (!$self->{hasRead}) {
+            if (!($self->{hasRead})) {
                 $self->{hasRead} = 1;
                 $self->load();
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, "updateIfNeeded", $e);
             }
         }
@@ -159,8 +164,9 @@ sub updateIfNeeded {
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         $self->updateIfNeeded();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
             'org::allbinary::logic::communication::log::PreLogUtil'->put("Name: " . $self->SUPER::getName(), $self, "getName");
         }
         return $self->SUPER::getName();
@@ -169,8 +175,9 @@ sub getName {
 
 sub getUserName {
     my ($self) = @_;
+    return $self->SUPER::getUserName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUserName');
         $self->updateIfNeeded();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
             'org::allbinary::logic::communication::log::PreLogUtil'->put("Name: " . $self->SUPER::getUserName(), $self, "getUserName");
         }
         return $self->SUPER::getUserName();
@@ -179,6 +186,7 @@ sub getUserName {
 
 sub getPassword {
     my ($self) = @_;
+    return $self->SUPER::getPassword(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPassword');
         $self->updateIfNeeded();
         return $self->SUPER::getPassword();
 }
@@ -186,6 +194,7 @@ sub getPassword {
 
 sub getSchema {
     my ($self) = @_;
+    return $self->SUPER::getSchema(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSchema');
         $self->updateIfNeeded();
         return $self->SUPER::getSchema();
 }
@@ -193,6 +202,7 @@ sub getSchema {
 
 sub getServer {
     my ($self) = @_;
+    return $self->SUPER::getServer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getServer');
         $self->updateIfNeeded();
         return $self->SUPER::getServer();
 }
@@ -200,6 +210,7 @@ sub getServer {
 
 sub getPort {
     my ($self) = @_;
+    return $self->SUPER::getPort(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPort');
         $self->updateIfNeeded();
         return $self->SUPER::getPort();
 }

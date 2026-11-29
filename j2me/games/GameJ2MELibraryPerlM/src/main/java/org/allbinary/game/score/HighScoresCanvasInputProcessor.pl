@@ -38,16 +38,19 @@ sub new {
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
 }
 
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 
 sub onPressGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onPressGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onPressGameKeyEvent');
         $self->SUPER::onPressGameKeyEvent($gameKeyEvent);
         $self->update();
 }
@@ -55,6 +58,7 @@ sub onPressGameKeyEvent {
 
 sub onDownGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onDownGameKeyEvent');
         $self->SUPER::onDownGameKeyEvent($gameKeyEvent);
         $self->update();
 }
@@ -62,6 +66,7 @@ sub onDownGameKeyEvent {
 
 sub onUpGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onUpGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onUpGameKeyEvent');
         $self->SUPER::onUpGameKeyEvent($gameKeyEvent);
         $self->update();
 }
@@ -69,11 +74,13 @@ sub onUpGameKeyEvent {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
 }
 
 
 sub getHighScoresCanvas {
     my ($self) = @_;
+    return $self->SUPER::getHighScoresCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHighScoresCanvas');
         return $self->{highScoresCanvas};
 }
 

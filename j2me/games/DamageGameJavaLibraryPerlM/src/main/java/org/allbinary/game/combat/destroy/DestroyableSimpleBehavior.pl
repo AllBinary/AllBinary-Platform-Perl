@@ -38,12 +38,14 @@ sub new {
 
 sub isDestroyed {
     my ($self) = @_;
+    return $self->SUPER::isDestroyed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDestroyed');
         return $self->{destroyed};
 }
 
 
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{destroyed} = $destroyed;
         if ($self->isDestroyed()) {
             'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'->getInstance()->add($self->{ownerLayer});

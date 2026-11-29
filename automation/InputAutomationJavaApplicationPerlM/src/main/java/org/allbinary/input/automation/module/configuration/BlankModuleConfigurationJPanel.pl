@@ -37,12 +37,13 @@ sub new {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jLabel1} = 'javax::swing::JLabel'->new();
         $self->{jLabel1}->setText("No Configuration Available");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $layout->createSequentialGroup()->addContainerGap(231, 32767)->addComponent($self->{jLabel1})->addGap(225, 225, 225)));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jLabel1})->addContainerGap(362, 32767)));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $layout->createSequentialGroup()->addContainerGap(231, 32767)->addComponent($self->{jLabel1})->addGap(225, 225, 225)));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jLabel1})->addContainerGap(362, 32767)));
 }
 
 use java::lang::Object ();

@@ -40,18 +40,21 @@ sub new {
 
 sub getLayerProcessorArray {
     my ($self) = @_;
+    return $self->SUPER::getLayerProcessorArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerProcessorArray');
         return $self->{basicLayerProcessorArray};
 }
 
 
 sub setLayerProcessorArray {
     my ($self, $layerProcessorArray) = @_;
+    return $self->SUPER::setLayerProcessorArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLayerProcessorArray');
         $self->{basicLayerProcessorArray} = $layerProcessorArray;
 }
 
 
 sub log {
     my ($self) = @_;
+    return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
         my $size = scalar(@{$self->{basicLayerProcessorArray}});
         for (my $index = 0; $index < $size; $index++) {
             my $layerProcessorInterface = $self->{basicLayerProcessorArray}->[$index];
@@ -62,7 +65,8 @@ sub log {
 # throws Exception
 sub append {
     my ($self, $layerInterface) = @_;
-        if (!$self->contains($layerInterface)) {
+    return $self->SUPER::append(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::append');
+        if (!($self->contains($layerInterface))) {
             $self->appendProcessors($layerInterface);
             $self->SUPER::append($layerInterface);
         }
@@ -72,7 +76,8 @@ sub append {
 # throws Exception
 sub appendAt {
     my ($self, $layerInterface, $index) = @_;
-        if (!$self->contains($layerInterface)) {
+    return $self->SUPER::appendAt(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::appendAt');
+        if (!($self->contains($layerInterface))) {
             $self->appendProcessors($layerInterface);
             $self->SUPER::appendAt($layerInterface, $index);
         }
@@ -82,6 +87,7 @@ sub appendAt {
 # throws Exception
 sub appendProcessors {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::appendProcessors(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::appendProcessors');
         $self->{createLayerManagerEvent}->setLayerInterface($layerInterface);
         $self->{layerManagerEventHandler}->fireEvent($self->{createLayerManagerEvent});
         my $layerProcessorInterface = undef;
@@ -97,6 +103,7 @@ sub appendProcessors {
 # throws Exception
 sub remove {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         $self->{deleteLayerManagerEvent}->setLayerInterface($layerInterface);
         $self->{layerManagerEventHandler}->fireDeleteEvent($self->{deleteLayerManagerEvent});
         my $layerProcessorInterface = undef;
@@ -111,6 +118,7 @@ sub remove {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         my $layerProcessorInterface = undef;
         my $size = scalar(@{$self->{basicLayerProcessorArray}});
         for (my $index = 0; $index < $size; $index++) {
@@ -123,6 +131,7 @@ sub process {
 # throws Exception
 sub cleanup {
     my ($self) = @_;
+    return $self->SUPER::cleanup(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::cleanup');
         my $layerProcessorInterface = undef;
         my $size = scalar(@{$self->{basicLayerProcessorArray}});
         for (my $index = 0; $index < $size; $index++) {

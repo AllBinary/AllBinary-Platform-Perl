@@ -48,7 +48,7 @@ sub get {
             my $isNewLicenseId = 0;
             my $isBetterServerList = 0;
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if ($stringValidationUtil->isEmpty($abeClientInformation->getLicenseId()) && !$abeClientInformation->isSameId($licenseId)) {
+            if ($stringValidationUtil->isEmpty($abeClientInformation->getLicenseId()) && !($abeClientInformation->isSameId($licenseId))) {
                 $isNewLicenseId = 1;
             }
             if ($servers->size() >= $self->{MINSERVERS} && $abeClientInformation->isLargerOrDifferentServerList($servers)) {

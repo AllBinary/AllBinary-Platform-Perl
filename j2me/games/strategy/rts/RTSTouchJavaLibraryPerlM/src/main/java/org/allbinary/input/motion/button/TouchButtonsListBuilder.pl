@@ -35,6 +35,7 @@ sub new {
 
 sub addList {
     my ($self, $list) = @_;
+    return $self->SUPER::addList(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::addList');
         my $size = $self->{baseTouchInputList}->size();
         my $baseTouchInput = undef;
         for (my $index = 0; $index < $size; $index++) {
@@ -46,6 +47,7 @@ sub addList {
 
 sub add {
     my ($self, $baseTouchInput) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         $self->{baseTouchInputList}->add($baseTouchInput);
 }
 

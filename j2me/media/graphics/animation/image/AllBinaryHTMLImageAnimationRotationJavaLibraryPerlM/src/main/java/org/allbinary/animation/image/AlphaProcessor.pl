@@ -36,6 +36,7 @@ sub getInstance {
 
 sub setAlpha {
     my ($self, $imageModifierUtil, $originalImage, $imageToShow, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageModifierUtil'))) && __PACKAGE__->can('SUPER::setAlpha');
         $imageModifierUtil->setAlpha3($imageToShow, $alpha);
 }
 

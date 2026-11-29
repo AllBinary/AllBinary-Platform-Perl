@@ -41,6 +41,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         try {
             my $list = $self->getGameKeyEventList();
             $self->{gameInputProcessorInterface}->onInput($list);
@@ -52,7 +53,8 @@ sub update {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append($self->{NAME_LABEL})->append($self->{name})->toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append($self->{NAME_LABEL})->append($self->{name}));
 }
 
 use java::lang::Object ();

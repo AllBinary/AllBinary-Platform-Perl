@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onMovement {
     my ($self, $trackingEvent) = @_;
+    return $self->SUPER::onMovement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onMovement');
     die "abstract method onMovement";
 }
 

@@ -25,30 +25,35 @@ sub new {
 
 sub getPixels {
     my ($self, $pixels, $offset, $stride, $x, $y, $width, $height) = @_;
+    return $self->SUPER::getPixels(@_[1..$#_]) if (@_ != 8) && __PACKAGE__->can('SUPER::getPixels');
         $self->{bitmap}->getPixels($pixels, $offset, $stride, $x, $y, $width, $height);
 }
 
 
 sub setPixels {
     my ($self, $pixels, $offset, $stride, $x, $y, $width, $height) = @_;
+    return $self->SUPER::setPixels(@_[1..$#_]) if (@_ != 8) && __PACKAGE__->can('SUPER::setPixels');
         $self->{bitmap}->setPixels($pixels, $offset, $stride, $x, $y, $width, $height);
 }
 
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{bitmap}->getWidth();
+    return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
+        return unpack('l', pack('L', ($self->{bitmap}->getWidth()) & 0xffffffff));
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{bitmap}->getHeight();
+    return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
+        return unpack('l', pack('L', ($self->{bitmap}->getHeight()) & 0xffffffff));
 }
 
 
 sub recycle {
     my ($self) = @_;
+    return $self->SUPER::recycle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::recycle');
         $self->{bitmap}->recycle();
 }
 

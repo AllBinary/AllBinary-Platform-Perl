@@ -40,12 +40,14 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
 }
 
 
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $gameInput = $self->getGameInput();
         my $keys = $self->{keys};
         my $size = scalar(@{$keys});
@@ -70,6 +72,7 @@ sub update {
 # throws Exception
 sub toggle {
     my ($self) = @_;
+    return $self->SUPER::toggle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toggle');
         if ($self->{toggleTimeHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
             $self->SUPER::toggle();
             $self->update();
@@ -80,6 +83,7 @@ sub toggle {
 # throws Exception
 sub disable {
     my ($self) = @_;
+    return $self->SUPER::disable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::disable');
         if ($self->{toggleTimeHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
             $self->SUPER::disable();
             $self->update();
@@ -90,6 +94,7 @@ sub disable {
 # throws Exception
 sub enable {
     my ($self) = @_;
+    return $self->SUPER::enable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::enable');
         if ($self->{toggleTimeHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
             $self->SUPER::enable();
             $self->update();

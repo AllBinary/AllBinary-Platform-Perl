@@ -30,6 +30,7 @@ sub new {
 
 sub process {
     my ($self, $gl, $unused, $index) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::process');
 }
 
 use java::lang::Object ();

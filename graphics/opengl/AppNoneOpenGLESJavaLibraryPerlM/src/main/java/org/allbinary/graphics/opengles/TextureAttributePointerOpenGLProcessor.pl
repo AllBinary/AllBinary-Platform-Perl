@@ -37,6 +37,7 @@ sub new {
 
 sub process {
     my ($self, $gl, $anyType) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::process');
         die ("RuntimeException");
 }
 

@@ -45,7 +45,7 @@ sub new {
 
 sub _new2 {
     my ($class, @arguments) = @_;
-    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
+    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
     return _new2_2($class, @arguments);
 }
 
@@ -63,12 +63,12 @@ sub _new2_1 {
             my $key = $keyArray->[$index];
             my $values = $map->get($key);
             $hashMap->put(("" . $key), ("" . $values->[0]));
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("key: ");
             $stringBuffer->append($key);
             $stringBuffer->append(" Value: ");
             $stringBuffer->append($values->[0]);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "getFormData()");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getFormData()");
         }
         $self->getFormData($abeClientInformation, $hashMap);
     return $self;
@@ -116,7 +116,7 @@ sub isJdbcDriverValid {
             do { my $jclass = ($jdbcDriverClassPathString) =~ s/\./::/gr; eval "require $jclass; 1" or die "ClassNotFoundException: $jclass\n"; $jclass }->newInstance();
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{IS_VALID}, $e);
             }
@@ -128,14 +128,14 @@ sub isJdbcDriverValid {
 sub isValid {
     my ($self) = @_;
         my $isValid = 1;
-        if (!$self->isJdbcDriverValid($self->{adminJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{adminJdbcDriver}))) {
             $isValid = 0;
         }
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
             $isValid = 0;
         }
         return $isValid;
@@ -148,7 +148,7 @@ sub getJdbcDriverValidationInfo {
         $stringBuffer->append("The JDBC driver (");
         $stringBuffer->append($jdbcDriver);
         $stringBuffer->append(") you have provided is not valid.<br/>");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -157,21 +157,21 @@ sub getInvalidInfo {
         my $isValid = 1;
         my $isJdbcDriversValid = 1;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (!$self->isJdbcDriverValid($self->{adminJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{adminJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->getAdminJdbcDriver()));
         }
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
             $stringBuffer->append("Admin username should be < " . $org::allbinary::business::installer::InitializerDatabase::MAX . " and > " . $org::allbinary::business::installer::InitializerDatabase::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
             $stringBuffer->append("Admin password should be < " . $org::allbinary::business::installer::InitializerDatabase::MAX . " and > " . $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD . " characters in length.<br />");
         }
-        if (!$isJdbcDriversValid) {
+        if (!($isJdbcDriversValid)) {
             $stringBuffer->append('org::allbinary::business::installer::InitializerData'->getInstance()->getJdbcDriverSolutionInfo());
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

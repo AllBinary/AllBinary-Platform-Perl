@@ -38,18 +38,21 @@ sub new {
 
 sub setSubject {
     my ($self, $value) = @_;
+    return $self->SUPER::setSubject(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSubject');
         $self->{subject} = $value;
 }
 
 
 sub setBody {
     my ($self, $value) = @_;
+    return $self->SUPER::setBody(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setBody');
         $self->{body} = $value;
 }
 
 
 sub send {
     my ($self) = @_;
+    return $self->SUPER::send(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::send');
         try {
             my $propertiesHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
             $propertiesHashMap->put("Subject", $self->{subject});
@@ -60,7 +63,7 @@ sub send {
             return "Email Sent";
         } catch ($e) {
             my $error = "Failed to Send Email.";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "send()", $e);
             }
             return $error;
@@ -71,12 +74,13 @@ sub send {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             $self->{pageContext}->getOut()->print($self->send());
-            return java::lang::Object::jstatic('admin::tags::BasicTextEmailTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasicTextEmailTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::BasicTextEmailTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasicTextEmailTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

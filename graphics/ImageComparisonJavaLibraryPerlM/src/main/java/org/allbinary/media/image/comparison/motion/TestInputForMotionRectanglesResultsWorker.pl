@@ -89,31 +89,31 @@ sub run {
                     my $inputTypeNameString = $inputTypeNameArray->[$index];
                     my $inputRobotInterface = $robotHashtable->get($inputTypeNameString);
                     $inputRobotInterface->mouseMoveToTarget($rectangle);
-                    if ($inputRobotInterface->getName()->compareTo($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME) == 0) {
-                        $inputRobotInterface->mousePress($java::awt::event::InputEvent::BUTTON1_MASK);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->mouseRelease($java::awt::event::InputEvent::BUTTON1_MASK);
-                        $inputRobotInterface->mousePress($java::awt::event::InputEvent::BUTTON2_MASK);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->mouseRelease($java::awt::event::InputEvent::BUTTON2_MASK);
-                        $inputRobotInterface->mousePress($java::awt::event::InputEvent::BUTTON3_MASK);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->mouseRelease($java::awt::event::InputEvent::BUTTON3_MASK);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_1);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_1);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_2);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_2);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_3);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_3);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_4);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_4);
-                        $inputRobotInterface->keyPress($java::awt::event::KeyEvent::VK_F1);
-                        Time::HiRes::sleep((300) / 1000);
-                        $inputRobotInterface->keyRelease($java::awt::event::KeyEvent::VK_F1);
+                    if ($inputRobotInterface->getName()->compareTo(($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'DX_NAME'))) == 0) {
+                        $inputRobotInterface->mousePress(($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->mouseRelease(($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK')));
+                        $inputRobotInterface->mousePress(($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->mouseRelease(($java::awt::event::InputEvent::BUTTON2_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON2_MASK')));
+                        $inputRobotInterface->mousePress(($java::awt::event::InputEvent::BUTTON3_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON3_MASK')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->mouseRelease(($java::awt::event::InputEvent::BUTTON3_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON3_MASK')));
+                        $inputRobotInterface->keyPress(($java::awt::event::KeyEvent::VK_1 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_1')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->keyRelease(($java::awt::event::KeyEvent::VK_1 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_1')));
+                        $inputRobotInterface->keyPress(($java::awt::event::KeyEvent::VK_2 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_2')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->keyRelease(($java::awt::event::KeyEvent::VK_2 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_2')));
+                        $inputRobotInterface->keyPress(($java::awt::event::KeyEvent::VK_3 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_3')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->keyRelease(($java::awt::event::KeyEvent::VK_3 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_3')));
+                        $inputRobotInterface->keyPress(($java::awt::event::KeyEvent::VK_4 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_4')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->keyRelease(($java::awt::event::KeyEvent::VK_4 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_4')));
+                        $inputRobotInterface->keyPress(($java::awt::event::KeyEvent::VK_F1 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_F1')));
+                        'java::lang::Thread'->sleep(300);
+                        $inputRobotInterface->keyRelease(($java::awt::event::KeyEvent::VK_F1 // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_F1')));
                     }
                 }
             }

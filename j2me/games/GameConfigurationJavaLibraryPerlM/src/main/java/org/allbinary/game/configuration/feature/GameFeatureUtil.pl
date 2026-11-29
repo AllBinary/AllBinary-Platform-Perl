@@ -55,16 +55,16 @@ sub setDefault {
         my $total = $choiceGroup->getSelectedFlags($selectedArray_return);
         $stringBuffer->append("Multiple Total Choices: ");
         $stringBuffer->appendint($total);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         for (my $index = 0; $index < scalar(@{$selectedArray_return}); $index++) {
             my $isSelected = $selectedArray_return->[$index];
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($SELECTED_ARRAY_RETURN);
             $stringBuffer->appendint($index);
             $stringBuffer->append($SELECTED_SEP);
             $stringBuffer->appendboolean($isSelected);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             my $selectedChoiceLabel = $choiceGroup->getString($index);
             my $gameFeature = 'org::allbinary::game::configuration::feature::Feature'->getInstance($selectedChoiceLabel);
             if ($features->isDefault($gameFeature)) {
@@ -89,21 +89,21 @@ sub updateMultiple {
         my $total = $choiceGroup->getSelectedFlags($selectedArray_return);
         $stringBuffer->append("Multiple Total Choices: ");
         $stringBuffer->appendint($total);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         for (my $index = 0; $index < scalar(@{$selectedArray_return}); $index++) {
             my $isSelected = $selectedArray_return->[$index];
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($SELECTED_ARRAY_RETURN);
             $stringBuffer->appendint($index);
             $stringBuffer->append($SELECTED_SEP);
             $stringBuffer->appendboolean($isSelected);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             my $selectedChoiceLabel = $choiceGroup->getString($index);
             my $gameFeature = 'org::allbinary::game::configuration::feature::Feature'->getInstance($selectedChoiceLabel);
-            if (!$isSelected && $features->isFeature($gameFeature)) {
+            if (!($isSelected) && $features->isFeature($gameFeature)) {
                 $features->remove($gameFeature);
-            } elsif ($isSelected && !$features->isFeature($gameFeature)) {
+            } elsif ($isSelected && !($features->isFeature($gameFeature))) {
                 $features->add($gameFeature);
             }
         }
@@ -121,15 +121,15 @@ sub updateExclusiveForChoiceGroup {
         my $total = $choiceGroup->getSelectedFlags($selectedArray_return);
         $stringBuffer->append("Exclusive Total Choices: 1==");
         $stringBuffer->appendint($total);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
         for (my $index = 0; $index < scalar(@{$selectedArray_return}); $index++) {
             my $isSelected = $selectedArray_return->[$index];
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($SELECTED_ARRAY_RETURN);
             $stringBuffer->appendint($index);
             $stringBuffer->append($SELECTED_SEP);
             $stringBuffer->appendboolean($isSelected);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             if ($isSelected) {
                 my $selectedChoiceLabel = $choiceGroup->getString($index);
                 $self->updateExclusive($selectedChoiceLabel);
@@ -155,7 +155,7 @@ sub isExclusive {
 # throws Exception
 sub updateExclusive {
     my ($self, $selectedChoiceLabel) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($selectedChoiceLabel)->toString(), $self, "updateExclusive");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($selectedChoiceLabel)), $self, "updateExclusive");
         my $gameFeature = 'org::allbinary::game::configuration::feature::Feature'->getInstance($selectedChoiceLabel);
         my $hashtable = 'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getExclusiveInstance()->get();
         my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);

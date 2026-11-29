@@ -143,8 +143,8 @@ sub glDeleteTextures_j2 {
 
 sub glDeleteTextures {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDeleteTextures_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glDeleteTextures_j2(@arguments) if scalar(@arguments) == 2;
+    return glDeleteTextures_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glDeleteTextures_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method glDeleteTextures takes " . scalar(@arguments) . " arguments";
 }
 
@@ -234,8 +234,8 @@ sub glFogfv_j2 {
 
 sub glFogfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glFogfv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glFogfv_j2(@arguments) if scalar(@arguments) == 2;
+    return glFogfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glFogfv_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method glFogfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -265,8 +265,8 @@ sub glGenTextures_j2 {
 
 sub glGenTextures {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGenTextures_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGenTextures_j2(@arguments) if scalar(@arguments) == 2;
+    return glGenTextures_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGenTextures_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method glGenTextures takes " . scalar(@arguments) . " arguments";
 }
 
@@ -290,8 +290,8 @@ sub glGetIntegerv_j2 {
 
 sub glGetIntegerv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetIntegerv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGetIntegerv_j2(@arguments) if scalar(@arguments) == 2;
+    return glGetIntegerv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGetIntegerv_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method glGetIntegerv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -327,8 +327,8 @@ sub glLightModelfv_j2 {
 
 sub glLightModelfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glLightModelfv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glLightModelfv_j2(@arguments) if scalar(@arguments) == 2;
+    return glLightModelfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glLightModelfv_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method glLightModelfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -352,8 +352,8 @@ sub glLightfv_j3 {
 
 sub glLightfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glLightfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glLightfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glLightfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glLightfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method glLightfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -383,8 +383,8 @@ sub glLoadMatrixf_j1 {
 
 sub glLoadMatrixf {
     my ($invocant, @arguments) = @_;
-    return $invocant->glLoadMatrixf_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glLoadMatrixf_j1(@arguments) if scalar(@arguments) == 1;
+    return glLoadMatrixf_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glLoadMatrixf_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method glLoadMatrixf takes " . scalar(@arguments) . " arguments";
 }
 
@@ -414,8 +414,8 @@ sub glMaterialfv_j3 {
 
 sub glMaterialfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glMaterialfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glMaterialfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glMaterialfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glMaterialfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method glMaterialfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -439,8 +439,8 @@ sub glMultMatrixf_j1 {
 
 sub glMultMatrixf {
     my ($invocant, @arguments) = @_;
-    return $invocant->glMultMatrixf_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glMultMatrixf_j1(@arguments) if scalar(@arguments) == 1;
+    return glMultMatrixf_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glMultMatrixf_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method glMultMatrixf takes " . scalar(@arguments) . " arguments";
 }
 
@@ -590,8 +590,8 @@ sub glTexEnvfv_j3 {
 
 sub glTexEnvfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glTexEnvfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glTexEnvfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glTexEnvfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glTexEnvfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method glTexEnvfv takes " . scalar(@arguments) . " arguments";
 }
 

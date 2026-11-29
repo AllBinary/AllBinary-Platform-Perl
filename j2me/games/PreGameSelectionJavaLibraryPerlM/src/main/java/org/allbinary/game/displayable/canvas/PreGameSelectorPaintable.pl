@@ -42,6 +42,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
         $self->{canvasDrawLineString} = 'org::allbinary::graphics::draw::CanvasDrawLineString'->new($displayInfo->getLastHalfWidth(), 0);
 }
@@ -49,6 +50,7 @@ sub update {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $graphics->setColor(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}));
         $self->{canvasDrawLineString}->paint($graphics, $self->{title}, 0);
         $self->getPreGameSelectionForm()->paint($graphics);
@@ -57,6 +59,7 @@ sub paint {
 
 sub getPreGameSelectionForm {
     my ($self) = @_;
+    return $self->SUPER::getPreGameSelectionForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPreGameSelectionForm');
         return $self->{preGameScrollSelectionForm};
 }
 

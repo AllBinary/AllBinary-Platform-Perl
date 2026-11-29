@@ -44,20 +44,25 @@ sub getInstance {
 sub getBorderingRow {
     my ($self, $direction, $oldGeographicMapCellPosition) = @_;
         my $LOCATION_CHANGE = 1;
-        for my $switch_value ($direction) {
-            if ($switch_value == 0) {
-                return $oldGeographicMapCellPosition->getRow();
+        SWITCH_N65849: for my $switch_value ($direction) {
+            my $switch_start = 4;
+                $switch_start = 0 if $switch_value == 0;
+                $switch_start = 1 if $switch_value == 1;
+                $switch_start = 2 if $switch_value == 2;
+                $switch_start = 3 if $switch_value == 3;
+            if ($switch_start <= 0) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getRow()) & 0xffffffff));
             }
-            if ($switch_value == 1) {
-                return $oldGeographicMapCellPosition->getRow();
+            if ($switch_start <= 1) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getRow()) & 0xffffffff));
             }
-            if ($switch_value == 2) {
-                return $oldGeographicMapCellPosition->getRow() + $LOCATION_CHANGE;
+            if ($switch_start <= 2) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getRow() + $LOCATION_CHANGE) & 0xffffffff));
             }
-            if ($switch_value == 3) {
-                return $oldGeographicMapCellPosition->getRow() - $LOCATION_CHANGE;
+            if ($switch_start <= 3) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getRow() - $LOCATION_CHANGE) & 0xffffffff));
             }
-            {
+            if ($switch_start <= 4) {
                 die ("Only Four Directions");
             }
         }
@@ -68,20 +73,25 @@ sub getBorderingRow {
 sub getBorderingColumn {
     my ($self, $direction, $oldGeographicMapCellPosition) = @_;
         my $LOCATION_CHANGE = 1;
-        for my $switch_value ($direction) {
-            if ($switch_value == 0) {
-                return $oldGeographicMapCellPosition->getColumn() - $LOCATION_CHANGE;
+        SWITCH_N66184: for my $switch_value ($direction) {
+            my $switch_start = 4;
+                $switch_start = 0 if $switch_value == 0;
+                $switch_start = 1 if $switch_value == 1;
+                $switch_start = 2 if $switch_value == 2;
+                $switch_start = 3 if $switch_value == 3;
+            if ($switch_start <= 0) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getColumn() - $LOCATION_CHANGE) & 0xffffffff));
             }
-            if ($switch_value == 1) {
-                return $oldGeographicMapCellPosition->getColumn() + $LOCATION_CHANGE;
+            if ($switch_start <= 1) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getColumn() + $LOCATION_CHANGE) & 0xffffffff));
             }
-            if ($switch_value == 2) {
-                return $oldGeographicMapCellPosition->getColumn();
+            if ($switch_start <= 2) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getColumn()) & 0xffffffff));
             }
-            if ($switch_value == 3) {
-                return $oldGeographicMapCellPosition->getColumn();
+            if ($switch_start <= 3) {
+                return unpack('l', pack('L', ($oldGeographicMapCellPosition->getColumn()) & 0xffffffff));
             }
-            {
+            if ($switch_start <= 4) {
                 die ("Only Four Directions");
             }
         }

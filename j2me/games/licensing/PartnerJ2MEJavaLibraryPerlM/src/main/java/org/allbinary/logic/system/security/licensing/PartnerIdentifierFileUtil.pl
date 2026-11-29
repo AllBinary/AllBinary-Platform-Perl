@@ -64,8 +64,8 @@ sub get {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
-# use java::io::InputStreamReader ();
+use java::io::InputStream ();
+use java::io::InputStreamReader ();
 use org::allbinary::data::resource::ResourceUtil ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::string::StringUtil ();

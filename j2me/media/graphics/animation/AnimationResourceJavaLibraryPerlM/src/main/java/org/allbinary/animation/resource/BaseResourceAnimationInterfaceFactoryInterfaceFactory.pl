@@ -54,7 +54,7 @@ sub getName {
 sub init {
     my ($self, $level) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Available List of Animations: ")->append($self->{hashtable}->toString())->toString(), $self, $commonStrings->{INIT});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Available List of Animations: ")->append(java::lang::Object::jstring($self->{hashtable}))), $self, $commonStrings->{INIT});
         $self->setInitialized(1);
 }
 
@@ -69,7 +69,7 @@ sub initImageCache {
 sub add {
     my ($self, $resource, $animationInterfaceFactoryInterface) = @_;
         if ($self->{hashtable}->containsKey($resource)) {
-            die ('org::allbinary::logic::string::StringMaker'->new()->append("Resource Already Created: ")->append($resource)->toString());
+            die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Resource Already Created: ")->append($resource)));
         }
         $self->{hashtable}->put($resource, $animationInterfaceFactoryInterface);
 }
@@ -80,7 +80,7 @@ sub getBasicAnimationInterfaceFactoryInstance {
     my ($self, $resource) = @_;
         my $basicAnimationInterfaceFactoryInterfaceCanBeNull = $self->{hashtable}->get($resource);
         if (!defined($basicAnimationInterfaceFactoryInterfaceCanBeNull)) {
-            return $org::allbinary::animation::NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY;
+            return ($org::allbinary::animation::NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY // java::lang::Object::jstatic('org::allbinary::animation::NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'));
         }
         return $basicAnimationInterfaceFactoryInterfaceCanBeNull;
 }
@@ -91,7 +91,7 @@ sub getRectangle {
     my ($self, $resource) = @_;
         my $rectangleCanBeNull = $self->{rectangleHashtable}->get($resource);
         if (!defined($rectangleCanBeNull)) {
-            return $org::allbinary::graphics::RectangleFactory::SINGLETON;
+            return ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON'));
         }
         return $rectangleCanBeNull;
 }
@@ -112,7 +112,7 @@ sub getRectangleArrayOfArrays {
             my $rectangleArrayOfArrays = $valueCanBeNull;
             return $rectangleArrayOfArrays;
         } else {
-            return $org::allbinary::graphics::RectangleFactory::ARRAY_OF_ARRAYS;
+            return ($org::allbinary::graphics::RectangleFactory::ARRAY_OF_ARRAYS // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'ARRAY_OF_ARRAYS'));
         }
 }
 
@@ -143,7 +143,7 @@ sub isLoadingLevel {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append(ref($self))->append('org::allbinary::string::CommonSeps'->getInstance()->{SEMICOLON})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{name})->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($self))->append('org::allbinary::string::CommonSeps'->getInstance()->{SEMICOLON})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{name}));
 }
 
 

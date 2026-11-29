@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::canvas
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{abCanvas} = $javax::microedition::lcdui::NullCanvas::NULL_CANVAS;
+    $self->{abCanvas} = ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS'));
     $self->{allBinaryGameLayerManager} = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance();
 }
 

@@ -105,7 +105,8 @@ sub setRunning {
 sub isRunning {
     my ($self) = @_;
     return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
-        if ($self->{thread} == $self->{currentThread}) {
+        if (java::lang::Object::jsame($self->{thread}, $self->{currentThread})
+            ) {
             return $self->{running};
         } else {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
@@ -142,7 +143,7 @@ sub setWait {
 sub getWait {
     my ($self) = @_;
     return $self->SUPER::getWait(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWait');
-        return $self->{loopTimeHelper}->{delay};
+        return unpack('l', pack('L', ($self->{loopTimeHelper}->{delay}) & 0xffffffff));
 }
 
 
@@ -275,7 +276,7 @@ sub end2 {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 use java::lang::Object ();

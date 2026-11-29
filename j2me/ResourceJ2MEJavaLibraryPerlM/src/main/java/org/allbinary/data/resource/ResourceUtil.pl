@@ -51,7 +51,7 @@ sub setLoadingPaths {
 # throws Exception
 sub getResourceAsStream {
     my ($self, $resource) = @_;
-        my $inputStream = ref($resource)->getResourceAsStream($resource);
+        my $inputStream = java::lang::Object::jclass_resource(ref($resource), $resource);
         if (!defined($inputStream)) {
             $inputStream = $self->getResourceAsStreamAtStart($resource, 2);
             if (!defined($inputStream)) {
@@ -60,39 +60,39 @@ sub getResourceAsStream {
                     my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
                     my $index = rindex($resource, "/");
                     my $resourcePath = substr($resource, $index + 1);
-                    $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                    $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                     if (!defined($inputStream)) {
                         $resourcePath = substr($resource, $index);
-                        $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                        $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                         if (!defined($inputStream)) {
                             my $RES = "res";
-                            $resourcePath = $stringMaker->append($RES)->append(substr($resource, $index))->toString();
-                            $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                            $resourcePath = java::lang::Object::jstring($stringMaker->append($RES)->append(substr($resource, $index)));
+                            $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                             if (!defined($inputStream)) {
-                                $stringMaker->delete(0, $stringMaker->length());
-                                $resourcePath = $stringMaker->append("/")->append($RES)->append(substr($resource, $index))->toString();
-                                $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                                $resourcePath = java::lang::Object::jstring($stringMaker->append("/")->append($RES)->append(substr($resource, $index)));
+                                $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                                 my $COLON = 'org::allbinary::string::CommonSeps'->getInstance()->{COLON};
                                 if (!defined($inputStream)) {
-                                    $stringMaker->delete(0, $stringMaker->length());
-                                    $resourcePath = $stringMaker->append($RES)->append($COLON)->append(substr($resource, $index))->toString();
-                                    $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                                    $resourcePath = java::lang::Object::jstring($stringMaker->append($RES)->append($COLON)->append(substr($resource, $index)));
+                                    $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                                     if (!defined($inputStream)) {
-                                        $stringMaker->delete(0, $stringMaker->length());
-                                        $resourcePath = $stringMaker->append($RES)->append($COLON)->append(substr($resource, $index + 1))->toString();
-                                        $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                                        $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                                        $resourcePath = java::lang::Object::jstring($stringMaker->append($RES)->append($COLON)->append(substr($resource, $index + 1)));
+                                        $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                                         if (!defined($inputStream)) {
                                             my $RESOURCE_STRING = "resource";
-                                            $stringMaker->delete(0, $stringMaker->length());
-                                            $resourcePath = $stringMaker->append($RESOURCE_STRING)->append($COLON)->append(substr($resource, $index))->toString();
-                                            $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                                            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                                            $resourcePath = java::lang::Object::jstring($stringMaker->append($RESOURCE_STRING)->append($COLON)->append(substr($resource, $index)));
+                                            $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                                             if (!defined($inputStream)) {
-                                                $stringMaker->delete(0, $stringMaker->length());
-                                                $resourcePath = $stringMaker->append($RESOURCE_STRING)->append($COLON)->append(substr($resource, $index + 1))->toString();
-                                                $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+                                                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                                                $resourcePath = java::lang::Object::jstring($stringMaker->append($RESOURCE_STRING)->append($COLON)->append(substr($resource, $index + 1)));
+                                                $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
                                                 if (!defined($inputStream)) {
-                                                    $stringMaker->delete(0, $stringMaker->length());
-                                                    die ($stringMaker->append("Unable to obtain: ")->append($resource)->toString());
+                                                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                                                    die (java::lang::Object::jstring($stringMaker->append("Unable to obtain: ")->append($resource)));
                                                 }
                                             }
                                         }
@@ -114,7 +114,7 @@ sub getResourceAsStreamAtStart {
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
         my $index = index($resource, 'org::allbinary::string::CommonSeps'->getInstance()->{COLON});
         my $resourcePath = substr($resource, $index + $startIndex);
-        my $inputStream = ref($resource)->getResourceAsStream($resourcePath);
+        my $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
         if (defined($inputStream)) {
             return $inputStream;
         }
@@ -128,7 +128,7 @@ sub addResource {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::string::CommonSeps ();

@@ -46,7 +46,7 @@ sub invoke {
     my ($self, $proxyObject, $proxyMethod, $proxyArgs) = @_;
         my $methodName = $proxyMethod->getName();
         my $realMethod = ref($self->{anyType})->getMethod($methodName, $proxyMethod->getParameterTypes());
-        if (!$realMethod->isAccessible()) {
+        if (!($realMethod->isAccessible())) {
             $realMethod->setAccessible(1);
         }
         return $proxyMethod->invoke($self->{anyType}, $proxyArgs);

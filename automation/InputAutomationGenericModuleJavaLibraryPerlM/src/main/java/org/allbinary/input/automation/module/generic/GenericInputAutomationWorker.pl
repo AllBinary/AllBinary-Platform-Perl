@@ -46,9 +46,11 @@ sub new {
         for (my $index = 0; $index < $size; $index++) {
             my $genericProfileDataWorkerType = $vector->get($index);
             $self->{logUtil}->putF("Adding Listener: " . $genericProfileDataWorkerType, $self, $self->{commonStrings}->{CONSTRUCTOR});
-            if ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON) {
+            if (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'COMPARISON')))
+            ) {
                 $self->getCaptureWorker()->addListenerInterface($self->getImageComparisonWorker());
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION) {
+            } elsif (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'MOTION')))
+            ) {
                 $self->getImageComparisonWorker()->addListenerInterface($self->getMotionRectanglesWorker());
             }
         }
@@ -59,6 +61,7 @@ sub new {
 # throws Exception
 sub processDataWorkerResults {
     my ($self) = @_;
+    return $self->SUPER::processDataWorkerResults(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processDataWorkerResults');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{PROCESS_DATA_WORKER_RESULTS});
         $self->waitForDataWorkers();
         my $cacheInterface = 'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance();
@@ -92,6 +95,7 @@ sub processDataWorkerResults {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
         $self->startDataWorkers();
         $self->processDataWorkerResults();
@@ -100,24 +104,28 @@ sub process {
 
 sub getGenericProfile {
     my ($self) = @_;
+    return $self->SUPER::getGenericProfile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGenericProfile');
         return $self->{genericProfile};
 }
 
 
 sub setGenericProfile {
     my ($self, $genericProfile) = @_;
+    return $self->SUPER::setGenericProfile(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'))) && __PACKAGE__->can('SUPER::setGenericProfile');
         $self->{genericProfile} = $genericProfile;
 }
 
 
 sub getFrame {
     my ($self) = @_;
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
         return $self->{frame};
 }
 
 
 sub setFrame {
     my ($self, $frame) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->{frame} = $frame;
 }
 

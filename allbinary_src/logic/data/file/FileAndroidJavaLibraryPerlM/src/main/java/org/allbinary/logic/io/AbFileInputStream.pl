@@ -17,7 +17,7 @@ use strict;
 use warnings;
 use feature 'try';
 no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
+use parent -norequire,'java::io::InputStream';
 
 
 sub _init_fields {
@@ -37,12 +37,14 @@ sub new {
 
 sub mark {
     my ($self, $readlimit) = @_;
+    return $self->SUPER::mark(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mark');
         $self->{fileInputStream}->mark($readlimit);
 }
 
 
 sub markSupported {
     my ($self) = @_;
+    return $self->SUPER::markSupported(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::markSupported');
         return $self->{fileInputStream}->markSupported();
 }
 
@@ -50,6 +52,7 @@ sub markSupported {
 # throws IOException
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->{fileInputStream}->reset();
 }
 
@@ -57,19 +60,22 @@ sub reset {
 # throws IOException
 sub available {
     my ($self) = @_;
-        return $self->{fileInputStream}->available();
+    return $self->SUPER::available(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::available');
+        return unpack('l', pack('L', ($self->{fileInputStream}->available()) & 0xffffffff));
 }
 
 
 # throws IOException
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->{fileInputStream}->close();
 }
 
 
 sub getChannel {
     my ($self) = @_;
+    return $self->SUPER::getChannel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getChannel');
         return $self->{fileInputStream}->getChannel();
 }
 
@@ -77,28 +83,29 @@ sub getChannel {
 # throws IOException
 sub read_j0 {
     my ($self) = @_;
-        return $self->{fileInputStream}->read();
+        return unpack('l', pack('L', ($self->{fileInputStream}->read()) & 0xffffffff));
 }
 
 
 # throws IOException
 sub read_j1 {
     my ($self, $b) = @_;
-        return $self->{fileInputStream}->read($b);
+        return unpack('l', pack('L', ($self->{fileInputStream}->read($b)) & 0xffffffff));
 }
 
 
 # throws IOException
 sub read_j3 {
     my ($self, $buffer, $offset, $count) = @_;
-        return $self->{fileInputStream}->read($buffer, $offset, $count);
+        return unpack('l', pack('L', ($self->{fileInputStream}->read($buffer, $offset, $count)) & 0xffffffff));
 }
 
 sub read {
     my ($invocant, @arguments) = @_;
-    return $invocant->read_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->read_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->read_j3(@arguments) if scalar(@arguments) == 3;
+    return read_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return read_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return read_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::read(@arguments) if __PACKAGE__->can('SUPER::read');
     die "No method read takes " . scalar(@arguments) . " arguments";
 }
 
@@ -106,14 +113,15 @@ sub read {
 # throws IOException
 sub skip {
     my ($self, $n) = @_;
+    return $self->SUPER::skip(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::skip');
         return $self->{fileInputStream}->skip($n);
 }
 
 use java::lang::Object ();
-# use java::io::FileInputStream ();
+use java::io::FileInputStream ();
 # use java::io::FileNotFoundException ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::nio::channels::FileChannel ();
 
 1;

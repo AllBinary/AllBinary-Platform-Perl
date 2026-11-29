@@ -30,6 +30,7 @@ sub new {
 
 sub accept {
     my ($self, $f) = @_;
+    return $self->SUPER::accept(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::accept');
         if ($f->isDirectory()) {
             return 1;
         }
@@ -47,6 +48,7 @@ sub accept {
 
 sub getDescription {
     my ($self) = @_;
+    return $self->SUPER::getDescription(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDescription');
         return "Accepts .jpg and .jpeg files";
 }
 

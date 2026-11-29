@@ -41,7 +41,7 @@ sub new {
             $self->{totalNumberOfItems} = $self->{totalNumberOfItems} + $numberInStock;
             my $itemPriceMoney = $itemInterface->getPrice();
             $itemPriceMoney->multiply($numberInStock);
-            $self->{totalInventorySaleValueMoney}->add($itemPriceMoney->toString());
+            $self->{totalInventorySaleValueMoney}->add(java::lang::Object::jstring($itemPriceMoney));
         }
     return $self;
 }
@@ -62,8 +62,8 @@ sub getTotal {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{NUMBEROFITEMS}, $self->getNumber()->toString());
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{TOTALVALUE}, $self->getTotal()->toString());
+        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{NUMBEROFITEMS}, java::lang::Object::jstring($self->getNumber()));
+        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{TOTALVALUE}, java::lang::Object::jstring($self->getTotal()));
         return $hashMap;
 }
 

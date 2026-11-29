@@ -40,77 +40,78 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
-            if (!defined($self->{itemInterface}->getId()) || $self->{itemInterface}->getId()->length() < 1 || $self->{itemInterface}->getId()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getId()) || java::lang::Object::jstring_call($self->{itemInterface}->getId(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getId(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (defined($self->{itemInterface}->getId()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getId())) {
+            if (defined($self->{itemInterface}->getId()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getId()))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getNumber()) || $self->{itemInterface}->getNumber()->length() < 1 || $self->{itemInterface}->getNumber()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getNumber()) || java::lang::Object::jstring_call($self->{itemInterface}->getNumber(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getNumber(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (defined($self->{itemInterface}->getNumber()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getNumber())) {
+            if (defined($self->{itemInterface}->getNumber()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getNumber()))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getInBaskets()) || $self->{itemInterface}->getInBaskets()->length() < 1 || $self->{itemInterface}->getInBaskets()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getInBaskets()) || java::lang::Object::jstring_call($self->{itemInterface}->getInBaskets(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getInBaskets(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (defined($self->{itemInterface}->getInBaskets()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getInBaskets())) {
+            if (defined($self->{itemInterface}->getInBaskets()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getInBaskets()))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getWeight()) || $self->{itemInterface}->getWeight()->length() < 1 || $self->{itemInterface}->getWeight()->length() > $self->{MAXWEIGHT}) {
+            if (!defined($self->{itemInterface}->getWeight()) || java::lang::Object::jstring_call($self->{itemInterface}->getWeight(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getWeight(), 'length') > $self->{MAXWEIGHT}) {
                 return 0;
             }
-            if (defined($self->{itemInterface}->getWeight()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getWeight())) {
+            if (defined($self->{itemInterface}->getWeight()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getWeight()))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getEnabled()) || $self->{itemInterface}->getEnabled()->length() < 1 || $self->{itemInterface}->getEnabled()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
+            if (!defined($self->{itemInterface}->getEnabled()) || java::lang::Object::jstring_call($self->{itemInterface}->getEnabled(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getEnabled(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getNewOrUsed()) || $self->{itemInterface}->getNewOrUsed()->length() < 1 || $self->{itemInterface}->getNewOrUsed()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
+            if (!defined($self->{itemInterface}->getNewOrUsed()) || java::lang::Object::jstring_call($self->{itemInterface}->getNewOrUsed(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getNewOrUsed(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getSummary()) || $self->{itemInterface}->getSummary()->length() < 1 || $self->{itemInterface}->getSummary()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
+            if (!defined($self->{itemInterface}->getSummary()) || java::lang::Object::jstring_call($self->{itemInterface}->getSummary(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getSummary(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getDescription()) || $self->{itemInterface}->getDescription()->length() < 1 || $self->{itemInterface}->getDescription()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
+            if (!defined($self->{itemInterface}->getDescription()) || java::lang::Object::jstring_call($self->{itemInterface}->getDescription(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getDescription(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getKeywords()) || $self->{itemInterface}->getKeywords()->length() < 1 || $self->{itemInterface}->getKeywords()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
+            if (!defined($self->{itemInterface}->getKeywords()) || java::lang::Object::jstring_call($self->{itemInterface}->getKeywords(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getKeywords(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getCategory()) || $self->{itemInterface}->getCategory()->length() < 1 || $self->{itemInterface}->getCategory()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
+            if (!defined($self->{itemInterface}->getCategory()) || java::lang::Object::jstring_call($self->{itemInterface}->getCategory(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getCategory(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getType()) || $self->{itemInterface}->getType()->length() < 1 || $self->{itemInterface}->getType()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
+            if (!defined($self->{itemInterface}->getType()) || java::lang::Object::jstring_call($self->{itemInterface}->getType(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getType(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getPrice()) || !$self->{itemInterface}->getPrice()->isValid()) {
+            if (!defined($self->{itemInterface}->getPrice()) || !($self->{itemInterface}->getPrice()->isValid())) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getCustoms()) || $self->{itemInterface}->getCustoms()->length() < 1 || $self->{itemInterface}->getCustoms()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getCustoms()) || java::lang::Object::jstring_call($self->{itemInterface}->getCustoms(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getCustoms(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getDownloads()) || $self->{itemInterface}->getDownloads()->length() < 1 || $self->{itemInterface}->getDownloads()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getDownloads()) || java::lang::Object::jstring_call($self->{itemInterface}->getDownloads(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getDownloads(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getGroups()) || $self->{itemInterface}->getGroups()->length() < 1 || $self->{itemInterface}->getGroups()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getGroups()) || java::lang::Object::jstring_call($self->{itemInterface}->getGroups(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getGroups(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getOptions()) || $self->{itemInterface}->getOptions()->length() < 1 || $self->{itemInterface}->getOptions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getOptions()) || java::lang::Object::jstring_call($self->{itemInterface}->getOptions(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getOptions(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getPermissions()) || $self->{itemInterface}->getPermissions()->length() < 1 || $self->{itemInterface}->getPermissions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getPermissions()) || java::lang::Object::jstring_call($self->{itemInterface}->getPermissions(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getPermissions(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
-            if (!defined($self->{itemInterface}->getSpecials()) || $self->{itemInterface}->getSpecials()->length() < 1 || $self->{itemInterface}->getSpecials()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
+            if (!defined($self->{itemInterface}->getSpecials()) || java::lang::Object::jstring_call($self->{itemInterface}->getSpecials(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getSpecials(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
                 return 0;
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -120,78 +121,79 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!defined($self->{itemInterface}->getId()) || $self->{itemInterface}->getId()->length() < 1 || $self->{itemInterface}->getId()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Id is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getId()) || java::lang::Object::jstring_call($self->{itemInterface}->getId(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getId(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Id is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (defined($self->{itemInterface}->getId()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getId())) {
+            if (defined($self->{itemInterface}->getId()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getId()))) {
                 $stringBuffer->append("Id is invalid. Must be > 0.<br />");
             }
-            if (!defined($self->{itemInterface}->getNumber()) || $self->{itemInterface}->getNumber()->length() < 1 || $self->{itemInterface}->getNumber()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Number of items is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getNumber()) || java::lang::Object::jstring_call($self->{itemInterface}->getNumber(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getNumber(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Number of items is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (defined($self->{itemInterface}->getNumber()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getNumber())) {
+            if (defined($self->{itemInterface}->getNumber()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getNumber()))) {
                 $stringBuffer->append("Number of items value is not a valid number.<br />");
             }
-            if (!defined($self->{itemInterface}->getInBaskets()) || $self->{itemInterface}->getInBaskets()->length() < 1 || $self->{itemInterface}->getInBaskets()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Number in baskets is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getInBaskets()) || java::lang::Object::jstring_call($self->{itemInterface}->getInBaskets(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getInBaskets(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Number in baskets is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (defined($self->{itemInterface}->getInBaskets()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getInBaskets())) {
+            if (defined($self->{itemInterface}->getInBaskets()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getInBaskets()))) {
                 $stringBuffer->append("In Baskets value is not a valid number.<br />");
             }
-            if (!defined($self->{itemInterface}->getWeight()) || $self->{itemInterface}->getWeight()->length() < 1 || $self->{itemInterface}->getWeight()->length() > $self->{MAXWEIGHT}) {
+            if (!defined($self->{itemInterface}->getWeight()) || java::lang::Object::jstring_call($self->{itemInterface}->getWeight(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getWeight(), 'length') > $self->{MAXWEIGHT}) {
                 $stringBuffer->append("Weight value is invalid. Must be < " . $self->{MAXWEIGHT} . " and > 0 digits.<br />");
             }
-            if (defined($self->{itemInterface}->getWeight()) && !$stringValidationUtil->isNumber($self->{itemInterface}->getWeight())) {
+            if (defined($self->{itemInterface}->getWeight()) && !($stringValidationUtil->isNumber($self->{itemInterface}->getWeight()))) {
                 $stringBuffer->append("Weight value is not a valid number.<br />");
             }
-            if (!defined($self->{itemInterface}->getEnabled()) || $self->{itemInterface}->getEnabled()->length() < 1 || $self->{itemInterface}->getEnabled()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("For Sale value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getEnabled()) || java::lang::Object::jstring_call($self->{itemInterface}->getEnabled(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getEnabled(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
+                $stringBuffer->append("For Sale value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getNewOrUsed()) || $self->{itemInterface}->getNewOrUsed()->length() < 1 || $self->{itemInterface}->getNewOrUsed()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("New Or Used value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getNewOrUsed()) || java::lang::Object::jstring_call($self->{itemInterface}->getNewOrUsed(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getNewOrUsed(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
+                $stringBuffer->append("New Or Used value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getSummary()) || $self->{itemInterface}->getSummary()->length() < 1 || $self->{itemInterface}->getSummary()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Summary value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getSummary()) || java::lang::Object::jstring_call($self->{itemInterface}->getSummary(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getSummary(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
+                $stringBuffer->append("Summary value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getDescription()) || $self->{itemInterface}->getDescription()->length() < 1 || $self->{itemInterface}->getDescription()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Description value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getDescription()) || java::lang::Object::jstring_call($self->{itemInterface}->getDescription(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getDescription(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
+                $stringBuffer->append("Description value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getKeywords()) || $self->{itemInterface}->getKeywords()->length() < 1 || $self->{itemInterface}->getKeywords()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Keywords value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getKeywords()) || java::lang::Object::jstring_call($self->{itemInterface}->getKeywords(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getKeywords(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
+                $stringBuffer->append("Keywords value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getCategory()) || $self->{itemInterface}->getCategory()->length() < 1 || $self->{itemInterface}->getCategory()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Category value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getCategory()) || java::lang::Object::jstring_call($self->{itemInterface}->getCategory(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getCategory(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
+                $stringBuffer->append("Category value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getType()) || $self->{itemInterface}->getType()->length() < 1 || $self->{itemInterface}->getType()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING) {
-                $stringBuffer->append("Type value is invalid. Must be < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING . " and > 0 characters long.<br />");
+            if (!defined($self->{itemInterface}->getType()) || java::lang::Object::jstring_call($self->{itemInterface}->getType(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getType(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))) {
+                $stringBuffer->append("Type value is invalid. Must be < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')) . " and > 0 characters long.<br />");
             }
-            if (!defined($self->{itemInterface}->getPrice()) || !$self->{itemInterface}->getPrice()->isValid()) {
+            if (!defined($self->{itemInterface}->getPrice()) || !($self->{itemInterface}->getPrice()->isValid())) {
                 $stringBuffer->append("Price value is invalid. Must be < " . $self->{MAXPRICE} . " and > 0 in length.<br />");
             }
-            if (!defined($self->{itemInterface}->getCustoms()) || $self->{itemInterface}->getCustoms()->length() < 1 || $self->{itemInterface}->getCustoms()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Custom items value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getCustoms()) || java::lang::Object::jstring_call($self->{itemInterface}->getCustoms(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getCustoms(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Custom items value is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (!defined($self->{itemInterface}->getDownloads()) || $self->{itemInterface}->getDownloads()->length() < 1 || $self->{itemInterface}->getDownloads()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Downloadable item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getDownloads()) || java::lang::Object::jstring_call($self->{itemInterface}->getDownloads(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getDownloads(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Downloadable item value is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (!defined($self->{itemInterface}->getGroups()) || $self->{itemInterface}->getGroups()->length() < 1 || $self->{itemInterface}->getGroups()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Group item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getGroups()) || java::lang::Object::jstring_call($self->{itemInterface}->getGroups(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getGroups(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Group item value is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (!defined($self->{itemInterface}->getOptions()) || $self->{itemInterface}->getOptions()->length() < 1 || $self->{itemInterface}->getOptions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Option item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getOptions()) || java::lang::Object::jstring_call($self->{itemInterface}->getOptions(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getOptions(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Option item value is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (!defined($self->{itemInterface}->getPermissions()) || $self->{itemInterface}->getPermissions()->length() < 1 || $self->{itemInterface}->getPermissions()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Permission item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getPermissions()) || java::lang::Object::jstring_call($self->{itemInterface}->getPermissions(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getPermissions(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Permission item value is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            if (!defined($self->{itemInterface}->getSpecials()) || $self->{itemInterface}->getSpecials()->length() < 1 || $self->{itemInterface}->getSpecials()->length() > $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM) {
-                $stringBuffer->append("Special item value is invalid. Must be number < " . $org::allbinary::logic::communication::sql::AbSqlData::MAXNUM . " and > 0 digits.<br />");
+            if (!defined($self->{itemInterface}->getSpecials()) || java::lang::Object::jstring_call($self->{itemInterface}->getSpecials(), 'length') < 1 || java::lang::Object::jstring_call($self->{itemInterface}->getSpecials(), 'length') > ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM'))) {
+                $stringBuffer->append("Special item value is invalid. Must be number < " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXNUM // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXNUM')) . " and > 0 digits.<br />");
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -201,12 +203,14 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 

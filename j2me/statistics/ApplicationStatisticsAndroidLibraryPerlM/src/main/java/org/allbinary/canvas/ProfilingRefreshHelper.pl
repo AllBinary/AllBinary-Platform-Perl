@@ -47,6 +47,7 @@ sub new {
 
 sub initView {
     my ($self, $view) = @_;
+    return $self->SUPER::initView(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initView');
         $self->SUPER::initView($view);
         $self->{frameProcessingTimeElapsed} = $self->getTimeDelayHelper()->getStartTime();
         $self->{bestFrameProcessingTime} = 2147483647;
@@ -56,6 +57,7 @@ sub initView {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         $self->{frameProcessingTimeElapsed} = int(Time::HiRes::time() * 1000) - $self->{frameProcessingTimeElapsed};
         if ($self->{firstTime} != 1) {
             if ($self->{frameProcessingTimeElapsed} > $self->{worstFrameProcessingTime}) {
@@ -73,7 +75,8 @@ sub nextFrame {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append(" Worst: ")->appendint($self->{worstFrameProcessingTime})->append(" Best: ")->appendint($self->{bestFrameProcessingTime})->toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append(" Worst: ")->appendint($self->{worstFrameProcessingTime})->append(" Best: ")->appendint($self->{bestFrameProcessingTime}));
 }
 
 use java::lang::Object ();

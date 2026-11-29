@@ -51,6 +51,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{updateMaxWidth} = $font->getSize() * (5 + 'org::allbinary::logic::math::MathUtil'->getInstance()->getTotalDigits($self->{powerOfTenVelocity}) + 1);
         $self->SUPER::updateMeasurement($graphics);
@@ -61,18 +62,21 @@ sub updateMeasurement {
 
 sub get {
     my ($self) = @_;
-        return $self->{velocity};
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
+        return unpack('l', pack('L', ($self->{velocity}) & 0xffffffff));
 }
 
 
 sub add {
     my ($self, $value) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         $self->set($self->{velocity} + $value);
 }
 
 
 sub set {
     my ($self, $value) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         my $lastVelocity = $self->{velocity};
         $self->{velocity} = $value;
         if ($self->{velocity} > $self->{maxVelocity}) {
@@ -92,12 +96,14 @@ sub set {
 
 sub reduce {
     my ($self, $value) = @_;
+    return $self->SUPER::reduce(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::reduce');
         $self->set($self->{velocity} - $value);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paintDXY($graphics, $self->{string}, 0, $self->{totalDigits}, $self->{KILOMETERS_PER_HOUR_STR}, 0, $self->{totalChars}, $self->{offset2}, $self->{offset});
 }
 

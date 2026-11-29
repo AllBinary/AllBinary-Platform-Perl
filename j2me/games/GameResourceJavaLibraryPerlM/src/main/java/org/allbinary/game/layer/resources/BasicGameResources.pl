@@ -44,7 +44,7 @@ sub init {
             if ($scale > 1 && $scale - 1 < scalar(@{$SIZE})) {
                 $self->append($ROOT, $SIZE->[$scale - 1]);
             } else {
-                die ('org::allbinary::logic::string::StringMaker'->new()->append("Invalid Value: ")->appendint($scale)->toString());
+                die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Invalid Value: ")->appendint($scale)));
             }
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
@@ -58,17 +58,17 @@ sub append {
     my ($self, $ROOT, $sizeString) = @_;
         my $DESTROY = "_destroy";
         my $string = $self->getString();
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->length());
+        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, java::lang::Object::jstring_call($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer, 'length'));
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($ROOT);
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($string);
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($sizeString);
-        $self->{RESOURCE} = $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->toString();
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->length());
+        $self->{RESOURCE} = java::lang::Object::jstring($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer);
+        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, java::lang::Object::jstring_call($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer, 'length'));
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($ROOT);
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($DESTROY);
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($string);
         $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($sizeString);
-        $self->{RESOURCE_DESTROY} = $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->toString();
+        $self->{RESOURCE_DESTROY} = java::lang::Object::jstring($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer);
 }
 
 

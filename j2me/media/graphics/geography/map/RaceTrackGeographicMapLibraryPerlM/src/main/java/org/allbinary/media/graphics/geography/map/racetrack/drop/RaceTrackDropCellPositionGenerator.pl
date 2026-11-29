@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
     $self->{timeDelayHelper} = undef unless exists $self->{timeDelayHelper};
     $self->{STRAIGHTAWAY} = 4;
-    $self->{raceTrackGeographicMap} = $org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap::NULL_RACE_TRACK_GEOGRAPHIC_MAP;
+    $self->{raceTrackGeographicMap} = ($org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap::NULL_RACE_TRACK_GEOGRAPHIC_MAP // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap', 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'));
     $self->{raceTrackGeographicMapCellTypeFactory} = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
     $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
 }
@@ -42,6 +42,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{list}->clear();
 }
 
@@ -49,9 +50,12 @@ sub init {
 # throws Exception
 sub isDropAllowedAt {
     my ($self, $geographicMapCellPosition) = @_;
+    return $self->SUPER::isDropAllowedAt(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::isDropAllowedAt');
         my $raceTrackGeographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($geographicMapCellPosition);
         my $raceTrackGeographicMapCellTypeFactory = $self->{raceTrackGeographicMapCellTypeFactory};
-        if ($raceTrackGeographicMapCellType == $raceTrackGeographicMapCellTypeFactory->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE} || $raceTrackGeographicMapCellType == $raceTrackGeographicMapCellTypeFactory->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE}) {
+        if (java::lang::Object::jsame($raceTrackGeographicMapCellType, $raceTrackGeographicMapCellTypeFactory->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE})
+             || java::lang::Object::jsame($raceTrackGeographicMapCellType, $raceTrackGeographicMapCellTypeFactory->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE})
+            ) {
             return 1;
         }
         return 0;
@@ -61,6 +65,7 @@ sub isDropAllowedAt {
 # throws Exception
 sub update {
     my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::update');
         $self->init();
         my $baseRaceTrackGeographicMap = $geographicMapInterface;
         $self->{raceTrackGeographicMap} = $baseRaceTrackGeographicMap;
@@ -97,6 +102,7 @@ sub update {
 # throws Exception
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
             my $index = $self->{basicArrayListUtil}->getRandomIndex($self->{list});
             $self->drop($allBinaryLayerManager, $index);
@@ -107,6 +113,7 @@ sub processTick {
 # throws Exception
 sub drop {
     my ($self, $allBinaryLayerManager, $index) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::drop');
         die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
 }
 

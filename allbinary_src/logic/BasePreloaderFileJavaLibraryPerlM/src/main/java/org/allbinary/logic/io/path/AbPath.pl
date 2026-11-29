@@ -51,13 +51,13 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isEmpty($aPath)) {
+        if (!($stringValidationUtil->isEmpty($aPath))) {
             $self->{schema} = $self->getSchema($aPath);
             $self->{nameP} = $name;
             $self->{path} = $self->{abPathUtil}->adjustEnd($self->{abPathUtil}->adjust($self->getPathFromPath($aPath)));
         } else {
             $self->init();
-            if (!$stringValidationUtil->isEmpty($name)) {
+            if (!($stringValidationUtil->isEmpty($name))) {
                 $self->{nameP} = $name;
             }
         }
@@ -96,13 +96,13 @@ sub getPathFromPath {
     my ($self, $aPath) = @_;
         my $filePathData = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
         my $tempPath = $aPath;
-        if (!$self->hasSchema()) {
+        if (!($self->hasSchema())) {
             $tempPath = $self->{abPathUtil}->adjustStart($tempPath);
         } else {
             my $beginIndex = index($tempPath, $self->{commonSeps}->{COLON});
             if ($beginIndex >= 0) {
                 $beginIndex++;
-                while (substr($tempPath, $beginIndex, 1) == $self->{abPathData}->{SEPARATORCHAR} || substr($tempPath, $beginIndex, 1) == $filePathData->{SEPARATORCHAR}) {
+                while (substr($tempPath, $beginIndex, 1) eq $self->{abPathData}->{SEPARATORCHAR} || substr($tempPath, $beginIndex, 1) eq $filePathData->{SEPARATORCHAR}) {
                     $beginIndex++;
                     $self->{numberOfSeps}++;
                     if ($self->{numberOfSeps} > 2) {
@@ -137,7 +137,7 @@ sub toString {
         }
         $stringBuffer->append($self->getPath());
         $stringBuffer->append($self->{nameP});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -151,7 +151,7 @@ sub toFileSystemString {
             $stringBuffer->append($filePathData->{PATH_START});
             $stringBuffer->append('org::allbinary::logic::io::file::FilePathUtil'->adjust($self->getPath()));
             $stringBuffer->append($self->{nameP});
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } else {
             return 'org::allbinary::logic::io::file::FilePathUtil'->adjust($self->getPath()) . $self->{nameP};
         }

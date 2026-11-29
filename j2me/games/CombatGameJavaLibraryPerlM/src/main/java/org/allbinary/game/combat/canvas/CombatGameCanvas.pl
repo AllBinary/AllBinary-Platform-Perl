@@ -32,6 +32,7 @@ sub new {
 
 sub CombatGameCanvas_init {
     my ($self) = @_;
+    return $self->SUPER::CombatGameCanvas_init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::CombatGameCanvas_init');
         'org::allbinary::game::combat::destroy::event::DestroyEventCircularStaticPool'->getInstance()->init($self);
         'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance()->addNormalPortion(50, "Destroy Events");
 }
@@ -40,6 +41,7 @@ sub CombatGameCanvas_init {
 # throws Exception
 sub initApp {
     my ($self, $abeClientInformation) = @_;
+    return $self->SUPER::initApp(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::initApp');
         $self->CombatGameCanvas_init();
         $self->SUPER::initApp($abeClientInformation);
 }
@@ -47,6 +49,7 @@ sub initApp {
 
 sub initConfigurablePortion {
     my ($self, $portion) = @_;
+    return $self->SUPER::initConfigurablePortion(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initConfigurablePortion');
         'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'->init();
         'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance()->addNormalPortion($portion, "Basic Processors");
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
@@ -65,6 +68,7 @@ sub initConfigurablePortion {
 # throws Exception
 sub processPlayingGame {
     my ($self) = @_;
+    return $self->SUPER::processPlayingGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processPlayingGame');
         $self->SUPER::processPlayingGame();
         for (my $index = scalar(@{$org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor}); --$index >= 0; ) {
             $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[$index]->process($self->{gameLayerManager});
@@ -75,6 +79,7 @@ sub processPlayingGame {
 # throws Exception
 sub cleanupGame {
     my ($self) = @_;
+    return $self->SUPER::cleanupGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::cleanupGame');
         $self->SUPER::cleanupGame();
         for (my $index = scalar(@{$org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor}); --$index >= 0; ) {
             $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[$index]->getList()->clear();
@@ -89,6 +94,7 @@ sub cleanupGame {
 # throws Exception
 sub cleanupManager {
     my ($self) = @_;
+    return $self->SUPER::cleanupManager(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::cleanupManager');
         $self->{gameLayerManager}->cleanup();
 }
 

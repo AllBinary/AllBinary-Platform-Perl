@@ -44,12 +44,14 @@ sub new {
 # throws Exception
 sub visit {
     my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::graph::SimpleWeightedGraph')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::visit');
 }
 
 
 # throws Exception
 sub fixPath {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
+    return $self->SUPER::fixPath(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::fixPath');
         for (my $index = $startPathFindingNodeList->size() - 1; $index >= 0; $index--) {
             my $startPathFindingNode = $startPathFindingNodeList->get($index);
             $pathList->remove($startPathFindingNode->{geographicMapCellPosition});
@@ -60,6 +62,7 @@ sub fixPath {
 
 sub isValid {
     my ($self, $graphPath) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::GraphPath'))) && __PACKAGE__->can('SUPER::isValid');
         if ($graphPath->getEdgeList()->size() > $self->{edgeMinimum} && $graphPath->getWeight() < $self->{maxPathWeight} && $graphPath->getWeight() > $self->{minPathWeight}) {
             return 1;
         } else {
@@ -70,6 +73,7 @@ sub isValid {
 
 sub getInvalidReason {
     my ($self, $graphPath) = @_;
+    return $self->SUPER::getInvalidReason(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::GraphPath'))) && __PACKAGE__->can('SUPER::getInvalidReason');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         if ($graphPath->getEdgeList()->size() < $self->{edgeMinimum}) {
             $stringBuffer->append("Ignoring Small: " . $graphPath->getEdgeList()->size());
@@ -80,7 +84,7 @@ sub getInvalidReason {
         if ($graphPath->getWeight() >= $self->{maxPathWeight}) {
             $stringBuffer->append(" To High Weighted Path: " . $graphPath->getWeight());
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

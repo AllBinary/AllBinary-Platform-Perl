@@ -165,7 +165,7 @@ sub updateScaled {
 
 sub getScaled {
     my ($self) = @_;
-        return $self->{scaled};
+        return unpack('l', pack('L', ($self->{scaled}) & 0xffffffff));
 }
 
 
@@ -177,13 +177,13 @@ sub toString {
 
 sub getScaledFactor {
     my ($self) = @_;
-        return $self->{factor};
+        return unpack('l', pack('L', ($self->{factor}) & 0xffffffff));
 }
 
 
 sub getScaledFactorValue {
     my ($self) = @_;
-        return $self->{factorValue};
+        return unpack('l', pack('L', ($self->{factorValue}) & 0xffffffff));
 }
 
 use java::lang::Object ();

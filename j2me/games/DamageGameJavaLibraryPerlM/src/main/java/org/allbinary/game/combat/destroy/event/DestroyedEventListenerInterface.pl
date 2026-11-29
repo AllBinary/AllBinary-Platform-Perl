@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onDestroyed {
     my ($self, $destroyedEvent) = @_;
+    return $self->SUPER::onDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDestroyed');
     die "abstract method onDestroyed";
 }
 

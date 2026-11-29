@@ -46,14 +46,16 @@ sub new {
 
 sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
         try {
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($self->{allBinaryGameCanvas}, $keyCode);
-            if ($gameKey != $self->{NONE}) {
+            if (!java::lang::Object::jsame($gameKey, $self->{NONE})
+            ) {
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self->{allBinaryGameCanvas}, $gameKey);
                 $self->{downGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{downGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)->toString(), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             }
             my $keyCodeAsInteger = $self->{smallIntegerSingletonFactory}->getAtNoThrow($keyCode);
             $self->{downKeyEventHandler}->fireEventI($keyCodeAsInteger);
@@ -66,21 +68,24 @@ sub keyPressedByDevice {
 
 sub keyReleasedByDevice {
     my ($self, $canvas, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyReleasedByDevice(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::keyReleasedByDevice');
         $self->removeGameKeyEvent($canvas, $keyCode, $deviceId, 0);
 }
 
 
 sub removeGameKeyEvent {
     my ($self, $canvas, $keyCode, $deviceId, $repeated) = @_;
+    return $self->SUPER::removeGameKeyEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::removeGameKeyEvent');
         try {
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($canvas, $keyCode);
-            if ($gameKey != $self->{NONE}) {
+            if (!java::lang::Object::jsame($gameKey, $self->{NONE})
+            ) {
                 my $gameKeyEventSourceInterface = $canvas;
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($gameKeyEventSourceInterface, $gameKey);
                 $self->{upGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{upGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)->toString(), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
         } catch ($e) {
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);

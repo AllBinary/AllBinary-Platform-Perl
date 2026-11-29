@@ -34,7 +34,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
@@ -44,9 +44,9 @@ sub _new1_1 {
     my $self = bless({}, $class);
     _init_fields($self);
         my $childNodeList = $node->getChildNodes();
-        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER, $childNodeList);
-        my $accountName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT, $childNodeList);
-        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD, $childNodeList);
+        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'SERVER')), $childNodeList);
+        my $accountName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'ACCOUNT')), $childNodeList);
+        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'PASSWORD')), $childNodeList);
         $self->{emailServerConfigurationInterface} = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'->new($accountName, $password, $server);
     return $self;
 }
@@ -72,7 +72,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
         my $emailConfigurationMapping = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationMapping'->new($self->{emailServerConfigurationInterface});
         my $hashMap = $emailConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME, $hashMap);
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'NAME')), $hashMap);
         return $node;
 }
 

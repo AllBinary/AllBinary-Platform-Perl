@@ -35,6 +35,7 @@ sub new {
 
 sub printAllPaths {
     my ($self, $raceTrackGeographicMapInterfaceFactoryInterface, $pathFindingInfo, $size) = @_;
+    return $self->SUPER::printAllPaths(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterfaceFactoryInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'))) && __PACKAGE__->can('SUPER::printAllPaths');
         try {
             for (my $index = 0; $index < $size; $index++) {
                 my $geographicMapInterface = $raceTrackGeographicMapInterfaceFactoryInterface->getTrackInstance('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index));

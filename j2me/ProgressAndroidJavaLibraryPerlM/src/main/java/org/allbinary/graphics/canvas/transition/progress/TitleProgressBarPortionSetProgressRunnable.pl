@@ -37,6 +37,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             my $progressCanvas = $self->{progressCanvas};
             $self->{midletActivity}->onSetProgress(int(($self->{progressCanvas}->getValue() + $self->{progressCanvas}->getMaxValue() / $progressCanvas->getPortion())), $self->{progressCanvas}->getText());

@@ -20,7 +20,7 @@ no warnings 'experimental::try';
 use POSIX ();
 use parent -norequire,'java::lang::Object','org::allbinary::game::part::PartInterface','org::allbinary::graphics::font::UpdateMyFontInterface';
 
-tie our $NULL_COUNTED_LAYER_INTERFACE_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::part::CountedLayerInterfaceFactoryPart'->new(0, $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY) };
+tie our $NULL_COUNTED_LAYER_INTERFACE_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::part::CountedLayerInterfaceFactoryPart'->new(0, ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -30,7 +30,7 @@ sub _init_fields {
     $self->{total} = 0 unless exists $self->{total};
     $self->{totalString} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
     $self->{xOffset} = 0 unless exists $self->{xOffset};
-    $self->{countedPickedUpLayerInterfaceFactory} = $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    $self->{countedPickedUpLayerInterfaceFactory} = ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'));
     $self->{primitiveLongUtil} = undef unless exists $self->{primitiveLongUtil};
 }
 
@@ -74,7 +74,7 @@ sub getInstance {
 
 sub getTotal {
     my ($self) = @_;
-        return $self->{total};
+        return unpack('l', pack('L', ($self->{total}) & 0xffffffff));
 }
 
 
@@ -111,7 +111,7 @@ sub setAnimationInterface {
 
 sub getXOffset {
     my ($self) = @_;
-        return $self->{xOffset};
+        return unpack('l', pack('L', ($self->{xOffset}) & 0xffffffff));
 }
 
 

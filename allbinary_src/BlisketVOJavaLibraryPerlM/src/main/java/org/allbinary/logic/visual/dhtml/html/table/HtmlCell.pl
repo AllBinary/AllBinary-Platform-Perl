@@ -51,12 +51,14 @@ sub new {
 
 sub addText {
     my ($self, $body) = @_;
+    return $self->SUPER::addText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addText');
         $self->{body} = $body;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();

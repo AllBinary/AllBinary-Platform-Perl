@@ -38,12 +38,14 @@ sub new {
 
 sub getImageComparisonSearch {
     my ($self) = @_;
+    return $self->SUPER::getImageComparisonSearch(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImageComparisonSearch');
         return $self->{imageComparisonSearch};
 }
 
 
 sub setImageComparisonSearch {
     my ($self, $imageComparisonSearch) = @_;
+    return $self->SUPER::setImageComparisonSearch(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setImageComparisonSearch');
         $self->{imageComparisonSearch} = $imageComparisonSearch;
 }
 

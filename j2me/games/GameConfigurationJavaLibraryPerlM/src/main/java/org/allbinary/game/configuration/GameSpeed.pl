@@ -31,14 +31,14 @@ sub new {
 sub getSpeed {
     my ($self) = @_;
         my $speedGameConfiguration = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SPEED};
-        return (int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()) + 1);
+        return unpack('l', pack('L', ((int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()) + 1)) & 0xffffffff));
 }
 
 
 sub getDelay {
     my ($self) = @_;
         my $speedGameConfiguration = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SPEED};
-        return 19 * (int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()));
+        return unpack('l', pack('L', (19 * (int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()))) & 0xffffffff));
 }
 
 

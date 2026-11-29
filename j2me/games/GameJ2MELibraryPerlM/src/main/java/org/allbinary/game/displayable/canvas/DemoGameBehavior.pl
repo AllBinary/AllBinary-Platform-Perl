@@ -96,7 +96,7 @@ sub buildGame {
 sub run {
     my ($self, $allBinaryGameCanvas) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::game::GameTypeFactory'->getInstance()->{BOT}->toString(), $self, $commonStrings->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::game::GameTypeFactory'->getInstance()->{BOT}), $self, $commonStrings->{RUN});
 }
 
 

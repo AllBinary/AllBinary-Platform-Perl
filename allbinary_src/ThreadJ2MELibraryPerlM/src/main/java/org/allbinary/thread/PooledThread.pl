@@ -43,6 +43,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         $self->{threadPool}->threadStarted();
         while (1) {
             my $task2 = $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE};
@@ -55,7 +56,8 @@ sub run {
                 $logUtil->putF($self->{INTERRUPT_EXCEPTION}, $self, $self->{commonStrings}->{RUN});
                 last;
             }
-            if ($task2 == $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE}) {
+            if (java::lang::Object::jsame($task2, $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})
+            ) {
                 last;
             }
             try {
@@ -64,7 +66,7 @@ sub run {
                 $self->{threadPool}->{runningTask} = 0;
             } catch ($e) {
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                $logUtil->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task2))->toString(), $self, $self->{commonStrings}->{RUN}, $e);
+                $logUtil->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task2))), $self, $self->{commonStrings}->{RUN}, $e);
             }
         }
         $self->{threadPool}->threadStopped();

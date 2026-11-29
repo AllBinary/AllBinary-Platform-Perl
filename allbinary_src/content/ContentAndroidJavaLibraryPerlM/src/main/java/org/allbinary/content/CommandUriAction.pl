@@ -63,7 +63,7 @@ sub getIntent {
     my ($self, $command) = @_;
         my $url = $self->{hashtable}->get($command);
         my $uri = 'android::net::Uri'->parse($url);
-        my $intent = 'android::content::Intent'->new($android::content::Intent::ACTION_VIEW, $uri);
+        my $intent = 'android::content::Intent'->new(($android::content::Intent::ACTION_VIEW // java::lang::Object::jstatic('android::content::Intent', 'ACTION_VIEW')), $uri);
         return $intent;
 }
 

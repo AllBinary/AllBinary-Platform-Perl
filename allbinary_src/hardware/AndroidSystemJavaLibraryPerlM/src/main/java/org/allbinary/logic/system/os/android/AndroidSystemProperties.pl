@@ -121,85 +121,85 @@ sub getVoiceMailNumber {
 
 sub getNetworkType {
     my ($self) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 sub getPhoneType {
     my ($self) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 sub getBoard {
     my ($self) = @_;
-        return $android::os::Build::BOARD;
+        return ($android::os::Build::BOARD // java::lang::Object::jstatic('android::os::Build', 'BOARD'));
 }
 
 
 sub getBrand {
     my ($self) = @_;
-        return $android::os::Build::BRAND;
+        return ($android::os::Build::BRAND // java::lang::Object::jstatic('android::os::Build', 'BRAND'));
 }
 
 
 sub getDevice {
     my ($self) = @_;
-        return $android::os::Build::DEVICE;
+        return ($android::os::Build::DEVICE // java::lang::Object::jstatic('android::os::Build', 'DEVICE'));
 }
 
 
 sub getFingerprint {
     my ($self) = @_;
-        return $android::os::Build::FINGERPRINT;
+        return ($android::os::Build::FINGERPRINT // java::lang::Object::jstatic('android::os::Build', 'FINGERPRINT'));
 }
 
 
 sub getHost {
     my ($self) = @_;
-        return $android::os::Build::HOST;
+        return ($android::os::Build::HOST // java::lang::Object::jstatic('android::os::Build', 'HOST'));
 }
 
 
 sub getId {
     my ($self) = @_;
-        return $android::os::Build::ID;
+        return ($android::os::Build::ID // java::lang::Object::jstatic('android::os::Build', 'ID'));
 }
 
 
 sub getModel {
     my ($self) = @_;
-        return $android::os::Build::MODEL;
+        return ($android::os::Build::MODEL // java::lang::Object::jstatic('android::os::Build', 'MODEL'));
 }
 
 
 sub getProduct {
     my ($self) = @_;
-        return $android::os::Build::PRODUCT;
+        return ($android::os::Build::PRODUCT // java::lang::Object::jstatic('android::os::Build', 'PRODUCT'));
 }
 
 
 sub getTags {
     my ($self) = @_;
-        return $android::os::Build::TAGS;
+        return ($android::os::Build::TAGS // java::lang::Object::jstatic('android::os::Build', 'TAGS'));
 }
 
 
 sub getTime {
     my ($self) = @_;
-        return $android::os::Build::TIME;
+        return ($android::os::Build::TIME // java::lang::Object::jstatic('android::os::Build', 'TIME'));
 }
 
 
 sub getType {
     my ($self) = @_;
-        return $android::os::Build::TYPE;
+        return ($android::os::Build::TYPE // java::lang::Object::jstatic('android::os::Build', 'TYPE'));
 }
 
 
 sub getUser {
     my ($self) = @_;
-        return $android::os::Build::USER;
+        return ($android::os::Build::USER // java::lang::Object::jstatic('android::os::Build', 'USER'));
 }
 
 use java::lang::Object ();

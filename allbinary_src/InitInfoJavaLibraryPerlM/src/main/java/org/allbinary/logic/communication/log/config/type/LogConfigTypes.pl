@@ -61,7 +61,7 @@ sub getInstance {
         if (defined($descriptionValueNode)) {
             my $description = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($descriptionValueNode);
         }
-        my $availableLogConfigTypes = $org::allbinary::logic::communication::log::config::type::LogConfigType::availableLogConfigTypes;
+        my $availableLogConfigTypes = ($org::allbinary::logic::communication::log::config::type::LogConfigType::availableLogConfigTypes // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigType', 'availableLogConfigTypes'));
         my $size = $availableLogConfigTypes->size();
         my $logConfigType = undef;
         for (my $index = 0; $index < $size; $index++) {

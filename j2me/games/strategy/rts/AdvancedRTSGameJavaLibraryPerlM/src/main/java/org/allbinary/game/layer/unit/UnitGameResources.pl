@@ -45,36 +45,38 @@ sub new {
 # throws Exception
 sub append {
     my ($self, $ROOT, $sizeString) = @_;
+    return $self->SUPER::append(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::append');
         $self->SUPER::append($ROOT, $sizeString);
         my $string = 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getName();
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->length());
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($ROOT);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($org::allbinary::game::layer::unit::UnitGameResources::DESTROY);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($string);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($sizeString);
-        $self->{RESOURCE_DESTROY} = $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->toString();
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->length());
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($org::allbinary::game::layer::unit::UnitGameResources::ICON);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($ROOT);
-        $self->{RESOURCE_ICON_ANIMATION} = $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->toString();
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->length());
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($ROOT);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($org::allbinary::game::layer::unit::UnitGameResources::ICON);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($string);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($self->{ICON_SIZE});
-        $self->{RESOURCE_ICON} = $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->toString();
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->delete(0, $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->length());
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($ROOT);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($org::allbinary::game::layer::unit::UnitGameResources::ICON_BUILD);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($string);
-        $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->append($self->{ICON_SIZE});
-        $self->{RESOURCE_ICON_BUILD} = $org::allbinary::game::layer::resources::BasicGameResources::stringBuffer->toString();
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->delete(0, java::lang::Object::jstring_call(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')), 'length'));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($ROOT);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($org::allbinary::game::layer::unit::UnitGameResources::DESTROY);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($string);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($sizeString);
+        $self->{RESOURCE_DESTROY} = java::lang::Object::jstring(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->delete(0, java::lang::Object::jstring_call(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')), 'length'));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($org::allbinary::game::layer::unit::UnitGameResources::ICON);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($ROOT);
+        $self->{RESOURCE_ICON_ANIMATION} = java::lang::Object::jstring(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->delete(0, java::lang::Object::jstring_call(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')), 'length'));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($ROOT);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($org::allbinary::game::layer::unit::UnitGameResources::ICON);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($string);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($self->{ICON_SIZE});
+        $self->{RESOURCE_ICON} = java::lang::Object::jstring(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->delete(0, java::lang::Object::jstring_call(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')), 'length'));
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($ROOT);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($org::allbinary::game::layer::unit::UnitGameResources::ICON_BUILD);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($string);
+        ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($self->{ICON_SIZE});
+        $self->{RESOURCE_ICON_BUILD} = java::lang::Object::jstring(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')));
 }
 
 
 # throws Exception
 sub getString {
     my ($self) = @_;
+    return $self->SUPER::getString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getString');
         if ('org::allbinary::AndroidUtil'->isAndroid()) {
             return 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getStringForFeature('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance()->{SPRITE_QUARTER_ROTATION_GRAPHICS});
         } else {

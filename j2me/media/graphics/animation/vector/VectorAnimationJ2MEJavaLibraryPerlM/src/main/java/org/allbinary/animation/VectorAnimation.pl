@@ -52,8 +52,10 @@ sub new {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
+        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -65,8 +67,10 @@ sub setBasicColorP {
 
 sub changeBasicColor {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
+        if (!defined($self->getChangeBasicColor()) || !java::lang::Object::jsame(int($self->getChangeBasicColor()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::changeBasicColor($basicColor);
@@ -78,6 +82,7 @@ sub changeBasicColor {
 
 sub setAlpha {
     my ($self, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlpha');
         my $changed = 0;
         if ($self->{alphaP} != $alpha) {
             $changed = 1;
@@ -91,57 +96,67 @@ sub setAlpha {
 
 sub setScale {
     my ($self, $scaleX, $scaleY) = @_;
+    return $self->SUPER::setScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setScale');
 }
 
 
 sub setMaxScale {
     my ($self, $maxScaleX, $maxScaleY) = @_;
+    return $self->SUPER::setMaxScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setMaxScale');
 }
 
 
 sub updateModifiers {
     my ($self) = @_;
+    return $self->SUPER::updateModifiers(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateModifiers');
 }
 
 
 # throws Exception
 sub getAnimationSize {
     my ($self) = @_;
-        return $self->getSize();
+    return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
+        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return scalar(@{$self->{currentPoints}});
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
+        return unpack('l', pack('L', (scalar(@{$self->{currentPoints}})) & 0xffffffff));
 }
 
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         $self->{circularIndexUtil}->next();
 }
 
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
         $self->{circularIndexUtil}->previous();
 }
 
 
 sub paintVectors {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintVectors(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintVectors');
         try {
             my $nextPointX = 0;
             my $nextPointY = 0;
@@ -169,6 +184,7 @@ sub paintVectors {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->{basicColor});
         $self->paintVectors($graphics, $x, $y);
 }
@@ -176,24 +192,28 @@ sub paintXY {
 
 sub getFrame {
     my ($self) = @_;
-        return $self->{circularIndexUtil}->getIndex();
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
+        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->{circularIndexUtil}->setIndex($index);
 }
 
 
 sub getPoints {
     my ($self, $frame) = @_;
+    return $self->SUPER::getPoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getPoints');
         return $self->{currentPoints}->[$frame];
 }
 
 
 sub setPoints {
     my ($self, $currentPoints) = @_;
+    return $self->SUPER::setPoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPoints');
         $self->{currentPoints} = $currentPoints;
         $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(scalar(@{$currentPoints}));
 }
@@ -201,6 +221,7 @@ sub setPoints {
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->SUPER::getBasicColorP();
 }
 

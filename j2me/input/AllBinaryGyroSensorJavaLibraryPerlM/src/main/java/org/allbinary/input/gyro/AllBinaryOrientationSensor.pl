@@ -30,6 +30,7 @@ sub _init_fields {
 
 sub setCompleteMotionGestureInputEventListener {
     my ($self, $completeMotionGestureInputEventListenerInterface) = @_;
+    return $self->SUPER::setCompleteMotionGestureInputEventListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::CompleteMotionGestureInputEventListenerInterface'))) && __PACKAGE__->can('SUPER::setCompleteMotionGestureInputEventListener');
         $self->{listener} = $completeMotionGestureInputEventListenerInterface;
 }
 
@@ -45,6 +46,7 @@ sub new {
 # throws Exception
 sub getOrientation {
     my ($self) = @_;
+    return $self->SUPER::getOrientation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOrientation');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 

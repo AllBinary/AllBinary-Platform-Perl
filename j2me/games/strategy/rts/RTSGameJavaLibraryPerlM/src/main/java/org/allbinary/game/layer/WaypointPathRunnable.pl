@@ -37,6 +37,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->start($self->{pathFindingLayer});
             my $waypointBehavior = $self->{pathFindingLayer}->getWaypointBehavior();
@@ -46,7 +47,7 @@ sub run {
             }
             $waypointBehavior->setWaypointPathsList($self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsListRunnable($geographicMapCellPosition));
             $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->end($self->{pathFindingLayer});
-            Time::HiRes::sleep((15 + ($self->{priorityP} * 2)) / 1000);
+            'java::lang::Thread'->sleep(15 + ($self->{priorityP} * 2));
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
@@ -57,6 +58,7 @@ sub run {
 
 sub isDone {
     my ($self) = @_;
+    return $self->SUPER::isDone(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDone');
         return 1;
 }
 

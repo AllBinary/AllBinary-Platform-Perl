@@ -46,60 +46,70 @@ sub new {
 
 sub setStoreFront {
     my ($self, $storeFront) = @_;
+    return $self->SUPER::setStoreFront(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::context::modules::storefront::StoreFrontInterface'))) && __PACKAGE__->can('SUPER::setStoreFront');
         $self->{storeFront} = $storeFront;
 }
 
 
 sub setParams {
     my ($self, $searchParams) = @_;
+    return $self->SUPER::setParams(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setParams');
         $self->{searchParams} = $searchParams;
 }
 
 
 sub setXslFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setXslFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setXslFile');
         $self->{xslFile} = $value;
 }
 
 
 sub setFileBaseName {
     my ($self, $value) = @_;
+    return $self->SUPER::setFileBaseName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFileBaseName');
         $self->{pageName} = $value;
 }
 
 
 sub setContentType {
     my ($self, $value) = @_;
+    return $self->SUPER::setContentType(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setContentType');
         $self->{contentType} = $value;
 }
 
 
 sub getStoreFront {
     my ($self) = @_;
+    return $self->SUPER::getStoreFront(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStoreFront');
         return $self->{storeFront};
 }
 
 
 sub getParams {
     my ($self) = @_;
+    return $self->SUPER::getParams(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getParams');
         return $self->{searchParams};
 }
 
 
 sub getXslFile {
     my ($self) = @_;
+    return $self->SUPER::getXslFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getXslFile');
         return $self->{xslFile};
 }
 
 
 sub getFileBaseName {
     my ($self) = @_;
+    return $self->SUPER::getFileBaseName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFileBaseName');
         return $self->{pageName};
 }
 
 
 sub getContentType {
     my ($self) = @_;
+    return $self->SUPER::getContentType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getContentType');
         return $self->{contentType};
 }
 
@@ -107,7 +117,8 @@ sub getContentType {
 # throws Exception
 sub getFileBaseNameNode {
     my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::FILENAME, $self->getFileBaseName());
+    return $self->SUPER::getFileBaseNameNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::getFileBaseNameNode');
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::control::search::SearchData::FILENAME // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'FILENAME')), $self->getFileBaseName());
 }
 
 use java::lang::Object ();

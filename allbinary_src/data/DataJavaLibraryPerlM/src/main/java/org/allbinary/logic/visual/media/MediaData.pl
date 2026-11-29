@@ -61,7 +61,9 @@ sub getExtension {
 
 sub isConvertableTo {
     my ($self, $mediaData) = @_;
-        if ($self == 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{GIF} && $mediaData == 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}) {
+        if (java::lang::Object::jsame($self, 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{GIF})
+             && java::lang::Object::jsame($mediaData, 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG})
+            ) {
             return 1;
         }
         return 0;

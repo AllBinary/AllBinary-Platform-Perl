@@ -38,13 +38,13 @@ sub new {
 
 sub getWidth {
     my ($self) = @_;
-        return int($self->getColumns()) * int($self->getImageUnifierCell()->getWidth());
+        return unpack('l', pack('L', (int($self->getColumns()) * int($self->getImageUnifierCell()->getWidth())) & 0xffffffff));
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return int($self->getRows()) * int($self->getImageUnifierCell()->getHeight());
+        return unpack('l', pack('L', (int($self->getRows()) * int($self->getImageUnifierCell()->getHeight())) & 0xffffffff));
 }
 
 

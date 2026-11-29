@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFacto
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageArray} = $javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY;
+    $self->{imageArray} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY'));
     $self->{angleIncrement} = 0 unless exists $self->{angleIncrement};
 }
 
@@ -40,6 +40,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
         $self->{angleIncrement} = $angleFactory->{TOTAL_ANGLE} / 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->getGameControlFidelity();
         $self->{imageArray} = 'org::allbinary::media::image::ImageToRotationImageArrayUtil'->getInstance()->generate($self->getImage(), $self->getAngleIncrement(), int($angleFactory->{TOTAL_ANGLE}));
@@ -49,6 +50,7 @@ sub init {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             return 'org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'->new($self->{imageArray}, 'org::allbinary::math::AngleInfo'->getInstance(((int($self->getAngleIncrement()) + 32768) % 65536 - 32768)), int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}), $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
@@ -59,12 +61,14 @@ sub getInstance {
 
 sub getAngleIncrement {
     my ($self) = @_;
-        return $self->{angleIncrement};
+    return $self->SUPER::getAngleIncrement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngleIncrement');
+        return unpack('l', pack('L', ($self->{angleIncrement}) & 0xffffffff));
 }
 
 
 sub setInitialScale {
     my ($self, $scaleProperties) = @_;
+    return $self->SUPER::setInitialScale(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::ScaleProperties'))) && __PACKAGE__->can('SUPER::setInitialScale');
 }
 
 use java::lang::Object ();

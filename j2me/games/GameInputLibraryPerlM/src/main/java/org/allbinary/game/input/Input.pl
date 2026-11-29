@@ -39,7 +39,7 @@ sub new {
 
 sub getId {
     my ($self) = @_;
-        return $self->{id};
+        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
 }
 
 
@@ -68,7 +68,7 @@ sub toString {
         $stringBuffer->append($self->getName());
         $stringBuffer->append(" Id: ");
         $stringBuffer->appendint($self->getId());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

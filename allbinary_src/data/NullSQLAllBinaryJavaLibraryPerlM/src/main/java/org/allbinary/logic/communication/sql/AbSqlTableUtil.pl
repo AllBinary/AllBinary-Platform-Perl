@@ -58,7 +58,7 @@ sub restoreTable {
         $stringBuffer->append($self->{TABLE_LABEL});
         $stringBuffer->append($tableName);
         $stringBuffer->append(" Restoration Failed");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

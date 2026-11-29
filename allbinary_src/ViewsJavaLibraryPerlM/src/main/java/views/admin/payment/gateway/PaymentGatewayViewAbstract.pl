@@ -38,20 +38,23 @@ sub new {
 
 sub getFormData {
     my ($self, $request) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFormData');
         my $storeName = $self->getWeblisketSession()->getStoreName();
-        my $gatewayName = $request->getParameter($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
+        my $gatewayName = $request->getParameter(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
         $self->setPaymentGatewayPrimaryKey('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'->new($storeName, $gatewayName));
 }
 
 
 sub getPaymentGatewayPrimaryKey {
     my ($self) = @_;
+    return $self->SUPER::getPaymentGatewayPrimaryKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPaymentGatewayPrimaryKey');
         return $self->{paymentGatewayPrimaryKey};
 }
 
 
 sub setPaymentGatewayPrimaryKey {
     my ($self, $paymentGatewayPrimaryKey) = @_;
+    return $self->SUPER::setPaymentGatewayPrimaryKey(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'))) && __PACKAGE__->can('SUPER::setPaymentGatewayPrimaryKey');
         $self->{paymentGatewayPrimaryKey} = $paymentGatewayPrimaryKey;
 }
 

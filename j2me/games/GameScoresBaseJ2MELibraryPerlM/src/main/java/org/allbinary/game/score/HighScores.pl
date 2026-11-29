@@ -61,7 +61,7 @@ sub getName {
 
 sub getTotal {
     my ($self) = @_;
-        return $self->getList()->size();
+        return unpack('l', pack('L', ($self->getList()->size()) & 0xffffffff));
 }
 
 
@@ -104,7 +104,7 @@ sub toString {
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL});
         $stringBuffer->appendint($self->{orderedHighScoresList}->size());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

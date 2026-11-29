@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
 
 sub setStatus {
     my ($self, $orderId, $groupId, $status) = @_;
+    return $self->SUPER::setStatus(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setStatus');
     die "abstract method setStatus";
 }
 
 
 sub isEverythingShipped {
     my ($self, $orderId) = @_;
+    return $self->SUPER::isEverythingShipped(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isEverythingShipped');
     die "abstract method isEverythingShipped";
 }
 
 
 sub getBasketReview {
     my ($self, $orderId) = @_;
+    return $self->SUPER::getBasketReview(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getBasketReview');
     die "abstract method getBasketReview";
 }
 
@@ -53,8 +56,9 @@ sub insert_j1 {
 
 sub insert {
     my ($invocant, @arguments) = @_;
-    return $invocant->insert_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->insert_j1(@arguments) if scalar(@arguments) == 1;
+    return insert_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return insert_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::insert(@arguments) if __PACKAGE__->can('SUPER::insert');
     die "No method insert takes " . scalar(@arguments) . " arguments";
 }
 

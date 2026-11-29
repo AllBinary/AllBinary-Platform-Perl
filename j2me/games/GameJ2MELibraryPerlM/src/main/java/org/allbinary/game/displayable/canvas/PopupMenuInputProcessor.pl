@@ -41,6 +41,7 @@ sub new {
 
 sub init {
     my ($self, $rectangle) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->{rectangle} = $rectangle;
 }
 
@@ -48,7 +49,8 @@ sub init {
 # throws Exception
 sub processInput {
     my ($self, $key) = @_;
-        if ($key == $javax::microedition::lcdui::Canvas::KEY_STAR) {
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInput');
+        if ($key == ($javax::microedition::lcdui::Canvas::KEY_STAR // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_STAR'))) {
             my $gameCanvas = $self->getCanvas();
             $gameCanvas->toggleMenu();
             return 1;
@@ -60,6 +62,7 @@ sub processInput {
 # throws Exception
 sub processInputList {
     my ($self) = @_;
+    return $self->SUPER::processInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processInputList');
         try {
             my $motionInputsIndex = $self->processMotionInputs();
             my $list = $self->getGameKeyEventList();
@@ -79,11 +82,11 @@ sub processInputList {
             if ($size > 0 || $motionInputsIndex >= 0) {
                 return 1;
             } else {
-                return -1;
+                return unpack('l', pack('L', (-1) & 0xffffffff));
             }
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::game::input::GameInputStrings'->getInstance()->{PROCESS_INPUT}, $e);
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         }
 }
 
@@ -91,26 +94,29 @@ sub processInputList {
 # throws Exception
 sub processMotionInputs {
     my ($self) = @_;
+    return $self->SUPER::processMotionInputs(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processMotionInputs');
         my $lastIndex = $self->{motionGestureEventList}->size() - 1;
         if ($lastIndex >= 0) {
             my $motionGestureEvent = $self->{motionGestureEventList}->{objectArray}->[$lastIndex];
             $self->processMotionInput($motionGestureEvent);
         }
         $self->{motionGestureEventList}->clear();
-        return $lastIndex;
+        return unpack('l', pack('L', ($lastIndex) & 0xffffffff));
 }
 
 
 # throws Exception
 sub processMotionInput {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::processMotionInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::processMotionInput');
         if (!defined($motionGestureEvent)) {
             $self->{logUtil}->putF("Exception: Bug", $self, $self->{gameInputStrings}->{PROCESS_MOTION_INPUT});
             return;
         }
         my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
         my $motionGestureInput = $motionGestureEvent->getMotionGesture();
-        if ($motionGestureInput == $touchMotionGestureFactory->{RELEASED}) {
+        if (java::lang::Object::jsame($motionGestureInput, $touchMotionGestureFactory->{RELEASED})
+            ) {
             my $point = $motionGestureEvent->getCurrentPoint();
             my $rectPoint = $self->{rectangle}->getPoint();
             if ($self->{rectangleCollisionUtil}->isInside($rectPoint->getX(), $rectPoint->getY(), $self->{rectangle}->getMaxX() + 20, $self->{rectangle}->getMaxY(), $point->getX(), $point->getY())) {

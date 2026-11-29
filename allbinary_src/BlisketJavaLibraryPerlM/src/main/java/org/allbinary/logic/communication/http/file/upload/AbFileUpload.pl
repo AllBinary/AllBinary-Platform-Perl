@@ -32,6 +32,7 @@ sub new {
 # throws FileUploadException, IOException
 sub getItemIterator {
     my ($self, $request) = @_;
+    return $self->SUPER::getItemIterator(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getItemIterator');
         return $self->SUPER::getItemIterator('org::apache::commons::fileupload::servlet::ServletRequestContext'->new($request));
 }
 

@@ -67,7 +67,7 @@ sub getPackageName {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 
 1;
 

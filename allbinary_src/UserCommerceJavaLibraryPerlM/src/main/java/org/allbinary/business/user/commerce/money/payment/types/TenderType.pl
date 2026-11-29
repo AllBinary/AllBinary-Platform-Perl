@@ -37,7 +37,7 @@ sub new {
 
 sub isEqual {
     my ($self, $tenderType) = @_;
-        if (($self->toString() cmp $tenderType->toString()) == 0) {
+        if ((java::lang::Object::jstring($self) cmp java::lang::Object::jstring($tenderType)) == 0) {
             return 1;
         } else {
             return 0;

@@ -36,12 +36,14 @@ sub getInstance {
 
 sub getEfficiencyPerLevel {
     my ($self, $buildingLayer) = @_;
+    return $self->SUPER::getEfficiencyPerLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getEfficiencyPerLevel');
         return 0;
 }
 
 
 sub getDamageFloaters {
     my ($self, $buildingLayer) = @_;
+    return $self->SUPER::getDamageFloaters(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamageFloaters');
         my $damageFloaters = 'org::allbinary::game::combat::damage::DamageFloaters'->getInstance();
         $self->{damageFloatersPaintableInterface} = $damageFloaters;
         return $damageFloaters;
@@ -51,18 +53,21 @@ sub getDamageFloaters {
 # throws Exception
 sub getHealthBar {
     my ($self, $buildingLayer) = @_;
+    return $self->SUPER::getHealthBar(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getHealthBar');
         return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
 }
 
 
 sub getHashtable {
     my ($self) = @_;
+    return $self->SUPER::getHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHashtable');
         return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
 }
 
 
 sub getTrackingEvent {
     my ($self, $buildingLayer) = @_;
+    return $self->SUPER::getTrackingEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getTrackingEvent');
         return 'org::allbinary::game::tracking::TrackingEvent'->new('org::allbinary::game::tracking::TrackingEventHandler'->getInstance());
 }
 

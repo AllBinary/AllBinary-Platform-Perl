@@ -37,6 +37,7 @@ sub new {
 
 sub process {
     my ($self, $graphics) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         $self->{updateMeasurementProcessor}->updateMeasurement($graphics);
 }
 

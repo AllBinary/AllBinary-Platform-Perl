@@ -29,7 +29,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction::instance = 'org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction'->new();
         }
         return $org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction::instance;
@@ -54,6 +55,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
 }
 
 use java::lang::Object ();

@@ -44,19 +44,19 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->{x};
+        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->{y};
+        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->{z};
+        return unpack('l', pack('L', ($self->{z}) & 0xffffffff));
 }
 
 

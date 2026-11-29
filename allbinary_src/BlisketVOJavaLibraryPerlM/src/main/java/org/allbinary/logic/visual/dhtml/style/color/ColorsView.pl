@@ -53,7 +53,7 @@ sub getColorNode {
             $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
         }
         $hexColorStringBuffer->append('Integer'->toString($blueIndex, $self->{HEXRADIX}));
-        my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, $hexColorStringBuffer->toString());
+        my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, java::lang::Object::jstring($hexColorStringBuffer));
         return $colorNode;
 }
 
@@ -78,7 +78,7 @@ sub toXmlNode {
                 $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
             }
             $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
-            my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, $hexColorStringBuffer->toString());
+            my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, java::lang::Object::jstring($hexColorStringBuffer));
             $node->appendChild($colorNode);
         }
         my $whiteNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, "FFFFFF");

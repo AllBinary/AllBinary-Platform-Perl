@@ -41,7 +41,7 @@ sub new {
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{width};
+        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
 }
 
 
@@ -53,7 +53,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{height};
+        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
 }
 
 
@@ -65,7 +65,7 @@ sub setHeight {
 
 sub getType {
     my ($self) = @_;
-        return $self->{type};
+        return unpack('l', pack('L', ($self->{type}) & 0xffffffff));
 }
 
 
@@ -86,7 +86,7 @@ sub toString {
         $stringBuffer->appendint($self->getHeight());
         $stringBuffer->append(" Type: ");
         $stringBuffer->appendint($self->getType());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

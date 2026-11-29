@@ -72,7 +72,7 @@ sub createPlayerFromInputStream {
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
         $logUtil->putF($commonString->{START}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, "creatPlayer(InputStream)");
-        return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+        return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
 }
 
 
@@ -81,7 +81,7 @@ sub createPlayer {
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
         $logUtil->putF($commonString->{START}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, "creatPlayer(locator)");
-        return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+        return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
 }
 
 
@@ -102,7 +102,7 @@ sub getSupportedProtocols {
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::media::Player ();
 use org::allbinary::TsUtil ();
 use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();

@@ -74,7 +74,7 @@ sub _new1 {
     _init_fields($self);
         my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
         $self->{name} = $storeHashMap->get($storeFrontData->{NAME});
-        $self->{userName} = $storeHashMap->get($org::allbinary::business::user::UserData::USERNAME);
+        $self->{userName} = $storeHashMap->get(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
         $self->{basketName} = $storeHashMap->get($storeFrontData->{NAME});
         $self->{homeHostName} = $storeHashMap->get($storeFrontData->{HOMEHOSTNAME});
         $self->{homeHostNamePath} = $storeHashMap->get($storeFrontData->{HOMEHOSTNAMEPATH});

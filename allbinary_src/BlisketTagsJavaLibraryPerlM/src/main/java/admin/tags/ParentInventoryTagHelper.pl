@@ -40,14 +40,14 @@ sub isValid {
     my ($self, $tagClass, $parentTag) = @_;
         if (!defined($parentTag)) {
             die ("Must have parent tag.");
-        } elsif (!((Scalar::Util::blessed($parentTag) && $parentTag->isa('tags::HelperTag')))) {
+        } elsif (!(((Scalar::Util::blessed($parentTag) && $parentTag->isa('tags::HelperTag'))))) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Must have at least a ");
             $stringBuffer->append("tags.HelperTag");
             $stringBuffer->append(" as parent");
             $stringBuffer->append("and not: ");
             $stringBuffer->append(ref($parentTag));
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         }
 }
 

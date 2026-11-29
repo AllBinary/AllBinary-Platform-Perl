@@ -55,7 +55,7 @@ sub new {
         $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
         $stringBuffer->append($self->{NOTHING});
         $stringBuffer->append($self->{sqlStrings}->{END});
-        $self->{tableData} = $stringBuffer->toString();
+        $self->{tableData} = java::lang::Object::jstring($stringBuffer);
         $self->setTable($self->{tableName});
     return $self;
 }
@@ -63,6 +63,7 @@ sub new {
 
 sub get {
     my ($self) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
         try {
             my $keyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
             $keyAndValue->put($self->{NOTHING}, $self->{NOTHING});
@@ -71,13 +72,13 @@ sub get {
                 'org::allbinary::business::init::InitInfo'->getInstance()->set($hashMap);
                 return 1;
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
                     'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{NOT_IN_DB}, $self->{NAME}, $self->{METHOD_GET});
                 }
                 return 0;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{NAME}, $self->{METHOD_GET}, $e);
             }
             return 0;
@@ -87,6 +88,7 @@ sub get {
 
 sub is {
     my ($self) = @_;
+    return $self->SUPER::is(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::is');
         try {
             my $keyAndValue = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
             $keyAndValue->put($self->{NOTHING}, $self->{NOTHING});
@@ -94,13 +96,13 @@ sub is {
             if (defined($hashMap)) {
                 return 1;
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
                     'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{NOT_IN_DB}, $self->{NAME}, $self->{METHOD_IS});
                 }
                 return 0;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{NAME}, $self->{METHOD_IS}, $e);
             }
             return 0;
@@ -110,12 +112,14 @@ sub is {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->updateWhere($self->{NOTHING}, $self->{NOTHING}, 'org::allbinary::business::init::InitInfo'->getInstance()->toHashMap());
 }
 
 
 sub add {
     my ($self) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::add');
         try {
             my $values = 'org::allbinary::util::BasicArrayListD'->new();
             $values->add($self->{NOTHING});
@@ -124,7 +128,7 @@ sub add {
             $values->add('org::allbinary::business::init::InitInfo'->getInstance()->getMainPath());
             $self->insert($values);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{NAME}, $self->{METHOD_ADD}, $e);
             }
         }
@@ -133,6 +137,7 @@ sub add {
 
 sub createTable {
     my ($self) = @_;
+    return $self->SUPER::createTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTable');
         if ($self->SUPER::createTable($self->{tableData})) {
             return $self->{tableName} . $self->{CREATED_SUCCESS};
         } else {
@@ -140,7 +145,7 @@ sub createTable {
             $stringBuffer->append($self->{FAILED_TO_CREATE});
             $stringBuffer->append($self->{tableData});
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         }
 }
 

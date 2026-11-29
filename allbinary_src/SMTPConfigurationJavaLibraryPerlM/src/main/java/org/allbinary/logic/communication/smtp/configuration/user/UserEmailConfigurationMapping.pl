@@ -45,7 +45,7 @@ sub toHashMap {
 # throws Exception
 sub getKey {
     my ($self) = @_;
-        return $org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME;
+        return ($org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData', 'NAME'));
 }
 
 

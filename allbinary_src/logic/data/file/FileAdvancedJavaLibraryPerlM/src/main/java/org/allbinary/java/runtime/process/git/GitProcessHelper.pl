@@ -60,14 +60,14 @@ sub trackedFiles_j3 {
         my $output = $process->getInputStream()->readAllBytes();
         my $exitCode = $process->waitFor();
         if ($exitCode != 0) {
-            die ('org::allbinary::logic::string::StringMaker'->new()->append("git ls-files failed for ")->append($rootAsString)->append(" with exit code ")->appendint($exitCode)->toString());
+            die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("git ls-files failed for ")->append($rootAsString)->append(" with exit code ")->appendint($exitCode)));
         }
         my $files = 'java::util::ArrayList'->new();
         my $start = 0;
         my $relativePath = undef;
         for (my $index = 0; $index < scalar(@{$output}); $index++) {
             if ($output->[$index] == 0) {
-                $relativePath = 'String'->new($output, $start, $index - $start, $java::nio::charset::StandardCharsets::UTF_8);
+                $relativePath = 'String'->new($output, $start, $index - $start, ($java::nio::charset::StandardCharsets::UTF_8 // java::lang::Object::jstatic('java::nio::charset::StandardCharsets', 'UTF_8')));
                 if ((substr($relativePath, -length($suffix)) eq $suffix)) {
                     $files->add($relativePath);
                 }
@@ -79,8 +79,8 @@ sub trackedFiles_j3 {
 
 sub trackedFiles {
     my ($invocant, @arguments) = @_;
-    return $invocant->trackedFiles_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->trackedFiles_j3(@arguments) if scalar(@arguments) == 3;
+    return trackedFiles_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return trackedFiles_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method trackedFiles takes " . scalar(@arguments) . " arguments";
 }
 

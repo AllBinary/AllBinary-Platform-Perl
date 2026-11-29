@@ -30,11 +30,11 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-        my $visitor = $hashtable->get($org::allbinary::game::ai::BasicAI::AI_VISITOR);
+        my $visitor = $hashtable->get(($org::allbinary::game::ai::BasicAI::AI_VISITOR // java::lang::Object::jstatic('org::allbinary::game::ai::BasicAI', 'AI_VISITOR')));
         if (!defined($visitor)) {
             die ("No Visitor Provided");
         }
-        my $inputProbability = $hashtable->get($org::allbinary::game::ag::ai::InputProbability::INPUT_PROBABILITY);
+        my $inputProbability = $hashtable->get(($org::allbinary::game::ag::ai::InputProbability::INPUT_PROBABILITY // java::lang::Object::jstatic('org::allbinary::game::ag::ai::InputProbability', 'INPUT_PROBABILITY')));
         return 'org::allbinary::game::ag::ai::tactical::BasicRandomAI'->new($ownerLayerInterface, $gameInput, $inputProbability, $visitor);
 }
 

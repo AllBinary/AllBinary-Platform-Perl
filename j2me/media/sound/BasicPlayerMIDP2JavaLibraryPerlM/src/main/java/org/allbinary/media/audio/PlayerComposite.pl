@@ -118,7 +118,7 @@ sub realize {
 
 sub getState {
     my ($self) = @_;
-        return $self->{player}->getState();
+        return unpack('l', pack('L', ($self->{player}->getState()) & 0xffffffff));
 }
 
 

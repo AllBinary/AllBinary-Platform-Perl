@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub create {
     my ($self, $geographicMapInterface, $goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
+    return $self->SUPER::create(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::create');
         $self->getInstance($goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd);
 }
 
@@ -66,14 +67,16 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::getInstance(@arguments) if __PACKAGE__->can('SUPER::getInstance');
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub getTotalCost {
     my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
+    return $self->SUPER::getTotalCost(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::getTotalCost');
         return $self->getInstance($comingFromGeographicMapCellPosition, $geographicMapCellPosition)->{totalCostP};
 }
 

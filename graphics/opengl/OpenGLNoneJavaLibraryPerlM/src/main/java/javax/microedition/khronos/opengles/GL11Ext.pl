@@ -28,18 +28,21 @@ our $GL_WEIGHT_ARRAY_TYPE_OES = 34473;
 
 sub glTexParameterfv {
     my ($self, $target, $pname, $param, $offset) = @_;
+    return $self->SUPER::glTexParameterfv(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glTexParameterfv');
     die "abstract method glTexParameterfv";
 }
 
 
 sub glCurrentPaletteMatrixOES {
     my ($self, $matrixpaletteindex) = @_;
+    return $self->SUPER::glCurrentPaletteMatrixOES(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glCurrentPaletteMatrixOES');
     die "abstract method glCurrentPaletteMatrixOES";
 }
 
 
 sub glDrawTexfOES {
     my ($self, $x, $y, $z, $width, $height) = @_;
+    return $self->SUPER::glDrawTexfOES(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::glDrawTexfOES');
     die "abstract method glDrawTexfOES";
 }
 
@@ -57,14 +60,16 @@ sub glDrawTexfvOES_j1 {
 
 sub glDrawTexfvOES {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDrawTexfvOES_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glDrawTexfvOES_j1(@arguments) if scalar(@arguments) == 1;
+    return glDrawTexfvOES_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glDrawTexfvOES_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::glDrawTexfvOES(@arguments) if __PACKAGE__->can('SUPER::glDrawTexfvOES');
     die "No method glDrawTexfvOES takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glDrawTexiOES {
     my ($self, $x, $y, $z, $width, $height) = @_;
+    return $self->SUPER::glDrawTexiOES(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::glDrawTexiOES');
     die "abstract method glDrawTexiOES";
 }
 
@@ -82,14 +87,16 @@ sub glDrawTexivOES_j1 {
 
 sub glDrawTexivOES {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDrawTexivOES_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glDrawTexivOES_j1(@arguments) if scalar(@arguments) == 1;
+    return glDrawTexivOES_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glDrawTexivOES_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::glDrawTexivOES(@arguments) if __PACKAGE__->can('SUPER::glDrawTexivOES');
     die "No method glDrawTexivOES takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glDrawTexsOES {
     my ($self, $x, $y, $z, $width, $height) = @_;
+    return $self->SUPER::glDrawTexsOES(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::glDrawTexsOES');
     die "abstract method glDrawTexsOES";
 }
 
@@ -107,14 +114,16 @@ sub glDrawTexsvOES_j1 {
 
 sub glDrawTexsvOES {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDrawTexsvOES_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glDrawTexsvOES_j1(@arguments) if scalar(@arguments) == 1;
+    return glDrawTexsvOES_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glDrawTexsvOES_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::glDrawTexsvOES(@arguments) if __PACKAGE__->can('SUPER::glDrawTexsvOES');
     die "No method glDrawTexsvOES takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glDrawTexxOES {
     my ($self, $x, $y, $z, $width, $height) = @_;
+    return $self->SUPER::glDrawTexxOES(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::glDrawTexxOES');
     die "abstract method glDrawTexxOES";
 }
 
@@ -132,26 +141,30 @@ sub glDrawTexxvOES_j1 {
 
 sub glDrawTexxvOES {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDrawTexxvOES_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glDrawTexxvOES_j1(@arguments) if scalar(@arguments) == 1;
+    return glDrawTexxvOES_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glDrawTexxvOES_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::glDrawTexxvOES(@arguments) if __PACKAGE__->can('SUPER::glDrawTexxvOES');
     die "No method glDrawTexxvOES takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glEnable {
     my ($self, $cap) = @_;
+    return $self->SUPER::glEnable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glEnable');
     die "abstract method glEnable";
 }
 
 
 sub glEnableClientState {
     my ($self, $array) = @_;
+    return $self->SUPER::glEnableClientState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glEnableClientState');
     die "abstract method glEnableClientState";
 }
 
 
 sub glLoadPaletteFromModelViewMatrixOES {
     my ($self) = @_;
+    return $self->SUPER::glLoadPaletteFromModelViewMatrixOES(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glLoadPaletteFromModelViewMatrixOES');
     die "abstract method glLoadPaletteFromModelViewMatrixOES";
 }
 
@@ -169,14 +182,15 @@ sub glMatrixIndexPointerOES_j4_2 {
 
 sub glMatrixIndexPointerOES {
     my ($invocant, @arguments) = @_;
-    return $invocant->glMatrixIndexPointerOES_j4(@arguments) if scalar(@arguments) == 4;
+    return glMatrixIndexPointerOES_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return $invocant->SUPER::glMatrixIndexPointerOES(@arguments) if __PACKAGE__->can('SUPER::glMatrixIndexPointerOES');
     die "No method glMatrixIndexPointerOES takes " . scalar(@arguments) . " arguments";
 }
 
 sub glMatrixIndexPointerOES_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->glMatrixIndexPointerOES_j4_1(@arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
-    return $invocant->glMatrixIndexPointerOES_j4_2(@arguments);
+    return glMatrixIndexPointerOES_j4_1($invocant, @arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
+    return glMatrixIndexPointerOES_j4_2($invocant, @arguments);
 }
 
 
@@ -193,14 +207,15 @@ sub glWeightPointerOES_j4_2 {
 
 sub glWeightPointerOES {
     my ($invocant, @arguments) = @_;
-    return $invocant->glWeightPointerOES_j4(@arguments) if scalar(@arguments) == 4;
+    return glWeightPointerOES_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return $invocant->SUPER::glWeightPointerOES(@arguments) if __PACKAGE__->can('SUPER::glWeightPointerOES');
     die "No method glWeightPointerOES takes " . scalar(@arguments) . " arguments";
 }
 
 sub glWeightPointerOES_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->glWeightPointerOES_j4_1(@arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
-    return $invocant->glWeightPointerOES_j4_2(@arguments);
+    return glWeightPointerOES_j4_1($invocant, @arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]) && !ref($arguments[2]) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
+    return glWeightPointerOES_j4_2($invocant, @arguments);
 }
 
 # use java::nio::Buffer ();

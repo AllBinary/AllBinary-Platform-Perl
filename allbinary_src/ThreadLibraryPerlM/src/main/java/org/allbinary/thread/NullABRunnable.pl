@@ -36,6 +36,7 @@ sub getInstance {
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         return 0;
 }
 

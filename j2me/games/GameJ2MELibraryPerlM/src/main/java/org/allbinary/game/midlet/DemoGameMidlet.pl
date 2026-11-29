@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub isContinue {
     my ($self) = @_;
+    return $self->SUPER::isContinue(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isContinue');
         my $hashtable = $self->getStartStateHashtable();
         if (defined($hashtable) && $hashtable->size() > 0) {
             return 1;
@@ -43,6 +44,7 @@ sub isContinue {
 
 sub getHighestLevel {
     my ($self) = @_;
+    return $self->SUPER::getHighestLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHighestLevel');
         return 1;
 }
 
@@ -50,14 +52,16 @@ sub getHighestLevel {
 # throws Exception
 sub createDemoGameCanvasRunnableInterface {
     my ($self) = @_;
+    return $self->SUPER::createDemoGameCanvasRunnableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createDemoGameCanvasRunnableInterface');
         $self->{logUtil}->putF($self->{commonStrings}->{NOT_IMPLEMENTED}, $self, $self->{commonStrings}->{CREATE});
-        return $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE;
+        return ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'));
 }
 
 
 # throws Exception
 sub createGameCanvasRunnable {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::createGameCanvasRunnable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::createGameCanvasRunnable');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -65,23 +69,27 @@ sub createGameCanvasRunnable {
 # throws Exception
 sub createGameCanvasRunnableInterface {
     my ($self) = @_;
+    return $self->SUPER::createGameCanvasRunnableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createGameCanvasRunnableInterface');
         return $self->createGameCanvasRunnable($self->createGameLayerManager());
 }
 
 
 sub demoSetup {
     my ($self) = @_;
+    return $self->SUPER::demoSetup(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::demoSetup');
 }
 
 
 sub postDemoSetup {
     my ($self) = @_;
+    return $self->SUPER::postDemoSetup(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::postDemoSetup');
 }
 
 
 # throws Exception
 sub setDemo {
     my ($self) = @_;
+    return $self->SUPER::setDemo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setDemo');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "setDemo");
         my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
         $progressCanvas->start();
@@ -92,6 +100,7 @@ sub setDemo {
 # throws Exception
 sub createGame {
     my ($self) = @_;
+    return $self->SUPER::createGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createGame');
         my $CREATE_GAME = "createGame";
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $CREATE_GAME);
         my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
@@ -105,6 +114,7 @@ sub createGame {
 
 sub isReady {
     my ($self) = @_;
+    return $self->SUPER::isReady(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isReady');
         return 1;
 }
 

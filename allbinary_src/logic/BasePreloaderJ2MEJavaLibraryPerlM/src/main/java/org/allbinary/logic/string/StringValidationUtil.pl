@@ -56,7 +56,7 @@ sub isNumber {
         my $numberOfDecimalPoints = 0;
         for (my $index = 0; $index < length($value); $index++) {
             my $digit = substr($value, $index, 1);
-            if (!$self->isNumberFromChar($digit) && $digit ne ".") {
+            if (!($self->isNumberFromChar($digit)) && $digit ne ".") {
                 return 0;
             }
             if ($digit eq ".") {
@@ -93,7 +93,7 @@ sub isValidRequiredNumber {
         if ($self->isEmpty($value) || length($value) < $min || length($value) > $max) {
             return 0;
         }
-        if (!$self->isNumber($value)) {
+        if (!($self->isNumber($value))) {
             return 0;
         }
         return 1;
@@ -117,7 +117,7 @@ sub isValidNotRequiredNumber {
             if ($self->{tsUtil}->compareTo($value, $self->{stringUtil}->{NULL_STRING}) == 0 || length($value) < $min || length($value) > $max) {
                 return 0;
             }
-            if (!$self->isNumber($value)) {
+            if (!($self->isNumber($value))) {
                 return 0;
             }
         }

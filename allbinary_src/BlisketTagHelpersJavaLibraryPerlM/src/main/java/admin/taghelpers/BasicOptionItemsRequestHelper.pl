@@ -48,30 +48,31 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->{optionItem} = 'org::allbinary::util::BasicArrayListD'->new();
         $self->{optionValue} = 'org::allbinary::util::BasicArrayListD'->new();
         $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
-        $self->{optionOneTitle} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TITLE);
-        $self->{defaultOptionItem} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::DEFAULT_OPTION_ITEM);
-        $self->{defaultOptionValue} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::DEFAULT_OPTION_VALUE);
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_VALUE));
-        $self->{optionItem}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM));
-        $self->{optionValue}->add($self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE));
+        $self->{optionOneTitle} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TITLE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_TITLE')));
+        $self->{defaultOptionItem} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::DEFAULT_OPTION_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'DEFAULT_OPTION_ITEM')));
+        $self->{defaultOptionValue} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::DEFAULT_OPTION_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'DEFAULT_OPTION_VALUE')));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_ONE_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_ONE_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_TWO_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_TWO_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_THREE_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_THREE_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FOUR_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FOUR_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FIVE_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FIVE_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SIX_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SIX_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SEVEN_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SEVEN_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_EIGHT_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_EIGHT_VALUE'))));
+        $self->{optionItem}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_NINE_ITEM'))));
+        $self->{optionValue}->add($self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_NINE_VALUE'))));
         $self->{timeEntered} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
         $self->{lastModified} = $self->{request}->getParameter('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
 }
@@ -79,28 +80,29 @@ sub getFormData {
 
 sub getHashMap {
     my ($self) = @_;
+    return $self->SUPER::getHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHashMap');
         my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $values->put($self->{basicItemData}->{ID}, $self->{id});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_ITEM, $self->{optionItem}->get(0));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_VALUE, $self->{optionValue}->get(0));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_ITEM, $self->{optionItem}->get(1));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_VALUE, $self->{optionValue}->get(1));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_ITEM, $self->{optionItem}->get(2));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_VALUE, $self->{optionValue}->get(2));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_ITEM, $self->{optionItem}->get(3));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_VALUE, $self->{optionValue}->get(3));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_ITEM, $self->{optionItem}->get(4));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_VALUE, $self->{optionValue}->get(4));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_ITEM, $self->{optionItem}->get(5));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_VALUE, $self->{optionValue}->get(5));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_ITEM, $self->{optionItem}->get(6));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_VALUE, $self->{optionValue}->get(6));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_ITEM, $self->{optionItem}->get(7));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_VALUE, $self->{optionValue}->get(7));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM, $self->{optionItem}->get(8));
-        $values->put($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE, $self->{optionValue}->get(8));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_ONE_ITEM')), $self->{optionItem}->get(0));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_ONE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_ONE_VALUE')), $self->{optionValue}->get(0));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_TWO_ITEM')), $self->{optionItem}->get(1));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_TWO_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_TWO_VALUE')), $self->{optionValue}->get(1));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_THREE_ITEM')), $self->{optionItem}->get(2));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_THREE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_THREE_VALUE')), $self->{optionValue}->get(2));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FOUR_ITEM')), $self->{optionItem}->get(3));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FOUR_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FOUR_VALUE')), $self->{optionValue}->get(3));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FIVE_ITEM')), $self->{optionItem}->get(4));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_FIVE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_FIVE_VALUE')), $self->{optionValue}->get(4));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SIX_ITEM')), $self->{optionItem}->get(5));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SIX_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SIX_VALUE')), $self->{optionValue}->get(5));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SEVEN_ITEM')), $self->{optionItem}->get(6));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_SEVEN_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_SEVEN_VALUE')), $self->{optionValue}->get(6));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_EIGHT_ITEM')), $self->{optionItem}->get(7));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_EIGHT_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_EIGHT_VALUE')), $self->{optionValue}->get(7));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_NINE_ITEM')), $self->{optionItem}->get(8));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_NINE_VALUE')), $self->{optionValue}->get(8));
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }
@@ -108,9 +110,10 @@ sub getHashMap {
 
 sub insert {
     my ($self) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::insert');
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . $calendar->getTimeInMillis()->toString());
+            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
             my $values = 'org::allbinary::util::BasicArrayListD'->new();
             $values->add($self->{id});
             my $size = $self->{optionValue}->size();
@@ -122,13 +125,13 @@ sub insert {
             $values->add($time);
             'org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory'->getInstance()->getBasicOptionItemsEntityInstance()->insert($values);
             my $success = "Successfully inserted " . $self->{id} . " into items table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "insert()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to insert " . $self->{id} . " into items table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "inserts()", $e);
             }
             return $error;
@@ -138,16 +141,17 @@ sub insert {
 
 sub delete {
     my ($self) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::delete');
         try {
             'org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory'->getInstance()->getBasicOptionItemsEntityInstance()->delete($self->{id});
             my $success = "Successfully deleted";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "delete()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to delete";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "delete()", $e);
             }
             return $error;
@@ -157,17 +161,18 @@ sub delete {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         try {
             my $success = "Update Pricing Successful";
             my $values = $self->getHashMap();
             'org::allbinary::data::tables::user::commerce::inventory::item::options::BasicOptionItemsEntityFactory'->getInstance()->getBasicOptionItemsEntityInstance()->update($values);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)->toString(), $self, "update()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{id})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($success)), $self, "update()");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to update: " . $self->{id};
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "update()", $e);
             }
             return $error;

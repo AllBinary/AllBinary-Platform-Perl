@@ -79,7 +79,7 @@ sub toStringFromBooleanArray {
         for (my $index = 0; $index < $size; $index++) {
             $stringMaker->appendboolean($booleanArray->[$index]);
         }
-        return $stringMaker->toString();
+        return java::lang::Object::jstring($stringMaker);
 }
 
 use java::lang::Object ();

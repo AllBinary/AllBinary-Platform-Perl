@@ -39,12 +39,14 @@ sub new {
 
 sub setCommand {
     my ($self, $command) = @_;
+    return $self->SUPER::setCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCommand');
         $self->{command} = $command;
 }
 
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $value;
 }
 
@@ -52,6 +54,7 @@ sub setStoreName {
 # throws LicensingException
 sub setShippingType {
     my ($self) = @_;
+    return $self->SUPER::setShippingType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setShippingType');
         try {
             my $anyType = 'admin::taghelpers::ShippingHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -67,18 +70,19 @@ sub setShippingType {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->{command})) {
                 $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
                 $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $org::allbinary::globals::GLOBALS2::SETSHIPPINGTYPE) == 0) {
+                if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::SETSHIPPINGTYPE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'SETSHIPPINGTYPE'))) == 0) {
                     $self->setShippingType();
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::ShippingTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::ShippingTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::ShippingTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::ShippingTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

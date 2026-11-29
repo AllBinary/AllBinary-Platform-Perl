@@ -62,17 +62,19 @@ sub _new1_2 {
 
 sub setSpecial {
     my ($self) = @_;
+    return $self->SUPER::setSpecial(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setSpecial');
         $self->{special} = 1;
 }
 
 
 sub processMultipartRequest {
     my ($self, $request) = @_;
+    return $self->SUPER::processMultipartRequest(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processMultipartRequest');
         try {
             my $specialRequest = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
             my $multipartRequestList = 'org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory'->getInstance()->getFileItemStreamList($request);
             if (defined($multipartRequestList)) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
                     $self->{logUtil}->putF("FileItem List Size: " . $multipartRequestList->size(), $self, "processMultipartRequest()");
                 }
                 my $fileItemArray = $multipartRequestList->toArray();
@@ -86,14 +88,14 @@ sub processMultipartRequest {
                         $specialRequest->put($fileItem->getFieldName(), $fileItem);
                     }
                 }
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
-                    $self->{logUtil}->putF("Special Request Data: " . $specialRequest->toString(), $self, "processMultipartRequest()");
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+                    $self->{logUtil}->putF("Special Request Data: " . java::lang::Object::jstring($specialRequest), $self, "processMultipartRequest()");
                 }
                 $self->setSpecial();
                 $self->setMap($specialRequest);
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
                 $self->{logUtil}->putF("Using Normal RequestParams", $self, "processMultipartRequest()");
             }
             $self->SUPER::setMap($request->getParameterMap());
@@ -104,6 +106,7 @@ sub processMultipartRequest {
 # throws Exception
 sub toHashMap {
     my ($self) = @_;
+    return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         if ($self->{special}) {
             return $self->getMap();
         } else {

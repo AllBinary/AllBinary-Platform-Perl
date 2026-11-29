@@ -38,6 +38,7 @@ sub new {
 
 sub getLongArrayIdentifier {
     my ($self) = @_;
+    return $self->SUPER::getLongArrayIdentifier(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLongArrayIdentifier');
         return $self->{longArrayIdentifier};
 }
 

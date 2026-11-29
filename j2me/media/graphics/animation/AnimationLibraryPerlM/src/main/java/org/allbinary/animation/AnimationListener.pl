@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onEnd {
     my ($self) = @_;
+    return $self->SUPER::onEnd(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onEnd');
     die "abstract method onEnd";
 }
 

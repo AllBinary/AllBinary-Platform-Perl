@@ -51,7 +51,7 @@ sub new {
 # throws Exception
 sub saveFiles {
     my ($self, $byteArray, $fileName, $mediaData) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF("Start FileName: " . $fileName, $self, "saveFiles()");
         }
         if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($fileName)) {
@@ -62,48 +62,48 @@ sub saveFiles {
         $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
         $stringBuffer->append($self->{storeFrontInterface}->getCurrentHostNamePath());
         $stringBuffer->append($self->{itemInterface}->getCategory());
-        my $fullPath = $stringBuffer->toString();
+        my $fullPath = java::lang::Object::jstring($stringBuffer);
         my $imageDirectoryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($fullPath);
-        if (!$imageDirectoryFile->isDirectory()) {
+        if (!($imageDirectoryFile->isDirectory())) {
             die ("Unable to save file to non existant directory");
         }
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($fullPath);
         $stringBuffer->append($fileName);
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
         $stringBuffer->append($mediaData->getName());
-        my $originalImageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($stringBuffer->toString());
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        my $originalImageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF("Saving Original Image: " . $originalImageFile, $self, "saveFiles()");
         }
         $originalImageFile->createNewFile();
         $fileUtil->write('java::io::ByteArrayInputStream'->new($byteArray), $originalImageFile);
         my $uploadMedia = 'org::allbinary::logic::communication::http::file::upload::media::UploadMediaSingleton'->getInstance();
         my $isMediaSupported = $uploadMedia->isWriterSupported($mediaData->getName()) || $uploadMedia->isReaderSupported($mediaData->getName());
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-            $stringBuffer->delete(0, $stringBuffer->length());
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("Is Image Type: ");
             $stringBuffer->append($mediaData->getName());
             $stringBuffer->append(" supported: ");
             $stringBuffer->appendboolean($isMediaSupported);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "saveFiles()");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "saveFiles()");
         }
         my $defaultMediaData = 'org::allbinary::logic::visual::media::MediaData'->getDefault();
         $self->setFileNames($fileName);
         if ($isMediaSupported) {
             my $isMediaResizable = $uploadMedia->isWriterMedia($mediaData->getName(), 'org::allbinary::logic::visual::media::MediaTypeData'->getInstance()->{RESIZABLE_MEDIA});
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append("Is ");
-                $stringBuffer->append($mediaData->toString());
+                $stringBuffer->append(java::lang::Object::jstring($mediaData));
                 $stringBuffer->append(" Image Resize Supported:");
                 $stringBuffer->appendboolean($uploadMedia->isSupported($mediaData->getName()));
                 $stringBuffer->append(" WriterMedia: ");
                 $stringBuffer->appendboolean($isMediaResizable);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "saveFiles()");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "saveFiles()");
             }
             if ($isMediaResizable) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
                     $self->{logUtil}->putF("Saving Small Image: " . $self->{itemInterface}->getSmallImage(), $self, "saveFiles()");
                 }
                 $self->{mediaUtil}->saveImageFile($originalImageFile, $self->{itemInterface}->getSmallImage(), $fullPath, $mediaData, $self->{SMALLWIDTH}, $self->{SMALLHEIGHT});
@@ -111,18 +111,18 @@ sub saveFiles {
                 $self->{mediaUtil}->saveImageFile($originalImageFile, $self->{itemInterface}->getLargeImage(), $fullPath, $mediaData, $self->{LARGEWIDTH}, $self->{LARGEHEIGHT});
             } else {
                 my $isConvertable = $mediaData->isConvertableTo($defaultMediaData);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("Converting: ");
                     $stringBuffer->append($defaultMediaData->getName());
                     $stringBuffer->append(" into ");
                     $stringBuffer->append($mediaData->getName());
                     $stringBuffer->append(" if Convertable is it: ");
                     $stringBuffer->appendboolean($isConvertable);
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "saveFiles()");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "saveFiles()");
                 }
                 if ($isConvertable) {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
                         $self->{logUtil}->putF("Saving Small Image: " . $self->{itemInterface}->getSmallImage(), $self, "saveFiles()");
                     }
                     $self->{mediaUtil}->saveImageFile($originalImageFile, $self->{itemInterface}->getSmallImage(), $fullPath, $defaultMediaData, $self->{SMALLWIDTH}, $self->{SMALLHEIGHT});
@@ -141,7 +141,7 @@ sub saveFiles {
                 }
             }
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->putF($commonStrings->{END}, $self, "saveFiles()");
         }
@@ -155,29 +155,29 @@ sub setFileNames {
         $stringBuffer->append($self->{itemInterface}->getId());
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
         $stringBuffer->append('org::allbinary::logic::visual::media::MediaData'->getDefault()->getName());
-        my $END = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        my $END = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($fileName);
         $stringBuffer->append($self->{SMALL});
         $stringBuffer->append($END);
-        my $newImageFileName = $stringBuffer->toString();
+        my $newImageFileName = java::lang::Object::jstring($stringBuffer);
         $self->{itemInterface}->setSmallImage($newImageFileName);
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($fileName);
         $stringBuffer->append($self->{MEDIUM});
         $stringBuffer->append($END);
-        $newImageFileName = $stringBuffer->toString();
+        $newImageFileName = java::lang::Object::jstring($stringBuffer);
         $self->{itemInterface}->setMediumImage($newImageFileName);
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($fileName);
         $stringBuffer->append($self->{LARGE});
         $stringBuffer->append($END);
-        $newImageFileName = $stringBuffer->toString();
+        $newImageFileName = java::lang::Object::jstring($stringBuffer);
         $self->{itemInterface}->setLargeImage($newImageFileName);
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
+use java::io::ByteArrayInputStream ();
 use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
 use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
 use org::allbinary::globals::URLGLOBALS ();

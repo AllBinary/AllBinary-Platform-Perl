@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFacto
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{lastImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+    $self->{lastImage} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
 }
 
 
@@ -31,7 +31,8 @@ sub new {
     my $self = $class->SUPER::new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), 0, 0, 0, 0, $animationBehaviorFactory);
     _init_fields($self);
         # super(...) made $self above
-        if ($self->{lastImage} != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+        if (!java::lang::Object::jsame($self->{lastImage}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
             my $androidImageInterface = $self->{lastImage};
             $androidImageInterface->getBitmap()->recycle();
         }
@@ -44,6 +45,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         return 'org::allbinary::animation::image::ImageAnimation'->new($self->{lastImage}, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 

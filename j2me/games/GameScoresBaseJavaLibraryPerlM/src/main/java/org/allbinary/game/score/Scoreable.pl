@@ -56,7 +56,7 @@ sub setPoints {
 
 sub getPoints {
     my ($self) = @_;
-        return $self->{points};
+        return unpack('l', pack('L', ($self->{points}) & 0xffffffff));
 }
 
 use java::lang::Object ();

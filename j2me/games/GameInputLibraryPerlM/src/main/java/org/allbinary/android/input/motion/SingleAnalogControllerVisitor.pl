@@ -37,6 +37,7 @@ sub new {
 
 sub process {
     my ($self, $allbinaryLayerManager, $analogLocationInputProcessor) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::process');
         my $analogLocationInput = 'org::allbinary::game::input::analog::AnalogLocationInputFactory'->getInstance()->getInstanceForPlayer($self->{playerInputId});
         $analogLocationInputProcessor->process($allbinaryLayerManager, $analogLocationInput);
 }

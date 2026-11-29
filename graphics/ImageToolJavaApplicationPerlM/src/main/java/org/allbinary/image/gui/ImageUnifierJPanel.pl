@@ -68,6 +68,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         try {
             my $imageProcessorInput = $self->getImageProcessorInput();
             my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
@@ -103,13 +104,13 @@ sub updateImage_j0 {
             }
             my $totalImages = $self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns();
             my $averageRatio = $self->{imagesRatioUtil}->getAverage($tempBufferedImageArray, $totalImages);
-            my $averageRatioString = $averageRatio->toString();
+            my $averageRatioString = java::lang::Object::jstring($averageRatio);
             if (length($averageRatioString) > 4) {
                 $averageRatioString = substr($averageRatioString, 0, (4) - (0));
             }
             $self->{avgRatioJTextField}->setText($averageRatioString);
             $self->{fudgeItJButton}->setEnabled(0);
-            if (!$self->{imagesRatioUtil}->isEqual($tempBufferedImageArray, $totalImages)) {
+            if (!($self->{imagesRatioUtil}->isEqual($tempBufferedImageArray, $totalImages))) {
                 if ($self->{isImageFillIn}) {
                     $self->{fudgeItJButton}->setEnabled(1);
                 }
@@ -123,6 +124,7 @@ sub updateImage_j0 {
 
 sub updateImageWithFudgedImages {
     my ($self) = @_;
+    return $self->SUPER::updateImageWithFudgedImages(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateImageWithFudgedImages');
         try {
             my $bufferedImageArray = $self->getImageProcessorInput()->getBufferedImageArray();
             my $tempBufferedImageArray = [(undef) x (scalar(@{$bufferedImageArray}))];
@@ -152,22 +154,24 @@ sub updateImage_j1 {
 
 sub updateImage {
     my ($invocant, @arguments) = @_;
-    return $invocant->updateImage_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->updateImage_j1(@arguments) if scalar(@arguments) == 1;
+    return updateImage_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return updateImage_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::updateImage(@arguments) if __PACKAGE__->can('SUPER::updateImage');
     die "No method updateImage takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub updateOnPropertiesChange {
     my ($self) = @_;
-        if ($self->{rowsJTextField}->getText()->length() > 0 && $self->{columnsJTextField}->getText()->length() > 0 && $self->{cellWidthJTextField}->getText()->length() > 0 && $self->{cellHeightJTextField}->getText()->length() > 0) {
+    return $self->SUPER::updateOnPropertiesChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateOnPropertiesChange');
+        if (java::lang::Object::jstring_call($self->{rowsJTextField}->getText(), 'length') > 0 && java::lang::Object::jstring_call($self->{columnsJTextField}->getText(), 'length') > 0 && java::lang::Object::jstring_call($self->{cellWidthJTextField}->getText(), 'length') > 0 && java::lang::Object::jstring_call($self->{cellHeightJTextField}->getText(), 'length') > 0) {
             $self->{imageUnifierProperties} = 'org::allbinary::media::image::ImageUnifierProperties'->new();
             $self->{imageUnifierProperties}->setRows($self->{rowsJTextField}->getText());
             $self->{imageUnifierProperties}->setColumns($self->{columnsJTextField}->getText());
             my $imageUnifierCell = 'org::allbinary::media::image::ImageUnifierCell'->new($self->{cellWidthJTextField}->getText(), $self->{cellHeightJTextField}->getText());
             $self->{imageUnifierProperties}->setImageUnifierCell($imageUnifierCell);
             my $cellRatio = ($imageUnifierCell->getWidth() / $imageUnifierCell->getHeight());
-            my $cellRatioString = $cellRatio->toString();
+            my $cellRatioString = java::lang::Object::jstring($cellRatio);
             if (length($cellRatioString) > 4) {
                 $cellRatioString = substr($cellRatioString, 0, (4) - (0));
             }
@@ -179,6 +183,7 @@ sub updateOnPropertiesChange {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
         $self->{jScrollPane1} = 'javax::swing::JScrollPane'->new();
         $self->{imageJList} = 'javax::swing::JList'->new();
@@ -208,131 +213,131 @@ sub initComponents {
         $self->{jScrollPane1}->setViewportView($self->{imageJList});
         $self->{jButton1}->setText("Save");
         $self->{jButton1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71869 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN71869 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jButton1ActionPerformed($evt);
+                $self->{jouter}->jButton1ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71869'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71869'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71869')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN71869'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN71869'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN71869'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{upJButton}->setText("Up");
         $self->{upJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72008 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72008 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->upJButtonActionPerformed($evt);
+                $self->{jouter}->upJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72008'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72008'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72008')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72008'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72008'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72008'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{downJButton}->setText("Down");
         $self->{downJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72147 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72147 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->downJButtonActionPerformed($evt);
+                $self->{jouter}->downJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72147'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72147'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72147')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72147'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72147'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72147'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fudgeItJButton}->setText("Fudge It!");
         $self->{fudgeItJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72286 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72286 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->fudgeItJButtonActionPerformed($evt);
+                $self->{jouter}->fudgeItJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72286'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72286'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72286')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72286'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72286'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72286'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel2}->setText("Columns:");
         $self->{columnsJTextField}->setText($commonPhoneStrings->{TWO});
         $self->{columnsJTextField}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72467 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->columnsJTextFieldActionPerformed($evt);
+                $self->{jouter}->columnsJTextFieldActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72467'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72467'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72467')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{columnsJTextField}->addPropertyChangeListener(do {
-            package java::beans::PropertyChangeListener::AnonymousN72576 { our @ISA = ('java::beans::PropertyChangeListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576 { our @ISA = ('java::beans::PropertyChangeListener', 'java::lang::Object');
             
 
             sub propertyChange {
                 my ($self, $evt) = @_;
-                $self->columnsJTextFieldPropertyChange($evt);
+                $self->{jouter}->columnsJTextFieldPropertyChange($evt);
             }
             }
-            'java::beans::PropertyChangeListener::AnonymousN72576'->can('new') ? 'java::beans::PropertyChangeListener::AnonymousN72576'->new() : bless({}, 'java::beans::PropertyChangeListener::AnonymousN72576')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{columnsJTextField}->addKeyListener(do {
-            package java::awt::event::KeyAdapter::AnonymousN72685 { our @ISA = ('java::awt::event::KeyAdapter', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72685 { our @ISA = ('java::awt::event::KeyAdapter', 'java::lang::Object');
             
 
             sub keyPressed {
                 my ($self, $evt) = @_;
-                $self->columnsJTextFieldKeyPressed($evt);
+                $self->{jouter}->columnsJTextFieldKeyPressed($evt);
             }
             
 
             sub keyTyped {
                 my ($self, $evt) = @_;
-                $self->columnsJTextFieldKeyTyped($evt);
+                $self->{jouter}->columnsJTextFieldKeyTyped($evt);
             }
             }
-            'java::awt::event::KeyAdapter::AnonymousN72685'->can('new') ? 'java::awt::event::KeyAdapter::AnonymousN72685'->new() : bless({}, 'java::awt::event::KeyAdapter::AnonymousN72685')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72685'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72685'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72685'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Rows:");
         $self->{rowsJTextField}->setText($commonPhoneStrings->{TWO});
         $self->{rowsJTextField}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72934 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72934 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->rowsJTextFieldActionPerformed($evt);
+                $self->{jouter}->rowsJTextFieldActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72934'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72934'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72934')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72934'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72934'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72934'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel3}->setText("Cell Width:");
         $self->{cellWidthJTextField}->setText("200");
         $self->{cellWidthJTextField}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73103 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73103 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->cellWidthJTextFieldActionPerformed($evt);
+                $self->{jouter}->cellWidthJTextFieldActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73103'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73103'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73103')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73103'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73103'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73103'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel4}->setText("Cell Height:");
         $self->{cellHeightJTextField}->setText("150");
         $self->{cellHeightJTextField}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73272 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73272 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->cellHeightJTextFieldActionPerformed($evt);
+                $self->{jouter}->cellHeightJTextFieldActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73272'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73272'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73272')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73272'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73272'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73272'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel5}->setText("Cell Ratio:");
         $self->{cellRatioJTextField}->setEditable(0);
@@ -340,98 +345,108 @@ sub initComponents {
         $self->{avgRatioJTextField}->setEditable(0);
         $self->{jButton2}->setText($self->{commonStrings}->{UPDATE});
         $self->{jButton2}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73546 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73546 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jButton2ActionPerformed($evt);
+                $self->{jouter}->jButton2ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73546'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73546'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73546')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73546'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73546'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73546'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jButtonOrder}->setText("Order");
         $self->{jButtonOrder}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73685 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73685 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jButtonOrderActionPerformed($evt);
+                $self->{jouter}->jButtonOrderActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73685'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73685'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73685')
+            my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73685'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73685'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73685'); $anonymous->{jouter} = $self; $anonymous
         });
         my $jPanel1Layout = 'javax::swing::GroupLayout'->new($self->{jPanel1});
         $self->{jPanel1}->setLayout($jPanel1Layout);
-        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $jPanel1Layout->createSequentialGroup()->addContainerGap()->addGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addComponent($self->{jButton1}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{upJButton}, $javax::swing::GroupLayout::PREFERRED_SIZE, 71, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 10, 32767)->addComponent($self->{downJButton}, $javax::swing::GroupLayout::PREFERRED_SIZE, 70, $javax::swing::GroupLayout::PREFERRED_SIZE))->addComponent($self->{fudgeItJButton}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addGroup($javax::swing::GroupLayout::Alignment->{LEADING}, $jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel3})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 99, $javax::swing::GroupLayout::PREFERRED_SIZE))->addGroup($javax::swing::GroupLayout::Alignment->{LEADING}, $jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel4})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 96, $javax::swing::GroupLayout::PREFERRED_SIZE))->addComponent($self->{avgRatioJTextField}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addComponent($self->{jLabel6}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addComponent($self->{cellRatioJTextField}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addComponent($self->{jLabel5}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addComponent($self->{cellHeightJTextField}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addComponent($self->{cellWidthJTextField}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addComponent($self->{jButton2}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767)->addGroup($javax::swing::GroupLayout::Alignment->{LEADING}, $jPanel1Layout->createSequentialGroup()->addGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{jLabel2})->addComponent($self->{jLabel1}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{rowsJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 103, 32767)->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{columnsJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 102, 32767)->addGap(1, 1, 1))))->addComponent($self->{jButtonOrder}, $javax::swing::GroupLayout::DEFAULT_SIZE, 151, 32767))->addContainerGap()));
-        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jButton1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{upJButton})->addComponent($self->{downJButton}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jButtonOrder})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{fudgeItJButton})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel2})->addComponent($self->{columnsJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{rowsJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel3})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{cellWidthJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel4})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{cellHeightJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jButton2})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel5})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{cellRatioJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addGap(7, 7, 7)->addComponent($self->{jLabel6})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{avgRatioJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addGap(66, 66, 66)));
+        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $jPanel1Layout->createSequentialGroup()->addContainerGap()->addGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addComponent($self->{jButton1}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{upJButton}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 71, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 10, 32767)->addComponent($self->{downJButton}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 70, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addComponent($self->{fudgeItJButton}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, $jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel3})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 99, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, $jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel4})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 96, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addComponent($self->{avgRatioJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addComponent($self->{jLabel6}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addComponent($self->{cellRatioJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addComponent($self->{jLabel5}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addComponent($self->{cellHeightJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addComponent($self->{cellWidthJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addComponent($self->{jButton2}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767)->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, $jPanel1Layout->createSequentialGroup()->addGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{jLabel2})->addComponent($self->{jLabel1}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{rowsJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 103, 32767)->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{columnsJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 102, 32767)->addGap(1, 1, 1))))->addComponent($self->{jButtonOrder}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 151, 32767))->addContainerGap()));
+        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jButton1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{upJButton})->addComponent($self->{downJButton}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jButtonOrder})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{fudgeItJButton})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel2})->addComponent($self->{columnsJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{rowsJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel3})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{cellWidthJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel4})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{cellHeightJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jButton2})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel5})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{cellRatioJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addGap(7, 7, 7)->addComponent($self->{jLabel6})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{avgRatioJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addGap(66, 66, 66)));
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jScrollPane1}, $javax::swing::GroupLayout::PREFERRED_SIZE, 84, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jPanel1}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jScrollPane2}, $javax::swing::GroupLayout::DEFAULT_SIZE, 527, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $layout->createSequentialGroup()->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addComponent($self->{jPanel1}, $javax::swing::GroupLayout::Alignment->{LEADING}, 0, 445, 32767)->addComponent($self->{jScrollPane2}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 445, 32767)->addComponent($self->{jScrollPane1}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 445, 32767))->addContainerGap()));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jScrollPane1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 84, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jPanel1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jScrollPane2}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 527, 32767)));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $layout->createSequentialGroup()->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addComponent($self->{jPanel1}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, 0, 445, 32767)->addComponent($self->{jScrollPane2}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 445, 32767)->addComponent($self->{jScrollPane1}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 445, 32767))->addContainerGap()));
 }
 
 
 sub jButton2ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jButton2ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButton2ActionPerformed');
         $self->updateOnPropertiesChange();
 }
 
 
 sub columnsJTextFieldKeyPressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::columnsJTextFieldKeyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::columnsJTextFieldKeyPressed');
 }
 
 
 sub columnsJTextFieldKeyTyped {
     my ($self, $evt) = @_;
+    return $self->SUPER::columnsJTextFieldKeyTyped(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::columnsJTextFieldKeyTyped');
 }
 
 
 sub columnsJTextFieldPropertyChange {
     my ($self, $evt) = @_;
+    return $self->SUPER::columnsJTextFieldPropertyChange(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::columnsJTextFieldPropertyChange');
 }
 
 
 sub fudgeItJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::fudgeItJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fudgeItJButtonActionPerformed');
         $self->updateImageWithFudgedImages();
 }
 
 
 sub cellHeightJTextFieldActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::cellHeightJTextFieldActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::cellHeightJTextFieldActionPerformed');
         $self->updateOnPropertiesChange();
 }
 
 
 sub cellWidthJTextFieldActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::cellWidthJTextFieldActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::cellWidthJTextFieldActionPerformed');
         $self->updateOnPropertiesChange();
 }
 
 
 sub columnsJTextFieldActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::columnsJTextFieldActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::columnsJTextFieldActionPerformed');
         $self->updateOnPropertiesChange();
 }
 
 
 sub rowsJTextFieldActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::rowsJTextFieldActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::rowsJTextFieldActionPerformed');
         $self->updateOnPropertiesChange();
 }
 
 
 sub jButton1ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jButton1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButton1ActionPerformed');
         try {
             my $fileArray = $self->{imageProcessorInput}->getFiles();
             my $file = $fileArray->[0];
             my $filePath = $file->getAbsolutePath();
             my $extensionIndex = index($filePath, $self->{imageStrings}->{PNG_EXTENSION});
-            $filePath = 'org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->appendint(int($self->{imageUnifierProperties}->getColumns()))->append("_By_")->appendint(int($self->{imageUnifierProperties}->getRows()))->append("_Unified")->append($self->{imageStrings}->{PNG_EXTENSION})->toString();
+            $filePath = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->appendint(int($self->{imageUnifierProperties}->getColumns()))->append("_By_")->appendint(int($self->{imageUnifierProperties}->getRows()))->append("_Unified")->append($self->{imageStrings}->{PNG_EXTENSION}));
             $self->{logUtil}->putF("New File Path: " . $filePath, $self, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
             my $outputFile = 'java::io::File'->new($filePath);
             'org::allbinary::media::image::ImagePersistanceUtil'->getInstance()->saveWithBatik('org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($outputFile), $self->{result});
@@ -443,6 +458,7 @@ sub jButton1ActionPerformed {
 
 sub downJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::downJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::downJButtonActionPerformed');
         my $index = $self->{imageJList}->getSelectedIndex();
         my $defaultListModel = $self->{imageJList}->getModel();
         if ($index >= 0 && $index + 1 < $defaultListModel->size()) {
@@ -456,6 +472,7 @@ sub downJButtonActionPerformed {
 
 sub upJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::upJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::upJButtonActionPerformed');
         my $index = $self->{imageJList}->getSelectedIndex();
         if ($index > 0) {
             my $defaultListModel = $self->{imageJList}->getModel();
@@ -469,6 +486,7 @@ sub upJButtonActionPerformed {
 
 sub jButtonOrderActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jButtonOrderActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButtonOrderActionPerformed');
         my $defaultListModel = $self->{imageJList}->getModel();
         my $size = $defaultListModel->size();
         my $last = $size - 1;
@@ -485,12 +503,14 @@ sub jButtonOrderActionPerformed {
 
 sub getImageProcessorInput {
     my ($self) = @_;
+    return $self->SUPER::getImageProcessorInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImageProcessorInput');
         return $self->{imageProcessorInput};
 }
 
 
 sub setImageProcessorInput {
     my ($self, $imageProcessorInput) = @_;
+    return $self->SUPER::setImageProcessorInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageProcessorInput'))) && __PACKAGE__->can('SUPER::setImageProcessorInput');
         $self->{imageProcessorInput} = $imageProcessorInput;
         $self->init();
 }

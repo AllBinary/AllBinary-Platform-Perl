@@ -34,7 +34,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::input::gyro::OrientationMotionGestureFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::input::gyro::OrientationMotionGestureFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::input::gyro::OrientationMotionGestureFactory::instance = 'org::allbinary::input::gyro::OrientationMotionGestureFactory'->new();
         }
         return $org::allbinary::input::gyro::OrientationMotionGestureFactory::instance;

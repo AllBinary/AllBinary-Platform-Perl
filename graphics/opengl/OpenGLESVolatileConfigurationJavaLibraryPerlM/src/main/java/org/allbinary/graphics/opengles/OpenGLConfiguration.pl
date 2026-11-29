@@ -35,7 +35,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::graphics::opengles::OpenGLConfiguration::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::graphics::opengles::OpenGLConfiguration::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::graphics::opengles::OpenGLConfiguration::instance = 'org::allbinary::graphics::opengles::OpenGLConfiguration'->new();
         }
         return $org::allbinary::graphics::opengles::OpenGLConfiguration::instance;
@@ -61,7 +62,7 @@ sub init {
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{STATIC})) {
             if ($self->isOpenGL()) {
-                if (!$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+                if (!($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
                     $self->{logUtil}->putF("Turning on OpenGL", $self, $self->{commonStrings}->{INIT});
                     $features->addDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL});
                     $self->{logUtil}->putF("Using OpenGL Type Feature: " . $self->getType(), $self, $self->{commonStrings}->{INIT});
@@ -77,11 +78,11 @@ sub init {
                 $self->{logUtil}->putF("OpenGL is Off", $self, $self->{commonStrings}->{INIT});
             }
         } else {
-            if ($self->isOpenGL() && !$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+            if ($self->isOpenGL() && !($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->put("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", $self, $self->{commonStrings}->{INIT});
             }
         }
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->toString(), $self, $self->{commonStrings}->{INIT});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($self), $self, $self->{commonStrings}->{INIT});
 }
 
 
@@ -91,9 +92,10 @@ sub update {
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
         my $modified = 0;
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL}) {
+        if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL})
+            ) {
             if ($features->isFeature($gameFeature)) {
-                if (!$self->isOpenGL()) {
+                if (!($self->isOpenGL())) {
                     $self->setOpenGL(1);
                     $modified = 1;
                 }
@@ -104,24 +106,34 @@ sub update {
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS} || $gameFeature == $openGLFeatureFactory->{OPENGL_AS_GAME_THREAD}) {
+        if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS})
+             || java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_AS_GAME_THREAD})
+            ) {
             if ($features->isFeature($gameFeature)) {
-                if ($gameFeature != $self->getType()) {
+                if (!java::lang::Object::jsame($gameFeature, $self->getType())
+            ) {
                     $self->setType($gameFeature);
                     $modified = 1;
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444} || $gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_565} || $gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888}) {
+        if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444})
+             || java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_565})
+             || java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888})
+            ) {
             if ($features->isFeature($gameFeature)) {
-                if ($self->getImageColor() != $gameFeature) {
+                if (!java::lang::Object::jsame($self->getImageColor(), $gameFeature)
+            ) {
                     $self->setImageColor($gameFeature);
                     if ($colorLocked) {
-                        if ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444}) {
+                        if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444})
+            ) {
                             $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_4444});
-                        } elsif ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_565}) {
+                        } elsif (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_565})
+            ) {
                             $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_565});
-                        } elsif ($gameFeature == $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888}) {
+                        } elsif (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888})
+            ) {
                             $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888});
                         }
                     }
@@ -129,15 +141,21 @@ sub update {
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_4444} || $gameFeature == $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_565} || $gameFeature == $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888}) {
+        if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_4444})
+             || java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_565})
+             || java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888})
+            ) {
             if ($features->isFeature($gameFeature)) {
-                if ($self->getColor() != $gameFeature) {
+                if (!java::lang::Object::jsame($self->getColor(), $gameFeature)
+            ) {
                     $self->setColor($gameFeature);
                     $modified = 1;
                 }
             }
         }
-        if ($gameFeature == $openGLFeatureFactory->{OPENGL_AUTO_SELECT} || $gameFeature == $openGLFeatureFactory->{OPENGL_MINIMUM}) {
+        if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_AUTO_SELECT})
+             || java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL_MINIMUM})
+            ) {
             if ($features->isFeature($gameFeature)) {
                 $self->setVersionSelector($gameFeature);
             }
@@ -220,7 +238,7 @@ sub toString {
         $stringBuffer->append($stringUtil->toString($self->getImageColor()));
         $stringBuffer->append(" Color: ");
         $stringBuffer->append($stringUtil->toString($self->getColor()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

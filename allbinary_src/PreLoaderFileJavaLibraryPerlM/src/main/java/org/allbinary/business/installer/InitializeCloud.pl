@@ -44,14 +44,14 @@ sub initialize {
                 $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
                 $stringBuffer->append($cloud);
                 $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{DATA_PATH});
-                my $path = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                $stringBuffer->delete(0, $stringBuffer->length());
+                my $path = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-                my $realPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                my $realPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
                 my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
                 my $fileBasicArrayList = 'org::allbinary::logic::io::file::directory::Directory'->getInstance()->search($file, 1);
                 my $size = $fileBasicArrayList->size();
-                $stringBuffer->delete(0, $stringBuffer->length());
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append("Searched: ");
                 $stringBuffer->append($path->toFileSystemString());
                 $stringBuffer->append(" BasicArrayList: ");
@@ -66,7 +66,7 @@ sub initialize {
                 $stringBuffer->appendint($start);
                 $stringBuffer->append(" - ");
                 $stringBuffer->appendint($end);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "initialize()");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "initialize()");
                 my $nextFile = undef;
                 for (my $index = $start; $index < $end; $index++) {
                     $nextFile = $fileBasicArrayList->get($index);

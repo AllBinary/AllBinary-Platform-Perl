@@ -40,7 +40,7 @@ sub getAsString {
     my ($self) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
         my $date = $calendar->getTime();
-        return $date->toString();
+        return java::lang::Object::jstring($date);
 }
 
 use java::lang::Object ();

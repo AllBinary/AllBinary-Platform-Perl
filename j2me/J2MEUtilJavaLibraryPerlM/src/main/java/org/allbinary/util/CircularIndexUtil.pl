@@ -46,7 +46,7 @@ sub next {
         } else {
             $self->{index}++;
         }
-        return $self->{index};
+        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
 }
 
 
@@ -57,7 +57,7 @@ sub previous {
         } else {
             $self->{index}--;
         }
-        return $self->{index};
+        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
 }
 
 
@@ -72,7 +72,7 @@ sub setIndex {
 
 sub getIndex {
     my ($self) = @_;
-        return $self->{index};
+        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
 }
 
 
@@ -98,13 +98,13 @@ sub setSize {
 
 sub getSize {
     my ($self) = @_;
-        return $self->{size};
+        return unpack('l', pack('L', ($self->{size}) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL})->appendint($self->{index})->append("lastIndex: ")->appendint($self->{lastIndex})->append("size: ")->appendint($self->{size})->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL})->appendint($self->{index})->append("lastIndex: ")->appendint($self->{lastIndex})->append("size: ")->appendint($self->{size}));
 }
 
 use java::lang::Object ();

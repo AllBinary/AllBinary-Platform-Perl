@@ -117,7 +117,7 @@ sub ensureCapacity {
             }
             my $copy = [("\0") x ($newCapacity)];
             my $min = $self->min(scalar(@{$self->{charArray}}), $newCapacity);
-            @{$copy}[0 .. 0 + $min - 1] = @{$self->{charArray}}[0 .. 0 + $min - 1];
+            java::lang::System::arraycopy($self->{charArray}, 0, $copy, 0, $min);
             $self->{charArray} = $copy;
         }
 }
@@ -125,7 +125,7 @@ sub ensureCapacity {
 
 sub min {
     my ($self, $value, $value2) = @_;
-        return (($value <= $value2) ? $value : $value2);
+        return unpack('l', pack('L', ((($value <= $value2) ? $value : $value2)) & 0xffffffff));
 }
 
 
@@ -138,7 +138,7 @@ sub delete {
 
 sub length {
     my ($self) = @_;
-        return $self->{currentLength};
+        return unpack('l', pack('L', ($self->{currentLength}) & 0xffffffff));
 }
 
 

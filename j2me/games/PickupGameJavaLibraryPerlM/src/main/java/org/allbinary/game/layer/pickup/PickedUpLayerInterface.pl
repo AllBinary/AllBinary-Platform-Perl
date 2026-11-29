@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::layer::LayerInterface';
 
 sub getPickedUpLayerInterfaceFactoryInterface {
     my ($self) = @_;
+    return $self->SUPER::getPickedUpLayerInterfaceFactoryInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPickedUpLayerInterfaceFactoryInterface');
     die "abstract method getPickedUpLayerInterfaceFactoryInterface";
 }
 
 
 sub setPickedUp {
     my ($self) = @_;
+    return $self->SUPER::setPickedUp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setPickedUp');
     die "abstract method setPickedUp";
 }
 

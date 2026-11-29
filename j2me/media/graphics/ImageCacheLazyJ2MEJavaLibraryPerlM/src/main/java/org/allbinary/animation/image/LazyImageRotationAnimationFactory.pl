@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{layoutIndex} = undef unless exists $self->{layoutIndex};
     $self->{animationInterfaceFactoryInterface} = undef unless exists $self->{animationInterfaceFactoryInterface};
-    $self->{scaleProperties} = $org::allbinary::media::ScaleProperties::instance;
+    $self->{scaleProperties} = ($org::allbinary::media::ScaleProperties::instance // java::lang::Object::jstatic('org::allbinary::media::ScaleProperties', 'instance'));
 }
 
 
@@ -35,7 +35,8 @@ sub new {
         $self->{layoutIndex} = $layoutIndex;
         $self->{animationInterfaceFactoryInterface} = $animationInterfaceFactoryInterface;
         'org::allbinary::image::ImageCacheFactory'->getInstance()->{hasAnyLazyAnimationFactories} = 1;
-        if ($self->{animationInterfaceFactoryInterface}->{animationBehaviorFactory} == 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance()) {
+        if (java::lang::Object::jsame($self->{animationInterfaceFactoryInterface}->{animationBehaviorFactory}, 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance())
+            ) {
             'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
         }
     return $self;

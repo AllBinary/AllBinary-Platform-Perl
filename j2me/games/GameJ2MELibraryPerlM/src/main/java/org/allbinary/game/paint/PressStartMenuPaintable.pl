@@ -31,7 +31,7 @@ sub _init_fields {
     $self->{startString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
     $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(1100);
     $self->{flash} = 0 unless exists $self->{flash};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{beginWidth} = 0 unless exists $self->{beginWidth};
     $self->{line} = 0 unless exists $self->{line};
 }
@@ -54,6 +54,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{beginWidth} = (POSIX::floor(($graphics->getFont()->stringWidth($self->{startString})) / (2 ** (1))));
         $self->{line} = (4 * 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font)) + (POSIX::floor(($font->getHeight()) / (2 ** (1))));
@@ -63,6 +64,7 @@ sub updateMeasurement {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         if ($self->{timeDelayHelper}->isTimeTNT()) {
             if ($self->isFlash()) {
                 $self->setFlash(0);
@@ -79,12 +81,14 @@ sub paint {
 
 sub setFlash {
     my ($self, $flash) = @_;
+    return $self->SUPER::setFlash(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFlash');
         $self->{flash} = $flash;
 }
 
 
 sub isFlash {
     my ($self) = @_;
+    return $self->SUPER::isFlash(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isFlash');
         return $self->{flash};
 }
 

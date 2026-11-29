@@ -47,13 +47,13 @@ sub getKey_j0 {
 
 sub getKey_j2 {
     my ($class, $point, $colorDelta) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($point)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($colorDelta->getKey()->toString())->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($point)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append(java::lang::Object::jstring($colorDelta->getKey())));
 }
 
 sub getKey {
     my ($invocant, @arguments) = @_;
-    return $invocant->getKey_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getKey_j2(@arguments) if scalar(@arguments) == 2;
+    return getKey_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getKey_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getKey takes " . scalar(@arguments) . " arguments";
 }
 
@@ -84,7 +84,7 @@ sub setColorDelta {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("PixelDelta: Point: ")->append($self->{point}->toString())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{colorDelta}->toString())->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("PixelDelta: Point: ")->append(java::lang::Object::jstring($self->{point}))->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append(java::lang::Object::jstring($self->{colorDelta})));
 }
 
 use java::lang::Object ();

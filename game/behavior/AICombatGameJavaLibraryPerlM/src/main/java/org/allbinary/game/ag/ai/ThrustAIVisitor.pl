@@ -37,9 +37,10 @@ sub new {
 
 sub visit {
     my ($self, $anyType) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         try {
             my $basicAI = $anyType;
-            $basicAI->processKeyAI($javax::microedition::lcdui::Canvas::UP);
+            $basicAI->processKeyAI(($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')));
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{VISIT}, $e);

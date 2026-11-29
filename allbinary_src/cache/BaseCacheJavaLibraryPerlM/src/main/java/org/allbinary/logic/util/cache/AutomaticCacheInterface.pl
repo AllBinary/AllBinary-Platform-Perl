@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::cache::CacheInterface';
 # throws Exception
 sub get {
     my ($self, $key) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::get');
     die "abstract method get";
 }
 

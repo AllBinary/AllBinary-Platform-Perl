@@ -25,12 +25,14 @@ use parent -norequire,'org::allbinary::layer::NamedInterface';
 # throws Exception
 sub processInput {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
     die "abstract method processInput";
 }
 
 
 sub initInputProcessors {
     my ($self) = @_;
+    return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
     die "abstract method initInputProcessors";
 }
 

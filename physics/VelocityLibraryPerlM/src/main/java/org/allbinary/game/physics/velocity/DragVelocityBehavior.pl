@@ -30,6 +30,7 @@ sub new {
 
 sub reduce {
     my ($self, $velocityProperties, $nominator, $denominator) = @_;
+    return $self->SUPER::reduce(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::reduce');
         if ($velocityProperties->getVelocityXBasicDecimalP()->getUnscaled() != 0) {
             my $basicDecimal = $velocityProperties->getVelocityXBasicDecimalP();
             $basicDecimal->multiplyint($nominator);
@@ -45,6 +46,7 @@ sub reduce {
 
 sub reduceX {
     my ($self, $velocityProperties, $nominator, $denominator) = @_;
+    return $self->SUPER::reduceX(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::reduceX');
         my $basicDecimal = $velocityProperties->getVelocityXBasicDecimalP();
         if ($basicDecimal->getUnscaled() != 0) {
             $basicDecimal->multiplyint($nominator);
@@ -55,6 +57,7 @@ sub reduceX {
 
 sub reduceY {
     my ($self, $velocityProperties, $nominator, $denominator) = @_;
+    return $self->SUPER::reduceY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::reduceY');
         if ($velocityProperties->getVelocityYBasicDecimalP()->getUnscaled() != 0) {
             my $basicDecimal = $velocityProperties->getVelocityYBasicDecimalP();
             $basicDecimal->multiplyint($nominator);

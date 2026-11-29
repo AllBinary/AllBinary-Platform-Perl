@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         my $layerManager = $self->getLayerManager();
         $self->processAt($allBinaryLayerManager, $layerManager->getLayerAt(0), 0);
 }

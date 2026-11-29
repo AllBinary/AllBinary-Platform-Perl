@@ -25,7 +25,8 @@ sub new {
     my ($class, $basicAnimationInterfaceFactoryInterfaceArray, $animationBehaviorFactory) = @_;
     my $self = $class->SUPER::new($basicAnimationInterfaceFactoryInterfaceArray, $animationBehaviorFactory);
         # super(...) made $self above
-        if ($animationBehaviorFactory == 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance()) {
+        if (java::lang::Object::jsame($animationBehaviorFactory, 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance())
+            ) {
             'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
         }
     return $self;
@@ -34,12 +35,14 @@ sub new {
 
 sub createArray {
     my ($self, $size) = @_;
+    return $self->SUPER::createArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createArray');
         return [(undef) x ($size)];
 }
 
 
 sub createAnimation {
     my ($self, $animationInterfaceArray) = @_;
+    return $self->SUPER::createAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createAnimation');
         return 'org::allbinary::animation::compound::SimultaneousCompoundRotationAnimation'->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 

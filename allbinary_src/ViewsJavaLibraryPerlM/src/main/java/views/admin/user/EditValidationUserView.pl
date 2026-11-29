@@ -41,8 +41,10 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
-            if ('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}) == 1) {
+            if (java::lang::Object::jsame('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}), 1)
+            ) {
                 $self->{user} = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($self->{userName});
                 if (!defined($self->{user})) {
                     return 0;
@@ -52,7 +54,7 @@ sub isValid {
             }
             return $self->{user}->isValid();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -62,31 +64,34 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}) == 1) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (java::lang::Object::jsame('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}), 1)
+            ) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("User Name is valid", $self, "validationInfo()");
                 }
                 $self->{user} = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->getUser($self->{userName});
                 if (!defined($self->{user})) {
                     $stringBuffer->append("User does not exist.<br />");
-                    return $stringBuffer->toString();
+                    return java::lang::Object::jstring($stringBuffer);
                 }
             } else {
                 $stringBuffer->append("User Name is not valid.<br />");
-                return $stringBuffer->toString();
+                return java::lang::Object::jstring($stringBuffer);
             }
-            if ($self->{user}->isValid() == 0) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (java::lang::Object::jsame($self->{user}->isValid(), 0)
+            ) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("User exists but is invalid - Probably manually modified", $self, "validationInfo()");
                 }
                 $stringBuffer->append("User data is not valid - Please call administrator.<br />");
                 $stringBuffer->append($self->{user}->validationInfo());
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -96,12 +101,14 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -109,6 +116,7 @@ sub toValidationInfoNode {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

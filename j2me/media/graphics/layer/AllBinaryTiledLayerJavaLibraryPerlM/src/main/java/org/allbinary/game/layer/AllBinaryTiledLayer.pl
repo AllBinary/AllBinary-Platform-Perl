@@ -54,6 +54,7 @@ sub new {
 
 sub setCells {
     my ($self, $mapTwoDArray) = @_;
+    return $self->SUPER::setCells(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCells');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Start: r: ");
         $stringBuffer->appendint(scalar(@{$mapTwoDArray}));
@@ -63,7 +64,7 @@ sub setCells {
         $stringBuffer->appendint($self->getRows());
         $stringBuffer->append(" columns: ");
         $stringBuffer->appendint($self->getColumns());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "setCells");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "setCells");
         my $rows = $self->getRows();
         my $columns = $self->getColumns();
         for (my $col = 0; $col < $columns; $col++) {
@@ -76,6 +77,7 @@ sub setCells {
 
 sub updateCells {
     my ($self, $mapTwoDArray, $fromTileId, $toTileId) = @_;
+    return $self->SUPER::updateCells(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::updateCells');
         my $rows = $self->getRows();
         my $columns = $self->getColumns();
         for (my $col = 0; $col < $columns; $col++) {
@@ -91,105 +93,123 @@ sub updateCells {
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return ref($self);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
 }
 
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 
 sub getX2 {
     my ($self) = @_;
-        return $self->{x} + $self->getWidth();
+    return $self->SUPER::getX2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX2');
+        return unpack('l', pack('L', ($self->{x} + $self->getWidth()) & 0xffffffff));
 }
 
 
 sub getY2 {
     my ($self) = @_;
-        return $self->{y} + $self->getHeight();
+    return $self->SUPER::getY2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY2');
+        return unpack('l', pack('L', ($self->{y} + $self->getHeight()) & 0xffffffff));
 }
 
 
 sub getZ2 {
     my ($self) = @_;
-        return int(($self->{z} + $self->getDepth()));
+    return $self->SUPER::getZ2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ2');
+        return unpack('l', pack('L', (int(($self->{z} + $self->getDepth()))) & 0xffffffff));
 }
 
 
 sub getCellWidth {
     my ($self) = @_;
-        return $self->{cellWidth};
+    return $self->SUPER::getCellWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellWidth');
+        return unpack('l', pack('L', ($self->{cellWidth}) & 0xffffffff));
 }
 
 
 sub getCellHeight {
     my ($self) = @_;
-        return $self->{cellHeight};
+    return $self->SUPER::getCellHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellHeight');
+        return unpack('l', pack('L', ($self->{cellHeight}) & 0xffffffff));
 }
 
 
 sub getCell {
     my ($self, $col, $row) = @_;
-        return -1;
+    return $self->SUPER::getCell(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getCell');
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 sub getColumns {
     my ($self) = @_;
-        return -1;
+    return $self->SUPER::getColumns(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColumns');
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 sub getRows {
     my ($self) = @_;
-        return -1;
+    return $self->SUPER::getRows(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRows');
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 sub setCell {
     my ($self, $col, $row, $tileIndex) = @_;
+    return $self->SUPER::setCell(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setCell');
 }
 
 
 sub getHalfWidth {
     my ($self) = @_;
-        return $self->{halfWidth};
+    return $self->SUPER::getHalfWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfWidth');
+        return unpack('l', pack('L', ($self->{halfWidth}) & 0xffffffff));
 }
 
 
 sub getHalfHeight {
     my ($self) = @_;
-        return $self->{halfHeight};
+    return $self->SUPER::getHalfHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfHeight');
+        return unpack('l', pack('L', ($self->{halfHeight}) & 0xffffffff));
 }
 
 
 sub getDataId {
     my ($self) = @_;
+    return $self->SUPER::getDataId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDataId');
         return $self->{dataId};
 }
 
 
 sub getHalfCellWidth {
     my ($self) = @_;
-        return $self->{halfCellWidth};
+    return $self->SUPER::getHalfCellWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfCellWidth');
+        return unpack('l', pack('L', ($self->{halfCellWidth}) & 0xffffffff));
 }
 
 
 sub getHalfCellHeight {
     my ($self) = @_;
-        return $self->{halfCellHeight};
+    return $self->SUPER::getHalfCellHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfCellHeight');
+        return unpack('l', pack('L', ($self->{halfCellHeight}) & 0xffffffff));
 }
 
 
 sub isOnTileLayer {
     my ($self, $column, $row) = @_;
+    return $self->SUPER::isOnTileLayer(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::isOnTileLayer');
         if ($self->getColumns() > $column && $self->getRows() > $row && $row >= 0 && $column >= 0) {
             return 1;
         } else {
@@ -200,7 +220,8 @@ sub isOnTileLayer {
 
 sub getAnimatedTile {
     my ($self, $animationTileIndex) = @_;
-        return $animationTileIndex;
+    return $self->SUPER::getAnimatedTile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getAnimatedTile');
+        return unpack('l', pack('L', ($animationTileIndex) & 0xffffffff));
 }
 
 use java::lang::Object ();

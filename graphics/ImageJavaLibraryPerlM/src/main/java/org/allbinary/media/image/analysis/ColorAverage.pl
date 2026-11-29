@@ -51,7 +51,7 @@ sub toString {
         $stringBuffer->append("getAvgGreen(): ");
         $stringBuffer->appendfloat($self->getAvgGreen());
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

@@ -32,24 +32,28 @@ sub new {
 
 sub getX2 {
     my ($self) = @_;
-        return $self->getX();
+    return $self->SUPER::getX2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX2');
+        return unpack('l', pack('L', ($self->getX()) & 0xffffffff));
 }
 
 
 sub getY2 {
     my ($self) = @_;
-        return $self->getY();
+    return $self->SUPER::getY2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY2');
+        return unpack('l', pack('L', ($self->getY()) & 0xffffffff));
 }
 
 
 sub getZ2 {
     my ($self) = @_;
-        return $self->getZ();
+    return $self->SUPER::getZ2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ2');
+        return unpack('l', pack('L', ($self->getZ()) & 0xffffffff));
 }
 
 
 sub setAllbinaryLayer {
     my ($self, $allbinaryLayer) = @_;
+    return $self->SUPER::setAllbinaryLayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAllbinaryLayer');
 }
 
 use java::lang::Object ();

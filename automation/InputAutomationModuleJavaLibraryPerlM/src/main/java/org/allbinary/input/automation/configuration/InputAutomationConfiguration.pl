@@ -71,7 +71,7 @@ sub save {
         'org::allbinary::logic::io::file::FileUtil'->getInstance()->copy('org::allbinary::logic::io::path::AbPath'->new($file->getAbsolutePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}), 'org::allbinary::logic::io::path::AbPath'->new($file->getAbsolutePath() . ".bak.xml", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}));
         my $jaxbContext = 'javax::xml::bind::JAXBContext'->newInstance('org::allbinary::input::automation::configuration::InputAutomationConfiguration');
         my $marshaller = $jaxbContext->createMarshaller();
-        $marshaller->setProperty($javax::xml::bind::Marshaller::JAXB_FORMATTED_OUTPUT, 1);
+        $marshaller->setProperty(($javax::xml::bind::Marshaller::JAXB_FORMATTED_OUTPUT // java::lang::Object::jstatic('javax::xml::bind::Marshaller', 'JAXB_FORMATTED_OUTPUT')), 1);
         $marshaller->marshal($self, $document);
         'org::allbinary::data::tree::dom::document::DomDocumentFileHelper'->save('org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($file), $document);
 }

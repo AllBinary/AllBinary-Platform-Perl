@@ -134,18 +134,21 @@ our $GL_WRITE_ONLY = 35001;
 
 sub glBindBuffer {
     my ($self, $target, $buffer) = @_;
+    return $self->SUPER::glBindBuffer(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glBindBuffer');
     die "abstract method glBindBuffer";
 }
 
 
 sub glBufferData {
     my ($self, $target, $size, $data, $usage) = @_;
+    return $self->SUPER::glBufferData(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glBufferData');
     die "abstract method glBufferData";
 }
 
 
 sub glBufferSubData {
     my ($self, $target, $offset, $size, $data) = @_;
+    return $self->SUPER::glBufferSubData(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glBufferSubData');
     die "abstract method glBufferSubData";
 }
 
@@ -163,20 +166,23 @@ sub glClipPlanef_j2 {
 
 sub glClipPlanef {
     my ($invocant, @arguments) = @_;
-    return $invocant->glClipPlanef_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glClipPlanef_j2(@arguments) if scalar(@arguments) == 2;
+    return glClipPlanef_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glClipPlanef_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glClipPlanef(@arguments) if __PACKAGE__->can('SUPER::glClipPlanef');
     die "No method glClipPlanef takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glColor4ub {
     my ($self, $red, $green, $blue, $alpha) = @_;
+    return $self->SUPER::glColor4ub(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glColor4ub');
     die "abstract method glColor4ub";
 }
 
 
 sub glColorPointer {
     my ($self, $size, $type, $stride, $offset) = @_;
+    return $self->SUPER::glColorPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glColorPointer');
     die "abstract method glColorPointer";
 }
 
@@ -194,14 +200,16 @@ sub glDeleteBuffers_j2 {
 
 sub glDeleteBuffers {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDeleteBuffers_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glDeleteBuffers_j2(@arguments) if scalar(@arguments) == 2;
+    return glDeleteBuffers_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glDeleteBuffers_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glDeleteBuffers(@arguments) if __PACKAGE__->can('SUPER::glDeleteBuffers');
     die "No method glDeleteBuffers takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glDrawElements {
     my ($self, $mode, $count, $type, $offset) = @_;
+    return $self->SUPER::glDrawElements(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glDrawElements');
     die "abstract method glDrawElements";
 }
 
@@ -219,8 +227,9 @@ sub glGenBuffers_j2 {
 
 sub glGenBuffers {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGenBuffers_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGenBuffers_j2(@arguments) if scalar(@arguments) == 2;
+    return glGenBuffers_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGenBuffers_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glGenBuffers(@arguments) if __PACKAGE__->can('SUPER::glGenBuffers');
     die "No method glGenBuffers takes " . scalar(@arguments) . " arguments";
 }
 
@@ -238,8 +247,9 @@ sub glGetBufferParameteriv_j3 {
 
 sub glGetBufferParameteriv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetBufferParameteriv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glGetBufferParameteriv_j3(@arguments) if scalar(@arguments) == 3;
+    return glGetBufferParameteriv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glGetBufferParameteriv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glGetBufferParameteriv(@arguments) if __PACKAGE__->can('SUPER::glGetBufferParameteriv');
     die "No method glGetBufferParameteriv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -257,8 +267,9 @@ sub glGetClipPlanef_j2 {
 
 sub glGetClipPlanef {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetClipPlanef_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGetClipPlanef_j2(@arguments) if scalar(@arguments) == 2;
+    return glGetClipPlanef_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGetClipPlanef_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glGetClipPlanef(@arguments) if __PACKAGE__->can('SUPER::glGetClipPlanef');
     die "No method glGetClipPlanef takes " . scalar(@arguments) . " arguments";
 }
 
@@ -276,8 +287,9 @@ sub glGetFloatv_j2 {
 
 sub glGetFloatv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetFloatv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGetFloatv_j2(@arguments) if scalar(@arguments) == 2;
+    return glGetFloatv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGetFloatv_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glGetFloatv(@arguments) if __PACKAGE__->can('SUPER::glGetFloatv');
     die "No method glGetFloatv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -295,8 +307,9 @@ sub glGetLightfv_j3 {
 
 sub glGetLightfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetLightfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glGetLightfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glGetLightfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glGetLightfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glGetLightfv(@arguments) if __PACKAGE__->can('SUPER::glGetLightfv');
     die "No method glGetLightfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -314,8 +327,9 @@ sub glGetMaterialfv_j3 {
 
 sub glGetMaterialfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetMaterialfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glGetMaterialfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glGetMaterialfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glGetMaterialfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glGetMaterialfv(@arguments) if __PACKAGE__->can('SUPER::glGetMaterialfv');
     die "No method glGetMaterialfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -333,8 +347,9 @@ sub glGetTexEnviv_j3 {
 
 sub glGetTexEnviv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetTexEnviv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glGetTexEnviv_j3(@arguments) if scalar(@arguments) == 3;
+    return glGetTexEnviv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glGetTexEnviv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glGetTexEnviv(@arguments) if __PACKAGE__->can('SUPER::glGetTexEnviv');
     die "No method glGetTexEnviv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -352,8 +367,9 @@ sub glGetTexParameterfv_j3 {
 
 sub glGetTexParameterfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetTexParameterfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glGetTexParameterfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glGetTexParameterfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glGetTexParameterfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glGetTexParameterfv(@arguments) if __PACKAGE__->can('SUPER::glGetTexParameterfv');
     die "No method glGetTexParameterfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -371,38 +387,44 @@ sub glGetTexParameteriv_j3 {
 
 sub glGetTexParameteriv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetTexParameteriv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glGetTexParameteriv_j3(@arguments) if scalar(@arguments) == 3;
+    return glGetTexParameteriv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glGetTexParameteriv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glGetTexParameteriv(@arguments) if __PACKAGE__->can('SUPER::glGetTexParameteriv');
     die "No method glGetTexParameteriv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glIsBuffer {
     my ($self, $buffer) = @_;
+    return $self->SUPER::glIsBuffer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glIsBuffer');
     die "abstract method glIsBuffer";
 }
 
 
 sub glIsEnabled {
     my ($self, $cap) = @_;
+    return $self->SUPER::glIsEnabled(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glIsEnabled');
     die "abstract method glIsEnabled";
 }
 
 
 sub glIsTexture {
     my ($self, $texture) = @_;
+    return $self->SUPER::glIsTexture(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glIsTexture');
     die "abstract method glIsTexture";
 }
 
 
 sub glNormalPointer {
     my ($self, $type, $stride, $offset) = @_;
+    return $self->SUPER::glNormalPointer(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glNormalPointer');
     die "abstract method glNormalPointer";
 }
 
 
 sub glPointParameterf {
     my ($self, $pname, $param) = @_;
+    return $self->SUPER::glPointParameterf(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glPointParameterf');
     die "abstract method glPointParameterf";
 }
 
@@ -420,20 +442,23 @@ sub glPointParameterfv_j2 {
 
 sub glPointParameterfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glPointParameterfv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glPointParameterfv_j2(@arguments) if scalar(@arguments) == 2;
+    return glPointParameterfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glPointParameterfv_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glPointParameterfv(@arguments) if __PACKAGE__->can('SUPER::glPointParameterfv');
     die "No method glPointParameterfv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glTexCoordPointer {
     my ($self, $size, $type, $stride, $offset) = @_;
+    return $self->SUPER::glTexCoordPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glTexCoordPointer');
     die "abstract method glTexCoordPointer";
 }
 
 
 sub glTexEnvi {
     my ($self, $target, $pname, $param) = @_;
+    return $self->SUPER::glTexEnvi(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glTexEnvi');
     die "abstract method glTexEnvi";
 }
 
@@ -451,8 +476,9 @@ sub glTexEnviv_j3 {
 
 sub glTexEnviv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glTexEnviv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glTexEnviv_j3(@arguments) if scalar(@arguments) == 3;
+    return glTexEnviv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glTexEnviv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glTexEnviv(@arguments) if __PACKAGE__->can('SUPER::glTexEnviv');
     die "No method glTexEnviv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -470,8 +496,9 @@ sub glTexParameterfv_j3 {
 
 sub glTexParameterfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glTexParameterfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glTexParameterfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glTexParameterfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glTexParameterfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glTexParameterfv(@arguments) if __PACKAGE__->can('SUPER::glTexParameterfv');
     die "No method glTexParameterfv takes " . scalar(@arguments) . " arguments";
 }
 
@@ -489,14 +516,16 @@ sub glTexParameteriv_j3 {
 
 sub glTexParameteriv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glTexParameteriv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glTexParameteriv_j3(@arguments) if scalar(@arguments) == 3;
+    return glTexParameteriv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glTexParameteriv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glTexParameteriv(@arguments) if __PACKAGE__->can('SUPER::glTexParameteriv');
     die "No method glTexParameteriv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glVertexPointer {
     my ($self, $size, $type, $stride, $offset) = @_;
+    return $self->SUPER::glVertexPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glVertexPointer');
     die "abstract method glVertexPointer";
 }
 

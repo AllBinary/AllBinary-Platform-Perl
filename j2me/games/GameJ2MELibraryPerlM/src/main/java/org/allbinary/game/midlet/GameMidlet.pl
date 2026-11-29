@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{COMMAND_NAME} = "command Name/Label: ";
     $self->{NO_COMMAND} = "No Command";
     $self->{NO_DISPLAYABLE} = "No Displayable";
-    $self->{COMMAND_ACTION} = 'org::allbinary::logic::string::StringMaker'->new()->append("GameMidlet::")->append($self->{midletStrings}->{COMMAND_ACTION})->toString();
+    $self->{COMMAND_ACTION} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("GameMidlet::")->append($self->{midletStrings}->{COMMAND_ACTION}));
     $self->{PAUSE_APP_BACKGROUND} = "pauseAppBackground";
     $self->{UN_PAUSE_APP_BACKGROUND} = "unPauseAppBackground";
     $self->{aboutCommandProcessor} = 'org::allbinary::graphics::displayable::screen::AboutCommandProcessor'->getInstance();
@@ -45,8 +45,8 @@ sub _init_fields {
     $self->{gameStartTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(240);
     $self->{fullScreenUtil} = 'org::allbinary::canvas::FullScreenUtil'->getInstance();
     $self->{debugInterface} = undef unless exists $self->{debugInterface};
-    $self->{allbinaryGameCanvasRunnableInterface} = $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE;
-    $self->{thread} = $org::allbinary::thread::NullThread::NULL_THREAD;
+    $self->{allbinaryGameCanvasRunnableInterface} = ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'));
+    $self->{thread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
     $self->{loadGameForm} = undef unless exists $self->{loadGameForm};
     $self->{isFullScreen} = 0 unless exists $self->{isFullScreen};
     $self->{resized} = 0 unless exists $self->{resized};
@@ -73,12 +73,14 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
 }
 
 
 # throws Exception
 sub setDemo {
     my ($self) = @_;
+    return $self->SUPER::setDemo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setDemo');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -86,6 +88,7 @@ sub setDemo {
 # throws Exception
 sub createGame {
     my ($self) = @_;
+    return $self->SUPER::createGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createGame');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -93,17 +96,20 @@ sub createGame {
 # throws Exception
 sub mediaShutdown {
     my ($self) = @_;
+    return $self->SUPER::mediaShutdown(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::mediaShutdown');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub stopAll {
     my ($self) = @_;
+    return $self->SUPER::stopAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stopAll');
 }
 
 
 sub pauseApp {
     my ($self) = @_;
+    return $self->SUPER::pauseApp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pauseApp');
         $self->pauseAppBackground(1);
         my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
         $gameAdState->getAdvertisements()->stopAll();
@@ -112,8 +118,10 @@ sub pauseApp {
 
 sub pauseAppBackground {
     my ($self, $background) = @_;
+    return $self->SUPER::pauseAppBackground(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::pauseAppBackground');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{PAUSE_APP_BACKGROUND});
-        if ($self->{allbinaryGameCanvasRunnableInterface} != $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE) {
+        if (!java::lang::Object::jsame($self->{allbinaryGameCanvasRunnableInterface}, ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')))
+            ) {
             $self->{allbinaryGameCanvasRunnableInterface}->pause();
         } else {
             $self->{logUtil}->putF("<<<<<< Null", $self, $self->{PAUSE_APP_BACKGROUND});
@@ -124,6 +132,7 @@ sub pauseAppBackground {
 
 sub unPauseApp {
     my ($self) = @_;
+    return $self->SUPER::unPauseApp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::unPauseApp');
         $self->unPauseAppBackground(1);
         my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
         $gameAdState->getAdvertisements()->startAll();
@@ -132,10 +141,12 @@ sub unPauseApp {
 
 sub unPauseAppBackground {
     my ($self, $background) = @_;
+    return $self->SUPER::unPauseAppBackground(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::unPauseAppBackground');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{UN_PAUSE_APP_BACKGROUND});
         'org::allbinary::input::AllBinarySensorManager'->getInstance()->init();
         my $gameCanvasRunnableInterface = $self->{allbinaryGameCanvasRunnableInterface};
-        if ($gameCanvasRunnableInterface != $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE) {
+        if (!java::lang::Object::jsame($gameCanvasRunnableInterface, ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')))
+            ) {
             $gameCanvasRunnableInterface->unPause();
         } else {
             $self->{logUtil}->putF("<<<<<< Null", $self, $self->{UN_PAUSE_APP_BACKGROUND});
@@ -145,6 +156,7 @@ sub unPauseAppBackground {
 
 sub destroyAppInRunnable {
     my ($self, $unconditional, $isProgress) = @_;
+    return $self->SUPER::destroyAppInRunnable(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::destroyAppInRunnable');
         my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
         if ($isProgress) {
             $progressCanvas->start();
@@ -159,14 +171,15 @@ sub destroyAppInRunnable {
 
 sub destroyApp {
     my ($self, $unconditional) = @_;
+    return $self->SUPER::destroyApp(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::destroyApp');
         my $METHOD_NAME = "GameMidlet::destroyApp";
         try {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::canvas::GameStatisticsFactory'->getInstance()->toString(), $self, $METHOD_NAME);
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::canvas::GameStatisticsFactory'->getInstance()), $self, $METHOD_NAME);
             my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
             $gameAdState->getAdvertisements()->stopAll();
-            if (!$self->isDestroyed()) {
+            if (!($self->isDestroyed())) {
                 $self->stopGameCanvasRunnableInterface();
-                $self->setGameCanvasRunnableInterface($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE);
+                $self->setGameCanvasRunnableInterface(($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')));
                 $self->mediaShutdown();
             } else {
                 $self->{logUtil}->putF("Midlet Managment Error: Midlet Should Only Be Destroyed Once", $self, $METHOD_NAME);
@@ -183,18 +196,21 @@ sub destroyApp {
 # throws MIDletStateChangeException
 sub startApp {
     my ($self) = @_;
+    return $self->SUPER::startApp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::startApp');
         try {
             my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
             $gameAdState->getAdvertisements()->startAll();
             my $START_APP = "startApp";
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $START_APP);
             my $gameCanvasRunnableInterface = $self->{allbinaryGameCanvasRunnableInterface};
-            if ($gameCanvasRunnableInterface == $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE) {
+            if (java::lang::Object::jsame($gameCanvasRunnableInterface, ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')))
+            ) {
                 $self->{gameMidletStateFactory}->setCurrentGameState($self->{gameStateFactory}->{NO_GAME_STATE});
                 $self->setDemo();
             } else {
                 $self->{logUtil}->putF("GameCanvasRunnableInterface is available", $self, $START_APP);
-                if ($gameCanvasRunnableInterface == $self->getCurrentDisplayable()) {
+                if (java::lang::Object::jsame($gameCanvasRunnableInterface, $self->getCurrentDisplayable())
+            ) {
                     $self->unPauseAppBackground(0);
                 } else {
                     $self->{logUtil}->putF("GameCanvasRunnableInterface is not current displayable", $self, $START_APP);
@@ -210,40 +226,53 @@ sub startApp {
 
 sub commandAction {
     my ($self, $command, $displayable) = @_;
+    return $self->SUPER::commandAction(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::commandAction');
         try {
             my $displayableAsString = $self->{NO_DISPLAYABLE};
             if (defined($displayable)) {
-                $displayableAsString = $displayable->toString();
+                $displayableAsString = java::lang::Object::jstring($displayable);
             }
             my $label = $self->{NO_COMMAND};
             if (defined($command)) {
                 $label = $command->getLabel();
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{COMMAND_NAME})->append($label)->append($self->{DISPLAYABLE})->append($displayableAsString)->toString(), $self, $self->{COMMAND_ACTION});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{COMMAND_NAME})->append($label)->append($self->{DISPLAYABLE})->append($displayableAsString)), $self, $self->{COMMAND_ACTION});
             my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
             my $allbinaryGameCanvasRunnableInterface = $self->{allbinaryGameCanvasRunnableInterface};
             my $gameCanvasRunnableInterface = $allbinaryGameCanvasRunnableInterface;
-            if ($command == $gameCommandsFactory->{SHOW_GAME_CANVAS}) {
-                if ($self->getDisplay()->getCurrent() != $gameCanvasRunnableInterface && $allbinaryGameCanvasRunnableInterface->getType() != $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE->getType()) {
+            if (java::lang::Object::jsame($command, $gameCommandsFactory->{SHOW_GAME_CANVAS})
+            ) {
+                if (!java::lang::Object::jsame($self->getDisplay()->getCurrent(), $gameCanvasRunnableInterface)
+             && !java::lang::Object::jsame($allbinaryGameCanvasRunnableInterface->getType(), ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))->getType())
+            ) {
                     $self->setDisplay($gameCanvasRunnableInterface);
                 }
                 $self->unPauseAppBackground(0);
-            } elsif ($command == $gameCommandsFactory->{CLOSE_AND_SHOW_GAME_CANVAS}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{CLOSE_AND_SHOW_GAME_CANVAS})
+            ) {
                 my $menuListener = $displayable;
                 $menuListener->close();
                 $self->setDisplay($gameCanvasRunnableInterface);
                 $self->unPauseAppBackground(0);
-            } elsif ($command == $gameCommandsFactory->{EXIT_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{EXIT_COMMAND})
+            ) {
                 if ('org::allbinary::game::midlet::GameMidletEventHandler'->getInstance()->getEventListenerInterfaceListP()->size() == 0) {
                     $self->exitProgress(1);
                 }
                 'org::allbinary::game::midlet::GameMidletEventHandler'->getInstance()->fireEvent('org::allbinary::game::midlet::DemoGameMidletEvent'->new($self, 'org::allbinary::game::midlet::DemoGameMidletStateFactory'->getInstance()->{NONE}));
-            } elsif ($command == $gameCommandsFactory->{EXIT_WITHOUT_PROGRESS_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{EXIT_WITHOUT_PROGRESS_COMMAND})
+            ) {
                 $self->exitProgress(0);
-            } elsif ($command == $gameCommandsFactory->{START_COMMAND} || $command == $gameCommandsFactory->{RESTART_COMMAND} || $command == $gameCommandsFactory->{CONTINUE_COMMAND}) {
-                if ($self->{gameMidletStateFactory}->getCurrentGameState() != $self->{gameStateFactory}->{PLAYING_GAME_STATE} || $command == $gameCommandsFactory->{RESTART_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{START_COMMAND})
+             || java::lang::Object::jsame($command, $gameCommandsFactory->{RESTART_COMMAND})
+             || java::lang::Object::jsame($command, $gameCommandsFactory->{CONTINUE_COMMAND})
+            ) {
+                if (!java::lang::Object::jsame($self->{gameMidletStateFactory}->getCurrentGameState(), $self->{gameStateFactory}->{PLAYING_GAME_STATE})
+             || java::lang::Object::jsame($command, $gameCommandsFactory->{RESTART_COMMAND})
+            ) {
                     if ($self->{gameStartTimeHelper}->isTimeTNT()) {
-                        if ($command == $gameCommandsFactory->{START_COMMAND} && $self->isDemoLoading()) {
+                        if (java::lang::Object::jsame($command, $gameCommandsFactory->{START_COMMAND})
+             && $self->isDemoLoading()) {
                             $self->{logUtil}->putF("Trying to Start Game Before Loading Complete", $self, $self->{midletStrings}->{COMMAND_ACTION});
                         } else {
                             $self->{startedBefore} = 1;
@@ -256,16 +285,18 @@ sub commandAction {
                 } else {
                     $self->{logUtil}->putF("Already in playing state", $self, $self->{COMMAND_ACTION});
                 }
-            } elsif ($command == $gameCommandsFactory->{BUY_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{BUY_COMMAND})
+            ) {
                 my $inApplicationPurchaseFactory = 'org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'->getInstance();
                 my $list = 'org::allbinary::logic::system::security::licensing::LockableFeatureFactory'->getInstance()->getList();
                 my $lockableFeature = $list->get(0);
-                if ($list->size() > 0 && !$inApplicationPurchaseFactory->isPurchased($lockableFeature)) {
+                if ($list->size() > 0 && !($inApplicationPurchaseFactory->isPurchased($lockableFeature))) {
                     $inApplicationPurchaseFactory->purchase($lockableFeature);
                 } else {
                     'org::allbinary::game::input::TextNotificationUtil'->getInstance()->fireSuccess("Already Purchased");
                 }
-            } elsif ($command == $gameCommandsFactory->{QUIT_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{QUIT_COMMAND})
+            ) {
                 if ($self->{gameStartTimeHelper}->isTimeTNT()) {
                     if ((Scalar::Util::blessed($displayable) && $displayable->isa('org::allbinary::game::score::displayable::HighScoreTextBox'))) {
                         my $menuListener = $displayable;
@@ -275,36 +306,44 @@ sub commandAction {
                     $self->{gameMidletStateFactory}->setCurrentGameState($self->{gameStateFactory}->{NO_GAME_STATE});
                     $self->setDemo();
                 }
-            } elsif ($command == $self->{myCommandsFactory}->{RESUME_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $self->{myCommandsFactory}->{RESUME_COMMAND})
+            ) {
                 $self->unPauseAppBackground(0);
-            } elsif ($command == $self->{myCommandsFactory}->{PAUSE_COMMAND}) {
+            } elsif (java::lang::Object::jsame($command, $self->{myCommandsFactory}->{PAUSE_COMMAND})
+            ) {
                 $self->pauseAppBackground(0);
-            } elsif ($command == $self->{myCommandsFactory}->{SET_DISPLAYABLE}) {
+            } elsif (java::lang::Object::jsame($command, $self->{myCommandsFactory}->{SET_DISPLAYABLE})
+            ) {
                 $self->pauseAppBackground(0);
                 $self->setDisplay($displayable);
-            } elsif ($command == $gameCommandsFactory->{SET_MENU_DISPLAYABLE}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{SET_MENU_DISPLAYABLE})
+            ) {
                 $self->pauseAppBackground(0);
                 my $menuListener = $displayable;
                 $menuListener->open();
                 $self->setDisplay($displayable);
-            } elsif ($command == $gameCommandsFactory->{START_TRACE}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{START_TRACE})
+            ) {
                 $self->{debugInterface}->start();
                 my $gameCanvas = $allbinaryGameCanvasRunnableInterface;
                 $gameCanvas->addCommand($gameCommandsFactory->{STOP_TRACE});
                 $gameCanvas->removeCommand($gameCommandsFactory->{START_TRACE});
-            } elsif ($command == $gameCommandsFactory->{STOP_TRACE}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{STOP_TRACE})
+            ) {
                 $self->pauseAppBackground(0);
                 $self->{debugInterface}->stop();
                 $self->unPauseAppBackground(0);
                 my $gameCanvas = $allbinaryGameCanvasRunnableInterface;
                 $gameCanvas->addCommand($gameCommandsFactory->{START_TRACE});
                 $gameCanvas->removeCommand($gameCommandsFactory->{STOP_TRACE});
-            } elsif ($command == $gameCommandsFactory->{DEFAULT_OPTIONS}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{DEFAULT_OPTIONS})
+            ) {
                 my $tempDisplayable = $displayable;
                 if ((Scalar::Util::blessed($tempDisplayable) && $tempDisplayable->isa('org::allbinary::game::configuration::GameOptionsForm'))) {
                     'org::allbinary::game::configuration::feature::GameFeatureFormUtil'->getInstance()->setDefault($tempDisplayable);
                 }
-            } elsif ($command == $org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::DISPLAY) {
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas', 'DISPLAY')))
+            ) {
                 my $tempDisplayable = $displayable;
                 if ((Scalar::Util::blessed($tempDisplayable) && $tempDisplayable->isa('org::allbinary::game::displayable::canvas::GameInputMappingCanvas'))) {
                     my $gameInputMappingCanvas = $tempDisplayable;
@@ -317,24 +356,29 @@ sub commandAction {
                     my $highScoresCanvas = $tempDisplayable;
                     $highScoresCanvas->updateCommand($command);
                 }
-            } elsif ($command == 'org::allbinary::game::score::HighScoreCommands'->getInstance()->{DISPLAY}) {
+            } elsif (java::lang::Object::jsame($command, 'org::allbinary::game::score::HighScoreCommands'->getInstance()->{DISPLAY})
+            ) {
                 $self->commandAction($gameCommandsFactory->{SET_MENU_DISPLAYABLE}, $self->createHighScoresCanvas());
-            } elsif ($command == $org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::CLOSE) {
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::CLOSE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas', 'CLOSE')))
+            ) {
                 my $menuListener = $displayable;
                 $menuListener->close();
-                $self->commandAction($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY, $javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
-            } elsif ($command == $org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY) {
+                $self->commandAction(($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')), ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')))
+            ) {
                 if ('org::allbinary::J2MEUtil'->isHTML()) {
                     $self->pauseAppBackground(0);
                 }
                 $self->commandAction($gameCommandsFactory->{SET_MENU_DISPLAYABLE}, $self->getInputMappingCanvas());
-            } elsif ($command == $org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DEFAULT) {
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DEFAULT // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DEFAULT')))
+            ) {
                 my $tempDisplayable = $displayable;
                 if ((Scalar::Util::blessed($tempDisplayable) && $tempDisplayable->isa('org::allbinary::game::displayable::canvas::GameInputMappingCanvas'))) {
                     my $gameInputMappingCanvas = $tempDisplayable;
                     $gameInputMappingCanvas->setDefault();
                 }
-            } elsif ($command == $org::allbinary::game::configuration::InGameOptionsForm::DISPLAY) {
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::configuration::InGameOptionsForm::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::configuration::InGameOptionsForm', 'DISPLAY')))
+            ) {
                 $self->pauseAppBackground(0);
                 my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
                 $progressCanvas->addNormalPortion(50, "In Game Options");
@@ -344,10 +388,12 @@ sub commandAction {
                 my $inGameOptionsForm = $inGameOptionsFormFactory->get();
                 $inGameOptionsForm->setItemStateListener($allbinaryGameCanvasRunnableInterface);
                 $self->commandAction($gameCommandsFactory->{SET_MENU_DISPLAYABLE}, $inGameOptionsForm);
-            } elsif ($command == $org::allbinary::game::configuration::InGameOptionsForm::DEFAULT) {
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::configuration::InGameOptionsForm::DEFAULT // java::lang::Object::jstatic('org::allbinary::game::configuration::InGameOptionsForm', 'DEFAULT')))
+            ) {
                 my $inGameOptionsForm = 'org::allbinary::game::configuration::InGameOptionsFormFactory'->getInstance()->get();
                 'org::allbinary::game::configuration::feature::GameFeatureFormUtil'->getInstance()->setDefault($inGameOptionsForm);
-            } elsif ($command == $gameCommandsFactory->{DISPLAY_OPTIONS}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{DISPLAY_OPTIONS})
+            ) {
                 'org::allbinary::media::audio::AllBinaryMediaManager'->setMuted(1);
                 $self->stopAll();
                 my $mainFeatureFactory = 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance();
@@ -355,7 +401,8 @@ sub commandAction {
                 'org::allbinary::graphics::ResizableListenerHandler'->getInstance()->fireEvent(1);
                 $self->setResized(0);
                 $self->commandAction($gameCommandsFactory->{SET_MENU_DISPLAYABLE}, $self->getGameOptionsForm());
-            } elsif ($command == $gameCommandsFactory->{CLOSE_OPTIONS}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{CLOSE_OPTIONS})
+            ) {
                 'org::allbinary::graphics::ResizableListenerHandler'->getInstance()->fireEvent(0);
                 $self->commandAction($gameCommandsFactory->{CLOSE_AND_SHOW_GAME_CANVAS}, $displayable);
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
@@ -364,24 +411,27 @@ sub commandAction {
                 $stringBuffer->appendboolean($self->{fullScreenUtil}->isScreenChange($self->{isFullScreen}));
                 $stringBuffer->append(" isResized: ");
                 $stringBuffer->appendboolean($self->isResized());
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $self->{COMMAND_ACTION});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $self->{COMMAND_ACTION});
                 if ($self->isResized() || $self->{fullScreenUtil}->isScreenChange($self->{isFullScreen})) {
                     $self->updateFullScreen();
                 }
                 'org::allbinary::media::audio::AllBinaryMediaManager'->setMuted(0);
-            } elsif ($command == $gameCommandsFactory->{DISPLAY_LOAD_FORM}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{DISPLAY_LOAD_FORM})
+            ) {
                 $self->pauseAppBackground(0);
                 my $keyValuePersistance = 'org::allbinary::game::configuration::persistance::GamePersistanceSingleton'->getInstance();
                 $keyValuePersistance->clear();
                 $keyValuePersistance->loadAll($self->{abeClientInformation});
-                if ($self->getLoadGameForm() == 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm()) {
+                if (java::lang::Object::jsame($self->getLoadGameForm(), 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm())
+            ) {
                     my $layerManager = $self->createGameLayerManager();
                     $self->setLoadGameForm('org::allbinary::game::configuration::LoadGameForm'->new($self, "Load Game", $layerManager->getBackgroundBasicColor(), $layerManager->getForegroundBasicColor()));
                 } else {
                     $self->getLoadGameForm()->update();
                 }
                 $self->commandAction($gameCommandsFactory->{SET_MENU_DISPLAYABLE}, $self->getLoadGameForm());
-            } elsif ($command == $gameCommandsFactory->{LOAD_FILE}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{LOAD_FILE})
+            ) {
                 my $loadGameForm = $self->getLoadGameForm();
                 my $index = $loadGameForm->getSelectedId();
                 if ($index != -1) {
@@ -389,11 +439,12 @@ sub commandAction {
                     $self->setStartStateHashtable($keyValuePersistance->get($index));
                     my $menuListener = $self->getLoadGameForm();
                     $menuListener->close();
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->toString(), $self, $self->{COMMAND_ACTION});
-                    $self->commandAction($gameCommandsFactory->{START_COMMAND}, $javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->toString(), $self, $self->{COMMAND_ACTION});
+                    'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()), $self, $self->{COMMAND_ACTION});
+                    $self->commandAction($gameCommandsFactory->{START_COMMAND}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+                    'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()), $self, $self->{COMMAND_ACTION});
                 }
-            } elsif ($command == $gameCommandsFactory->{DELETE_FILE}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{DELETE_FILE})
+            ) {
                 my $loadGameForm = $self->getLoadGameForm();
                 my $index = $loadGameForm->getSelectedText();
                 if ($index != -1) {
@@ -403,12 +454,14 @@ sub commandAction {
                     $keyValuePersistance->loadAllSize($self->{abeClientInformation}, 1);
                     $self->getLoadGameForm()->update();
                 }
-            } elsif ($command == $gameCommandsFactory->{SAVE}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{SAVE})
+            ) {
                 my $keyValuePersistance = 'org::allbinary::game::configuration::persistance::GamePersistanceSingleton'->getInstance();
                 $self->pauseAppBackground(0);
                 $keyValuePersistance->save($self->{abeClientInformation}, $self->getCurrentStateHashtable());
                 $self->unPauseAppBackground(0);
-            } elsif ($command == $org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND) {
+            } elsif (java::lang::Object::jsame($command, ($org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND // java::lang::Object::jstatic('org::allbinary::game::score::displayable::HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND')))
+            ) {
                 $self->{logUtil}->putF("Submitted Score", $self, $self->{COMMAND_ACTION});
                 if ((Scalar::Util::blessed($displayable) && $displayable->isa('org::allbinary::game::score::displayable::HighScoreTextBox'))) {
                     my $highScoreTextBox = $displayable;
@@ -416,11 +469,14 @@ sub commandAction {
                 }
                 $allbinaryGameCanvasRunnableInterface->setHighScoreSubmitted(1);
                 $self->commandAction($gameCommandsFactory->{CLOSE_AND_SHOW_GAME_CANVAS}, $displayable);
-            } elsif ($command == $gameCommandsFactory->{DISPLAY_ABOUT}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{DISPLAY_ABOUT})
+            ) {
                 $self->{aboutCommandProcessor}->process($self, $gameCommandsFactory->{SET_MENU_DISPLAYABLE}, $self->getAboutCanvas());
-            } elsif ($command == $gameCommandsFactory->{OPEN_WEB_URL}) {
-                $self->{webCommandProcessor}->process($self, $gameCommandsFactory->{OPEN_WEB_URL}, $javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
-            } elsif ($command == $gameCommandsFactory->{TOGGLE_KEYBOARD}) {
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{OPEN_WEB_URL})
+            ) {
+                $self->{webCommandProcessor}->process($self, $gameCommandsFactory->{OPEN_WEB_URL}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+            } elsif (java::lang::Object::jsame($command, $gameCommandsFactory->{TOGGLE_KEYBOARD})
+            ) {
                 my $virtualKeyboardEventHandler = 'org::allbinary::input::event::VirtualKeyboardEventHandler'->getInstance();
                 $virtualKeyboardEventHandler->fireEvent($virtualKeyboardEventHandler->{SHOW_EVENT});
             } elsif ($self->{tsUtil}->compareTo($command->getLabel(), $gameCommandsFactory->{TOGGLE_FULLSCREEN}->getLabel()) == 0) {
@@ -434,8 +490,9 @@ sub commandAction {
                 $self->updateFullScreen();
             }
         } catch ($e) {
-            $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($command->getLabel())->toString(), $self, $self->{midletStrings}->{COMMAND_ACTION}, $e);
-            if ($command != 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_COMMAND}) {
+            $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($command->getLabel())), $self, $self->{midletStrings}->{COMMAND_ACTION}, $e);
+            if (!java::lang::Object::jsame($command, 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_COMMAND})
+            ) {
                 $self->exitProgress(0);
             }
         }
@@ -444,6 +501,7 @@ sub commandAction {
 
 sub updateFullScreen {
     my ($self) = @_;
+    return $self->SUPER::updateFullScreen(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateFullScreen');
         my $mainFeatureFactory = 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance();
         my $isFullScreen = $self->{features}->isFeature($mainFeatureFactory->{FULL_SCREEN});
         my $displayable = $self->getDisplay()->getCurrent();
@@ -456,6 +514,7 @@ sub updateFullScreen {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
@@ -463,6 +522,7 @@ sub onEvent {
 # throws Exception
 sub getInputMappingInstructionsCanvas {
     my ($self) = @_;
+    return $self->SUPER::getInputMappingInstructionsCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputMappingInstructionsCanvas');
         return 'org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas'->new($self, $self->createGameLayerManager());
 }
 
@@ -470,6 +530,7 @@ sub getInputMappingInstructionsCanvas {
 # throws Exception
 sub getInputMappingCanvas {
     my ($self) = @_;
+    return $self->SUPER::getInputMappingCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputMappingCanvas');
         return 'org::allbinary::game::displayable::canvas::GameInputMappingCanvas'->new($self->{abeClientInformation}, $self, $self->createGameLayerManager(), $self->getHelpPaintable());
 }
 
@@ -477,6 +538,7 @@ sub getInputMappingCanvas {
 # throws Exception
 sub getAboutCanvas {
     my ($self) = @_;
+    return $self->SUPER::getAboutCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAboutCanvas');
         return 'org::allbinary::game::displayable::canvas::BasicPaintablesCanvas'->new($self, 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{ABOUT}, $self->createGameLayerManager(), 'org::allbinary::graphics::displayable::screen::AboutPaintableFactory'->getInstance()->{paintableArray});
 }
 
@@ -484,6 +546,7 @@ sub getAboutCanvas {
 # throws Exception
 sub getHelpPaintable {
     my ($self) = @_;
+    return $self->SUPER::getHelpPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHelpPaintable');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -491,6 +554,7 @@ sub getHelpPaintable {
 # throws Exception
 sub createHighScoresCanvas {
     my ($self) = @_;
+    return $self->SUPER::createHighScoresCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHighScoresCanvas');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -498,9 +562,10 @@ sub createHighScoresCanvas {
 # throws Exception
 sub startGameCanvasRunnableInterface {
     my ($self) = @_;
+    return $self->SUPER::startGameCanvasRunnableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::startGameCanvasRunnableInterface');
         my $threadFactoryUtil = 'org::allbinary::thread::ThreadFactoryUtil'->getInstance();
         $self->{thread} = $threadFactoryUtil->getInstanceGameCanvasRunnable($self->{allbinaryGameCanvasRunnableInterface});
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Thread Priority: ")->appendint(int($self->{thread}->getPriority()))->toString(), $self, "startGameCanvasRunnableInterface");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Thread Priority: ")->appendint(int($self->{thread}->getPriority()))), $self, "startGameCanvasRunnableInterface");
         $self->{allbinaryGameCanvasRunnableInterface}->setThread($self->{thread});
         $threadFactoryUtil->start($self->{thread});
 }
@@ -509,13 +574,15 @@ sub startGameCanvasRunnableInterface {
 # throws Exception
 sub stopGameCanvasRunnableInterface {
     my ($self) = @_;
+    return $self->SUPER::stopGameCanvasRunnableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stopGameCanvasRunnableInterface');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{gameStrings}->{STOP_GAME_CANVAS_RUNNABLE_INTERFACE});
         'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->removeAllListeners();
         'org::allbinary::graphics::color::ColorChangeEventHandler'->getInstance()->removeAllListeners();
         'org::allbinary::game::displayable::canvas::GameEventHandlerUtil'->removeAllListeners();
         my $gameCanvasRunnableInterface = $self->{allbinaryGameCanvasRunnableInterface};
-        if ($gameCanvasRunnableInterface != $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Set Running False: ")->append($gameCanvasRunnableInterface->toString())->toString(), $self, $self->{gameStrings}->{STOP_GAME_CANVAS_RUNNABLE_INTERFACE});
+        if (!java::lang::Object::jsame($gameCanvasRunnableInterface, ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')))
+            ) {
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Set Running False: ")->append(java::lang::Object::jstring($gameCanvasRunnableInterface))), $self, $self->{gameStrings}->{STOP_GAME_CANVAS_RUNNABLE_INTERFACE});
             $gameCanvasRunnableInterface->setRunning(0);
         } else {
             $self->{logUtil}->putF("StopGame - Could Not Stop", $self, $self->{gameStrings}->{STOP_GAME_CANVAS_RUNNABLE_INTERFACE});
@@ -533,25 +600,29 @@ sub stopGameCanvasRunnableInterface {
 
 sub getGameCanvasRunnableInterface {
     my ($self) = @_;
+    return $self->SUPER::getGameCanvasRunnableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameCanvasRunnableInterface');
         return $self->{allbinaryGameCanvasRunnableInterface};
 }
 
 
 sub setGameCanvasRunnableInterface {
     my ($self, $gameCanvasRunnableInterface) = @_;
+    return $self->SUPER::setGameCanvasRunnableInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::displayable::canvas::GameCanvasRunnableInterface'))) && __PACKAGE__->can('SUPER::setGameCanvasRunnableInterface');
         $self->{allbinaryGameCanvasRunnableInterface} = $gameCanvasRunnableInterface;
 }
 
 
 sub createGameLayerManager {
     my ($self) = @_;
-        my $gameInfo = 'org::allbinary::game::GameInfo'->new('org::allbinary::game::GameTypeFactory'->getInstance()->{SINGLE_PLAYER}, $org::allbinary::game::GameMode::SERVER, 'org::allbinary::game::PlayerTypesFactory'->getInstance()->{PLAYER_TYPE_ONE}, 1, 1);
+    return $self->SUPER::createGameLayerManager(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createGameLayerManager');
+        my $gameInfo = 'org::allbinary::game::GameInfo'->new('org::allbinary::game::GameTypeFactory'->getInstance()->{SINGLE_PLAYER}, ($org::allbinary::game::GameMode::SERVER // java::lang::Object::jstatic('org::allbinary::game::GameMode', 'SERVER')), 'org::allbinary::game::PlayerTypesFactory'->getInstance()->{PLAYER_TYPE_ONE}, 1, 1);
         return 'org::allbinary::game::layer::AllBinaryGameLayerManager'->new($self->{basicColorFactory}->{BLACK}, $self->{basicColorFactory}->{WHITE}, $gameInfo);
 }
 
 
 sub getGameOptionsForm {
     my ($self) = @_;
+    return $self->SUPER::getGameOptionsForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameOptionsForm');
         my $layerManager = $self->createGameLayerManager();
         return 'org::allbinary::game::configuration::GameOptionsFormFactory'->getInstance()->init($self, "Game Options", $layerManager->getBackgroundBasicColor(), $layerManager->getForegroundBasicColor());
 }
@@ -560,6 +631,7 @@ sub getGameOptionsForm {
 # throws Exception
 sub save {
     my ($self) = @_;
+    return $self->SUPER::save(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::save');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{SAVE});
         my $hashtable = $self->getCurrentStateHashtable();
         'org::allbinary::game::configuration::persistance::GamePersistanceSingleton'->getInstance()->save($self->{abeClientInformation}, $hashtable);
@@ -569,9 +641,11 @@ sub save {
 # throws Exception
 sub getCurrentStateHashtable {
     my ($self) = @_;
+    return $self->SUPER::getCurrentStateHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentStateHashtable');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getCurrentStateHashtable");
         my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        if ($self->{allbinaryGameCanvasRunnableInterface} != $org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE) {
+        if (!java::lang::Object::jsame($self->{allbinaryGameCanvasRunnableInterface}, ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE')))
+            ) {
             my $currentHashtable = $self->{allbinaryGameCanvasRunnableInterface}->getCurrentStateHashtable();
             my $enumeration = $currentHashtable->keys();
             my $key = undef;
@@ -586,30 +660,35 @@ sub getCurrentStateHashtable {
 
 sub setLoadGameForm {
     my ($self, $loadGameForm) = @_;
+    return $self->SUPER::setLoadGameForm(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::configuration::LoadGameForm'))) && __PACKAGE__->can('SUPER::setLoadGameForm');
         $self->{loadGameForm} = $loadGameForm;
 }
 
 
 sub getLoadGameForm {
     my ($self) = @_;
+    return $self->SUPER::getLoadGameForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLoadGameForm');
         return $self->{loadGameForm};
 }
 
 
 sub setResized {
     my ($self, $resized) = @_;
+    return $self->SUPER::setResized(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setResized');
         $self->{resized} = $resized;
 }
 
 
 sub isResized {
     my ($self) = @_;
+    return $self->SUPER::isResized(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isResized');
         return $self->{resized};
 }
 
 
 sub isDemoLoading {
     my ($self) = @_;
+    return $self->SUPER::isDemoLoading(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDemoLoading');
         if ($self->{startedBefore}) {
             return 0;
         }

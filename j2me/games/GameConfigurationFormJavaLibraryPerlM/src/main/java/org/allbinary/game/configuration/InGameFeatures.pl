@@ -29,6 +29,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $LABEL = "Screen Buttons";
         my $orientationData = 'org::allbinary::input::gyro::OrientationData'->getInstance();
         my $exclusiveOrientationSensorVector = 'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getExclusiveInstance()->get()->get($orientationData->{ORIENTATION_SENSOR_INPUT});
@@ -58,6 +59,7 @@ sub init {
 
 sub addToInGameMenu {
     my ($self) = @_;
+    return $self->SUPER::addToInGameMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addToInGameMenu');
         my $orientationData = 'org::allbinary::input::gyro::OrientationData'->getInstance();
         my $inGameExclusiveOrientationSensorVector = 'org::allbinary::util::BasicArrayListD'->new();
         $inGameExclusiveOrientationSensorVector->add('org::allbinary::game::configuration::feature::SensorFeatureFactory'->getInstance()->{ORIENTATION_SENSORS});
@@ -68,6 +70,7 @@ sub addToInGameMenu {
 
 sub isAny {
     my ($self) = @_;
+    return $self->SUPER::isAny(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAny');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $touchFeatureFactory = 'org::allbinary::game::configuration::feature::TouchFeatureFactory'->getInstance();
         if ($features->isFeature($touchFeatureFactory->{SHOW_SCREEN_BUTTONS}) || $features->isFeature($touchFeatureFactory->{AUTO_HIDE_SHOW_SCREEN_BUTTONS}) || $features->isFeature($touchFeatureFactory->{HIDE_SCREEN_BUTTONS})) {

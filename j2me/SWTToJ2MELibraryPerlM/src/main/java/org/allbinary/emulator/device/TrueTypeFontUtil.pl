@@ -27,7 +27,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
     $self->{widthFloatArray} = undef unless exists $self->{widthFloatArray};
-    $self->{fontImage} = $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE;
+    $self->{fontImage} = ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE'));
     $self->{widthScale} = undef unless exists $self->{widthScale};
 }
 
@@ -55,8 +55,10 @@ sub new {
 
 sub getFontBitmapGL {
     my ($self, $gl, $filename, $cellSize, $basicColor) = @_;
+    return $self->SUPER::getFontBitmapGL(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmapGL');
         try {
-            if ($self->{fontImage} == $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE) {
+            if (java::lang::Object::jsame($self->{fontImage}, ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE')))
+            ) {
                 my $canvasStrings = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
                 my $openGLCapabilities = 'org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance();
                 if ($openGLCapabilities->isTextureSizeValid(1024) && $self->{scale} == 2) {
@@ -89,6 +91,7 @@ sub getFontBitmapGL {
 
 sub saveFontAtlasAsFile {
     my ($self) = @_;
+    return $self->SUPER::saveFontAtlasAsFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::saveFontAtlasAsFile');
         my $image = $self->getFontBitmap(undef, $self->{cellSize}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
         my $imageLoader = 'org::eclipse::swt::graphics::ImageLoader'->new();
         my $width = $image->getWidth();
@@ -104,12 +107,13 @@ sub saveFontAtlasAsFile {
         }
         $imageData->{transparentPixel} = $imageData->getPixel(0, 0);
         $imageLoader->{data} = [$imageData];
-        $imageLoader->save('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD} + 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{FONT_ATLAS}, $org::eclipse::swt::SWT::IMAGE_PNG);
+        $imageLoader->save('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD} + 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{FONT_ATLAS}, ($org::eclipse::swt::SWT::IMAGE_PNG // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'IMAGE_PNG')));
 }
 
 
 sub getFontBitmap {
     my ($self, $filename, $cellSize, $basicColor) = @_;
+    return $self->SUPER::getFontBitmap(@_[1..$#_]) if (@_ != 4 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmap');
         my $cellsPerRow2 = $self->{CELLS_PER_ROW} * 2;
         my $cellsPerRow3 = $self->{CELLS_PER_ROW} * 3;
         my $cellsPerRow4 = $self->{CELLS_PER_ROW} * 4;
@@ -124,7 +128,7 @@ sub getFontBitmap {
         my $x = 0;
         my $y = 0;
         for (my $index = 0; $index < $self->{size}; $index++) {
-            $self->{characterArray}->[0] = $self->{pattern}->charAt($index);
+            $self->{characterArray}->[0] = java::lang::Object::jchar_at($self->{pattern}, $index);
             $self->{_characterWidth}->[$index] = $bounds->getMaxX();
             if ($bounds->getMaxY() - $bounds->getPoint()->getX() > $biggestHeight) {
                 $biggestHeight = $bounds->getMaxY() - $bounds->getPoint()->getX();
@@ -164,9 +168,10 @@ sub getFontBitmap {
 
 sub getFontWidths {
     my ($self, $filename, $fontSize) = @_;
+    return $self->SUPER::getFontWidths(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFontWidths');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         for (my $index = 0; $index < $self->{size}; $index++) {
-            $self->{characterArray}->[0] = $self->{pattern}->charAt($index);
+            $self->{characterArray}->[0] = java::lang::Object::jchar_at($self->{pattern}, $index);
             if ($self->{characterArray}->[0] eq " ") {
                 $self->{_characterWidth}->[$index] = (int($fontSize / 4));
             } else {
@@ -202,10 +207,10 @@ use java::lang::LazyStatic ();
 use javax::microedition::khronos::opengles::GL10 ();
 use javax::microedition::lcdui::Graphics ();
 use javax::microedition::lcdui::Image ();
-# use org::eclipse::swt::SWT ();
-# use org::eclipse::swt::graphics::ImageData ();
-# use org::eclipse::swt::graphics::ImageLoader ();
-# use org::eclipse::swt::graphics::PaletteData ();
+BEGIN { require org::eclipse::swt::SWT if grep { !ref($_) && -f "$_/org/eclipse/swt/SWT.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::ImageLoader if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageLoader.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::PaletteData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/PaletteData.pm" } @INC; }
 use org::allbinary::AvianUtil ();
 use org::allbinary::data::resource::ResourceUtil ();
 use org::allbinary::graphics::PointFactory ();

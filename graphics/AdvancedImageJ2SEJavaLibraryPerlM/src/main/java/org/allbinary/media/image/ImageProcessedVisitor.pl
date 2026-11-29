@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::media::image::ImageProcessorInputComposit
 # throws IOException
 sub visit {
     my ($self, $generatedBufferedImage, $nameEnding, $index) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::visit');
     die "abstract method visit";
 }
 

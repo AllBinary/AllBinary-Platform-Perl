@@ -33,7 +33,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::state::GameStateFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::state::GameStateFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::state::GameStateFactory::instance = 'org::allbinary::game::state::GameStateFactory'->new();
         }
         return $org::allbinary::game::state::GameStateFactory::instance;

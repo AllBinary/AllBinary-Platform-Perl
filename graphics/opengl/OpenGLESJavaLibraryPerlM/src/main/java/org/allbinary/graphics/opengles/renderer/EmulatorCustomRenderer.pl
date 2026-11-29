@@ -40,12 +40,12 @@ sub onSurfaceCreated {
     my ($self, $gl, $eglConfig) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
         my $initEmulatorFactory = 'org::allbinary::emulator::InitEmulatorFactory'->getInstance();
-        if (!$initEmulatorFactory->isInitEmulator()) {
+        if (!($initEmulatorFactory->isInitEmulator())) {
             try {
                 my $WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization";
-                while (!$initEmulatorFactory->isInitEmulator()) {
+                while (!($initEmulatorFactory->isInitEmulator())) {
                     'org::allbinary::logic::communication::log::PreLogUtil'->put($WAIT_FOR_EMULATOR, $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
-                    Time::HiRes::sleep((180) / 1000);
+                    'java::lang::Thread'->sleep(180);
                 }
             } catch ($e) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);

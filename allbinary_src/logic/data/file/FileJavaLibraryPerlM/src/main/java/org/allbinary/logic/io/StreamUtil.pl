@@ -88,9 +88,9 @@ sub close {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
+use java::io::ByteArrayOutputStream ();
 # use java::io::Closeable ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::string::CommonStrings ();

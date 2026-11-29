@@ -30,31 +30,31 @@ sub new {
 
 sub getImage {
     my ($self, $graphicsSurface2) = @_;
-        return $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+        return ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
 }
 
 
 sub getSurfaceWidth {
     my ($self, $graphicsSurface2, $width) = @_;
-        return $width;
+        return unpack('l', pack('L', ($width) & 0xffffffff));
 }
 
 
 sub getSurfaceHeight {
     my ($self, $graphicsSurface2, $height) = @_;
-        return $height;
+        return unpack('l', pack('L', ($height) & 0xffffffff));
 }
 
 
 sub getWidth {
     my ($self, $image, $width) = @_;
-        return $width;
+        return unpack('l', pack('L', ($width) & 0xffffffff));
 }
 
 
 sub getHeight {
     my ($self, $image, $height) = @_;
-        return $height;
+        return unpack('l', pack('L', ($height) & 0xffffffff));
 }
 
 

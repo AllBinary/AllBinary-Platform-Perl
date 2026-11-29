@@ -41,7 +41,7 @@ sub disposeImage {
 
 sub disposeResource {
     my ($self, $resource) = @_;
-        if (!$resource->isDisposed()) {
+        if (!($resource->isDisposed())) {
             $resource->dispose();
         }
 }
@@ -49,7 +49,7 @@ sub disposeResource {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Image ();
-# use org::eclipse::swt::graphics::Resource ();
+BEGIN { require org::eclipse::swt::graphics::Resource if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Resource.pm" } @INC; }
 
 1;
 

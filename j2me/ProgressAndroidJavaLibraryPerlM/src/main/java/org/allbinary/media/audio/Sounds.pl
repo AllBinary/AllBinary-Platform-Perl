@@ -55,14 +55,14 @@ sub init {
             if (defined($soundInterfaceCanBeNull)) {
                 $indexInteger = $smallIntegerSingletonFactory->getAt($i);
                 $indexString = ("" . ($indexInteger));
-                $stringBuffer->delete(0, $stringBuffer->length());
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($commonLabels->{INDEX_LABEL});
                 $stringBuffer->append($indexString);
                 $stringBuffer->append($self->{soundStrings}->{SOUND});
                 $stringBuffer->append(ref($soundInterfaceCanBeNull));
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{INIT});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{INIT});
                 $soundInterfaceCanBeNull->init();
-                $progressCanvas->addNormalPortion(100, 'org::allbinary::logic::string::StringMaker'->new()->append($self->{soundStrings}->{INIT_SOUND})->append($indexString)->toString());
+                $progressCanvas->addNormalPortion(100, java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{soundStrings}->{INIT_SOUND})->append($indexString)));
             }
         }
         $self->{soundsFactoryInterface}->setInitialized(1);

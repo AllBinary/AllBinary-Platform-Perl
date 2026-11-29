@@ -33,8 +33,8 @@ sub new {
     my ($class, $propertiesHashMap, $pageContext) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($propertiesHashMap), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         $self->{propertiesHashMap} = $propertiesHashMap;
         $self->{pageContext} = $pageContext;

@@ -31,25 +31,26 @@ sub new {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             $self->setName("Basic Payment View");
             $self->setObjectFile("views.generic.payment.ValidationView");
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::VIEW) == 0 || $self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::CHANGE) == 0 || $self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::ADDNEW) == 0) {
+                if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::VIEW // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'VIEW'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHANGE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHANGE'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::ADDNEW // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ADDNEW'))) == 0) {
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
-                    return $self->{EVAL_BODY_INCLUDE};
-                } elsif ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT) == 0) {
-                    return $self->{EVAL_BODY_INCLUDE};
+                    return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'SELECT'))) == 0) {
+                    return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
                 } else {
                     die ("No Such View Command: " . $self->getCommand());
                 }
-                return $self->SUPER::doStartTag();
+                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
             }
             die ("Command Null");
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::generic::payment::PaymentTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::generic::payment::PaymentTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

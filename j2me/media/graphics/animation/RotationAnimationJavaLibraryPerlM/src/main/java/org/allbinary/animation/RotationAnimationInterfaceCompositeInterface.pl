@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimationInterfaceCompo
 
 sub getRotationAnimationInterface {
     my ($self) = @_;
+    return $self->SUPER::getRotationAnimationInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRotationAnimationInterface');
     die "abstract method getRotationAnimationInterface";
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
     die "abstract method setFrame";
 }
 

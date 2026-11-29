@@ -38,11 +38,13 @@ sub new {
 
 sub onDownGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onDownGameKeyEvent');
 }
 
 
 sub onUpGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onUpGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onUpGameKeyEvent');
 }
 
 use java::lang::Object ();

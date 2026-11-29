@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{circularIndexUtil} = $org::allbinary::util::CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL;
+    $self->{circularIndexUtil} = ($org::allbinary::util::CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL // java::lang::Object::jstatic('org::allbinary::util::CircularIndexUtil', 'NULL_CIRCULAR_INDEX_UTIL'));
     $self->{OBJECT_ARRAY} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT_ARRAY};
 }
 

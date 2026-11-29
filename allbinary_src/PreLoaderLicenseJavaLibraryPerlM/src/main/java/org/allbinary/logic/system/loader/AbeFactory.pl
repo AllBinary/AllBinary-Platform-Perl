@@ -48,7 +48,7 @@ sub getInstance_j2 {
         try {
             return $self->getClass($abeClientInformation, $className)->newInstance();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
                 $self->{logUtil}->put("Failure for: " . $className, $self, "getInstance(classname)", $e);
             }
             die $e;
@@ -73,13 +73,13 @@ sub getInstance_j4 {
                 return $constructor->newInstance($params);
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Failure for: ");
                 $stringBuffer->append($className);
                 $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
                 $stringBuffer->append('org::allbinary::logic::java::anyType::ConstructorUtil'->view($constructor, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}));
-                $self->{logUtil}->put($stringBuffer->toString(), $self, "getInstance(className,params)", $e);
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "getInstance(className,params)", $e);
             }
             die $e;
         }
@@ -87,9 +87,9 @@ sub getInstance_j4 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->getInstance_j4(@arguments) if scalar(@arguments) == 4;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return getInstance_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
@@ -108,7 +108,7 @@ sub getClass {
                 return $c;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
                 $self->{logUtil}->put("Failure for: " . $className, $self, "getClass(className)", $e);
             }
             die $e;

@@ -28,7 +28,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{health} = 0 unless exists $self->{health};
     $self->{maxHealth} = 0 unless exists $self->{maxHealth};
-    $self->{healthListenerInterface} = $org::allbinary::game::health::NullHealthListener::NULL_HEALTH_LISTENER;
+    $self->{healthListenerInterface} = ($org::allbinary::game::health::NullHealthListener::NULL_HEALTH_LISTENER // java::lang::Object::jstatic('org::allbinary::game::health::NullHealthListener', 'NULL_HEALTH_LISTENER'));
 }
 
 
@@ -76,8 +76,8 @@ sub damage {
             $stringBuffer->append("******* Trying to heal when damaging. Damage: ");
             $stringBuffer->appendint($ahealth);
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-            $stringBuffer->append($self->toString());
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log($stringBuffer->toString(), $self);
+            $stringBuffer->append(java::lang::Object::jstring($self));
+            'org::allbinary::logic::communication::log::ForcedLogUtil'->log(java::lang::Object::jstring($stringBuffer), $self);
             return;
         }
         my $health = $self->getHealth() - $ahealth;
@@ -97,7 +97,7 @@ sub isAlive {
 
 sub getMaxHealth {
     my ($self) = @_;
-        return $self->{maxHealth};
+        return unpack('l', pack('L', ($self->{maxHealth}) & 0xffffffff));
 }
 
 
@@ -124,7 +124,7 @@ sub setHealth {
 
 sub getHealth {
     my ($self) = @_;
-        return $self->{health};
+        return unpack('l', pack('L', ($self->{health}) & 0xffffffff));
 }
 
 
@@ -141,7 +141,7 @@ sub toString {
         $stringBuffer->appendint($self->{health});
         $stringBuffer->append($org::allbinary::game::health::Health::MAX_HEALTH_LABEL);
         $stringBuffer->appendint($self->{maxHealth});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

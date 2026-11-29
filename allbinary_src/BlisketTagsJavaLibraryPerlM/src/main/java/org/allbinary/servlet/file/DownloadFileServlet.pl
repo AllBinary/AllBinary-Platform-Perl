@@ -39,12 +39,13 @@ sub new {
 # throws ServletException, IOException
 sub processRequest {
     my ($self, $request, $response) = @_;
+    return $self->SUPER::processRequest(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::processRequest');
         my $inputStream = undef;
         try {
             'org::allbinary::servlet::BlisketServletUtil'->getInstance()->init($request);
             my $requestPath = $request->getRequestURI();
             if (!defined($requestPath)) {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+                $response->sendError(($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_NOT_FOUND')));
                 return;
             }
             my $beginIndex = index($requestPath, $self->{DOWNLOAD});
@@ -52,11 +53,11 @@ sub processRequest {
             if ($beginIndex >= 0) {
                 $filePath = substr($requestPath, $beginIndex + length($self->{DOWNLOAD}));
             } else {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+                $response->sendError(($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_NOT_FOUND')));
             }
             my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $filePath);
-            if (!$file->exists()) {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+            if (!($file->exists())) {
+                $response->sendError(($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_NOT_FOUND')));
                 return;
             }
             my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
@@ -71,27 +72,27 @@ sub processRequest {
                     $response->reset();
                     $response->setBufferSize($self->{DEFAULT_BUFFER_SIZE});
                     $response->setContentType($contentType);
-                    $response->setHeader("Content-Length", ("" . ($file->length())));
+                    $response->setHeader("Content-Length", ("" . (java::lang::Object::jstring_call($file, 'length'))));
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("attachment; filename=\"");
                     $stringBuffer->append($file->getName());
                     $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{QUOTE});
-                    $response->setHeader("Content-Disposition", $stringBuffer->toString());
+                    $response->setHeader("Content-Disposition", java::lang::Object::jstring($stringBuffer));
                     'org::allbinary::logic::io::StreamUtil'->getInstance()->get($inputStream, $response->getOutputStream(), [(0) x (16348)]);
                 } else {
-                    $response->sendError($javax::servlet::http::HttpServletResponse::SC_UNAUTHORIZED, "You are not Authorized");
+                    $response->sendError(($javax::servlet::http::HttpServletResponse::SC_UNAUTHORIZED // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_UNAUTHORIZED')), "You are not Authorized");
                 }
             } else {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_UNAUTHORIZED, "Please Login");
+                $response->sendError(($javax::servlet::http::HttpServletResponse::SC_UNAUTHORIZED // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_UNAUTHORIZED')), "Please Login");
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processRequest()", $e);
             }
-            $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+            $response->sendError(($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_NOT_FOUND')));
         } finally {
             'org::allbinary::logic::io::StreamUtil'->getInstance()->close($response->getOutputStream());
-            if (!'org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream)) {
+            if (!('org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream))) {
             }
         }
 }
@@ -100,6 +101,7 @@ sub processRequest {
 # throws ServletException, IOException
 sub doGet {
     my ($self, $request, $response) = @_;
+    return $self->SUPER::doGet(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::doGet');
         $self->processRequest($request, $response);
 }
 
@@ -107,18 +109,20 @@ sub doGet {
 # throws ServletException, IOException
 sub doPost {
     my ($self, $request, $response) = @_;
+    return $self->SUPER::doPost(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::doPost');
         $self->processRequest($request, $response);
 }
 
 
 sub getServletInfo {
     my ($self) = @_;
+    return $self->SUPER::getServletInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getServletInfo');
         return "Serves Up Cloud Files";
 }
 
 use java::lang::Object ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use java::util::HashMap ();
 # use javax::servlet::ServletException ();
 # use javax::servlet::http::HttpServlet ();

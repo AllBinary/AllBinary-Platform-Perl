@@ -108,10 +108,10 @@ sub createPlayer {
                 return 'org::allbinary::media::audio::AndroidMediaPlayerWrapper'->new($resource);
             } catch ($e) {
                 $logUtil->put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " . 'org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL} . $org::allbinary::media::audio::AllBinaryMediaManager::mostUsedTotal, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, "createPlayer", $e);
-                return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+                return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
             }
         } else {
-            return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+            return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
         }
 }
 
@@ -137,7 +137,7 @@ sub isInitialized {
 
 use java::lang::Object ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::media::MediaException ();
 use javax::microedition::media::Player ();
 use org::allbinary::TsUtil ();

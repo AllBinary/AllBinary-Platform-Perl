@@ -37,7 +37,7 @@ sub new {
 
 sub size {
     my ($self) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
@@ -109,7 +109,7 @@ sub entrySet {
 sub toString {
     my ($class, $map) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

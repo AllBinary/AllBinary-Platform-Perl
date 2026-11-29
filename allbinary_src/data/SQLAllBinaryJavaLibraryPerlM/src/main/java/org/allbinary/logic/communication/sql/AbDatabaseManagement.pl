@@ -45,7 +45,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::init::db::DatabaseConnectionInfoInterface'));
     return _new1_2($class, @arguments);
 }
 
@@ -70,6 +70,7 @@ sub _new1_2 {
 
 sub getHostName {
     my ($self) = @_;
+    return $self->SUPER::getHostName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHostName');
         try {
             my $addr = 'java::net::InetAddress'->getLocalHost();
             return $addr->getHostName();
@@ -93,7 +94,7 @@ sub addDbUser_j4 {
         $stringBuffer->append($self->{IDENTIFIED_BY});
         $stringBuffer->append($password);
         $stringBuffer->append($self->{WITH_GRANT_OPTION});
-        my $sqlStatement = $stringBuffer->toString();
+        my $sqlStatement = java::lang::Object::jstring($stringBuffer);
         $self->{sqlCommandLog}->append($sqlStatement);
         $self->{sqlCommandLog}->append($self->{commonSeps}->{NEW_LINE});
         $self->SUPER::executeSQLStatement($sqlStatement);
@@ -118,14 +119,16 @@ sub addDbUser_j3 {
 
 sub addDbUser {
     my ($invocant, @arguments) = @_;
-    return $invocant->addDbUser_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->addDbUser_j3(@arguments) if scalar(@arguments) == 3;
+    return addDbUser_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return addDbUser_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::addDbUser(@arguments) if __PACKAGE__->can('SUPER::addDbUser');
     die "No method addDbUser takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub addDb {
     my ($self, $db) = @_;
+    return $self->SUPER::addDb(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addDb');
         try {
             my $sqlStatement = $self->{sqlStrings}->{CREATE_DATABASE} . $db;
             $self->{sqlCommandLog}->append($sqlStatement);

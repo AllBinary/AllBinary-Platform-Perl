@@ -108,7 +108,7 @@ sub getContentType {
 # throws Exception
 sub getFileBaseNameNode {
     my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::control::search::SearchData::FILENAME, $self->getFileBaseName());
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::control::search::SearchData::FILENAME // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'FILENAME')), $self->getFileBaseName());
 }
 
 use java::lang::Object ();

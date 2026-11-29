@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::game::layer::CostLayerInterfaceFactoryInt
 
 sub isDemoLocked {
     my ($self) = @_;
+    return $self->SUPER::isDemoLocked(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDemoLocked');
     die "abstract method isDemoLocked";
 }
 

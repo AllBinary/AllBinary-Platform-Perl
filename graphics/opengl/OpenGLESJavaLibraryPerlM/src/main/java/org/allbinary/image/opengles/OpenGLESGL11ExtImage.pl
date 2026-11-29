@@ -42,6 +42,7 @@ sub new {
 
 sub onDisplayChangeEvent {
     my ($self, $displayChangeEvent) = @_;
+    return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onResize");
             $self->{a} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHeight() - $self->getHeight();
@@ -53,12 +54,13 @@ sub onDisplayChangeEvent {
 
 sub set {
     my ($self, $gl) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         $self->onDisplayChangeEvent('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->{displayChangeEvent});
         my $gl11 = $gl;
         if ($self->SUPER::initTexture($gl11)) {
-            $self->{textureFactory}->load($gl11, $javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, 0, $self, 0, 1);
-            $gl11->glTexParameteriv($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $javax::microedition::khronos::opengles::GL11Ext::GL_TEXTURE_CROP_RECT_OES, $self->{rectangle}, 0);
-            $gl11->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
+            $self->{textureFactory}->load($gl11, ($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), 0, $self, 0, 1);
+            $gl11->glTexParameteriv(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), ($javax::microedition::khronos::opengles::GL11Ext::GL_TEXTURE_CROP_RECT_OES // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL11Ext', 'GL_TEXTURE_CROP_RECT_OES')), $self->{rectangle}, 0);
+            $gl11->glDisable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
             'org::allbinary::graphics::opengles::OpenGLLogUtil'->getInstance()->logError($gl11, $self);
         }
 }
@@ -66,11 +68,12 @@ sub set {
 
 sub draw {
     my ($self, $gl, $x, $y, $z) = @_;
-        $gl->glEnable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-        $gl->glBindTexture($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $self->{openGLESImageProperties}->{textureID});
+    return $self->SUPER::draw(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::draw');
+        $gl->glEnable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
+        $gl->glBindTexture(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), $self->{openGLESImageProperties}->{textureID});
         my $gl11Ext = $gl;
         $gl11Ext->glDrawTexfOES($x, ($self->{a} - $y), $z, $self->getWidth(), $self->getHeight());
-        $gl->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
+        $gl->glDisable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
 }
 
 use java::lang::Object ();

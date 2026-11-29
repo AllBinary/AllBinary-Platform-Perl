@@ -33,7 +33,9 @@ sub new {
 # throws Exception
 sub visit {
     my ($self, $unitLayer) = @_;
-        if ($unitLayer->getGroupInterface()->[0] != $self->{ownerLayer}->getGroupInterface()->[0]) {
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::unit::UnitLayer'))) && __PACKAGE__->can('SUPER::visit');
+        if (!java::lang::Object::jsame($unitLayer->getGroupInterface()->[0], $self->{ownerLayer}->getGroupInterface()->[0])
+            ) {
             return;
         }
         my $size = $self->getConnectedWaypointList()->size();
@@ -53,10 +55,11 @@ sub visit {
                 }
             }
             my $waypointInfoHudPaintable = $self->{ownerLayer}->getHudPaintable();
-            if ($self->{ownerLayer} == $waypointInfoHudPaintable->getRtsLayer()) {
+            if (java::lang::Object::jsame($self->{ownerLayer}, $waypointInfoHudPaintable->getRtsLayer())
+            ) {
                 $waypointInfoHudPaintable->updateSelectionInfo();
             }
-            if (!$outOfResources) {
+            if (!($outOfResources)) {
                 my $unitWaypointBehavior = $unitLayer->getWaypointBehavior();
                 my $rtsLayer = undef;
                 while ($self->getConnectedWaypointList()->size() > 0) {
@@ -75,6 +78,7 @@ sub visit {
 
 sub getType {
     my ($self) = @_;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
         return 2;
 }
 

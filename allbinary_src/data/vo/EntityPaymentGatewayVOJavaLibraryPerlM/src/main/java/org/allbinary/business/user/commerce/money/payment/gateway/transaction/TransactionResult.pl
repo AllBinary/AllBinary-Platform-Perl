@@ -87,28 +87,28 @@ sub getAllPossibleKeys {
     my ($self) = @_;
         my $paymentTransactionKeysFactory = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance();
         my $verisignResponseKeys = 'org::allbinary::util::BasicArrayListD'->new();
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{RESULT}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{PNREF}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{RESPMSG}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{AUTHCODE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{AVSADDR}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{AVSZIP}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{ORIGRESULT}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{STATUS}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{FRAUDCODE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{FRAUDMSG}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{ERRCODE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{SCORE}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{REASON1}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{REASON2}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{REASON3}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION1}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION2}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION3}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION4}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION5}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION6}->toString());
-        $verisignResponseKeys->add($paymentTransactionKeysFactory->{EXCEPTION7}->toString());
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{RESULT}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{PNREF}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{RESPMSG}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{AUTHCODE}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{AVSADDR}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{AVSZIP}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{ORIGRESULT}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{STATUS}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{FRAUDCODE}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{FRAUDMSG}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{ERRCODE}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{SCORE}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{REASON1}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{REASON2}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{REASON3}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION1}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION2}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION3}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION4}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION5}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION6}));
+        $verisignResponseKeys->add(java::lang::Object::jstring($paymentTransactionKeysFactory->{EXCEPTION7}));
         return $verisignResponseKeys;
 }
 
@@ -133,127 +133,127 @@ sub getValues {
 
 sub getPnRef {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{PNREF}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{PNREF}));
 }
 
 
 sub getRespMsg {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{RESPMSG}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{RESPMSG}));
 }
 
 
 sub getResult {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{RESULT}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{RESULT}));
 }
 
 
 sub getScore {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{SCORE}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{SCORE}));
 }
 
 
 sub getStatus {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{STATUS}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{STATUS}));
 }
 
 
 sub getFraudCode {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{FRAUDCODE}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{FRAUDCODE}));
 }
 
 
 sub getFraudMsg {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{FRAUDMSG}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{FRAUDMSG}));
 }
 
 
 sub getOrigResult {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{ORIGRESULT}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{ORIGRESULT}));
 }
 
 
 sub getAvsAddr {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{AVSADDR}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{AVSADDR}));
 }
 
 
 sub getAvsZip {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{AVSZIP}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{AVSZIP}));
 }
 
 
 sub getErrCode {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{ERRCODE}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{ERRCODE}));
 }
 
 
 sub getException1 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION1}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION1}));
 }
 
 
 sub getException2 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION2}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION2}));
 }
 
 
 sub getException3 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION3}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION3}));
 }
 
 
 sub getException4 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION4}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION4}));
 }
 
 
 sub getException5 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION5}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION5}));
 }
 
 
 sub getException6 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION6}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION6}));
 }
 
 
 sub getException7 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION7}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{EXCEPTION7}));
 }
 
 
 sub getReason1 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON1}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON1}));
 }
 
 
 sub getReason2 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON2}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON2}));
 }
 
 
 sub getReason3 {
     my ($self) = @_;
-        return $self->{keyValuePairs}->get('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON3}->toString());
+        return $self->{keyValuePairs}->get(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionKeysFactory'->getInstance()->{REASON3}));
 }
 
 use java::lang::Object ();

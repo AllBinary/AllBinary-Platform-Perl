@@ -36,8 +36,9 @@ sub getInstance {
 
 sub setFullScreen {
     my ($self, $activity) = @_;
+    return $self->SUPER::setFullScreen(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFullScreen');
         my $decorView = $activity->getWindow()->getDecorView();
-        my $visibility = $android::view::View::SYSTEM_UI_FLAG_IMMERSIVE_STICKY | $android::view::View::SYSTEM_UI_FLAG_HIDE_NAVIGATION | $android::view::View::SYSTEM_UI_FLAG_FULLSCREEN;
+        my $visibility = ($android::view::View::SYSTEM_UI_FLAG_IMMERSIVE_STICKY // java::lang::Object::jstatic('android::view::View', 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY')) | ($android::view::View::SYSTEM_UI_FLAG_HIDE_NAVIGATION // java::lang::Object::jstatic('android::view::View', 'SYSTEM_UI_FLAG_HIDE_NAVIGATION')) | ($android::view::View::SYSTEM_UI_FLAG_FULLSCREEN // java::lang::Object::jstatic('android::view::View', 'SYSTEM_UI_FLAG_FULLSCREEN'));
         $decorView->setSystemUiVisibility($visibility);
 }
 

@@ -26,44 +26,52 @@ sub new {
 
 sub getLabel {
     my ($self) = @_;
+    return $self->SUPER::getLabel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLabel');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
 }
 
 
 sub setLabel {
     my ($self, $label) = @_;
+    return $self->SUPER::setLabel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLabel');
 }
 
 
 sub getString {
     my ($self) = @_;
+    return $self->SUPER::getString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getString');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
 }
 
 
 sub setString {
     my ($self, $string) = @_;
+    return $self->SUPER::setString(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setString');
 }
 
 
 sub setFocus {
     my ($self, $state) = @_;
+    return $self->SUPER::setFocus(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFocus');
 }
 
 
 sub getFontHeight {
     my ($self) = @_;
-        return $self->{font}->getHeight();
+    return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
+        return unpack('l', pack('L', ($self->{font}->getHeight()) & 0xffffffff));
 }
 
 
 sub setBackgroundBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBackgroundBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBackgroundBasicColorP');
 }
 
 
 sub setForegroundBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setForegroundBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setForegroundBasicColorP');
 }
 
 use java::lang::Object ();

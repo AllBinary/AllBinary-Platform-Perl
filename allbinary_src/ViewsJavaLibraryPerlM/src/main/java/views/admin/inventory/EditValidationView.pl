@@ -39,6 +39,7 @@ sub new {
 # throws Exception
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($self->{request})->toHashMap();
         if (!defined($hashMap)) {
             die ("No Request Params Found");
@@ -50,14 +51,15 @@ sub getFormData {
 # throws Exception
 sub isValid {
     my ($self) = @_;
-        if (!defined($self->{id}) || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id})) {
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
+        if (!defined($self->{id}) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id}))) {
             return 0;
         }
         $self->{itemInterface} = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id});
         if (!defined($self->{itemInterface})) {
             return 0;
         }
-        my $downloadable = int($self->{itemInterface}->getDownloads());
+        my $downloadable = java::lang::Object::jparse_int($self->{itemInterface}->getDownloads());
         if ($downloadable != 0) {
             my $downloadItemsEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance();
             $self->{downloadableItemVector} = $downloadItemsEntity->getForItem($self->{itemInterface}->getId());
@@ -68,12 +70,14 @@ sub isValid {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -81,20 +85,22 @@ sub toValidationInfoNode {
 # throws MoneyException
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (!defined($self->{id}) || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id})) {
+        if (!defined($self->{id}) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id}))) {
             $stringBuffer->append("Id is not valid.<br />");
         }
         if (!defined('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id}))) {
             $stringBuffer->append("Item does not exist.<br />");
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

@@ -45,6 +45,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         if ($self->{on}) {
             for (my $index = 0; $index < scalar(@{$self->{keys}}); $index++) {
                 $self->SUPER::processKeyAI(int($self->{keys}->[$index]));
@@ -56,6 +57,7 @@ sub processAI {
 # throws Exception
 sub toggle {
     my ($self) = @_;
+    return $self->SUPER::toggle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toggle');
         if ($self->isOn()) {
             $self->setOn(0);
         } else {
@@ -67,6 +69,7 @@ sub toggle {
 # throws Exception
 sub disable {
     my ($self) = @_;
+    return $self->SUPER::disable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::disable');
         $self->setOn(0);
 }
 
@@ -74,18 +77,21 @@ sub disable {
 # throws Exception
 sub enable {
     my ($self) = @_;
+    return $self->SUPER::enable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::enable');
         $self->setOn(1);
 }
 
 
 sub setOn {
     my ($self, $on) = @_;
+    return $self->SUPER::setOn(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setOn');
         $self->{on} = $on;
 }
 
 
 sub isOn {
     my ($self) = @_;
+    return $self->SUPER::isOn(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isOn');
         return $self->{on};
 }
 

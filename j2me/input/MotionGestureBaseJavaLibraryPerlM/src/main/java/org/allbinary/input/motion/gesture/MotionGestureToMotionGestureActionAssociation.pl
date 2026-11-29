@@ -68,7 +68,8 @@ sub isMotionGestureArrayEquals {
             return 0;
         }
         for (my $i = $size - 1; $i >= 0; $i--) {
-            if ($aList->{objectArray}->[$i] != $self->{list}->{objectArray}->[$i]) {
+            if (!java::lang::Object::jsame($aList->{objectArray}->[$i], $self->{list}->{objectArray}->[$i])
+            ) {
                 return 0;
             }
         }

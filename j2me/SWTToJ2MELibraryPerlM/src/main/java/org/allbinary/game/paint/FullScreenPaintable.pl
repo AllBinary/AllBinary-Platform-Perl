@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
     $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{FULLSCREEN_TEXT} = "F11 - Toggle Fullscreen";
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{Y} = 0 unless exists $self->{Y};
     $self->{beginWidth} = 0 unless exists $self->{beginWidth};
 }
@@ -49,6 +49,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{Y} = 4 * $font->getHeight();
         $self->{beginWidth} = (POSIX::floor(($font->stringWidth($self->{FULLSCREEN_TEXT})) / (2 ** (1))));
@@ -58,6 +59,7 @@ sub updateMeasurement {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         my $height = $self->{displayInfo}->getLastHeight();

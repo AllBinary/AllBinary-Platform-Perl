@@ -31,6 +31,7 @@ sub new {
 
 sub authorize {
     my ($self, $clientInformationInterface) = @_;
+    return $self->SUPER::authorize(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::authorize');
         $self->setAuthorized(1);
 }
 

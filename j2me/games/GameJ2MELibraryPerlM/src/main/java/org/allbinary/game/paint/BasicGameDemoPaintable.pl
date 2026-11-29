@@ -43,6 +43,7 @@ sub new {
 
 sub setState {
     my ($self, $state) = @_;
+    return $self->SUPER::setState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setState');
         if ($state == 0) {
             $self->setCurrentStatePaintable($self->getMainDemoStatePaintable());
         } elsif ($state == 1) {
@@ -55,30 +56,35 @@ sub setState {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->getCurrentStatePaintable()->paint($graphics);
 }
 
 
 sub getHelpPaintableInterface {
     my ($self) = @_;
+    return $self->SUPER::getHelpPaintableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHelpPaintableInterface');
         return $self->{helpPaintableInterface};
 }
 
 
 sub setCurrentStatePaintable {
     my ($self, $currentStatePaintable) = @_;
+    return $self->SUPER::setCurrentStatePaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setCurrentStatePaintable');
         $self->{currentStatePaintable} = $currentStatePaintable;
 }
 
 
 sub getCurrentStatePaintable {
     my ($self) = @_;
+    return $self->SUPER::getCurrentStatePaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentStatePaintable');
         return $self->{currentStatePaintable};
 }
 
 
 sub getMainDemoStatePaintable {
     my ($self) = @_;
+    return $self->SUPER::getMainDemoStatePaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMainDemoStatePaintable');
         return $self->{mainDemoStatePaintable};
 }
 

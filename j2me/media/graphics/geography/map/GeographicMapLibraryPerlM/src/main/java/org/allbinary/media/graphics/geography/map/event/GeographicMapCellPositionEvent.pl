@@ -38,29 +38,33 @@ sub new {
 
 sub init {
     my ($self, $anyType) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         $self->setSource($anyType);
 }
 
 
 sub setGeographicMapCellPosition {
     my ($self, $geographicMapCellPosition) = @_;
+    return $self->SUPER::setGeographicMapCellPosition(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::setGeographicMapCellPosition');
         $self->{geographicMapCellPosition} = $geographicMapCellPosition;
 }
 
 
 sub getGeographicMapCellPosition {
     my ($self) = @_;
+    return $self->SUPER::getGeographicMapCellPosition(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGeographicMapCellPosition');
         return $self->{geographicMapCellPosition};
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("CellPositionEvent: ");
         $stringBuffer->append("\nGeographicMapCellPosition: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getGeographicMapCellPosition()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

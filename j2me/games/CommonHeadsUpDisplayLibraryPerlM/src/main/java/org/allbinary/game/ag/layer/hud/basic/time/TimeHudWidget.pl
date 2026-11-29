@@ -52,6 +52,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{updateMaxWidth} = $font->getSize() * 5;
         $self->{offset} = $font->stringWidth($self->{TIME_STRING}) + 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, 3);
@@ -61,6 +62,7 @@ sub updateMeasurement {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{timer}->update();
         $self->set();
 }
@@ -68,6 +70,7 @@ sub update {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         $self->{string} = $self->{timer}->getTimeChars();
         $self->{totalDigits} = $self->{timer}->getCurrentTotalDigits();
 }
@@ -75,12 +78,14 @@ sub set {
 
 sub getTimer {
     my ($self) = @_;
+    return $self->SUPER::getTimer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTimer');
         return $self->{timer};
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paintDX($graphics, $self->{TIME_CHAR_ARRAY}, 0, scalar(@{$self->{TIME_CHAR_ARRAY}}), $self->{string}, 0, $self->{totalDigits}, $self->{offset});
 }
 

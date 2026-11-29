@@ -37,6 +37,7 @@ sub new {
 # throws Exception
 sub update {
     my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::update');
         $self->{geographicMapInterface} = $geographicMapInterface;
         my $basicGeographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
         my $randomFactory = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
@@ -59,6 +60,7 @@ sub update {
 # throws Exception
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
 }
 
 use java::lang::Object ();

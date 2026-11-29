@@ -42,13 +42,15 @@ sub new {
 # throws Exception
 sub processBetweenWorkers {
     my ($self) = @_;
-        Time::HiRes::sleep((2000) / 1000);
+    return $self->SUPER::processBetweenWorkers(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processBetweenWorkers');
+        'java::lang::Thread'->sleep(2000);
 }
 
 
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
         my $hashtable = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get();
         my $set = $hashtable->keySet();
@@ -58,7 +60,7 @@ sub process {
             my $inputTypeNameString = $inputTypeNameArray->[$index];
             my $robot = $hashtable->get($inputTypeNameString);
             if ($self->{sleep} > 0) {
-                Time::HiRes::sleep(($self->{sleep}) / 1000);
+                'java::lang::Thread'->sleep($self->{sleep});
             }
         }
 }

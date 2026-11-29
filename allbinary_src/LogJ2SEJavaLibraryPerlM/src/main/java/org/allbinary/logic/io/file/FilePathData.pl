@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{SEPARATORCHAR} = $java::io::File::separatorChar;
-    $self->{PATH_START} = $java::io::File::separator;
+    $self->{SEPARATORCHAR} = ($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar'));
+    $self->{PATH_START} = ($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator'));
 }
 
 
@@ -38,8 +38,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($java::io::File::separatorChar eq "\\") {
-            $self->{PATH_START} = $java::io::File::separator . $java::io::File::separator;
+        if (($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar')) eq "\\") {
+            $self->{PATH_START} = ($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator')) . ($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator'));
         }
     return $self;
 }

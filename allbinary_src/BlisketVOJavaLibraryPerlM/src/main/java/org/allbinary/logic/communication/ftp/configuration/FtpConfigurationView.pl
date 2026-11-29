@@ -34,7 +34,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
@@ -45,13 +45,13 @@ sub _new1_1 {
     _init_fields($self);
         $self->setFtpConfigurationInterface('org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'->new());
         my $chileNodeList = $node->getChildNodes();
-        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER, $chileNodeList);
+        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'SERVER')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setServer($server);
-        my $userName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME, $chileNodeList);
+        my $userName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'USERNAME')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setUserName($userName);
-        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD, $chileNodeList);
+        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PASSWORD')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setPassword($password);
-        my $path = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH, $chileNodeList);
+        my $path = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PATH')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setPath($path);
     return $self;
 }
@@ -71,7 +71,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
         my $ftpConfigurationMapping = 'org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping'->new($self->getFtpConfigurationInterface());
         my $hashMap = $ftpConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME, $hashMap);
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'NAME')), $hashMap);
         return $node;
 }
 

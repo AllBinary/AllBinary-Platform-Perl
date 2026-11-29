@@ -20,7 +20,7 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $ROOT_NAME = "-PooledThread-";
-tie our $NORMAL_PRIORITY, 'java::lang::LazyStatic', sub { $java::lang::Thread::NORM_PRIORITY };
+tie our $NORMAL_PRIORITY, 'java::lang::LazyStatic', sub { ($java::lang::Thread::NORM_PRIORITY // java::lang::Object::jstatic('java::lang::Thread', 'NORM_PRIORITY')) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -52,7 +52,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
-        if (!$self->{isAlive}) {
+        if (!($self->{isAlive})) {
             $self->{isAlive} = 1;
             $self->{taskQueue} = 'org::allbinary::util::BasicArrayListD'->new();
             my $pooledThread = undef;
@@ -75,7 +75,7 @@ sub runAPriorityTask {
 sub runTaskWithPriority {
     my ($self, $task) = @_;
         {; # synchronized ($self)
-            if (!$self->{isAlive}) {
+            if (!($self->{isAlive})) {
                 $self->init();
             }
             if (defined($task)) {
@@ -89,13 +89,14 @@ sub runTaskWithPriority {
                         last;
                     }
                 }
-                if ($lowerPriorityRunnable == $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE}) {
+                if (java::lang::Object::jsame($lowerPriorityRunnable, $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})
+            ) {
                     $self->{taskQueue}->add($task);
                 } else {
                     my $index = $self->{taskQueue}->indexOf($lowerPriorityRunnable);
                     $self->{taskQueue}->addAt($index, $task);
                 }
-                $self->notify();
+                java::lang::Object::notify($self);
             }
         }
 }
@@ -104,12 +105,12 @@ sub runTaskWithPriority {
 sub runTask {
     my ($self, $task) = @_;
         {; # synchronized ($self)
-            if (!$self->{isAlive}) {
+            if (!($self->{isAlive})) {
                 $self->init();
             }
             if (defined($task)) {
                 $self->{taskQueue}->add($task);
-                $self->notify();
+                java::lang::Object::notify($self);
             }
         }
 }
@@ -120,10 +121,10 @@ sub getTask {
     my ($self) = @_;
         {; # synchronized ($self)
             while ($self->{taskQueue}->size() == 0) {
-                if (!$self->{isAlive}) {
+                if (!($self->{isAlive})) {
                     return $self->{NULL_RUNNABLE};
                 }
-                $self->wait();
+                java::lang::Object::wait($self);
             }
             my $runnable = $self->{taskQueue}->removeAt(0);
             return $runnable;
@@ -157,14 +158,14 @@ sub join {
         {; # synchronized ($self)
             $self->{isAlive} = 0;
             $self->{taskQueue}->clear();
-            $self->notifyAll();
+            java::lang::Object::notifyAll($self);
         }
 }
 
 
 sub isBusy {
     my ($self) = @_;
-        if (!$self->{isAlive}) {
+        if (!($self->{isAlive})) {
             return 0;
         }
         if ($self->{taskQueue}->size() > 0) {
@@ -203,7 +204,7 @@ sub completedTask {
 
 sub createName {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->{poolName})->append($org::allbinary::thread::ThreadPool::ROOT_NAME)->appendint($self->{threadID}++)->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{poolName})->append($org::allbinary::thread::ThreadPool::ROOT_NAME)->appendint($self->{threadID}++));
 }
 
 use java::lang::Object ();

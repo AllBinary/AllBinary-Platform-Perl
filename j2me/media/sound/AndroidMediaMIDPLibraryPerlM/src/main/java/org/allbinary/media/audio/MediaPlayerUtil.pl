@@ -49,7 +49,7 @@ sub waitForMediaPlayer {
         my $index = 0;
         while ($mediaPlayer->isPlaying() && $index < 50) {
             $self->{logUtil}->putF($MESSAGE, $self, $METHOD_NAME);
-            Time::HiRes::sleep((100) / 1000);
+            'java::lang::Thread'->sleep(100);
             $index++;
         }
 }

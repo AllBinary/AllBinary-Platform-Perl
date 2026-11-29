@@ -37,7 +37,7 @@ sub new {
 sub _new1 {
     my ($class, @arguments) = @_;
     return _new1_1($class, @arguments) if 1 && !ref($arguments[0]);
-    return _new1_2($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_2($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_3($class, @arguments);
 }
 

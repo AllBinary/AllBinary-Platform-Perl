@@ -37,7 +37,7 @@ sub copyOf {
 sub copyOfType {
     my ($self, $original, $newLength, $newType) = @_;
         my $copy = [(undef) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -45,7 +45,7 @@ sub copyOfType {
 sub copyOfbyte {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -53,7 +53,7 @@ sub copyOfbyte {
 sub copyOfshort {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -61,7 +61,7 @@ sub copyOfshort {
 sub copyOfint {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -69,7 +69,7 @@ sub copyOfint {
 sub copyOflong {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -77,7 +77,7 @@ sub copyOflong {
 sub copyOfchar {
     my ($self, $original, $newLength) = @_;
         my $copy = [("\0") x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -85,7 +85,7 @@ sub copyOfchar {
 sub copyOffloat {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0.0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -93,7 +93,7 @@ sub copyOffloat {
 sub copyOfdouble {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0.0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -101,7 +101,7 @@ sub copyOfdouble {
 sub copyOfboolean {
     my ($self, $original, $newLength) = @_;
         my $copy = [(0) x ($newLength)];
-        @{$copy}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1] = @{$original}[0 .. 0 + $self->{mathUtil}->min(scalar(@{$original}), $newLength) - 1];
+        java::lang::System::arraycopy($original, 0, $copy, 0, $self->{mathUtil}->min(scalar(@{$original}), $newLength));
         return $copy;
 }
 
@@ -152,7 +152,7 @@ sub toStringFromTwoDimensionaArray {
             $stringBuffer->append($commonSeps->{BRACE_CLOSE});
             $stringBuffer->append($commonSeps->{NEW_LINE});
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -164,7 +164,7 @@ sub toStringFromObjectArray {
             $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($objectArray->[$index]));
             $stringBuffer->append($commonSeps->{COMMA_SEP});
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -176,7 +176,7 @@ sub toStringFromByteArray {
             $stringBuffer->appendbyte($byteArray->[$index]);
             $stringBuffer->append($commonSeps->{COMMA_SEP});
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

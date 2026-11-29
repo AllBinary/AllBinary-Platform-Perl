@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub createBasicProjectileWeaponPart {
     my ($class, $animationInterface, $weaponLayerCircularStaticPool) = @_;
-        return 'org::allbinary::game::part::weapon::BasicProjectileWeaponPart'->new($animationInterface, $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER, $weaponLayerCircularStaticPool, $org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES, 'org::allbinary::game::score::NoScoreable'->getInstance(), $org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP);
+        return 'org::allbinary::game::part::weapon::BasicProjectileWeaponPart'->new($animationInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), $weaponLayerCircularStaticPool, ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES')), 'org::allbinary::game::score::NoScoreable'->getInstance(), ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP')));
 }
 
 
@@ -45,6 +45,7 @@ sub new {
 # throws Exception
 sub processScore {
     my ($self, $allbinaryLayerManager, $angle, $otherAngle, $weaponProperties, $scoreableInterface) = @_;
+    return $self->SUPER::processScore(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::game::combat::weapon::WeaponProperties')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::game::score::ScoreableInterface'))) && __PACKAGE__->can('SUPER::processScore');
         my $weaponLayer = $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($self->getOwnerLayerInterface(), $self->{relativeRelationship}->getX(), $self->{relativeRelationship}->getY(), $self->{relativeRelationship}->getZ(), $angle, $otherAngle, $weaponProperties, $scoreableInterface);
         $allbinaryLayerManager->append($weaponLayer);
 }

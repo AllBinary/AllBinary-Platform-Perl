@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
 
 sub remove {
     my ($self, $userName, $orderNumber) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::remove');
     die "abstract method remove";
 }
 
 
 sub add {
     my ($self, $userName, $orderNumber, $paymentTransactionInterface) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 4 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterface'))) && __PACKAGE__->can('SUPER::add');
     die "abstract method add";
 }
 

@@ -52,7 +52,7 @@ sub getInstance {
 
 sub getDeviceId {
     my ($self, $playerInputId) = @_;
-        return $self->{playerIdToDeviceId}->[$playerInputId];
+        return unpack('l', pack('L', ($self->{playerIdToDeviceId}->[$playerInputId]) & 0xffffffff));
 }
 
 
@@ -62,12 +62,12 @@ sub getPlayerForDevice {
         if ($deviceId < $self->{MAX_FAST_DEVICEID}) {
             my $playerInputId = $self->{deviceIdToplayerId}->[$deviceId];
             if ($playerInputId != -1) {
-                return $playerInputId;
+                return unpack('l', pack('L', ($playerInputId) & 0xffffffff));
             }
         } else {
             for ($index = $self->{totalDevicesMapped} - 1; $index >= 0; $index--) {
                 if ($self->{playerIdToDeviceId}->[$index] == $deviceId) {
-                    return $index;
+                    return unpack('l', pack('L', ($index) & 0xffffffff));
                 }
             }
         }
@@ -75,13 +75,13 @@ sub getPlayerForDevice {
         if ($deviceId < $self->{MAX_FAST_DEVICEID}) {
             $self->{deviceIdToplayerId}->[$deviceId] = $index;
         } else {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" beyond fast Id list")->toString(), $self, "getPlayerForDevice");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" beyond fast Id list")), $self, "getPlayerForDevice");
         }
         $self->{playerIdToDeviceId}->[$index] = $deviceId;
         'org::allbinary::game::input::analog::AnalogLocationInputFactory'->getInstance()->addPlayer($self->{totalDevicesMapped});
         $self->{totalDevicesMapped}++;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" at: ")->appendint($index)->append(" Total: ")->appendint($self->{totalDevicesMapped})->toString(), $self, "getPlayerForDevice");
-        return $index;
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" at: ")->appendint($index)->append(" Total: ")->appendint($self->{totalDevicesMapped})), $self, "getPlayerForDevice");
+        return unpack('l', pack('L', ($index) & 0xffffffff));
 }
 
 
@@ -93,7 +93,7 @@ sub getTotalDevicesInPlay {
                 $total++;
             }
         }
-        return $total;
+        return unpack('l', pack('L', ($total) & 0xffffffff));
 }
 
 
@@ -105,14 +105,14 @@ sub isPlayerInPlay {
 
 sub setPlayerInPlay {
     my ($self, $playerInputId) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Setting PlayerInPlay with playerInputId: ")->appendint($playerInputId)->toString(), $self, "setPlayerInPlay");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Setting PlayerInPlay with playerInputId: ")->appendint($playerInputId)), $self, "setPlayerInPlay");
         $self->{playersInPlay}->[$playerInputId] = 1;
 }
 
 
 sub setPlayerOutOfPlay {
     my ($self, $playerInputId) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Setting PlayerOutOfPlay with playerInputId: ")->appendint($playerInputId)->toString(), $self, "setPlayerOutOfPlay");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Setting PlayerOutOfPlay with playerInputId: ")->appendint($playerInputId)), $self, "setPlayerOutOfPlay");
         $self->{playersInPlay}->[$playerInputId] = 0;
 }
 

@@ -57,6 +57,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         $self->{upgradeGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
@@ -67,6 +68,7 @@ sub setAllBinaryGameLayerManager {
 
 sub isSelected {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::isSelected(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::isSelected');
         if ($self->{selectedRTSLayersList}->contains($rtsLayer)) {
             return 1;
         } else {
@@ -78,6 +80,7 @@ sub isSelected {
 # throws Exception
 sub upgrade {
     my ($self) = @_;
+    return $self->SUPER::upgrade(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::upgrade');
         my $anyChanged = 0;
         for (my $index = $self->{selectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
             my $rtsLayer = $self->{selectedRTSLayersList}->get($index);
@@ -89,12 +92,12 @@ sub upgrade {
                     $self->{rtsPlayerLayerInterface}->add('org::allbinary::media::audio::UpgradeSound'->getInstance());
                     $rtsLayer->upgrade();
                     $capital->removeMoney($upgradeCost);
-                    if (!$self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface()) {
+                    if (!($self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface())) {
                         'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{upgradeGameNotificationEvent});
                     }
                 } else {
                     $self->{rtsPlayerLayerInterface}->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                    if (!$self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface()) {
+                    if (!($self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface())) {
                         'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
                     }
                 }
@@ -110,6 +113,7 @@ sub upgrade {
 # throws Exception
 sub downgrade {
     my ($self) = @_;
+    return $self->SUPER::downgrade(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::downgrade');
         my $anyChanged = 0;
         for (my $index = $self->{selectedRTSLayersList}->size(); --$index >= 0; ) {
             my $rtsLayer = $self->{selectedRTSLayersList}->get($index);
@@ -120,7 +124,7 @@ sub downgrade {
                 $rtsLayer->downgrade();
                 my $capital = $self->{rtsPlayerLayerInterface}->getCapital();
                 $capital->addMoney($downgradeCost);
-                if (!$self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{downgradeGameNotificationEvent});
                 }
             }
@@ -134,8 +138,9 @@ sub downgrade {
 
 sub initInputProcessors {
     my ($self) = @_;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM1] = 'org::allbinary::game::input::SelectedRTSLayersPlayerUpgradeGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM3] = 'org::allbinary::game::input::SelectedRTSLayersPlayerDowngradeGameInputProcessor'->new($self);
+    return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))] = 'org::allbinary::game::input::SelectedRTSLayersPlayerUpgradeGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM3 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM3'))] = 'org::allbinary::game::input::SelectedRTSLayersPlayerDowngradeGameInputProcessor'->new($self);
         'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
 }
 
@@ -143,8 +148,9 @@ sub initInputProcessors {
 # throws Exception
 sub processInputKey {
     my ($self, $key) = @_;
+    return $self->SUPER::processInputKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInputKey');
         if (defined($self->{selectedRTSLayersList})) {
-            $self->{inputProcessorArray}->[$key]->processEvent('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance(), $org::allbinary::game::input::event::GameKeyEvent::NONE);
+            $self->{inputProcessorArray}->[$key]->processEvent('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance(), ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')));
         }
 }
 
@@ -152,6 +158,7 @@ sub processInputKey {
 # throws Exception
 sub processInput {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
         try {
             my $size = $self->{list}->size();
             my $key = 0;
@@ -173,18 +180,21 @@ sub processInput {
 
 sub getSelectedBasicArrayList {
     my ($self) = @_;
+    return $self->SUPER::getSelectedBasicArrayList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedBasicArrayList');
         return $self->{selectedRTSLayersList};
 }
 
 
 sub addSelectedRTSLayer {
     my ($self, $selectedLayer) = @_;
+    return $self->SUPER::addSelectedRTSLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::addSelectedRTSLayer');
         $self->{paintSelectedRTSLayersList} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-        if ($selectedLayer == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if (java::lang::Object::jsame($selectedLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             $self->deselectAll();
             $self->{selectedRTSLayersList}->clear();
         } else {
-            if (!$self->{selectedRTSLayersList}->contains($selectedLayer)) {
+            if (!($self->{selectedRTSLayersList}->contains($selectedLayer))) {
                 $self->{selectedRTSLayersList}->add($selectedLayer);
             }
         }
@@ -194,12 +204,13 @@ sub addSelectedRTSLayer {
 
 sub setSelectedRTSLayer {
     my ($self, $selectedLayer) = @_;
+    return $self->SUPER::setSelectedRTSLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))) && __PACKAGE__->can('SUPER::setSelectedRTSLayer');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Selected Layer: ");
         if (defined($selectedLayer)) {
             $stringBuffer->append($selectedLayer->getName());
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "setSelectedRTSLayer");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "setSelectedRTSLayer");
         $self->{paintSelectedRTSLayersList} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
         $self->{selectRTSLayerVisitorInterface}->visit($selectedLayer);
         $self->deselectAll();
@@ -208,9 +219,10 @@ sub setSelectedRTSLayer {
             my $tempList = $self->getPreSelectedRTSLayersList();
             $self->{preSelectedRTSLayersList} = $self->{selectedRTSLayersList};
             $self->{selectedRTSLayersList} = $tempList;
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Preselected: ")->append($self->{preSelectedRTSLayersList}->toString())->toString(), $self, "setSelectedRTSLayer");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Preselected: ")->append(java::lang::Object::jstring($self->{preSelectedRTSLayersList}))), $self, "setSelectedRTSLayer");
         }
-        if ($selectedLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if (!java::lang::Object::jsame($selectedLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             $self->{selectedRTSLayersList}->add($selectedLayer);
         }
         $self->{paintSelectedRTSLayersList} = $self->{selectedRTSLayersList};
@@ -219,6 +231,7 @@ sub setSelectedRTSLayer {
 
 sub getLastSelectedRtsLayer {
     my ($self) = @_;
+    return $self->SUPER::getLastSelectedRtsLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastSelectedRtsLayer');
         if ($self->isAnyRTSLayerSelected()) {
             return $self->{selectedRTSLayersList}->get($self->{selectedRTSLayersList}->size() - 1);
         } else {
@@ -229,10 +242,11 @@ sub getLastSelectedRtsLayer {
 
 sub selectAllPreselected {
     my ($self) = @_;
+    return $self->SUPER::selectAllPreselected(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::selectAllPreselected');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Select all Preselected: ");
-        $stringBuffer->append($self->{preSelectedRTSLayersList}->toString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selectAllPreselected");
+        $stringBuffer->append(java::lang::Object::jstring($self->{preSelectedRTSLayersList}));
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "selectAllPreselected");
         for (my $index = $self->{preSelectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
             my $rtsLayer = $self->{preSelectedRTSLayersList}->get($index);
             $rtsLayer->select();
@@ -242,10 +256,11 @@ sub selectAllPreselected {
 
 sub deselectAllPreselected {
     my ($self) = @_;
+    return $self->SUPER::deselectAllPreselected(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deselectAllPreselected');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Deselect all Preselected: ");
-        $stringBuffer->append($self->{preSelectedRTSLayersList}->toString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "deselectAllPreselected");
+        $stringBuffer->append(java::lang::Object::jstring($self->{preSelectedRTSLayersList}));
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "deselectAllPreselected");
         for (my $index = $self->{preSelectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
             my $rtsLayer = $self->{preSelectedRTSLayersList}->get($index);
             $rtsLayer->deselect();
@@ -256,6 +271,7 @@ sub deselectAllPreselected {
 
 sub deselectAll {
     my ($self) = @_;
+    return $self->SUPER::deselectAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deselectAll');
         for (my $index = $self->{selectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
             my $rtsLayer = $self->{selectedRTSLayersList}->get($index);
             $rtsLayer->deselect();
@@ -265,6 +281,7 @@ sub deselectAll {
 
 sub isAnyRTSLayerSelected {
     my ($self) = @_;
+    return $self->SUPER::isAnyRTSLayerSelected(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAnyRTSLayerSelected');
         if ($self->{selectedRTSLayersList}->size() == 0) {
             return 0;
         }
@@ -274,12 +291,14 @@ sub isAnyRTSLayerSelected {
 
 sub getPaintSelectedRTSLayersList {
     my ($self) = @_;
+    return $self->SUPER::getPaintSelectedRTSLayersList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPaintSelectedRTSLayersList');
         return $self->{paintSelectedRTSLayersList};
 }
 
 
 sub getPreSelectedRTSLayersList {
     my ($self) = @_;
+    return $self->SUPER::getPreSelectedRTSLayersList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPreSelectedRTSLayersList');
         return $self->{preSelectedRTSLayersList};
 }
 

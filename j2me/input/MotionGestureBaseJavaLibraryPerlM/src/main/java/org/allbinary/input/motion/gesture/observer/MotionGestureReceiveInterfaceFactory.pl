@@ -30,7 +30,7 @@ sub new {
 sub getInstance {
     my ($class) = @_;
         my $configuration = 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'->getInstance();
-        if (!$configuration->isExecutingActionsAllowed()) {
+        if (!($configuration->isExecutingActionsAllowed())) {
             return 'org::allbinary::input::motion::gesture::observer::NullCompleteMotionGestureReceiver'->new();
         } else {
             return 'org::allbinary::input::motion::gesture::observer::ResolveCompleteMotionGestureListener'->new();

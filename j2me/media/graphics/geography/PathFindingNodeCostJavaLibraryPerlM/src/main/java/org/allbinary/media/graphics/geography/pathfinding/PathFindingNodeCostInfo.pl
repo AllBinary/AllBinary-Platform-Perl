@@ -77,7 +77,7 @@ sub addCostFromStart {
 sub compareTo {
     my ($self, $pathFindingNodeCostInfo) = @_;
         if ($self->{totalCostP} < $pathFindingNodeCostInfo->{totalCostP}) {
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         } elsif ($self->{totalCostP} > $pathFindingNodeCostInfo->{totalCostP}) {
             return 1;
         }
@@ -96,7 +96,7 @@ sub toString {
         $stringBuffer->appendlong($self->{costToEndP});
         $stringBuffer->append(" TotalCost: ");
         $stringBuffer->appendlong($self->{totalCostP});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

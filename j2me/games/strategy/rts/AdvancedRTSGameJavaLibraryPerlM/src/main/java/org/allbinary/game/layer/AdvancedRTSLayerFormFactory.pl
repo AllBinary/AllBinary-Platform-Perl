@@ -46,6 +46,7 @@ sub new {
 
 sub getInstance {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         return $self->{scrollSelectionForm};
 }
 

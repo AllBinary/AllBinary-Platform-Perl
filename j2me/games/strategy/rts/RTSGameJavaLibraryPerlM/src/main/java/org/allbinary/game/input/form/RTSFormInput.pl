@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
     $self->{newUnconstructedRTSLayerInterfaceArray} = [(undef) x (7)];
     $self->{groupInterfaceArray} = undef unless exists $self->{groupInterfaceArray};
-    $self->{selectedGeographicCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    $self->{selectedGeographicCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
     $self->{stickyItemSelected} = 0 unless exists $self->{stickyItemSelected};
     $self->{selectedStickyItemIndex} = 0 unless exists $self->{selectedStickyItemIndex};
     $self->{selectedStickyItem} = 'org::allbinary::graphics::form::item::ABCustomItem'->getNullInstance();
@@ -112,7 +112,7 @@ sub processStickyGameSpecific {
 # throws Exception
 sub getItemAt {
     my ($self, $rtsPlayerLayerInterface, $point) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))->toString(), $self, "getItemAt");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))), $self, "getItemAt");
         my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
         return $scrollSelectionForm->getSelectedItem($point);
 }
@@ -121,9 +121,9 @@ sub getItemAt {
 # throws Exception
 sub getIndexAt {
     my ($self, $rtsPlayerLayerInterface, $point) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))->toString(), $self, "getItemAt");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))), $self, "getItemAt");
         my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
-        return $scrollSelectionForm->getSelectedIndexForPoint($point);
+        return unpack('l', pack('L', ($scrollSelectionForm->getSelectedIndexForPoint($point)) & 0xffffffff));
 }
 
 
@@ -134,7 +134,7 @@ sub getInstance {
         my $layerInterfaceFactoryInterface = $item->getLayerInterfaceFactoryInterface();
         my $cellPoint = $geographicMapCellPosition->getPoint();
         if (defined($layerInterfaceFactoryInterface)) {
-            $self->{hashtable}->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $layerManager);
+            $self->{hashtable}->put(($org::allbinary::game::layer::AllBinaryGameLayerManager::ID // java::lang::Object::jstatic('org::allbinary::game::layer::AllBinaryGameLayerManager', 'ID')), $layerManager);
             return $layerInterfaceFactoryInterface->getNextInstance($self->getHashtable(), $cellPoint->getX(), $cellPoint->getY(), $cellPoint->getZ());
         }
         return 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
@@ -149,7 +149,7 @@ sub getSelectedGeographicCellPosition {
 
 sub setSelectedGeographicCellPosition {
     my ($self, $selectedGeographicCellPosition) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Selected GeographicMapCellPosition: ")->append($selectedGeographicCellPosition->toString())->toString(), $self, "setSelectedGeographicCellPosition");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Selected GeographicMapCellPosition: ")->append(java::lang::Object::jstring($selectedGeographicCellPosition))), $self, "setSelectedGeographicCellPosition");
         $self->{selectedGeographicCellPosition} = $selectedGeographicCellPosition;
 }
 
@@ -180,7 +180,7 @@ sub setSelectedStickyItem {
 
 sub getSelectedStickyItemIndex {
     my ($self) = @_;
-        return $self->{selectedStickyItemIndex};
+        return unpack('l', pack('L', ($self->{selectedStickyItemIndex}) & 0xffffffff));
 }
 
 

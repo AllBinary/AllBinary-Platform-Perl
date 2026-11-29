@@ -51,12 +51,14 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{allBinaryTiledLayer}->setPosition($self->{x}, $self->{y}, $self->{z});
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
@@ -64,6 +66,7 @@ sub onEvent {
 # throws Exception
 sub onRemoveGeographicMapCellPositionEvent {
     my ($self, $geographicMapCellPositionEvent) = @_;
+    return $self->SUPER::onRemoveGeographicMapCellPositionEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'))) && __PACKAGE__->can('SUPER::onRemoveGeographicMapCellPositionEvent');
         my $colorCompositeInterface = $geographicMapCellPositionEvent->getSource();
         my $index = $self->{list}->indexOf($colorCompositeInterface);
         if ($index >= 0) {
@@ -77,13 +80,15 @@ sub onRemoveGeographicMapCellPositionEvent {
 # throws Exception
 sub onGeographicMapCellPositionEvent {
     my ($self, $geographicMapCellPositionEvent) = @_;
+    return $self->SUPER::onGeographicMapCellPositionEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'))) && __PACKAGE__->can('SUPER::onGeographicMapCellPositionEvent');
         my $colorCompositeInterface = $geographicMapCellPositionEvent->getSource();
         my $layerIndex = -1;
         my $size = $self->{list}->size();
         my $nextColorCompositeInterface = undef;
         for (my $index = 0; $index < $size; $index++) {
             $nextColorCompositeInterface = $self->{list}->get($index);
-            if ($nextColorCompositeInterface == $colorCompositeInterface) {
+            if (java::lang::Object::jsame($nextColorCompositeInterface, $colorCompositeInterface)
+            ) {
                 $layerIndex = $index;
                 last;
             }
@@ -104,6 +109,7 @@ sub onGeographicMapCellPositionEvent {
 
 sub paintDots {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintDots(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintDots');
         my $localPositionList = $self->{positionList};
         my $localBasicColorList = $self->{basicColorList};
         my $length = $localPositionList->size();
@@ -121,6 +127,7 @@ sub paintDots {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{allBinaryTiledLayer}->paint($graphics);
         $self->paintDots($graphics);
 }

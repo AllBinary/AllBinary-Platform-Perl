@@ -33,7 +33,7 @@ sub new {
     my ($class, $subject, $textBody) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
         }
@@ -70,13 +70,13 @@ sub setEmailServerConfigurationInterface {
 sub toString {
     my ($self) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->getEmailServerConfigurationInterface()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getEmailServerConfigurationInterface()));
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         $stringBuffer->append("Subject: \n");
         $stringBuffer->append($self->getSubject());
         $stringBuffer->append("\nText Body: \n");
         $stringBuffer->append($self->getTextBody());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

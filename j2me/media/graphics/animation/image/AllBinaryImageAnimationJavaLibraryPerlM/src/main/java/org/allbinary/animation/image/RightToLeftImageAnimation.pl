@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{startWidth} = 0 unless exists $self->{startWidth};
     $self->{currentWidth} = 0 unless exists $self->{currentWidth};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
@@ -40,6 +40,7 @@ sub new {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         $self->SUPER::previousFrame();
         $self->update();
 }
@@ -47,6 +48,7 @@ sub nextFrame {
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
         $self->SUPER::nextFrame();
         $self->update();
 }
@@ -54,6 +56,7 @@ sub previousFrame {
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->SUPER::setFrame($index);
         $self->update();
 }
@@ -61,6 +64,7 @@ sub setFrame {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{startWidth} = $self->getDrawWidth() * $self->getFrame() / $self->getSize();
         $self->{currentWidth} = $self->getDrawWidth() - $self->{startWidth};
 }
@@ -68,7 +72,8 @@ sub update {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
-        $graphics->drawRegion($self->getImage(), $self->{startWidth}, $self->getStartY(), $self->{currentWidth}, $self->getDrawHeight(), $javax::microedition::lcdui::game::Sprite::TRANS_NONE, $x + $self->{startWidth}, $y, $self->{anchor});
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
+        $graphics->drawRegion($self->getImage(), $self->{startWidth}, $self->getStartY(), $self->{currentWidth}, $self->getDrawHeight(), ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x + $self->{startWidth}, $y, $self->{anchor});
 }
 
 use java::lang::Object ();

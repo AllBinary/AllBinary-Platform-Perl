@@ -31,16 +31,19 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{isNotSmallDisplay} = ($displayInfo->isPortrait() && $displayInfo->getLastHeight() > 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{SMALL_WIDTH}) || (!$displayInfo->isPortrait() && $displayInfo->getLastHeight() > 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{SMALL_HEIGHT});
+        $self->{isNotSmallDisplay} = ($displayInfo->isPortrait() && $displayInfo->getLastHeight() > 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{SMALL_WIDTH}) || (!($displayInfo->isPortrait()) && $displayInfo->getLastHeight() > 'org::allbinary::graphics::form::ScreenInfo'->getInstance()->{SMALL_HEIGHT});
     return $self;
 }
 
 
 sub visit {
     my ($self, $anyType) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $command = $anyType;
         my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
-        if ($self->{isNotSmallDisplay} || $command->getPriority() == 1 || $command == 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_COMMAND} || $command == 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_WITHOUT_PROGRESS_COMMAND}) {
+        if ($self->{isNotSmallDisplay} || $command->getPriority() == 1 || java::lang::Object::jsame($command, 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_COMMAND})
+             || java::lang::Object::jsame($command, 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_WITHOUT_PROGRESS_COMMAND})
+            ) {
             return $booleanFactory->{TRUE};
         } else {
             return $booleanFactory->{FALSE};

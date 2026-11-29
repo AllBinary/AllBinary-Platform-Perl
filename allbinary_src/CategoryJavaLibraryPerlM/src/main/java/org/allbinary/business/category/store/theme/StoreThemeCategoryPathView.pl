@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $node = $self->SUPER::toXmlNode($document);
         my $storeThemeCategoryInterface = $self->getCategoryInterface();
         my $themeArray = $storeThemeCategoryInterface->getThemes()->toArray();

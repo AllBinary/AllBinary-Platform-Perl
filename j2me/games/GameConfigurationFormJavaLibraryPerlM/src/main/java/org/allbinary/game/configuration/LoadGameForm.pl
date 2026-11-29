@@ -41,6 +41,7 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
         $self->removeAllCommands();
         $self->addCommand($gameCommandsFactory->{LOAD_FILE});
@@ -53,13 +54,14 @@ sub initCommands {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $list = 'org::allbinary::game::configuration::persistance::GamePersistanceSingleton'->getInstance()->getIds();
         $self->deleteAll();
         if ($list->size() > 0) {
-            $self->add($list, "Select A Saved Game", $javax::microedition::lcdui::Choice::EXCLUSIVE);
+            $self->add($list, "Select A Saved Game", ($javax::microedition::lcdui::Choice::EXCLUSIVE // java::lang::Object::jstatic('javax::microedition::lcdui::Choice', 'EXCLUSIVE')));
             $self->{areChoices} = 1;
         } else {
-            $self->{meUtil}->appendItem($self, 'javax::microedition::lcdui::StringItem'->new("No Saved Games", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Item::PLAIN));
+            $self->{meUtil}->appendItem($self, 'javax::microedition::lcdui::StringItem'->new("No Saved Games", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Item::PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Item', 'PLAIN'))));
             $self->{areChoices} = 0;
         }
         $self->SUPER::update();
@@ -68,6 +70,7 @@ sub update {
 
 sub add {
     my ($self, $list, $name, $option) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::add');
         my $choiceGroup = $self->getChoiceGroup($list, $name, $option);
         if ($list->size() > 0) {
             $choiceGroup->setSelectedIndex(0, 1);
@@ -78,14 +81,15 @@ sub add {
 
 sub getChoiceGroup {
     my ($self, $list, $name, $option) = @_;
+    return $self->SUPER::getChoiceGroup(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::getChoiceGroup');
         my $METHOD_NAME = "getChoiceGroup";
         my $ADDING_CHOICE = "Adding Choice: ";
-        my $choiceGroup = 'javax::microedition::lcdui::ChoiceGroup'->new($name, $option, 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance(), $javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY);
+        my $choiceGroup = 'javax::microedition::lcdui::ChoiceGroup'->new($name, $option, 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance(), ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY')));
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->{objectArray}->[$index];
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($ADDING_CHOICE)->append($anyType->toString())->toString(), $self, $METHOD_NAME);
-            $choiceGroup->append($anyType->toString(), $javax::microedition::lcdui::NullImage::NULL_IMAGE);
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($ADDING_CHOICE)->append(java::lang::Object::jstring($anyType))), $self, $METHOD_NAME);
+            $choiceGroup->append(java::lang::Object::jstring($anyType), ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')));
         }
         return $choiceGroup;
 }
@@ -93,23 +97,25 @@ sub getChoiceGroup {
 
 sub getSelectedId {
     my ($self) = @_;
+    return $self->SUPER::getSelectedId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedId');
         if ($self->{areChoices}) {
             my $choiceGroup = $self->get(0);
-            return $choiceGroup->getSelectedIndex();
+            return unpack('l', pack('L', ($choiceGroup->getSelectedIndex()) & 0xffffffff));
         } else {
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         }
 }
 
 
 sub getSelectedText {
     my ($self) = @_;
+    return $self->SUPER::getSelectedText(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedText');
         if ($self->{areChoices}) {
             my $choiceGroup = $self->get(0);
             my $value = int(("" . ($choiceGroup->getString($choiceGroup->getSelectedIndex()))));
-            return $value;
+            return unpack('l', pack('L', ($value) & 0xffffffff));
         } else {
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         }
 }
 

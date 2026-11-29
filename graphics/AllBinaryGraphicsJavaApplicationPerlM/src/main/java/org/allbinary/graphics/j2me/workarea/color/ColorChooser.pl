@@ -37,9 +37,10 @@ sub new {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jColorChooser1} = 'javax::swing::JColorChooser'->new();
         $self->setLayout('java::awt::BorderLayout'->new());
-        $self->add($self->{jColorChooser1}, $java::awt::BorderLayout::CENTER);
+        $self->add($self->{jColorChooser1}, ($java::awt::BorderLayout::CENTER // java::lang::Object::jstatic('java::awt::BorderLayout', 'CENTER')));
 }
 
 use java::lang::Object ();

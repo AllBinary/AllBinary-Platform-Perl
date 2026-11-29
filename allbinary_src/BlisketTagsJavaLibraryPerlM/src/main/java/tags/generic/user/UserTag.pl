@@ -36,30 +36,32 @@ sub new {
 
 sub setRole {
     my ($self, $value) = @_;
+    return $self->SUPER::setRole(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRole');
         $self->{role} = $value;
-        $self->getPropertiesHashMap()->put($org::allbinary::business::user::role::UserRoleData::NAME, $self->{role});
+        $self->getPropertiesHashMap()->put(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')), $self->{role});
 }
 
 
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::EDIT + $org::allbinary::globals::GLOBALS2::EDIT) == 0) {
+                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT')) + ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Edit Session Validation User View - i.e. User Profile Edit");
                     $self->setObjectFile("views.generic.user.EditValidationView");
                 }
-                if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::NEW) == 0) {
+                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
                     $self->setName("New User View");
                     $self->setObjectFile("views.generic.user.NewUserView");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
                     $self->setName("Add Validation User View");
                     $self->setObjectFile("views.generic.user.AddValidationUserView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::VIEW) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     $self->setName("Validation User View");
                     $self->setObjectFile("views.generic.user.ViewValidationUserView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::EDIT) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Validation User View");
                     $self->setObjectFile("views.generic.user.EditValidationUserView");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
@@ -68,9 +70,9 @@ sub doStartTag {
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
                     $self->setName("Delete Validation User View");
                     $self->setObjectFile("views.generic.user.DeleteValidationUserView");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::BACKUP) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
                     die ("View not implemented");
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::RESTORE) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
                     die ("View not implemented");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
                     die ("View not implemented");
@@ -79,12 +81,12 @@ sub doStartTag {
                 } else {
                     die ("No Such View Command: " . $self->getCommand());
                 }
-                return $self->SUPER::doStartTag();
+                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
             }
             die ("Command Null");
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::generic::user::UserTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::generic::user::UserTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

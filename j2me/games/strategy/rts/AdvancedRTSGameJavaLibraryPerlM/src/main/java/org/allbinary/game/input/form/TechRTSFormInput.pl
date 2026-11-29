@@ -41,6 +41,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
@@ -51,17 +52,18 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub processGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
+    return $self->SUPER::processGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processGameSpecific');
         $self->SUPER::process($layerManager);
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
         my $technologyRTSInterfaceImageItem = $item;
         my $rtsInterface = $technologyRTSInterfaceImageItem->getRtsInterface();
-        $self->{logUtil}->putF($stringMaker->append("isUpgradeable: ")->appendboolean($rtsInterface->isUpgradeable())->toString(), $self, $commonStrings->{PROCESS});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append("isUpgradeable: ")->appendboolean($rtsInterface->isUpgradeable())), $self, $commonStrings->{PROCESS});
         if ($rtsInterface->isUpgradeable()) {
             my $cost = $rtsInterface->getUpgradeCost();
             my $capital = $rtsPlayerLayerInterface->getCapital();
-            $stringMaker->delete(0, $stringMaker->length());
-            $self->{logUtil}->putF($stringMaker->appendint($cost)->append("<=")->appendint(int($capital->getTotalMoney()))->toString(), $self, $commonStrings->{PROCESS});
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->appendint($cost)->append("<=")->appendint(int($capital->getTotalMoney()))), $self, $commonStrings->{PROCESS});
             if ($cost <= $capital->getTotalMoney()) {
                 $rtsPlayerLayerInterface->add('org::allbinary::media::audio::BuildingSound'->getInstance());
                 $capital->removeMoney($cost);
@@ -70,7 +72,7 @@ sub processGameSpecific {
                 'org::allbinary::game::rts::technology::event::TechEventHandler'->getInstance()->fireEvent($self->{EVENT});
             } else {
                 $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
                 }
             }

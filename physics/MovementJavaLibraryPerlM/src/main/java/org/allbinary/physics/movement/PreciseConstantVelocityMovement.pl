@@ -28,12 +28,14 @@ sub new {
 
 sub init {
     my ($self, $speedBasicDecimal, $angle, $otherAngle) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::math::BasicDecimal'))) && __PACKAGE__->can('SUPER::init');
 }
 
 
 # throws Exception
 sub process {
     my ($self, $layer) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
         my $mathUtil = 'org::allbinary::logic::math::MathUtil'->getInstance();
         my $velocityProperties = $self->getVelocityProperties();
         $self->{accumulatedX} = int(($self->{accumulatedX} + $velocityProperties->getVelocityXBasicDecimalP()->getUnscaled()));

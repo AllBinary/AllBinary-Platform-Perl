@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::android::activity::ViewCompositeInterface
 
 sub setKeyInputView {
     my ($self, $keyInputView) = @_;
+    return $self->SUPER::setKeyInputView(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setKeyInputView');
     die "abstract method setKeyInputView";
 }
 

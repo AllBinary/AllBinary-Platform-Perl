@@ -34,7 +34,7 @@ sub allPointsInside {
         my $point = undef;
         for (my $index = $list->size(); --$index >= 0; ) {
             $point = $list->{objectArray}->[$index];
-            if (!$rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, $point->getX(), $point->getY())) {
+            if (!($rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, $point->getX(), $point->getY()))) {
                 return 0;
             }
         }
@@ -48,7 +48,7 @@ sub allPointsInsideCell {
         my $point = undef;
         for (my $index = $list->size(); --$index >= 0; ) {
             $point = $list->{objectArray}->[$index];
-            if (!$rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, $point->getX() * $xCellSize, $point->getY() * $yCellSize)) {
+            if (!($rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, $point->getX() * $xCellSize, $point->getY() * $yCellSize))) {
                 return 0;
             }
         }

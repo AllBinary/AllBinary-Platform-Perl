@@ -64,6 +64,7 @@ sub _new1 {
 
 sub setName {
     my ($self, $value) = @_;
+    return $self->SUPER::setName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setName');
         $self->{name} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $self->{name});
 }
@@ -71,6 +72,7 @@ sub setName {
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
 }
@@ -78,6 +80,7 @@ sub setStoreName {
 
 sub setObjectFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setObjectFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectFile');
         $self->{objectFile} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTFILENAME}, $self->{objectFile});
 }
@@ -85,6 +88,7 @@ sub setObjectFile {
 
 sub setObject {
     my ($self, $value) = @_;
+    return $self->SUPER::setObject(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObject');
         $self->{anyType} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECT}, $self->{anyType});
 }
@@ -92,6 +96,7 @@ sub setObject {
 
 sub setTemplateFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setTemplateFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTemplateFile');
         $self->{templateFile} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATEFILENAME}, $self->{templateFile});
 }
@@ -99,6 +104,7 @@ sub setTemplateFile {
 
 sub setTemplate {
     my ($self, $value) = @_;
+    return $self->SUPER::setTemplate(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTemplate');
         $self->{template} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATE}, $self->{template});
 }
@@ -106,6 +112,7 @@ sub setTemplate {
 
 sub setDataFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setDataFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDataFile');
         $self->{dataFile} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{DATAFILENAME}, $self->{dataFile});
 }
@@ -113,6 +120,7 @@ sub setDataFile {
 
 sub setData {
     my ($self, $value) = @_;
+    return $self->SUPER::setData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setData');
         $self->{data} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{DATA}, $self->{data});
 }
@@ -120,6 +128,7 @@ sub setData {
 
 sub setObjectConfigFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setObjectConfigFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectConfigFile');
         $self->{objectConfigFile} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTCONFIGFILENAME}, $self->{objectConfigFile});
 }
@@ -127,6 +136,7 @@ sub setObjectConfigFile {
 
 sub setObjectConfig {
     my ($self, $value) = @_;
+    return $self->SUPER::setObjectConfig(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectConfig');
         $self->{objectConfig} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTCONFIG}, $self->{objectConfig});
 }
@@ -134,9 +144,10 @@ sub setObjectConfig {
 
 sub setType {
     my ($self, $value) = @_;
+    return $self->SUPER::setType(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setType');
         $self->{type} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::io::OutputTypeData'->getInstance()->{NAME}, $self->{type});
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
             $self->{logUtil}->putF("TransformInfoTag type set: " . $self->{type}, $self, "setType");
         }
 }
@@ -144,12 +155,14 @@ sub setType {
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $self->{name};
 }
 
 
 sub getObjectFile {
     my ($self) = @_;
+    return $self->SUPER::getObjectFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getObjectFile');
         return $self->{objectFile};
 }
 
@@ -157,11 +170,12 @@ sub getObjectFile {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
-            return $self->SUPER::doStartTag();
+            return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::transform::info::TransformInfoTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::transform::info::TransformInfoTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

@@ -60,7 +60,7 @@ sub get {
         $stringBuffer->append($self->{SPECIAL_MESSAGE});
         $stringBuffer->append($specialMessage);
         $stringBuffer->append($self->{commonSeps}->{NEW_LINE});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -70,7 +70,7 @@ sub getS {
         $stringBuffer->append($self->{SPECIAL_MESSAGE});
         $stringBuffer->append($specialMessage);
         $stringBuffer->append($self->{commonSeps}->{NEW_LINE});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -89,22 +89,24 @@ sub getF {
 
 sub getO {
     my ($self, $exception) = @_;
-        if ($exception != $self->{nullUtil}->{NULL_OBJECT}) {
+        if (!java::lang::Object::jsame($exception, $self->{nullUtil}->{NULL_OBJECT})
+            ) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{LOG_ERROR});
-            my $exceptionAsString = $exception->toString();
+            my $exceptionAsString = java::lang::Object::jstring($exception);
             if (defined($exceptionAsString)) {
                 $stringBuffer->append($exceptionAsString);
             } else {
                 $stringBuffer->append($self->{EMPTY});
             }
             $stringBuffer->append($self->{STACK_TRACE});
-            if ($exception != $self->{nullUtil}->{NULL_OBJECT}) {
+            if (!java::lang::Object::jsame($exception, $self->{nullUtil}->{NULL_OBJECT})
+            ) {
                 $stringBuffer->append($self->{exceptionUtil}->getStackTrace($exception));
             } else {
                 $stringBuffer->append($self->{stringUtil}->{NULL_STRING});
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } else {
             return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
         }

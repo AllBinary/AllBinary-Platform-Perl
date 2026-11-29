@@ -42,6 +42,7 @@ sub getInstance {
 
 sub getList {
     my ($self) = @_;
+    return $self->SUPER::getList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getList');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{GET_LIST});
             my $list = 'org::allbinary::util::BasicArrayListD'->new();

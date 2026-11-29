@@ -38,27 +38,28 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $highScoresCanvas = $self->{highScoresCanvas};
         try {
             my $isHTML = 'org::allbinary::J2MEUtil'->isHTML();
-            if (!$isHTML) {
-                while (!$highScoresCanvas->{hasPainted}) {
+            if (!($isHTML)) {
+                while (!($highScoresCanvas->{hasPainted})) {
                 }
                 $highScoresCanvas->{hasPainted} = 0;
             }
             my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
             my $systemWrapper = 'org::allbinary::logic::ABSystemWrapper'->getInstance();
             my $currentTimeMillis = $systemWrapper->currentTimeMillis();
-            $logUtil->putF($stringMaker->append("HighScoresCanvas - Request repaint to be sure: ")->appendlong($currentTimeMillis)->toString(), $self, $commonStrings->{RUN});
+            $logUtil->putF(java::lang::Object::jstring($stringMaker->append("HighScoresCanvas - Request repaint to be sure: ")->appendlong($currentTimeMillis)), $self, $commonStrings->{RUN});
             $highScoresCanvas->{repaintBehavior}->onChangeRepaint($highScoresCanvas);
-            if (!$isHTML) {
-                while (!$highScoresCanvas->{hasPainted}) {
+            if (!($isHTML)) {
+                while (!($highScoresCanvas->{hasPainted})) {
                 }
             }
-            $stringMaker->delete(0, $stringMaker->length());
-            $logUtil->putF($stringMaker->append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")->appendlong($currentTimeMillis)->toString(), $self, $commonStrings->{RUN});
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $logUtil->putF(java::lang::Object::jstring($stringMaker->append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")->appendlong($currentTimeMillis)), $self, $commonStrings->{RUN});
             $highScoresCanvas->executeUpdate();
         } catch ($e) {
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);

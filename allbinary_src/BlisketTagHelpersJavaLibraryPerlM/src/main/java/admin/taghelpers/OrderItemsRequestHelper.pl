@@ -42,9 +42,10 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderData::ID);
-        $self->{groupId} = $self->{request}->getParameter($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP);
-        $self->{status} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
+        $self->{id} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::order::OrderData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ID')));
+        $self->{groupId} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'GROUP')));
+        $self->{status} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')));
 }
 
 
@@ -56,13 +57,13 @@ sub setOrderStatus_j1 {
             }
             my $success = "Status successfully set to: " . $newStatus;
             'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityFactory'->getInstance()->setStatus($self->{id}, $self->{groupId}, $newStatus);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "setOrderStatus(newStatus)");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to view order table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setOrderStatus(newStatus)", $e);
             }
             return $error;
@@ -75,13 +76,13 @@ sub setOrderStatus_j0 {
         try {
             my $success = "Status successfully set to: " . $self->{status};
             'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityFactory'->getInstance()->setStatus($self->{id}, $self->{groupId}, $self->{status});
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "setOrderStatus(newStatus)");
             }
             return $success;
         } catch ($e) {
             my $error = "Failed to view order table";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setOrderStatus(newStatus)", $e);
             }
             return $error;
@@ -90,8 +91,9 @@ sub setOrderStatus_j0 {
 
 sub setOrderStatus {
     my ($invocant, @arguments) = @_;
-    return $invocant->setOrderStatus_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->setOrderStatus_j0(@arguments) if scalar(@arguments) == 0;
+    return setOrderStatus_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return setOrderStatus_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return $invocant->SUPER::setOrderStatus(@arguments) if __PACKAGE__->can('SUPER::setOrderStatus');
     die "No method setOrderStatus takes " . scalar(@arguments) . " arguments";
 }
 

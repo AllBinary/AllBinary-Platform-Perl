@@ -43,6 +43,7 @@ sub new {
 # throws Exception
 sub processScore {
     my ($self, $allbinaryLayerManager, $angle, $otherAngle, $weaponProperties, $scoreableInterface) = @_;
+    return $self->SUPER::processScore(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::game::combat::weapon::WeaponProperties')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::game::score::ScoreableInterface'))) && __PACKAGE__->can('SUPER::processScore');
         my $increment = ((int((int(($self->{total} - 1) / $self->{TOTAL_ANGLE}))) + 32768) % 65536 - 32768);
         my $minAngle = ((int(($angle - (POSIX::floor((($increment * $self->{total})) / (2 ** (1)))))) + 32768) % 65536 - 32768);
         my $next = 0;

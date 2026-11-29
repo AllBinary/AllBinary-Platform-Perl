@@ -47,6 +47,7 @@ sub _new1 {
 
 sub actionPerformed {
     my ($self, $actionEvent) = @_;
+    return $self->SUPER::actionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::actionPerformed');
         $self->SUPER::actionPerformed($actionEvent);
         if ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::BasicProfileActionScriptProcessor', 'DELETE')) == 0) {
             if ((Scalar::Util::blessed($self->getParent()) && $self->getParent()->isa('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface'))) {
@@ -61,7 +62,8 @@ sub actionPerformed {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::actions::script::condition::processors::GenericProfileActionScriptProcessorData::NAME);
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
+        my $node = $document->createElement(($org::allbinary::input::automation::actions::script::condition::processors::GenericProfileActionScriptProcessorData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::GenericProfileActionScriptProcessorData', 'NAME')));
         return $node;
 }
 

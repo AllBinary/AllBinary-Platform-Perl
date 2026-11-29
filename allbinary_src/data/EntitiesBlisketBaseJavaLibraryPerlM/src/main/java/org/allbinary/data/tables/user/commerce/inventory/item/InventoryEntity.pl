@@ -40,13 +40,14 @@ sub new {
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
         try {
             $self->SUPER::insert($values);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity', 'INSERT'));
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity', 'INSERT'), $e);
             }
         }
@@ -55,13 +56,14 @@ sub insert {
 
 sub delete {
     my ($self, $value) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         try {
             $self->SUPER::deleteWhere($self->{basicItemData}->{ID}, $value);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
             }
         }
@@ -71,7 +73,8 @@ sub delete {
 # throws Exception
 sub getItems {
     my ($self, $storeFrontInterface) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+    return $self->SUPER::getItems(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::context::modules::storefront::StoreFrontInterface'))) && __PACKAGE__->can('SUPER::getItems');
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
             $self->{logUtil}->putF("Getting Items For: " . $storeFrontInterface->getName(), $self, "getItems");
         }
         my $itemVector = 'org::allbinary::util::BasicArrayListD'->new();
@@ -82,7 +85,7 @@ sub getItems {
             my $itemHashMap = $itemHashMapVector->get($i);
             if (defined($itemHashMap)) {
                 my $category = $itemHashMap->get($self->{basicItemData}->{CATEGORY});
-                if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($category) && (index($category, $storeFrontInterface->getCategoryPath()) == 0)) {
+                if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($category)) && (index($category, $storeFrontInterface->getCategoryPath()) == 0)) {
                     $itemVector->add('org::allbinary::business::user::commerce::inventory::item::BasicItem'->new($itemHashMap));
                 }
             }
@@ -94,6 +97,7 @@ sub getItems {
 # throws MoneyException
 sub getItem {
     my ($self, $id) = @_;
+    return $self->SUPER::getItem(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getItem');
         my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $keysAndValues->put($self->{basicItemData}->{ID}, $id);
         my $itemHashMap = $self->SUPER::getRow($keysAndValues);
@@ -107,12 +111,14 @@ sub getItem {
 
 sub getWeight {
     my ($self, $id) = @_;
+    return $self->SUPER::getWeight(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getWeight');
         return $self->SUPER::getField($self->{basicItemData}->{ID}, $id, $self->{basicItemData}->{WEIGHT});
 }
 
 
 sub createTableStatement {
     my ($self) = @_;
+    return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
         $stringBuffer->append($self->{tableName});
@@ -178,30 +184,34 @@ sub createTableStatement {
         $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
         $stringBuffer->append($self->{basicItemData}->{ID});
         $stringBuffer->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub createTable {
     my ($self) = @_;
+    return $self->SUPER::createTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTable');
         return $self->SUPER::createTable($self->createTableStatement());
 }
 
 
 sub update {
     my ($self, $updatedValues) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::updateWhere($self->{basicItemData}->{ID}, $updatedValues->get($self->{basicItemData}->{ID}), $updatedValues);
 }
 
 
 sub dropTable {
     my ($self) = @_;
+    return $self->SUPER::dropTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::dropTable');
         return $self->SUPER::dropTable();
 }
 
 
 sub deleteWhere {
     my ($self, $key, $value) = @_;
+    return $self->SUPER::deleteWhere(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::deleteWhere');
         $self->SUPER::deleteWhere($key, $value);
 }
 

@@ -37,6 +37,7 @@ sub new {
 
 sub removeMoney {
     my ($self, $points) = @_;
+    return $self->SUPER::removeMoney(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeMoney');
         $self->SUPER::removeMoney($points);
         $self->{capitalGraphic}->reduce($points);
 }
@@ -44,12 +45,14 @@ sub removeMoney {
 
 sub getTotalMoney {
     my ($self) = @_;
-        return $self->{capitalGraphic}->get();
+    return $self->SUPER::getTotalMoney(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotalMoney');
+        return unpack('l', pack('L', ($self->{capitalGraphic}->get()) & 0xffffffff));
 }
 
 
 sub addMoney {
     my ($self, $points) = @_;
+    return $self->SUPER::addMoney(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addMoney');
         $self->SUPER::addMoney($points);
         $self->{capitalGraphic}->add($points);
 }

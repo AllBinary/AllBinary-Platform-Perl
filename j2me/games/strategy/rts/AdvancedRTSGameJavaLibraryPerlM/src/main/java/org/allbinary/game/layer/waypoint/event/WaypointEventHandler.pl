@@ -30,6 +30,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self, $eventObject, $eventListenerInterface) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::process');
         my $waypointEventListenerInterface = ($eventListenerInterface);
         $waypointEventListenerInterface->onWaypointEvent($eventObject);
 }

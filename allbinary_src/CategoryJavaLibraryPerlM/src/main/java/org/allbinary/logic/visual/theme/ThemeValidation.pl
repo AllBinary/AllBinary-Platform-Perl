@@ -43,7 +43,7 @@ sub new {
 
 sub _new2 {
     my ($class, @arguments) = @_;
-    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
+    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
     return _new2_2($class, @arguments);
 }
 
@@ -71,17 +71,17 @@ sub _new2_1 {
         my $categoryThemeAbPath = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get('org::allbinary::logic::visual::theme::ThemeData'->getInstance()->{PATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         my $pathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
         my $pathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
-        $self->{categoryAbPath} = $pathUtil->removeNameFromPath($categoryThemeAbPath->toString());
-        $self->{themeName} = $pathData->getNameFromPath($categoryThemeAbPath->toString());
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        $self->{categoryAbPath} = $pathUtil->removeNameFromPath(java::lang::Object::jstring($categoryThemeAbPath));
+        $self->{themeName} = $pathData->getNameFromPath(java::lang::Object::jstring($categoryThemeAbPath));
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("CategoryThemePath: ");
-            $stringBuffer->append($categoryThemeAbPath->toString());
+            $stringBuffer->append(java::lang::Object::jstring($categoryThemeAbPath));
             $stringBuffer->append(" & CategoryPath: ");
-            $stringBuffer->append($self->{categoryAbPath}->toString());
+            $stringBuffer->append(java::lang::Object::jstring($self->{categoryAbPath}));
             $stringBuffer->append(" & ThemeName: ");
             $stringBuffer->append($self->{themeName});
-            $self->{logUtil}->putF("Http Request Constructor", $self, $stringBuffer->toString());
+            $self->{logUtil}->putF("Http Request Constructor", $self, java::lang::Object::jstring($stringBuffer));
         }
         $self->init();
     return $self;
@@ -95,10 +95,10 @@ sub _new2_2 {
         $self->{transformInfoInterface} = $storeThemeCategoryInterface->getTransformInfoInterface();
         $self->{categoryAbPath} = $storeThemeCategoryInterface->getPath();
         my $themeNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::theme::ThemeData'->getInstance()->{NAME}, $node->getChildNodes());
-        my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::data::tree::dom::DomData::VALUE, $themeNameNode->getChildNodes());
+        my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $themeNameNode->getChildNodes());
         $self->{themeName} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($valueNode);
         my $previewImageNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::theme::ThemeData'->getInstance()->{PREVIEW_IMAGE_NAME}, $node->getChildNodes());
-        my $previewImageNameValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::data::tree::dom::DomData::VALUE, $previewImageNameNode->getChildNodes());
+        my $previewImageNameValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $previewImageNameNode->getChildNodes());
         $self->{themePreviewImageName} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($previewImageNameValueNode);
         $self->{webAppAbPath} = $storeThemeCategoryInterface->getWebAppPath();
         $self->init($storeThemeCategoryInterface);
@@ -119,14 +119,14 @@ sub init_j0 {
 # throws Exception
 sub init_j1 {
     my ($self, $storeThemeCategoryInterface) = @_;
-        $self->{fileAbPath} = 'org::allbinary::logic::io::path::AbPath'->new($storeThemeCategoryInterface->getRootFilePath()->toString() . $self->{categoryAbPath}->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{fileAbPath} = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($storeThemeCategoryInterface->getRootFilePath()) . java::lang::Object::jstring($self->{categoryAbPath}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         $self->{webAppAbPath} = $storeThemeCategoryInterface->getWebAppPath();
 }
 
 sub init {
     my ($invocant, @arguments) = @_;
-    return $invocant->init_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->init_j1(@arguments) if scalar(@arguments) == 1;
+    return init_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return init_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method init takes " . scalar(@arguments) . " arguments";
 }
 
@@ -152,13 +152,13 @@ sub getPreviewImageName {
 
 sub getPreviewImagePath {
     my ($self) = @_;
-        return $self->{webAppAbPath}->toString() . $self->{categoryAbPath}->toString();
+        return java::lang::Object::jstring($self->{webAppAbPath}) . java::lang::Object::jstring($self->{categoryAbPath});
 }
 
 
 sub getPath {
     my ($self) = @_;
-        return $self->{categoryAbPath}->toString();
+        return java::lang::Object::jstring($self->{categoryAbPath});
 }
 
 
@@ -166,7 +166,7 @@ sub getPath {
 sub getCssStyleValidation {
     my ($self) = @_;
         if (!defined($self->{styleValidationInterface})) {
-            my $cssStyleFileAbPath = 'org::allbinary::logic::io::path::AbPath'->new($self->{fileAbPath}->toString(), $self->{themeName} . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . 'org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION});
+            my $cssStyleFileAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($self->{fileAbPath}), $self->{themeName} . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . 'org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION});
             my $cryptFileReader = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::category::CategoryData'->getInstance()->{ENCRYPTED_EXTENSION});
             my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($cryptFileReader->get($cssStyleFileAbPath));
             $self->{styleValidationInterface} = 'org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation'->new($document);
@@ -179,24 +179,24 @@ sub isValid {
     my ($self) = @_;
         try {
             my $isValid = 1;
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{IS_VALID});
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{categoryAbPath}->toString(), $org::allbinary::logic::communication::sql::AbSqlData::MINSTRING, $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING)) {
+            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired(java::lang::Object::jstring($self->{categoryAbPath}), ($org::allbinary::logic::communication::sql::AbSqlData::MINSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MINSTRING')), ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))))) {
                 $isValid = 0;
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{themeName}, $org::allbinary::logic::communication::sql::AbSqlData::MINSTRING, $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING)) {
+            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{themeName}, ($org::allbinary::logic::communication::sql::AbSqlData::MINSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MINSTRING')), ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))))) {
                 $isValid = 0;
             }
-            if (!$self->getCssStyleValidation()->isValid()) {
+            if (!($self->getCssStyleValidation()->isValid())) {
                 $isValid = 0;
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("End: " . $isValid, $self, $self->{commonStrings}->{IS_VALID});
             }
             return $isValid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -209,9 +209,9 @@ sub validationInfo {
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Theme Validation Error");
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";

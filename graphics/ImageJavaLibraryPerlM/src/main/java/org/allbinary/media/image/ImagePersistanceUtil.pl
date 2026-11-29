@@ -60,7 +60,7 @@ sub saveWithImageIO_j2_2 {
         my $ios = undef;
         try {
             my $iter = 'javax::imageio::ImageIO'->getImageWritersByFormatName("jpeg");
-            if (!$iter->hasNext()) {
+            if (!($iter->hasNext())) {
                 $self->{logUtil}->putF("Unable to save image to jpeg file type.", $self, $self->{commonStrings}->{SAVE});
                 return;
             }
@@ -68,7 +68,7 @@ sub saveWithImageIO_j2_2 {
             $ios = 'javax::imageio::ImageIO'->createImageOutputStream($file);
             $writer->setOutput($ios);
             my $iwp = $writer->getDefaultWriteParam();
-            $iwp->setCompressionMode($javax::imageio::ImageWriteParam::MODE_EXPLICIT);
+            $iwp->setCompressionMode(($javax::imageio::ImageWriteParam::MODE_EXPLICIT // java::lang::Object::jstatic('javax::imageio::ImageWriteParam', 'MODE_EXPLICIT')));
             $iwp->setCompressionQuality(0.95);
             $writer->write(undef, 'javax::imageio::IIOImage'->new($bufferedImage, undef, undef), $iwp);
             $self->{logUtil}->putF("Wrote Image: " . $file->getAbsolutePath(), $self, $self->{commonStrings}->{SAVE});
@@ -80,7 +80,7 @@ sub saveWithImageIO_j2_2 {
                     $ios->flush();
                     try {
                         if (defined($ios)) {
-                            $self->{logUtil}->putF($ios->toString(), $ios, $self->{commonStrings}->{CLOSE});
+                            $self->{logUtil}->putF(java::lang::Object::jstring($ios), $ios, $self->{commonStrings}->{CLOSE});
                             $ios->close();
                         }
                     } catch ($e) {
@@ -98,14 +98,14 @@ sub saveWithImageIO_j2_2 {
 
 sub saveWithImageIO {
     my ($invocant, @arguments) = @_;
-    return $invocant->saveWithImageIO_j2(@arguments) if scalar(@arguments) == 2;
+    return saveWithImageIO_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method saveWithImageIO takes " . scalar(@arguments) . " arguments";
 }
 
 sub saveWithImageIO_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->saveWithImageIO_j2_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->saveWithImageIO_j2_2(@arguments);
+    return saveWithImageIO_j2_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
+    return saveWithImageIO_j2_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

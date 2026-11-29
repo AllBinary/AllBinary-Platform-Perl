@@ -39,6 +39,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->setRunning(1);
             $self->{demoCanvas}->stopGameDemo();
@@ -55,7 +56,8 @@ sub run {
 
 sub getType {
     my ($self) = @_;
-        return $org::allbinary::game::displayable::canvas::DemoGameStartupRunnable::TYPE;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
+        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::DemoGameStartupRunnable::TYPE) & 0xffffffff));
 }
 
 use java::lang::Object ();

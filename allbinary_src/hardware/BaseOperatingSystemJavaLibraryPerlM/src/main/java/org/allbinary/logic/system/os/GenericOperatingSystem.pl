@@ -123,7 +123,7 @@ sub toString {
         $osBuffer->append($NEW_LINE);
         $osBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getCharacterSet()));
         $osBuffer->append($NEW_LINE);
-        return $osBuffer->toString();
+        return java::lang::Object::jstring($osBuffer);
 }
 
 use java::lang::Object ();

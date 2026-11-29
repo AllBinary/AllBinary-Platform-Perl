@@ -90,7 +90,7 @@ sub getString_j0 {
         try {
             return 'org::apache::commons::fileupload::FileItemUtil'->getInstance()->getString($self->{byteArray});
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getString", $e);
             }
             return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
@@ -99,8 +99,8 @@ sub getString_j0 {
 
 sub getString {
     my ($invocant, @arguments) = @_;
-    return $invocant->getString_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getString_j0(@arguments) if scalar(@arguments) == 0;
+    return getString_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getString_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method getString takes " . scalar(@arguments) . " arguments";
 }
 
@@ -120,14 +120,14 @@ sub write_j1_2 {
 
 sub write {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j1(@arguments) if scalar(@arguments) == 1;
+    return write_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method write takes " . scalar(@arguments) . " arguments";
 }
 
 sub write_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->write_j1_2(@arguments);
+    return write_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return write_j1_2($invocant, @arguments);
 }
 
 
@@ -185,7 +185,7 @@ sub setHeaders {
 use java::lang::Object ();
 use java::io::File ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 # use java::io::UnsupportedEncodingException ();
 use org::allbinary::logic::communication::log::ForcedLogUtil ();

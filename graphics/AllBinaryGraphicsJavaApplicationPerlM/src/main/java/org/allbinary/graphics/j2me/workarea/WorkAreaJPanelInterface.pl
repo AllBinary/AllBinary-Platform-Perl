@@ -23,30 +23,35 @@ no warnings 'experimental::try';
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
     die "abstract method getName";
 }
 
 
 sub deselect {
     my ($self) = @_;
+    return $self->SUPER::deselect(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deselect');
     die "abstract method deselect";
 }
 
 
 sub select {
     my ($self) = @_;
+    return $self->SUPER::select(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::select');
     die "abstract method select";
 }
 
 
 sub changeZoom {
     my ($self, $factor) = @_;
+    return $self->SUPER::changeZoom(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::changeZoom');
     die "abstract method changeZoom";
 }
 
 
 sub explodeAll {
     my ($self) = @_;
+    return $self->SUPER::explodeAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::explodeAll');
     die "abstract method explodeAll";
 }
 
@@ -54,6 +59,7 @@ sub explodeAll {
 # throws Exception
 sub autoRotate {
     my ($self, $increments, $totalAngle) = @_;
+    return $self->SUPER::autoRotate(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::autoRotate');
     die "abstract method autoRotate";
 }
 
@@ -61,6 +67,7 @@ sub autoRotate {
 # throws Exception
 sub autoExplode {
     my ($self, $numberOfFrames, $explodeType) = @_;
+    return $self->SUPER::autoExplode(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::autoExplode');
     die "abstract method autoExplode";
 }
 
@@ -68,24 +75,28 @@ sub autoExplode {
 # throws Exception
 sub autoMirror {
     my ($self) = @_;
+    return $self->SUPER::autoMirror(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::autoMirror');
     die "abstract method autoMirror";
 }
 
 
 sub play {
     my ($self) = @_;
+    return $self->SUPER::play(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::play');
     die "abstract method play";
 }
 
 
 sub stop {
     my ($self) = @_;
+    return $self->SUPER::stop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stop');
     die "abstract method stop";
 }
 
 
 sub isPlaying {
     my ($self) = @_;
+    return $self->SUPER::isPlaying(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPlaying');
     die "abstract method isPlaying";
 }
 
@@ -93,6 +104,7 @@ sub isPlaying {
 # throws Exception
 sub toDocument {
     my ($self) = @_;
+    return $self->SUPER::toDocument(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toDocument');
     die "abstract method toDocument";
 }
 

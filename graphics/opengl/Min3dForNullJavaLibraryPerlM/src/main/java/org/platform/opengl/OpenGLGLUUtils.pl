@@ -41,14 +41,14 @@ sub texImage2D_j8_2 {
 
 sub texImage2D {
     my ($invocant, @arguments) = @_;
-    return $invocant->texImage2D_j8(@arguments) if scalar(@arguments) == 8;
+    return texImage2D_j8($invocant, @arguments) if scalar(@arguments) == 8;
     die "No method texImage2D takes " . scalar(@arguments) . " arguments";
 }
 
 sub texImage2D_j8 {
     my ($invocant, @arguments) = @_;
-    return $invocant->texImage2D_j8_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]) && !ref($arguments[2]) && !ref($arguments[3]) && !ref($arguments[4]) && (!defined($arguments[5]) || (ref($arguments[5]) && ref($arguments[5]) ne 'ARRAY')) && !ref($arguments[6]) && !ref($arguments[7]);
-    return $invocant->texImage2D_j8_2(@arguments);
+    return texImage2D_j8_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'javax::microedition::khronos::opengles::GL10')) && !ref($arguments[1]) && !ref($arguments[2]) && !ref($arguments[3]) && !ref($arguments[4]) && (!defined($arguments[5]) || UNIVERSAL::isa($arguments[5], 'org::allbinary::image::opengles::OpenGLESImage')) && !ref($arguments[6]) && !ref($arguments[7]);
+    return texImage2D_j8_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

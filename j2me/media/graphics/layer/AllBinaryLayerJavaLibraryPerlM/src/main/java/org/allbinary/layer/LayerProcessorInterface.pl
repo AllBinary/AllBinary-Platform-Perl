@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::layer::BasicLayerProcessorInterface';
 
 sub getLayerManager {
     my ($self) = @_;
+    return $self->SUPER::getLayerManager(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerManager');
     die "abstract method getLayerManager";
 }
 
@@ -31,6 +32,7 @@ sub getLayerManager {
 # throws Exception
 sub processAt {
     my ($self, $allBinaryLayerManager, $layerInterface, $index) = @_;
+    return $self->SUPER::processAt(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::processAt');
     die "abstract method processAt";
 }
 
@@ -38,6 +40,7 @@ sub processAt {
 # throws Exception
 sub isProcessorLayer {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::isProcessorLayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isProcessorLayer');
     die "abstract method isProcessorLayer";
 }
 

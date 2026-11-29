@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::score:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{DISPLAY} = 'javax::microedition::lcdui::Command'->new("Scores", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1);
-    $self->{PERSONAL} = 'javax::microedition::lcdui::Command'->new("Personal", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1);
-    $self->{WORLD} = 'javax::microedition::lcdui::Command'->new("World", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1);
+    $self->{DISPLAY} = 'javax::microedition::lcdui::Command'->new("Scores", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1);
+    $self->{PERSONAL} = 'javax::microedition::lcdui::Command'->new("Personal", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1);
+    $self->{WORLD} = 'javax::microedition::lcdui::Command'->new("World", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1);
 }
 
 sub new {

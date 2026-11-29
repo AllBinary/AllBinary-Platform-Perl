@@ -57,7 +57,8 @@ sub getResourceRelativeRelationshipList {
 sub addResourceRelativeRelationship {
     my ($self, $resource, $hardPoint) = @_;
         my $list = $self->getResourceRelativeRelationshipList($resource);
-        if ($list == $self->{basicArrayListUtil}->getImmutableInstance()) {
+        if (java::lang::Object::jsame($list, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
             $list = 'org::allbinary::util::BasicArrayListD'->new();
         }
         $list->add($hardPoint);

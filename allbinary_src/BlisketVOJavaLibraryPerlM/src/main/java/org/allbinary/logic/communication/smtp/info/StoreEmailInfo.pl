@@ -32,7 +32,7 @@ sub new {
     my $self = $class->SUPER::new($subject, $textBody);
     _init_fields($self);
         # super(...) made $self above
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
         }
@@ -45,6 +45,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $contextConfigurationInterface = $self->{storeFrontInterface}->getContextConfigurationInterface();
         my $emailServerConfigurationInterface = $contextConfigurationInterface->getEmailServerConfigurationInterface();
         $self->setEmailServerConfigurationInterface($emailServerConfigurationInterface);

@@ -26,6 +26,7 @@ use parent -norequire,'org::allbinary::logic::control::workflow::WorkFlowInterfa
 # throws Exception
 sub getStoreName {
     my ($self) = @_;
+    return $self->SUPER::getStoreName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStoreName');
     die "abstract method getStoreName";
 }
 

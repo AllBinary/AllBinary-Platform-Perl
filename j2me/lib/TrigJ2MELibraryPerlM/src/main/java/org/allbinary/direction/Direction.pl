@@ -51,13 +51,13 @@ sub getInstance {
 
 sub getValue {
     my ($self) = @_;
-        return $self->{value};
+        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
 }
 
 
 sub getFrameFactor {
     my ($self) = @_;
-        return $self->{frameFactor};
+        return unpack('l', pack('L', ($self->{frameFactor}) & 0xffffffff));
 }
 
 
@@ -82,7 +82,7 @@ sub toString {
         $stringBuffer->append($self->getOtherName());
         $stringBuffer->append(" Value: ");
         $stringBuffer->appendint($self->{value});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

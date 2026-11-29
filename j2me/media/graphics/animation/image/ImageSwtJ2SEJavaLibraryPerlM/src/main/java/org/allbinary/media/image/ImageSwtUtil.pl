@@ -35,8 +35,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use org::eclipse::swt::graphics::Color ();
-# use org::eclipse::swt::graphics::RGB ();
+BEGIN { require org::eclipse::swt::graphics::Color if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Color.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::RGB if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/RGB.pm" } @INC; }
 use org::microemu::app::BareMain ();
 
 1;

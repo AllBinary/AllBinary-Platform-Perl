@@ -25,7 +25,7 @@ tie our $ANDROID_DESC, 'java::lang::LazyStatic', sub { "Android" . $org::allbina
 
 sub new {
     my ($class, $name, $version, $specialName, $shortName) = @_;
-    my $self = $class->SUPER::new($name, $version, 'org::allbinary::logic::string::StringMaker'->new()->append($specialName)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append('org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'->getInstance()->get())->toString(), $shortName);
+    my $self = $class->SUPER::new($name, $version, java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($specialName)->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append('org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'->getInstance()->get())), $shortName);
         # super(...) made $self above
         my $string = $self->getSpecialName();
         my $number = substr($string, length($string) - 1);
@@ -44,6 +44,7 @@ sub new {
 
 sub toHashtable {
     my ($self) = @_;
+    return $self->SUPER::toHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashtable');
         my $hashtable = $self->SUPER::toHashtable();
         my $registrationConfiguration = 'org::allbinary::logic::system::security::licensing::registration::RegistrationConfiguration'->getInstance();
         $hashtable->put($registrationConfiguration->{NAME}, $registrationConfiguration->getRegistrationCode());

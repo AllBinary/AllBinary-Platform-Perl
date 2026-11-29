@@ -50,7 +50,7 @@ sub getColumnWhereLike {
         for (my $index = 0; $index < $size; $index++) {
             my $hashMap = $vectorOfHashMaps->get($index);
             my $categoryName = $hashMap->get($self->{basicItemData}->{CATEGORY});
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($categoryName) && (index($categoryName, $category) == 0)) {
+            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($categoryName)) && (index($categoryName, $category) == 0)) {
                 $keywords->add($hashMap->get($column));
             }
         }

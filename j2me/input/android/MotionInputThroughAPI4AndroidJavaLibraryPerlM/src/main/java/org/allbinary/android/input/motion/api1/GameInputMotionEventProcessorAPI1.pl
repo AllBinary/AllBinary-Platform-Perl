@@ -30,7 +30,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance = 'org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'->new();
         }
         return $org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance;
@@ -47,15 +48,16 @@ sub new {
 
 sub process {
     my ($self, $motionEvent) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         try {
             my $x = int($motionEvent->getX());
             my $y = int($motionEvent->getY());
             my $action = $motionEvent->getAction();
-            if ($action == $android::view::MotionEvent::ACTION_DOWN) {
+            if ($action == ($android::view::MotionEvent::ACTION_DOWN // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_DOWN'))) {
                 $self->{motionRecognizer}->processStartMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
-            } elsif ($action == $android::view::MotionEvent::ACTION_UP || $action == $android::view::MotionEvent::ACTION_CANCEL) {
+            } elsif ($action == ($android::view::MotionEvent::ACTION_UP // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_UP')) || $action == ($android::view::MotionEvent::ACTION_CANCEL // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_CANCEL'))) {
                 $self->{motionRecognizer}->processEndMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
-            } elsif ($action == $android::view::MotionEvent::ACTION_MOVE) {
+            } elsif ($action == ($android::view::MotionEvent::ACTION_MOVE // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_MOVE'))) {
                 $self->{motionRecognizer}->processDraggedMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
             }
         } catch ($e) {

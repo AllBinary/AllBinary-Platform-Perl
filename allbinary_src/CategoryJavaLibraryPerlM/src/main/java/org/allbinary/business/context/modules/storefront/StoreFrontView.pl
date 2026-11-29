@@ -31,7 +31,7 @@ sub new {
     my ($class, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->putF("Constructing: StoreFrontView for: " . $storeFrontInterface->getName(), $self, $commonStrings->{GET_INSTANCE});
         }
@@ -49,7 +49,7 @@ sub toXmlNode {
         $hashMap->put($storeFrontData->{CURRENTHOMEHOSTNAMEPATH}, $self->{storeFrontInterface}->getCurrentHomeHostNamePath());
         $hashMap->put($storeFrontData->{CURRENTHOSTNAME}, $self->{storeFrontInterface}->getCurrentHostName());
         $hashMap->put($storeFrontData->{CURRENTHOSTNAMEPATH}, $self->{storeFrontInterface}->getCurrentHostNamePath());
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::basket::BasketData::NAME, $self->{storeFrontInterface}->getBasketName());
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::basket::BasketData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'NAME')), $self->{storeFrontInterface}->getBasketName());
         my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $storeFrontData->{NAME}, $hashMap);
         return $node;
 }

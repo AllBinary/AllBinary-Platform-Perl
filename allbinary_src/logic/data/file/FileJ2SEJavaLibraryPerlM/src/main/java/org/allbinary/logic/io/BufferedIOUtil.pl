@@ -42,10 +42,10 @@ sub copy {
 }
 
 use java::lang::Object ();
-# use java::io::BufferedReader ();
+use java::io::BufferedReader ();
 # use java::io::BufferedWriter ();
 # use java::io::FileReader ();
-# use java::io::FileWriter ();
+use java::io::FileWriter ();
 use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::io::file::AbFileNativeUtil ();
 use org::allbinary::logic::string::StringUtil ();

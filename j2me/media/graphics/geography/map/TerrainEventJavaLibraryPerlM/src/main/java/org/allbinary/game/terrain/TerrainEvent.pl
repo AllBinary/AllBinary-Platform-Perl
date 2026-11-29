@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicTerrainInfo} = $org::allbinary::game::terrain::BasicTerrainInfo::NULL_BASIC_TERRAIN_INFO;
+    $self->{basicTerrainInfo} = ($org::allbinary::game::terrain::BasicTerrainInfo::NULL_BASIC_TERRAIN_INFO // java::lang::Object::jstatic('org::allbinary::game::terrain::BasicTerrainInfo', 'NULL_BASIC_TERRAIN_INFO'));
 }
 
 
@@ -38,28 +38,32 @@ sub new {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("TerrainEvent: \n");
         $stringBuffer->append("LayerInterface: ");
-        $stringBuffer->append($self->{basicTerrainInfo}->toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self->{basicTerrainInfo}));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getBasicTerrainInfo {
     my ($self) = @_;
+    return $self->SUPER::getBasicTerrainInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicTerrainInfo');
         return $self->{basicTerrainInfo};
 }
 
 
 sub setBasicTerrainInfo {
     my ($self, $basicTerrainInfo) = @_;
+    return $self->SUPER::setBasicTerrainInfo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setBasicTerrainInfo');
         $self->{basicTerrainInfo} = $basicTerrainInfo;
 }
 
 
 sub setBasicTerrainInfoForCircularStaticPool {
     my ($self, $basicTerrainInfo) = @_;
+    return $self->SUPER::setBasicTerrainInfoForCircularStaticPool(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setBasicTerrainInfoForCircularStaticPool');
         $self->{basicTerrainInfo} = $basicTerrainInfo;
 }
 

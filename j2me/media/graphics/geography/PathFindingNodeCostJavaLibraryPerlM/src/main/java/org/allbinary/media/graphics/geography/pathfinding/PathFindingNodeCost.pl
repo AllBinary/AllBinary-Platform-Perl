@@ -46,37 +46,41 @@ sub new {
 
 sub getPathFindingNodeCostInfo {
     my ($self) = @_;
+    return $self->SUPER::getPathFindingNodeCostInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPathFindingNodeCostInfo');
         return $self->{pathFindingNodeCostInfoP};
 }
 
 
 sub setPathFindingNodeCostInfo {
     my ($self, $pathFindingNodeCostInfo) = @_;
+    return $self->SUPER::setPathFindingNodeCostInfo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPathFindingNodeCostInfo');
         $self->{pathFindingNodeCostInfoP} = $pathFindingNodeCostInfo;
 }
 
 
 sub compareTo {
     my ($self, $pathFindingNodeCost) = @_;
-        return $self->{pathFindingNodeCostInfoP}->compareTo($pathFindingNodeCost->{pathFindingNodeCostInfoP});
+    return $self->SUPER::compareTo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::compareTo');
+        return unpack('l', pack('L', ($self->{pathFindingNodeCostInfoP}->compareTo($pathFindingNodeCost->{pathFindingNodeCostInfoP})) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append(ref($self));
         $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
-        $stringBuffer->append($self->getPathFindingNodeCostInfo()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getPathFindingNodeCostInfo()));
         $stringBuffer->append(" Path: ");
-        $stringBuffer->append($self->{geographicMapCellPosition}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{geographicMapCellPosition}));
         my $pathFindingNode = $self->{parent};
         while (defined($pathFindingNode)) {
-            $stringBuffer->append($pathFindingNode->{geographicMapCellPosition}->toString());
+            $stringBuffer->append(java::lang::Object::jstring($pathFindingNode->{geographicMapCellPosition}));
             $stringBuffer->append($self->{commonSeps}->{SPACE});
             $pathFindingNode = $pathFindingNode->{parent};
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

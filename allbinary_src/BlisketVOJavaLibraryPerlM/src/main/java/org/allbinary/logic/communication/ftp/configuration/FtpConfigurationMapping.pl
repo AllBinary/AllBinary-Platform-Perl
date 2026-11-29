@@ -38,10 +38,10 @@ sub new {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER, $self->{ftpConfigurationInterface}->getServer());
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME, $self->{ftpConfigurationInterface}->getUserName());
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD, $self->{ftpConfigurationInterface}->getPassword());
-        $hashMap->put($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH, $self->{ftpConfigurationInterface}->getPath());
+        $hashMap->put(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'SERVER')), $self->{ftpConfigurationInterface}->getServer());
+        $hashMap->put(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'USERNAME')), $self->{ftpConfigurationInterface}->getUserName());
+        $hashMap->put(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PASSWORD')), $self->{ftpConfigurationInterface}->getPassword());
+        $hashMap->put(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PATH')), $self->{ftpConfigurationInterface}->getPath());
         return $hashMap;
 }
 
@@ -49,7 +49,7 @@ sub toHashMap {
 # throws Exception
 sub getKey {
     my ($self) = @_;
-        return $org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME;
+        return ($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'NAME'));
 }
 
 

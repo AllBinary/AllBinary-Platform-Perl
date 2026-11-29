@@ -49,7 +49,7 @@ sub get {
 
 sub size {
     my ($self) = @_;
-        return $self->{advertisementsVector}->size();
+        return unpack('l', pack('L', ($self->{advertisementsVector}->size()) & 0xffffffff));
 }
 
 

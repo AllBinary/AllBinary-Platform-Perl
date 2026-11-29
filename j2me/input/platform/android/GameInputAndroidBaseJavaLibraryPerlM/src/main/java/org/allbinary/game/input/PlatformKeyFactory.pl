@@ -24,7 +24,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::PlatformKeyFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformKeyFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::PlatformKeyFactory::instance = 'org::allbinary::game::input::PlatformKeyFactory'->new();
         }
         return $org::allbinary::game::input::PlatformKeyFactory::instance;

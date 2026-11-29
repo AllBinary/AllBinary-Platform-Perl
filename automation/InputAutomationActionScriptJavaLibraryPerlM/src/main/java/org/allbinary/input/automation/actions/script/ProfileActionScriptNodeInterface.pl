@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::data::tree::dom::DomNodeInterface';
 
 sub addCondition {
     my ($self, $profileActionConditionInterface) = @_;
+    return $self->SUPER::addCondition(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addCondition');
     die "abstract method addCondition";
 }
 
 
 sub removeCondition {
     my ($self, $profileActionConditionInterface) = @_;
+    return $self->SUPER::removeCondition(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeCondition');
     die "abstract method removeCondition";
 }
 

@@ -49,7 +49,7 @@ sub getHeight {
 
 sub getImage {
     my ($self) = @_;
-        return $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+        return ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
 }
 
 use java::lang::Object ();

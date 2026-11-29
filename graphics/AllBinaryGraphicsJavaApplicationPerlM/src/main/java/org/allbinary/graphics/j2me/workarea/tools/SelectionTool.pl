@@ -139,10 +139,10 @@ sub makeSelection {
             my $item = $hashMap->get($graphicItemArray->[$index]);
             if ($item->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
                 if ('org::allbinary::math::RectangleCollisionPointUtil'->allPointsInsideCell($xRect, $yRect, $xRect2, $yRect2, $item->getPointsInterface()->getPoints(), $self->{canvasJPanel}->getXPixelsPerWorkAreaPixel(), $self->{canvasJPanel}->getYPixelsPerWorkAreaPixel())) {
-                    $item->setColor($java::awt::Color::YELLOW);
+                    $item->setColor(($java::awt::Color::YELLOW // java::lang::Object::jstatic('java::awt::Color', 'YELLOW')));
                     $item->activate();
-                } elsif (!$self->{controlIdDown}) {
-                    $item->setColor($java::awt::Color::WHITE);
+                } elsif (!($self->{controlIdDown})) {
+                    $item->setColor(($java::awt::Color::WHITE // java::lang::Object::jstatic('java::awt::Color', 'WHITE')));
                     $item->deactivate();
                 }
             }
@@ -157,7 +157,7 @@ sub getXRect {
         if ($xDiff < 0) {
             $xRect = $self->{endPoint}->getX();
         }
-        return $xRect;
+        return unpack('l', pack('L', ($xRect) & 0xffffffff));
 }
 
 
@@ -168,7 +168,7 @@ sub getYRect {
         if ($yDiff < 0) {
             $yRect = $self->{endPoint}->getY();
         }
-        return $yRect;
+        return unpack('l', pack('L', ($yRect) & 0xffffffff));
 }
 
 
@@ -258,7 +258,8 @@ sub mouseDragged {
 
 sub keyPressed {
     my ($self, $keyEvent) = @_;
-        if ($keyEvent->getKeyCode() == $keyEvent->{VK_CONTROL}) {
+        if (java::lang::Object::jsame($keyEvent->getKeyCode(), $keyEvent->{VK_CONTROL})
+            ) {
             $self->{controlIdDown} = 1;
         }
 }
@@ -266,7 +267,8 @@ sub keyPressed {
 
 sub keyReleased {
     my ($self, $keyEvent) = @_;
-        if ($keyEvent->getKeyCode() == $keyEvent->{VK_CONTROL}) {
+        if (java::lang::Object::jsame($keyEvent->getKeyCode(), $keyEvent->{VK_CONTROL})
+            ) {
             $self->{controlIdDown} = 0;
         }
 }

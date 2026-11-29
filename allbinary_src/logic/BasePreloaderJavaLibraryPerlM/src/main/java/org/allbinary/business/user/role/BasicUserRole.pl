@@ -61,7 +61,7 @@ sub _new5 {
 
 sub getRoleId {
     my ($self) = @_;
-        return $self->{m_int_RoleId};
+        return unpack('l', pack('L', ($self->{m_int_RoleId}) & 0xffffffff));
 }
 
 

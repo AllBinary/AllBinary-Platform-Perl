@@ -100,7 +100,7 @@ sub setMaxDimension {
 
 sub getMaxMotionRectangles {
     my ($self) = @_;
-        return $self->{maxMotionRectangles};
+        return unpack('l', pack('L', ($self->{maxMotionRectangles}) & 0xffffffff));
 }
 
 
@@ -112,7 +112,7 @@ sub setMaxMotionRectangles {
 
 sub getMinArea {
     my ($self) = @_;
-        return $self->{minArea};
+        return unpack('l', pack('L', ($self->{minArea}) & 0xffffffff));
 }
 
 

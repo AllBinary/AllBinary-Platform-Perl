@@ -57,7 +57,7 @@ sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
         my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
-            $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($anyType)))->toString());
+            $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($anyType)))));
         }
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         print($org::allbinary::logic::communication::log::LogUtil::LOG_SUCCESS);
@@ -67,7 +67,7 @@ sub putF {
 
 sub putFS {
     my ($self, $specialMessage, $className, $functionName) = @_;
-        $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($self->{anyType})))->toString());
+        $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($self->{anyType})))));
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         print($org::allbinary::logic::communication::log::LogUtil::LOG_SUCCESS);
         print($message, "\n");
@@ -78,7 +78,7 @@ sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
         my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
-            $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($anyType)))->toString());
+            $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::logic::TsUtil'->getInstance()->hashCode($anyType)))));
         }
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
         print($org::allbinary::logic::communication::log::LogUtil::LOG_SUCCESS);

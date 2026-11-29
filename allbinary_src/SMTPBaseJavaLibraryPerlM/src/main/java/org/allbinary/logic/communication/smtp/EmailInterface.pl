@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::data::tree::dom::DomNodeInterface','org::
 
 sub getDebugInfo {
     my ($self) = @_;
+    return $self->SUPER::getDebugInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDebugInfo');
     die "abstract method getDebugInfo";
 }
 
 
 sub getMimeMessage {
     my ($self) = @_;
+    return $self->SUPER::getMimeMessage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMimeMessage');
     die "abstract method getMimeMessage";
 }
 
@@ -37,6 +39,7 @@ sub getMimeMessage {
 # throws Exception
 sub log {
     my ($self) = @_;
+    return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
     die "abstract method log";
 }
 

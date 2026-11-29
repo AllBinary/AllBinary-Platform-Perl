@@ -39,12 +39,14 @@ sub new {
 
 sub getAnimationBehavior {
     my ($self) = @_;
+    return $self->SUPER::getAnimationBehavior(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationBehavior');
         return $self->{animationBehaviorP};
 }
 
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->{animationBehaviorP}->reset();
         $self->setFrame(0);
 }
@@ -52,11 +54,13 @@ sub reset {
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
 }
 
 
 sub getFrame {
     my ($self) = @_;
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
         return 0;
 }
 
@@ -64,23 +68,27 @@ sub getFrame {
 # throws Exception
 sub getAnimationSize {
     my ($self) = @_;
+    return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub getSize {
     my ($self) = @_;
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
         return 0;
 }
 
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
 }
 
 
 sub isLastFrame {
     my ($self) = @_;
+    return $self->SUPER::isLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLastFrame');
         if ($self->getFrame() == $self->getSize() - 1) {
             return 1;
         } else {
@@ -91,17 +99,20 @@ sub isLastFrame {
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 
 
 sub setState {
     my ($self, $indexedAnimation) = @_;
+    return $self->SUPER::setState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setState');
         $self->setFrame($indexedAnimation->getFrame());
         $self->setDx($indexedAnimation->getDx());
         $self->setDy($indexedAnimation->getDy());
@@ -110,12 +121,14 @@ sub setState {
 
 sub getWidth {
     my ($self) = @_;
+    return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
         return 0;
 }
 
 
 sub getHeight {
     my ($self) = @_;
+    return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
         return 0;
 }
 

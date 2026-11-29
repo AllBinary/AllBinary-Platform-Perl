@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::openg
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageFactory} = $org::allbinary::image::opengles::OpenGLImageFactory::NULL_OPENGL_IMAGE_FACTORY;
+    $self->{imageFactory} = ($org::allbinary::image::opengles::OpenGLImageFactory::NULL_OPENGL_IMAGE_FACTORY // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLImageFactory', 'NULL_OPENGL_IMAGE_FACTORY'));
     $self->{updating} = 0;
 }
 
@@ -44,7 +44,7 @@ sub getInstance {
 sub setImageFactory {
     my ($self, $imageFactory) = @_;
         $self->{imageFactory} = $imageFactory;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Selected Image Factory: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{imageFactory}))->toString(), $self, "setImageFactory");
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Selected Image Factory: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{imageFactory}))), $self, "setImageFactory");
 }
 
 

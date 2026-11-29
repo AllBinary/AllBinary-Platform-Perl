@@ -24,36 +24,42 @@ use parent -norequire,'org::allbinary::graphics::paint::PaintableInterface';
 
 sub up {
     my ($self) = @_;
+    return $self->SUPER::up(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::up');
     die "abstract method up";
 }
 
 
 sub down {
     my ($self) = @_;
+    return $self->SUPER::down(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::down');
     die "abstract method down";
 }
 
 
 sub left {
     my ($self) = @_;
+    return $self->SUPER::left(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::left');
     die "abstract method left";
 }
 
 
 sub right {
     my ($self) = @_;
+    return $self->SUPER::right(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::right');
     die "abstract method right";
 }
 
 
 sub strafeLeft {
     my ($self) = @_;
+    return $self->SUPER::strafeLeft(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::strafeLeft');
     die "abstract method strafeLeft";
 }
 
 
 sub strafeRight {
     my ($self) = @_;
+    return $self->SUPER::strafeRight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::strafeRight');
     die "abstract method strafeRight";
 }
 

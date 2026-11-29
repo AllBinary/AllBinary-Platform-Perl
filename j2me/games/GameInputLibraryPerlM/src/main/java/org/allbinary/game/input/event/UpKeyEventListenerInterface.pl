@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onUpKeyEvent {
     my ($self, $keyAsInteger) = @_;
+    return $self->SUPER::onUpKeyEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onUpKeyEvent');
     die "abstract method onUpKeyEvent";
 }
 

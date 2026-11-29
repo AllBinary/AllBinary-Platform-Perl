@@ -40,20 +40,23 @@ sub new {
 
 sub addListener {
     my ($self, $renderer) = @_;
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addListener');
 }
 
 
 sub getIndex {
     my ($self, $key) = @_;
+    return $self->SUPER::getIndex(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getIndex');
         my $gdResources = 'org::allbinary::game::gd::resource::GDResources'->getInstance();
         my $resourceStringArray = $gdResources->{resourceStringArray};
         my $size = scalar(@{$resourceStringArray});
         for (my $index = 0; $index < $size; $index++) {
-            if ($resourceStringArray->[$index] == $key) {
-                return $index;
+            if (java::lang::Object::jsame($resourceStringArray->[$index], $key)
+            ) {
+                return unpack('l', pack('L', ($index) & 0xffffffff));
             }
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("unable to find key: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($key))->toString(), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("unable to find key: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($key))), $self, $self->{commonStrings}->{RUN});
         die ("RuntimeException");
 }
 
@@ -61,9 +64,11 @@ sub getIndex {
 # throws Exception
 sub get {
     my ($self, $caller, $width, $height) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::get');
         my $foundIndex = $self->getIndexWH($width, $height);
         my $image = $self->getFromAvailable($foundIndex, $width, $height);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+        if (java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
             $self->{volume} += $width * $height;
             if ($self->{volume} > 32000) {
                 $self->{tsUtil}->gc();
@@ -85,21 +90,23 @@ sub get {
 # throws Exception
 sub getWithKey {
     my ($self, $key) = @_;
+    return $self->SUPER::getWithKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getWithKey');
         my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
         my $resourceId = $resourceUtil->getResourceId($key);
         my $image = $self->getImage($resourceId);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+        if (java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
             my $inputStream = $resourceUtil->getResourceAsStream($key);
             try {
                 $self->{logUtil}->putF('org::allbinary::system::Memory'->getInfo(), $self, $self->{commonStrings}->{GET});
                 $image = $self->createImageFromInputStream($key, $inputStream);
             } catch ($e) {
                 $self->{logUtil}->put("Exception: Trying Again After GC", $self, $self->{commonStrings}->{GET}, $e);
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("InputStream: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($inputStream))->toString(), $self, $self->{commonStrings}->{GET});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("InputStream: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($inputStream))), $self, $self->{commonStrings}->{GET});
                 $self->{tsUtil}->gc();
                 $self->{tsUtil}->gc();
                 $self->{logUtil}->putF('org::allbinary::system::Memory'->getInfo(), $self, $self->{commonStrings}->{GET});
-                Time::HiRes::sleep((100) / 1000);
+                'java::lang::Thread'->sleep(100);
                 $image = $self->createImageFromInputStream($key, $inputStream);
             }
             $inputStream->close();
@@ -111,17 +118,19 @@ sub getWithKey {
 
 sub runTask {
     my ($self) = @_;
+    return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::runTask');
 }
 
 
 sub isLazy {
     my ($self) = @_;
+    return $self->SUPER::isLazy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLazy');
         return 0;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::TsUtil ();

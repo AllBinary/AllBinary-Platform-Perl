@@ -47,15 +47,15 @@ sub getInstance {
 
 sub convert {
     my ($self, $state) = @_;
-        if ($state == $javax::microedition::media::Player::UNREALIZED) {
+        if ($state == ($javax::microedition::media::Player::UNREALIZED // java::lang::Object::jstatic('javax::microedition::media::Player', 'UNREALIZED'))) {
             return $self->{UNREALIZED};
-        } elsif ($state == $javax::microedition::media::Player::REALIZED) {
+        } elsif ($state == ($javax::microedition::media::Player::REALIZED // java::lang::Object::jstatic('javax::microedition::media::Player', 'REALIZED'))) {
             return $self->{REALIZED};
-        } elsif ($state == $javax::microedition::media::Player::PREFETCHED) {
+        } elsif ($state == ($javax::microedition::media::Player::PREFETCHED // java::lang::Object::jstatic('javax::microedition::media::Player', 'PREFETCHED'))) {
             return $self->{PREFETCHED};
-        } elsif ($state == $javax::microedition::media::Player::STARTED) {
+        } elsif ($state == ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'))) {
             return $self->{STARTED};
-        } elsif ($state == $javax::microedition::media::Player::CLOSED) {
+        } elsif ($state == ($javax::microedition::media::Player::CLOSED // java::lang::Object::jstatic('javax::microedition::media::Player', 'CLOSED'))) {
             return $self->{CLOSED};
         }
         return $self->{commonStrings}->{UNKNOWN};

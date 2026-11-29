@@ -52,13 +52,13 @@ sub isReady {
     my ($self, $image, $name, $timeDelayHelper) = @_;
         my $playnImage = $image;
         my $playnCoreImage = $playnImage->getImage();
-        if (!$playnCoreImage->isReady() || $playnCoreImage->width() + $playnCoreImage->height() <= 0) {
+        if (!($playnCoreImage->isReady()) || $playnCoreImage->width() + $playnCoreImage->height() <= 0) {
             $self->handleTimeout($name);
             return 0;
         }
-        if (!$image->isReady()) {
+        if (!($image->isReady())) {
             $image->init($image->getImage());
-            if (!$image->isReady()) {
+            if (!($image->isReady())) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->put("Waiting for Not Ready Image: " . $image->getName(), $self, $self->{ISREADY});
             }
         }

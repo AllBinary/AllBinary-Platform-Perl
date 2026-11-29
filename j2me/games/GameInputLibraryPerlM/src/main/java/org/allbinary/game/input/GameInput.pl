@@ -93,7 +93,8 @@ sub update {
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $removeList->{objectArray}->[$index];
             for (my $index2 = $list->size(); --$index2 >= 0; ) {
-                if ($list->{objectArray}->[$index2] == $anyType) {
+                if (java::lang::Object::jsame($list->{objectArray}->[$index2], $anyType)
+            ) {
                     $list->removeAt($index2);
                 }
             }

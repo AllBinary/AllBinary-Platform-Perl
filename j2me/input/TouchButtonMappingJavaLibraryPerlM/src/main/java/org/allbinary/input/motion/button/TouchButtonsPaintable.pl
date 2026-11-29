@@ -41,6 +41,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $list = $self->{touchButtonFactory}->getList();
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->{foregroundBasicColor}, $self->{foregroundColor});
         my $touchButton = undef;

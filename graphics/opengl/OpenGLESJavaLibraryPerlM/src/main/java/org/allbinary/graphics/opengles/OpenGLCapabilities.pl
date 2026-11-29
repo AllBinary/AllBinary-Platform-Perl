@@ -90,7 +90,7 @@ sub initCapabilities {
             my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
             my $openGLImageSpecificFactory = 'org::allbinary::image::opengles::OpenGLImageSpecificFactory'->getInstance();
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $self->{glVersionString} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_VERSION);
+            $self->{glVersionString} = $gl->glGetString(($javax::microedition::khronos::opengles::GL10::GL_VERSION // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_VERSION')));
             my $GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
             $self->{glShaderVersionString} = $gl->glGetString($GL_SHADING_LANGUAGE_VERSION);
             if (!defined($self->{glShaderVersionString})) {
@@ -102,15 +102,15 @@ sub initCapabilities {
                     if ($startIndex >= 0) {
                         $self->{glShaderVersionString} = substr($self->{glShaderVersionString}, $startIndex + 1);
                     }
-                    $self->{shaderVersion} = int(join('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, split(quotemeta('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD}), $self->{glShaderVersionString}, -1)));
+                    $self->{shaderVersion} = java::lang::Object::jparse_int(join('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, split(quotemeta('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD}), $self->{glShaderVersionString}, -1)));
                 }
             } catch ($e) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $METHOD_NAME, $e);
             }
-            $self->{glRenderer} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_RENDERER);
-            $self->{glVendor} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_VENDOR);
-            $self->{glExtensions} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_EXTENSIONS);
+            $self->{glRenderer} = $gl->glGetString(($javax::microedition::khronos::opengles::GL10::GL_RENDERER // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_RENDERER')));
+            $self->{glVendor} = $gl->glGetString(($javax::microedition::khronos::opengles::GL10::GL_VENDOR // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_VENDOR')));
+            $self->{glExtensions} = $gl->glGetString(($javax::microedition::khronos::opengles::GL10::GL_EXTENSIONS // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_EXTENSIONS')));
             if (index($self->{glExtensions}, $self->{GL_EXT_GPU_SHADER_100}) >= 0) {
                 $self->{glExtensionGPUShader100} = 1;
             } else {
@@ -154,7 +154,7 @@ sub initCapabilities {
                 $self->{glExtensions} = $self->{stringUtil}->{EMPTY_STRING};
             }
             if ($self->{possiblyAccelerated}) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("VBO:?")->appendboolean(($self->{glInstanceVersion} eq $self->{VERSION_1_1}))->append("||")->appendboolean($self->isExtension($openGLFeatureFactory->{OPENGL_VERTEX_BUFFER_OBJECT}))->toString(), $self, $METHOD_NAME);
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("VBO:?")->appendboolean(($self->{glInstanceVersion} eq $self->{VERSION_1_1}))->append("||")->appendboolean($self->isExtension($openGLFeatureFactory->{OPENGL_VERTEX_BUFFER_OBJECT}))), $self, $METHOD_NAME);
                 if (($self->{glInstanceVersion} eq $self->{VERSION_1_1} || $self->isExtension($openGLFeatureFactory->{OPENGL_VERTEX_BUFFER_OBJECT}))) {
                     if ('org::allbinary::AndroidUtil'->isAndroid()) {
                         'org::allbinary::logic::communication::log::PreLogUtil'->put("VBO implementation was detected, but disabled by default for Android", $self, $METHOD_NAME);
@@ -171,17 +171,17 @@ sub initCapabilities {
                     $stringBuffer->append("OpenGL is on but ");
                     $stringBuffer->append($stringUtil->toString($openGLFeatureFactory->{OPENGL_DRAW_TEXTURE}));
                     $stringBuffer->append(" was not available");
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $METHOD_NAME);
+                    'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
                     $openGLImageSpecificFactory->setImageFactory('org::allbinary::image::opengles::OpenGLESGL10ImageFactory'->new());
                 }
             } else {
                 $stringBuffer->append($stringUtil->toString($openGLFeatureFactory->{OPENGL_AUTO_SELECT}));
                 $stringBuffer->append(" is not on");
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $METHOD_NAME);
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
                 $openGLImageSpecificFactory->setImageFactory('org::allbinary::image::opengles::OpenGLESGL10ImageFactory'->new());
             }
             my $maxTextureSizeArray = [(0) x (1)];
-            $gl->glGetIntegerv($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE, $maxTextureSizeArray, 0);
+            $gl->glGetIntegerv(($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_MAX_TEXTURE_SIZE')), $maxTextureSizeArray, 0);
             $self->{maxTextureSize} = $maxTextureSizeArray->[0];
             $self->{initialized} = 1;
         } catch ($e) {
@@ -309,7 +309,7 @@ sub toString {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{TOSTRING}, $e);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

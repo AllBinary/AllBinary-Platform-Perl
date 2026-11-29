@@ -99,7 +99,7 @@ sub toString {
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append($self->{RATIOS_LABEL});
         for (my $index = 0; $index < scalar(@{$self->getRatios()}); $index++) {
-            $stringBuffer->append($self->getRatios()->[$index]->toString());
+            $stringBuffer->append(java::lang::Object::jstring($self->getRatios()->[$index]));
             if ($index < scalar(@{$self->getRatios()}) - 1) {
                 $stringBuffer->append($commonSeps->{COMMA_SEP});
             }
@@ -110,7 +110,7 @@ sub toString {
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append($self->{IS_DROPPPING_LABEL});
         $stringBuffer->appendboolean($self->isDropping());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

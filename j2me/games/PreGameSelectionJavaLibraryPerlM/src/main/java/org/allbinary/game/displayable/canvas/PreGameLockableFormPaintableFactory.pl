@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub getInstanceItemPaintable {
     my ($self, $paintableForm) = @_;
+    return $self->SUPER::getInstanceItemPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::PaintableForm'))) && __PACKAGE__->can('SUPER::getInstanceItemPaintable');
         return 'org::allbinary::game::displayable::canvas::PreGameLockablePaintable'->new($paintableForm, $self->{lockedIndex});
 }
 

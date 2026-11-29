@@ -145,7 +145,7 @@ sub setOurPrice {
 
 sub getRank {
     my ($self) = @_;
-        return $self->{rank};
+        return unpack('l', pack('L', ($self->{rank}) & 0xffffffff));
 }
 
 

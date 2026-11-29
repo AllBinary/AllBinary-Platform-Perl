@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, $org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO, 0, $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0), 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
+    my $self = $class->SUPER::new($NAME, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), 0, ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0), 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -38,6 +38,7 @@ sub new {
 
 sub setTiledLayer {
     my ($self, $tiledLayer) = @_;
+    return $self->SUPER::setTiledLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryTiledLayer'))) && __PACKAGE__->can('SUPER::setTiledLayer');
         my $viewPosition = $self->getViewPosition();
         $viewPosition->setTiledLayer($tiledLayer);
         $self->{viewPositionEventHandler}->addListener($self);
@@ -46,6 +47,7 @@ sub setTiledLayer {
 
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
             $self->{viewPositionEventHandler}->removeListener($self);

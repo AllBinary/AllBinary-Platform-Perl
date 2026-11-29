@@ -39,11 +39,13 @@ sub new {
 
 sub removePoints {
     my ($self, $points) = @_;
+    return $self->SUPER::removePoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removePoints');
 }
 
 
 sub addPoints {
     my ($self, $points) = @_;
+    return $self->SUPER::addPoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addPoints');
         $self->SUPER::addPoints($points);
         $self->getScoreHudWidget()->add($points);
 }
@@ -51,6 +53,7 @@ sub addPoints {
 
 sub getScoreHudWidget {
     my ($self) = @_;
+    return $self->SUPER::getScoreHudWidget(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getScoreHudWidget');
         return $self->{scoreHudWidget};
 }
 

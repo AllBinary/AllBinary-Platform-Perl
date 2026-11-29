@@ -68,31 +68,31 @@ sub moveDXYZ {
 
 sub getXP {
     my ($self) = @_;
-        return $self->{x};
+        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
 }
 
 
 sub getYP {
     my ($self) = @_;
-        return $self->{y};
+        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
 }
 
 
 sub getZP {
     my ($self) = @_;
-        return $self->{z};
+        return unpack('l', pack('L', ($self->{z}) & 0xffffffff));
 }
 
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{width};
+        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{height};
+        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
 }
 
 

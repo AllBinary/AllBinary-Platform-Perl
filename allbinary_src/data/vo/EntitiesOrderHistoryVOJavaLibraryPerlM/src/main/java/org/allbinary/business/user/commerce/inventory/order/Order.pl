@@ -69,7 +69,7 @@ sub _new6 {
 
 sub isIdValid {
     my ($self) = @_;
-        if (!defined($self->getId()) || $self->getId()->compareTo('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) == 0 || $self->getId()->length() > $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId())) {
+        if (!defined($self->getId()) || $self->getId()->compareTo('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId()))) {
             return 0;
         }
         return 1;
@@ -85,8 +85,8 @@ sub isValid {
 sub getIdValidationInfo {
     my ($self) = @_;
         my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getId()) || $self->getId()->compareTo($EMPTY_STRING) == 0 || $self->getId()->length() > $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN || !'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId())) {
-            return "Please enter a valid order Id < " . $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN . " digits in length.<br>";
+        if (!defined($self->getId()) || $self->getId()->compareTo($EMPTY_STRING) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId()))) {
+            return "Please enter a valid order Id < " . ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) . " digits in length.<br>";
         }
         return $EMPTY_STRING;
 }
@@ -227,15 +227,15 @@ sub emailOrder {
 sub toHashMapOrder {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD, $self->{paymentMethod});
-        $hashMap->put($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME, $self->{shippingType});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'METHOD')), $self->{paymentMethod});
+        $hashMap->put(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'NAME')), $self->{shippingType});
         $hashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
         $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{SPECIAL}, $self->{special});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::ID, $self->{id});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCOMMENT, $self->{userComment});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCANCELCOMMENT, $self->{userCancelComment});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECOMMENT, $self->{storeComment});
-        $hashMap->put($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECANCELCOMMENT, $self->{storeCancelComment});
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ID')), $self->{id});
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCOMMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'CUSTOMERCOMMENT')), $self->{userComment});
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCANCELCOMMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'CUSTOMERCANCELCOMMENT')), $self->{userCancelComment});
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECOMMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'STORECOMMENT')), $self->{storeComment});
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::STORECANCELCOMMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'STORECANCELCOMMENT')), $self->{storeCancelComment});
         return $hashMap;
 }
 
@@ -247,7 +247,7 @@ sub toXmlNode {
         my $keySet = $hashMap->keySet();
         my $keyArray = $keySet->toArray();
         my $size = scalar(@{$keyArray});
-        my $node = $document->createElement($org::allbinary::business::user::commerce::inventory::order::OrderData::ORDER);
+        my $node = $document->createElement(($org::allbinary::business::user::commerce::inventory::order::OrderData::ORDER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ORDER')));
         for (my $i = 0; $i < $size; $i++) {
             my $name = $keyArray->[$i];
             my $value = $hashMap->get($name);

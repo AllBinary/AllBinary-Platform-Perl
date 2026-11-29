@@ -56,7 +56,7 @@ sub _new1 {
 sub init {
     my ($self) = @_;
         $self->{emailEventHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, " Constructor");
         }
 }
@@ -70,7 +70,7 @@ sub getEventConfigurationHashMap {
 
 sub addUserEmailEventConfiguration {
     my ($self, $userEmailEventConfigurationInterface) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             $self->{logUtil}->putF("Adding: " . $userEmailEventConfigurationInterface->log(), $self, "addUserEmailEventConfiguration");
         }
         $self->{emailEventHashMap}->put($userEmailEventConfigurationInterface->getName(), $userEmailEventConfigurationInterface);
@@ -80,7 +80,7 @@ sub addUserEmailEventConfiguration {
 # throws Exception
 sub getEventListener {
     my ($self, $abeClientInformation, $userEmailEventNameData, $userInterface) = @_;
-        my $userEmailEventConfigurationInterface = $self->{emailEventHashMap}->get($userEmailEventNameData->toString());
+        my $userEmailEventConfigurationInterface = $self->{emailEventHashMap}->get(java::lang::Object::jstring($userEmailEventNameData));
         return 'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory'->getInstance($abeClientInformation, $userEmailEventConfigurationInterface, $userInterface);
 }
 

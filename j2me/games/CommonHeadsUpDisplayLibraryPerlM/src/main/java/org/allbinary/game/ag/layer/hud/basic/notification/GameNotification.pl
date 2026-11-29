@@ -38,7 +38,7 @@ sub new {
 
 sub add {
     my ($self, $string, $seconds, $basicColor) = @_;
-        if (!$self->{stringList}->contains($string)) {
+        if (!($self->{stringList}->contains($string))) {
             $self->{stringList}->add($string);
             $self->{timeList}->add($seconds);
             $self->{colorList}->add($basicColor);
@@ -56,7 +56,7 @@ sub clear {
 
 sub getSize {
     my ($self) = @_;
-        return $self->{stringList}->size();
+        return unpack('l', pack('L', ($self->{stringList}->size()) & 0xffffffff));
 }
 
 use java::lang::Object ();

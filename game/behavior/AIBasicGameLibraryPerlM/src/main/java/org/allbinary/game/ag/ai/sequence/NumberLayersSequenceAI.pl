@@ -39,6 +39,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         if ($self->getIndex() == 0) {
             if ($allBinaryLayerManager->getSize() < $self->{numberOfLayersLeft}) {
                 $self->setIndex(1);

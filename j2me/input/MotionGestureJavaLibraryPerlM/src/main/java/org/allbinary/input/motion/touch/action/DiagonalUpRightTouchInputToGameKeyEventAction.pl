@@ -24,7 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullU
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction::instance = 'org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction'->new();
         }
         return $org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction::instance;

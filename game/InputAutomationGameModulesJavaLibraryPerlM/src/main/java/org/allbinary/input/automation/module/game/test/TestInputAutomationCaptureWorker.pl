@@ -45,6 +45,7 @@ sub new {
 # throws Exception
 sub processDataWorkerResults {
     my ($self) = @_;
+    return $self->SUPER::processDataWorkerResults(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processDataWorkerResults');
         my $cacheInterface = 'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance();
         if ($cacheInterface->keySet()->size() > 0) {
             $self->{logUtil}->putF($self->{IMAGE_AVAILABLE_SO_PROCESSING}, $self, $self->{PROCESS_DATA_WORKER_RESULTS});
@@ -69,6 +70,7 @@ sub processDataWorkerResults {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
         $self->startDataWorkers();
         $self->processDataWorkerResults();
@@ -77,12 +79,14 @@ sub process {
 
 sub getGenericProfileActions {
     my ($self) = @_;
+    return $self->SUPER::getGenericProfileActions(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGenericProfileActions');
         return $self->{genericProfileActions};
 }
 
 
 sub setGenericProfileActions {
     my ($self, $genericProfileActions) = @_;
+    return $self->SUPER::setGenericProfileActions(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions'))) && __PACKAGE__->can('SUPER::setGenericProfileActions');
         $self->{genericProfileActions} = $genericProfileActions;
 }
 

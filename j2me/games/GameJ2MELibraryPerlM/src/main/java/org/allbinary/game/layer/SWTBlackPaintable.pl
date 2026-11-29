@@ -36,6 +36,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->{BLACK});
 }
 

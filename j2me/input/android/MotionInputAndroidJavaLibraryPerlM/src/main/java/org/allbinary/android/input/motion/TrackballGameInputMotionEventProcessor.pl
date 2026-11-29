@@ -45,6 +45,7 @@ sub new {
 
 sub process {
     my ($self, $motionEvent) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         try {
             my $x = $motionEvent->getX();
             my $y = $motionEvent->getY();

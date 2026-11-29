@@ -39,6 +39,7 @@ sub new {
 # throws LicensingException, Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         try {
             my $anyType = 'admin::taghelpers::PaymentGatewayHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -55,26 +56,27 @@ sub process {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
-                if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR) == 0 || $self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::AUTHORIZEORDERANDEVALBODY) == 0 || $self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR) == 0) {
+                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEORDERANDEVALBODY // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDERANDEVALBODY'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) == 0) {
                     my $output = $self->process();
                     {;
                         $self->{pageContext}->getOut()->print($output . "<br />");
                     }
-                    if ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR) == 0) {
-                        return $self->{SKIP_BODY};
+                    if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) == 0) {
+                        return unpack('l', pack('L', ($self->{SKIP_BODY}) & 0xffffffff));
                     } else {
-                        return $self->{EVAL_BODY_INCLUDE};
+                        return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
                     }
                 } else {
-                    return $self->SUPER::doStartTag();
+                    return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::PaymentGatewayTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::PaymentGatewayTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::PaymentGatewayTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::PaymentGatewayTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

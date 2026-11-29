@@ -44,7 +44,7 @@ sub getResourceAsStream {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use org::allbinary::data::resource::ResourceUtil ();
 
 1;

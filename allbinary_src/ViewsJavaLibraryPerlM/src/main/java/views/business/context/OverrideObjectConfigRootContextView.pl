@@ -31,7 +31,7 @@ sub new {
     my $self = $class->SUPER::new($transformInfoInterface);
     _init_fields($self);
         # super(...) made $self above
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, "OverrideObjectRootContextView()");
         }
     return $self;
@@ -41,24 +41,25 @@ sub new {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("View Name: " . $self->getTransformInfoInterface()->getName(), $self, "view()");
             }
             my $rootTransformInfoInterface = 'org::allbinary::logic::visual::transform::info::TransformInfoHttp'->new($self->getTransformInfoInterface());
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->getTransformInfoInterface()->getStoreName());
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-            my $nameStart = $stringBuffer->toString();
-            if ($self->getTransformInfoInterface()->getName()->indexOf($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME) > 0) {
-                $rootTransformInfoInterface->setName($nameStart . $org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME);
-            } elsif ($self->getTransformInfoInterface()->getName()->indexOf($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME) > 0) {
-                $rootTransformInfoInterface->setName($nameStart . $org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME);
+            my $nameStart = java::lang::Object::jstring($stringBuffer);
+            if ($self->getTransformInfoInterface()->getName()->indexOf(($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData', 'NAME'))) > 0) {
+                $rootTransformInfoInterface->setName($nameStart . ($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData', 'NAME')));
+            } elsif ($self->getTransformInfoInterface()->getName()->indexOf(($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME'))) > 0) {
+                $rootTransformInfoInterface->setName($nameStart . ($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME')));
             } else {
                 die ("Override Currently Not Supported");
             }
             my $overrideObjectConfigDocument = $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Retrieved OverrideObjectConfig: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($overrideObjectConfigDocument), $self, "view()");
             }
             my $transformFactory = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance();
@@ -67,12 +68,12 @@ sub view {
             my $componentInterface = $transformFactory->getInstance($self->{abeClientInformation}, $transformTemplateInterface->getName(), $rootComponentInterface->getTransformInfoInterface());
             my $transformInfoObjectConfigInterface = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->getInstance()->getInstance($self->{abeClientInformation}, $componentInterface->getTransformInfoInterface(), $overrideObjectConfigDocument);
             $componentInterface->getTransformInfoInterface()->setObjectConfigInterface($transformInfoObjectConfigInterface);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Set OverrideObjectConfig: " . $componentInterface->getTransformInfoInterface()->getObjectConfigInterface()->toString(), $self, "view()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF("Set OverrideObjectConfig: " . java::lang::Object::jstring($componentInterface->getTransformInfoInterface()->getObjectConfigInterface()), $self, "view()");
             }
             return $componentInterface->view();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;

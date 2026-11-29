@@ -38,7 +38,8 @@ sub new {
 
 sub runTask {
     my ($self) = @_;
-        if (!$self->{runnable}->isRunning()) {
+    return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::runTask');
+        if (!($self->{runnable}->isRunning())) {
             'org::allbinary::thread::ImageThreadPool'->getInstance()->runTask($self->{runnable});
         }
 }
@@ -69,6 +70,7 @@ sub runTask {
 
     sub run {
         my ($self) = @_;
+        return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             try {
                 $self->setRunning(1);
@@ -77,7 +79,7 @@ sub runTask {
                 $self->{imageCache}->loadRemainingAnimations();
                 $self->setRunning(0);
                 my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-                if (!$progressCanvas->{inProgress}) {
+                if (!($progressCanvas->{inProgress})) {
                     $progressCanvas->endFromInitialLazyLoadingComplete();
                 }
             } catch ($e) {

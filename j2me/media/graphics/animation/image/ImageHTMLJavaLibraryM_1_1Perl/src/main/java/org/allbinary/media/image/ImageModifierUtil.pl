@@ -113,24 +113,24 @@ sub handleImage {
                 $self->copy($imageArray, $index, $image, $image3);
             } else {
                 my $callback = do {
-                    package playn::core::util::Callback::AnonymousN68494 { our @ISA = ('playn::core::util::Callback', 'java::lang::Object');
+                    package org::allbinary::media::image::ImageModifierUtil::AnonymousN68494 { our @ISA = ('playn::core::util::Callback', 'java::lang::Object');
                     
 
                     sub onSuccess {
                         my ($self, $resource) = @_;
                         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                        $logUtil->putF($self->{resourceCallbackStrings}->{DONE} . $image->getName(), $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
-                        $self->copy($imageArray, $index, $image, $image3);
+                        $logUtil->putF($self->{jouter}->{resourceCallbackStrings}->{DONE} . $self->{jcaptures}->{image}->getName(), $self, $self->{jouter}->{resourceCallbackStrings}->{HANDLE_IMAGE});
+                        $self->{jouter}->copy($self->{jcaptures}->{imageArray}, $self->{jcaptures}->{index}, $self->{jcaptures}->{image}, $self->{jcaptures}->{image3});
                     }
                     
 
                     sub onFailure {
                         my ($self, $e) = @_;
                         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                        $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($self->{resourceCallbackStrings}->{ERROR})->append($image->getName())->toString(), $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
+                        $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{jouter}->{commonStrings}->{EXCEPTION_LABEL})->append($self->{jouter}->{resourceCallbackStrings}->{ERROR})->append($self->{jcaptures}->{image}->getName())), $self, $self->{jouter}->{resourceCallbackStrings}->{HANDLE_IMAGE});
                     }
                     }
-                    'playn::core::util::Callback::AnonymousN68494'->can('new') ? 'playn::core::util::Callback::AnonymousN68494'->new() : bless({}, 'playn::core::util::Callback::AnonymousN68494')
+                    my $anonymous = 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68494'->can('new') ? 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68494'->new() : bless({}, 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68494'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{image3} = $image3; $anonymous->{jcaptures}->{imageArray} = $imageArray; $anonymous->{jcaptures}->{index} = $index; $anonymous->{jcaptures}->{image} = $image; $anonymous
                 };
                 $image3->addCallback($callback);
             }
@@ -145,7 +145,7 @@ sub copy {
         try {
             my $image2 = 'javax::microedition::lcdui::Image'->createImage($image3->width(), $image3->height());
             my $graphics = $image2->getGraphics();
-            $graphics->drawImage($image, 0, 0, $org::allbinary::graphics::Anchor::TOP_LEFT);
+            $graphics->drawImage($image, 0, 0, ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT')));
             $imageArray->[$index] = $image2;
         } catch ($e) {
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION_LABEL} + $self->{resourceCallbackStrings}->{DONE}, $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});

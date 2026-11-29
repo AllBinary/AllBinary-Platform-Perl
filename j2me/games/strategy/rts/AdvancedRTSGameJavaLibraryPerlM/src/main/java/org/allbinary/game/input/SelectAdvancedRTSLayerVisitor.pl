@@ -37,8 +37,11 @@ sub new {
 
 sub visit {
     my ($self, $anyType) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $selectedLayer = $anyType;
-        if ($selectedLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance() && $selectedLayer->getType() == 'org::allbinary::game::layer::building::BuildingLayer'->getStaticType()) {
+        if (!java::lang::Object::jsame($selectedLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+             && java::lang::Object::jsame($selectedLayer->getType(), 'org::allbinary::game::layer::building::BuildingLayer'->getStaticType())
+            ) {
             my $rtsGameLayer = $selectedLayer;
             my $assignWaypointsUtil = 'org::allbinary::game::input::form::AssignWaypointsUtil'->getInstance();
             my $list = $self->{selectedRTSLayersPlayerGameInput}->getSelectedBasicArrayList();
@@ -46,7 +49,8 @@ sub visit {
             my $unitLayer = undef;
             for (my $index = $list->size() - 1; $index >= 0; $index--) {
                 $currentRTSLayer = $list->get($index);
-                if ($currentRTSLayer->getType() == 'org::allbinary::game::layer::unit::UnitLayer'->getStaticType()) {
+                if (java::lang::Object::jsame($currentRTSLayer->getType(), 'org::allbinary::game::layer::unit::UnitLayer'->getStaticType())
+            ) {
                     $unitLayer = $currentRTSLayer;
                     $unitLayer->setParentLayer($rtsGameLayer);
                     $assignWaypointsUtil->set($unitLayer, $rtsGameLayer);

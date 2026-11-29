@@ -64,6 +64,7 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->setCommandListener($cmdListener);
@@ -72,6 +73,7 @@ sub initCommands {
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         $self->SUPER::open();
         $self->{highScoresCanvasInputProcessor}->open();
 }
@@ -80,6 +82,7 @@ sub open {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->SUPER::close();
         $self->{highScoresCanvasInputProcessor}->close();
 }
@@ -87,9 +90,11 @@ sub close {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{colorFillPaintable}->paint($graphics);
         $self->{paintable}->paint($graphics);
-        if ($self->{waitPaintable} != $self->{paintable}) {
+        if (!java::lang::Object::jsame($self->{waitPaintable}, $self->{paintable})
+            ) {
             $self->{highScoresCanvasInputProcessor}->paint($graphics);
         }
         $self->SUPER::paint($graphics);
@@ -99,6 +104,7 @@ sub paint {
 
 sub executeUpdate {
     my ($self) = @_;
+    return $self->SUPER::executeUpdate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::executeUpdate');
         try {
             $self->{highScoresFactoryInterface}->fetchHighScores($self->getGameInfo(), $self);
         } catch ($e) {
@@ -109,15 +115,17 @@ sub executeUpdate {
 
 sub getHighScoresPaintable {
     my ($self) = @_;
+    return $self->SUPER::getHighScoresPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHighScoresPaintable');
         return $self->{highScoresPaintable};
 }
 
 
 sub setHighScoresArray {
     my ($self, $highScoresArray) = @_;
+    return $self->SUPER::setHighScoresArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHighScoresArray');
         try {
             if (defined($highScoresArray)) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->appendint(scalar(@{$highScoresArray}))->toString(), $self, "setHighScoresArray");
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->appendint(scalar(@{$highScoresArray}))), $self, "setHighScoresArray");
             } else {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "setHighScoresArray");
             }
@@ -133,7 +141,8 @@ sub setHighScoresArray {
 # throws Exception
 sub updateCommand {
     my ($self, $command) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{stringUtil}->toString($command))->toString(), $self, $self->{commonStrings}->{UPDATE});
+    return $self->SUPER::updateCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateCommand');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{stringUtil}->toString($command))), $self, $self->{commonStrings}->{UPDATE});
         my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
         if ($self->{highScoreCommandsFactory}->isHighScoreCommand($command)) {
             my $index = $self->{highScoreCommandsFactory}->getIndex($command);
@@ -163,12 +172,14 @@ sub updateCommand {
 
 sub getGameInfo {
     my ($self) = @_;
+    return $self->SUPER::getGameInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameInfo');
         return $self->{gameInfo};
 }
 
 
 sub setPaintable {
     my ($self, $paintable) = @_;
+    return $self->SUPER::setPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setPaintable');
         $self->{paintable} = $paintable;
         $self->{repaintBehavior}->onChangeRepaint($self);
 }

@@ -41,12 +41,15 @@ sub new {
 # throws Exception
 sub collide {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
+    return $self->SUPER::collide(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::collide');
         my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
         my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
-        if ($collisionType == $collisionTypeFactory->{PICKUP}) {
+        if (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{PICKUP})
+            ) {
             my $collidableDestroyableDamageableLayer = ($ownerLayer);
             $collidableDestroyableDamageableLayer->getPickupBehavior()->doPickupLayer($collidableInterfaceCompositeInterface);
-        } elsif ($collisionType == $collisionTypeFactory->{COLLISION}) {
+        } elsif (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{COLLISION})
+            ) {
             $self->SUPER::collide($ownerLayer, $collidableInterfaceCompositeInterface);
         } else {
             $self->collideVehicle($ownerLayer, $collidableInterfaceCompositeInterface);
@@ -56,12 +59,14 @@ sub collide {
 
 sub collideInterface {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
+    return $self->SUPER::collideInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::collideInterface');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Don't Use Interface Version It Is Slower", $self);
 }
 
 
 sub collideVehicle {
     my ($self, $ownerLayer, $vehiclePropertiesCompositeInterface) = @_;
+    return $self->SUPER::collideVehicle(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::collideVehicle');
         my $ownerVehicleLayerInterface = ($ownerLayer);
         my $ownerVehicleProperties = $ownerVehicleLayerInterface->getVehicleProperties();
         my $vehicleProperties = $vehiclePropertiesCompositeInterface->getVehicleProperties();
@@ -87,6 +92,7 @@ sub collideVehicle {
 
 sub collideFriction {
     my ($self, $vehiclePropertiesCompositeInterface) = @_;
+    return $self->SUPER::collideFriction(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::collideFriction');
         my $vehicleFrictionProperties = $vehiclePropertiesCompositeInterface->getVehicleProperties()->getVehicleFrictionProperties();
         $vehiclePropertiesCompositeInterface->getVehicleProperties()->getVehicleFrictionProperties()->friction($vehiclePropertiesCompositeInterface->getVehicleProperties()->getVelocityProperties(), $vehicleFrictionProperties->getCrashFrictionNominator());
 }

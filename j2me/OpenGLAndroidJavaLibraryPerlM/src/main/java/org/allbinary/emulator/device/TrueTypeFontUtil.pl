@@ -28,7 +28,7 @@ sub _init_fields {
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
     $self->{realFontSize} = 18;
-    $self->{fontImage} = $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE;
+    $self->{fontImage} = ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE'));
 }
 
 
@@ -49,6 +49,7 @@ sub new {
 
 sub saveFontAtlasAsFile {
     my ($self) = @_;
+    return $self->SUPER::saveFontAtlasAsFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::saveFontAtlasAsFile');
         try {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             my $file = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getFilesDir();
@@ -56,7 +57,7 @@ sub saveFontAtlasAsFile {
             $self->{logUtil}->putF($path, $self, $commonStrings->{CONSTRUCTOR});
             my $fos = 'java::io::FileOutputStream'->new($path);
             my $bitmap = ($self->{fontImage}->{openGLBitmap}->getImage())->getBitmap();
-            $bitmap->compress($android::graphics::Bitmap::CompressFormat->{PNG}, 100, $fos);
+            $bitmap->compress(($android::graphics::Bitmap::CompressFormat // java::lang::Object::jstatic('android::graphics::Bitmap', 'CompressFormat'))->{PNG}, 100, $fos);
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{EXCEPTION}, $e);
@@ -66,16 +67,18 @@ sub saveFontAtlasAsFile {
 
 sub getFontBitmapGL {
     my ($self, $gl, $filename, $cellSize, $basicColor) = @_;
-        if ($self->{fontImage} == $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE) {
+    return $self->SUPER::getFontBitmapGL(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmapGL');
+        if (java::lang::Object::jsame($self->{fontImage}, ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE')))
+            ) {
             my $cellsPerRow2 = $self->{CELLS_PER_ROW} * 2;
             my $cellsPerRow3 = $self->{CELLS_PER_ROW} * 3;
             my $cellsPerRow4 = $self->{CELLS_PER_ROW} * 4;
             my $cellsPerRow5 = $self->{CELLS_PER_ROW} * 5;
             my $cellsPerRow6 = $self->{CELLS_PER_ROW} * 6;
             my $cellsPerRow7 = $self->{CELLS_PER_ROW} * 7;
-            my $typeface = $android::graphics::Typeface::DEFAULT;
+            my $typeface = ($android::graphics::Typeface::DEFAULT // java::lang::Object::jstatic('android::graphics::Typeface', 'DEFAULT'));
             my $textureSize = $self->getAsTextureSize($self->{CELLS_PER_ROW} * $cellSize);
-            my $bitmap = 'android::graphics::Bitmap'->createBitmap($textureSize, $textureSize, $android::graphics::Bitmap::Config->{ARGB_8888});
+            my $bitmap = 'android::graphics::Bitmap'->createBitmap($textureSize, $textureSize, ($android::graphics::Bitmap::Config // java::lang::Object::jstatic('android::graphics::Bitmap', 'Config'))->{ARGB_8888});
             my $canvas = 'android::graphics::Canvas'->new($bitmap);
             my $paint = 'android::graphics::Paint'->new();
             $paint->setTypeface($typeface);
@@ -87,7 +90,7 @@ sub getFontBitmapGL {
             my $x = 0;
             my $y = 0;
             for (my $index = 0; $index < $self->{size}; $index++) {
-                $self->{characterArray}->[0] = $self->{pattern}->charAt($index);
+                $self->{characterArray}->[0] = java::lang::Object::jchar_at($self->{pattern}, $index);
                 $paint->getTextBounds($self->{characterArray}, 0, 1, $bounds);
                 $self->{_characterWidth}->[$index] = $bounds->{right};
                 if ($bounds->{bottom} - $bounds->{top} > $biggestHeight) {
@@ -134,14 +137,15 @@ sub getFontBitmapGL {
 
 sub getFontWidths {
     my ($self, $filename, $fontSize) = @_;
-        my $typeface = $android::graphics::Typeface::DEFAULT;
+    return $self->SUPER::getFontWidths(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFontWidths');
+        my $typeface = ($android::graphics::Typeface::DEFAULT // java::lang::Object::jstatic('android::graphics::Typeface', 'DEFAULT'));
         my $paint = 'android::graphics::Paint'->new();
         $paint->setTypeface($typeface);
         $paint->setTextSize($fontSize);
         $paint->setARGB(255, 255, 255, 255);
         my $bounds = 'android::graphics::Rect'->new();
         for (my $index = 0; $index < $self->{size}; $index++) {
-            $self->{characterArray}->[0] = $self->{pattern}->charAt($index);
+            $self->{characterArray}->[0] = java::lang::Object::jchar_at($self->{pattern}, $index);
             $paint->getTextBounds($self->{characterArray}, 0, 1, $bounds);
             if ($index < $self->{lastCapIndex}) {
                 if ($self->{characterArray}->[0] eq "1") {
@@ -188,7 +192,7 @@ sub getFontWidths {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::File ();
-# use java::io::FileOutputStream ();
+use java::io::FileOutputStream ();
 use javax::microedition::khronos::opengles::GL10 ();
 use javax::microedition::lcdui::Image ();
 # use android::graphics::Bitmap ();

@@ -53,8 +53,9 @@ sub visit_j2 {
 
 sub visit {
     my ($invocant, @arguments) = @_;
-    return $invocant->visit_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->visit_j2(@arguments) if scalar(@arguments) == 2;
+    return visit_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return visit_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::visit(@arguments) if __PACKAGE__->can('SUPER::visit');
     die "No method visit takes " . scalar(@arguments) . " arguments";
 }
 

@@ -39,30 +39,35 @@ sub new {
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $org::allbinary::input::automation::robot::NullInputRobot::NAME;
 }
 
 
 sub getHelpSet {
     my ($self) = @_;
+    return $self->SUPER::getHelpSet(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHelpSet');
         return undef;
 }
 
 
 sub getMousePoint {
     my ($self) = @_;
+    return $self->SUPER::getMousePoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMousePoint');
         return 'org::allbinary::input::automation::PointFactory'->getInstance(0, 0);
 }
 
 
 sub keyPress {
     my ($self, $keycode) = @_;
+    return $self->SUPER::keyPress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPress');
         $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyPress");
 }
 
 
 sub keyRelease {
     my ($self, $keycode) = @_;
+    return $self->SUPER::keyRelease(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRelease');
         $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyRelease");
 }
 
@@ -75,68 +80,80 @@ sub mouseMove_j2 {
 
 sub mousePress {
     my ($self, $buttons) = @_;
+    return $self->SUPER::mousePress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mousePress');
         $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mousePress");
 }
 
 
 sub mouseRelease {
     my ($self, $buttons) = @_;
+    return $self->SUPER::mouseRelease(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseRelease');
         $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mouseRelease");
 }
 
 
 sub createScreenCapture {
     my ($self, $screenRect) = @_;
+    return $self->SUPER::createScreenCapture(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createScreenCapture');
         return undef;
 }
 
 
 sub delay {
     my ($self, $ms) = @_;
+    return $self->SUPER::delay(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delay');
 }
 
 
 sub getAutoDelay {
     my ($self) = @_;
+    return $self->SUPER::getAutoDelay(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAutoDelay');
         return -1;
 }
 
 
 sub getPixelColor {
     my ($self, $x, $y) = @_;
+    return $self->SUPER::getPixelColor(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getPixelColor');
         return undef;
 }
 
 
 sub isAutoWaitForIdle {
     my ($self) = @_;
+    return $self->SUPER::isAutoWaitForIdle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAutoWaitForIdle');
         return 0;
 }
 
 
 sub mouseWheel {
     my ($self, $wheelAmt) = @_;
+    return $self->SUPER::mouseWheel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseWheel');
 }
 
 
 sub setAutoDelay {
     my ($self, $ms) = @_;
+    return $self->SUPER::setAutoDelay(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAutoDelay');
 }
 
 
 sub setAutoWaitForIdle {
     my ($self, $isOn) = @_;
+    return $self->SUPER::setAutoWaitForIdle(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAutoWaitForIdle');
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         return "DirectXWindowsInputRobot";
 }
 
 
 sub waitForIdle {
     my ($self) = @_;
+    return $self->SUPER::waitForIdle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::waitForIdle');
 }
 
 
@@ -147,8 +164,9 @@ sub mouseMove_j1 {
 
 sub mouseMove {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMove_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->mouseMove_j1(@arguments) if scalar(@arguments) == 1;
+    return mouseMove_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return mouseMove_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::mouseMove(@arguments) if __PACKAGE__->can('SUPER::mouseMove');
     die "No method mouseMove takes " . scalar(@arguments) . " arguments";
 }
 
@@ -168,8 +186,9 @@ sub mouseMoveToTarget_j3 {
 
 sub mouseMoveToTarget {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMoveToTarget_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->mouseMoveToTarget_j3(@arguments) if scalar(@arguments) == 3;
+    return mouseMoveToTarget_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return mouseMoveToTarget_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::mouseMoveToTarget(@arguments) if __PACKAGE__->can('SUPER::mouseMoveToTarget');
     die "No method mouseMoveToTarget takes " . scalar(@arguments) . " arguments";
 }
 

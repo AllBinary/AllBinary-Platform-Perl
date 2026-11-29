@@ -53,7 +53,7 @@ sub setName {
         $stringBuffer->append($self->{name});
         $stringBuffer->append($groupCommonFactory->{ID_LABEL});
         $stringBuffer->appendshort($self->{teamId});
-        $self->{string} = $stringBuffer->toString();
+        $self->{string} = java::lang::Object::jstring($stringBuffer);
 }
 
 

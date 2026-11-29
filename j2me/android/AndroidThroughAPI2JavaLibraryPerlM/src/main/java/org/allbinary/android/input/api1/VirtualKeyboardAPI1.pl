@@ -32,12 +32,14 @@ sub new {
 
 sub onVirtualKeyboardEvent {
     my ($self, $virtualKeyboardEvent) = @_;
+    return $self->SUPER::onVirtualKeyboardEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::event::VirtualKeyboardEvent'))) && __PACKAGE__->can('SUPER::onVirtualKeyboardEvent');
         $self->SUPER::onVirtualKeyboardEvent($virtualKeyboardEvent);
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         $self->SUPER::onEvent($eventObject);
 }
 

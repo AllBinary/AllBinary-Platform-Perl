@@ -99,7 +99,7 @@ sub pressTouchButtonInput {
             $point = $rectangle->getPoint();
             if ($self->{rectangleCollisionUtil}->isInside($point->getX(), $point->getY(), $rectangle->getMaxX(), $rectangle->getMaxY(), $x, $y)) {
                 $touchButtonInput = $touchButton->getTouchButtonInput();
-                if (!$self->{currentlyPressedTouchButtonSingleton}->contains($touchButtonInput)) {
+                if (!($self->{currentlyPressedTouchButtonSingleton}->contains($touchButtonInput))) {
                     $self->{releaseHelper}->release($touchButtonInput, $deviceId);
                     $self->{lastPressedTouchButtonInput} = $touchButtonInput;
                     $self->{currentlyPressedTouchButtonSingleton}->add($touchButtonInput);

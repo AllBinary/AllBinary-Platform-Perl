@@ -129,8 +129,8 @@ sub fudge_j3 {
 
 sub fudge {
     my ($invocant, @arguments) = @_;
-    return $invocant->fudge_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->fudge_j3(@arguments) if scalar(@arguments) == 3;
+    return fudge_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return fudge_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method fudge takes " . scalar(@arguments) . " arguments";
 }
 

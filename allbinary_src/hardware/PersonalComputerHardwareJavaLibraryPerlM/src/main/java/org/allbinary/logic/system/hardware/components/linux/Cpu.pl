@@ -61,8 +61,8 @@ sub init_j1 {
         try {
             $self->init($lineNumberReader, $filePath);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append("Cpu Data: ")->append($self->toString())->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Cpu Data: ")->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die $e;
         }
@@ -78,10 +78,10 @@ sub init_j2 {
             $self->{cpuHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
             if (!defined($lineNumberReader)) {
                 my $fileVector = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($filePath, 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::logic::io::file::FilePathData'->getInstance()->{PATH_START}));
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Cpu File BasicArrayList Size: ")->appendint($fileVector->size())->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Cpu File BasicArrayList Size: ")->appendint($fileVector->size())), $self, $self->{commonStrings}->{CONSTRUCTOR});
                 }
-                if (!$fileVector->isEmpty()) {
+                if (!($fileVector->isEmpty())) {
                     my $file = $fileVector->get(0);
                     $lineNumberReader = 'java::io::LineNumberReader'->new('java::io::FileReader'->new($file->getPath()));
                 }
@@ -94,29 +94,29 @@ sub init_j2 {
                         my $key = substr($nextLine, 0, ($index) - (0));
                         my $valueIndex = $index + 1;
                         my $value = substr($nextLine, $valueIndex, (length($nextLine)) - ($valueIndex));
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'VENDORID')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'VENDORID')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUFAMILY')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUFAMILY')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODEL')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODEL')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODELNAME')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODELNAME')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'STEPPING')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'STEPPING')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUMHZ')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUMHZ')), $value);
                         }
-                        if (index($key, $org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE->toString()) >= 0) {
-                            $self->{cpuHashMap}->put($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE, $value);
+                        if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CACHESIZE')))) >= 0) {
+                            $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CACHESIZE')), $value);
                         }
                     }
                     $nextLine = $lineNumberReader->readLine();
@@ -131,57 +131,57 @@ sub init_j2 {
 
 sub init {
     my ($invocant, @arguments) = @_;
-    return $invocant->init_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->init_j2(@arguments) if scalar(@arguments) == 2;
+    return init_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return init_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method init takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub getProcessor {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR')));
 }
 
 
 sub getVendorId {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'VENDORID')));
 }
 
 
 sub getCpuFamily {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUFAMILY')));
 }
 
 
 sub getModel {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODEL')));
 }
 
 
 sub getModelName {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODELNAME')));
 }
 
 
 sub getStepping {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'STEPPING')));
 }
 
 
 sub getCpuSpeed {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUMHZ')));
 }
 
 
 sub getCacheSize {
     my ($self) = @_;
-        return $self->{cpuHashMap}->get($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE);
+        return $self->{cpuHashMap}->get(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CACHESIZE')));
 }
 
 
@@ -198,14 +198,14 @@ sub compareTo_j1_2 {
 
 sub compareTo {
     my ($invocant, @arguments) = @_;
-    return $invocant->compareTo_j1(@arguments) if scalar(@arguments) == 1;
+    return compareTo_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method compareTo takes " . scalar(@arguments) . " arguments";
 }
 
 sub compareTo_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->compareTo_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->compareTo_j1_2(@arguments);
+    return compareTo_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::system::hardware::components::interfaces::CpuInterface'));
+    return compareTo_j1_2($invocant, @arguments);
 }
 
 
@@ -214,22 +214,22 @@ sub toString {
         my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR->toString())->append($commonLabels->{COLON_SEP})->append($self->getProcessor());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR'))))->append($commonLabels->{COLON_SEP})->append($self->getProcessor());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID->toString())->append($commonLabels->{COLON_SEP})->append($self->getVendorId());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'VENDORID'))))->append($commonLabels->{COLON_SEP})->append($self->getVendorId());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY->toString())->append($commonLabels->{COLON_SEP})->append($self->getCpuFamily());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUFAMILY // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUFAMILY'))))->append($commonLabels->{COLON_SEP})->append($self->getCpuFamily());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL->toString())->append($commonLabels->{COLON_SEP})->append($self->getModel());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODEL // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODEL'))))->append($commonLabels->{COLON_SEP})->append($self->getModel());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME->toString())->append($commonLabels->{COLON_SEP})->append($self->getModelName());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::MODELNAME // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'MODELNAME'))))->append($commonLabels->{COLON_SEP})->append($self->getModelName());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING->toString())->append($commonLabels->{COLON_SEP})->append($self->getStepping());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::STEPPING // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'STEPPING'))))->append($commonLabels->{COLON_SEP})->append($self->getStepping());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ->toString())->append($commonLabels->{COLON_SEP})->append($self->getCpuSpeed());
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CPUMHZ // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CPUMHZ'))))->append($commonLabels->{COLON_SEP})->append($self->getCpuSpeed());
         $stringMaker->append($commonSeps->{NEW_LINE});
-        $stringMaker->append($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE->toString())->append($commonLabels->{COLON_SEP})->append($self->getCacheSize());
-        return $stringMaker->toString();
+        $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::CACHESIZE // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'CACHESIZE'))))->append($commonLabels->{COLON_SEP})->append($self->getCacheSize());
+        return java::lang::Object::jstring($stringMaker);
 }
 
 use java::lang::Object ();

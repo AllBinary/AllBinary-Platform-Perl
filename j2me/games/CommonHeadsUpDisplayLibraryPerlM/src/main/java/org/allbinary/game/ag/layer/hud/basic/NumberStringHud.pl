@@ -53,6 +53,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{offset} = $font->stringWidth($self->{prependString}) + 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font);
         $self->SUPER::updateMeasurement($graphics);
@@ -61,18 +62,21 @@ sub updateMeasurement {
 
 sub get {
     my ($self) = @_;
-        return $self->{value};
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
+        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
 }
 
 
 sub add {
     my ($self, $value) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         $self->set($self->{value} + $value);
 }
 
 
 sub set {
     my ($self, $value) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         $self->{value} = $value;
         if ($self->{value} > $self->{max}) {
             $self->{value} = 0;
@@ -84,18 +88,21 @@ sub set {
 
 sub reduce {
     my ($self, $value) = @_;
+    return $self->SUPER::reduce(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::reduce');
         $self->set($self->{value} - $value);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paintDX($graphics, $self->{PREPEND_STRING}, 0, scalar(@{$self->{PREPEND_STRING}}), $self->{valueString}, 0, $self->{valueTotalDigits}, $self->{offset});
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         my $charArray = $self->{PREPEND_STRING};
         my $len = scalar(@{$self->{PREPEND_STRING}});
@@ -109,6 +116,7 @@ sub paintXY {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 use java::lang::Object ();

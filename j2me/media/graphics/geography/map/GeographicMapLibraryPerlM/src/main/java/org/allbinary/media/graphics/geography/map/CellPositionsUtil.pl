@@ -70,7 +70,7 @@ sub getAllSurrounding {
             my $surroundingGeographicMapCellPositionList = $self->getAllSurroundingAt($geographicMapInterface, $layerGeographicMapCellPosition, $self->{reusableSingleThreadedSurroundingList});
             for (my $index2 = $surroundingGeographicMapCellPositionList->size() - 1; $index2 >= 0; $index2--) {
                 my $geographicMapCellPosition = $surroundingGeographicMapCellPositionList->get($index2);
-                if (!$reusableList->contains($geographicMapCellPosition) && !$occupyList->contains($geographicMapCellPosition)) {
+                if (!($reusableList->contains($geographicMapCellPosition)) && !($occupyList->contains($geographicMapCellPosition))) {
                     $reusableList->add($geographicMapCellPosition);
                 }
             }

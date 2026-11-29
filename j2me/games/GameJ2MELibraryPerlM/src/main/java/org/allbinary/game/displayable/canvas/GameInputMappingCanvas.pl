@@ -20,8 +20,8 @@ no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::displayable::canvas::GameCommandCanvas','org::allbinary::game::input::mapping::InputMappingInterface';
 
 our $NAME = "GameInputMappingCanvas";
-tie our $DISPLAY, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Controls", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 2) };
-tie our $DEFAULT, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Default", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 2) };
+tie our $DISPLAY, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Controls", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2) };
+tie our $DEFAULT, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Default", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -58,6 +58,7 @@ sub new {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->SUPER::close();
         $self->{paintable}->process();
         $self->{selectedGameKey} = $self->{NONE};
@@ -68,34 +69,39 @@ sub close {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->addCommand($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DEFAULT);
-        $self->addCommand($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::DISPLAY);
+        $self->addCommand(($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas', 'DISPLAY')));
         $self->setCommandListener($cmdListener);
 }
 
 
 sub keyPressed {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
         $self->keyPressedByDevice($keyCode, 0);
 }
 
 
 sub keyReleased {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyReleased');
         $self->keyReleasedByDevice($keyCode, 0);
 }
 
 
 sub keyRepeated {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyRepeated(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRepeated');
         $self->keyRepeatedByDevice($keyCode, 0);
 }
 
 
 sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
         $self->addGameKey($keyCode, 0);
         $self->SUPER::keyPressedByDevice($keyCode, 0);
 }
@@ -103,8 +109,9 @@ sub keyPressedByDevice {
 
 sub addGameKey {
     my ($self, $keyCode, $repeated) = @_;
+    return $self->SUPER::addGameKey(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addGameKey');
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Raw Device Key Code: ")->append(sprintf("%x", $keyCode))->toString(), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Raw Device Key Code: ")->append(sprintf("%x", $keyCode))), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($self, $keyCode);
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             $self->processInputMapping($gameKey, $input);
@@ -117,13 +124,15 @@ sub addGameKey {
 # throws Exception
 sub processInputMapping {
     my ($self, $gameKey, $input) = @_;
+    return $self->SUPER::processInputMapping(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::processInputMapping');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Start Passed GameKey: ");
         $stringBuffer->append($self->{stringUtil}->toString($gameKey));
         $stringBuffer->append(" Input: ");
         $stringBuffer->append($self->{stringUtil}->toString($input));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{PROCESS});
-        if ($self->{selectedGameKey} != $self->{NONE}) {
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{PROCESS});
+        if (!java::lang::Object::jsame($self->{selectedGameKey}, $self->{NONE})
+            ) {
             $self->gameActionCrud($gameKey, $input);
         } else {
             $self->setSelectedAction($gameKey);
@@ -133,7 +142,8 @@ sub processInputMapping {
 
 sub setSelectedAction {
     my ($self, $gameKey) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Selected GameKey: ")->append($self->{stringUtil}->toString($gameKey))->toString(), $self, "setSelectedAction");
+    return $self->SUPER::setSelectedAction(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey'))) && __PACKAGE__->can('SUPER::setSelectedAction');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Selected GameKey: ")->append($self->{stringUtil}->toString($gameKey))), $self, "setSelectedAction");
         $self->{selectedGameKey} = $gameKey;
         $self->{selectedInput} = $self->{NONE};
         $self->{helpPaintable}->update($self->{selectedGameKey}, $self->{selectedInput});
@@ -144,17 +154,19 @@ sub setSelectedAction {
 # throws Exception
 sub gameActionCrud {
     my ($self, $gameKey, $input) = @_;
+    return $self->SUPER::gameActionCrud(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::gameActionCrud');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("Start GameKey: ");
         $stringBuffer->append($self->{stringUtil}->toString($self->{selectedGameKey}));
         $stringBuffer->append(" Input: ");
         $stringBuffer->append($self->{stringUtil}->toString($self->{selectedInput}));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "gameActionCrud");
-        if ($self->{selectedInput} == $self->{NONE}) {
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "gameActionCrud");
+        if (java::lang::Object::jsame($self->{selectedInput}, $self->{NONE})
+            ) {
             my $list = $self->{inputMapping}->getInputMapping()->getMappedInput($self->{selectedGameKey});
             my $isInputAlreadyMappedToSelectedAction = $list->contains($input);
             if ($isInputAlreadyMappedToSelectedAction) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Already Mapped Input: ")->append($self->{stringUtil}->toString($input))->toString(), $self, "gameActionCrud");
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Already Mapped Input: ")->append($self->{stringUtil}->toString($input))), $self, "gameActionCrud");
                 $self->{selectedInput} = $input;
                 $self->{helpPaintable}->update($self->{selectedGameKey}, $self->{selectedInput});
                 $self->{repaintBehavior}->onChangeRepaint($self);
@@ -172,16 +184,17 @@ sub gameActionCrud {
 # throws Exception
 sub addNewMapping {
     my ($self, $gameKey, $input) = @_;
+    return $self->SUPER::addNewMapping(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::addNewMapping');
         my $METHOD_NAME = "addNewMapping";
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $METHOD_NAME);
         my $isInputAlreadyMapped = $self->{inputMapping}->getInputMapping()->isMapped($input);
-        if (!$isInputAlreadyMapped && !$self->{inputMapping}->isSystemInput($input)) {
+        if (!($isInputAlreadyMapped) && !($self->{inputMapping}->isSystemInput($input))) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Add Key Mapping : GameKey: ");
             $stringBuffer->append($self->{stringUtil}->toString($self->{selectedGameKey}));
             $stringBuffer->append(" Input: ");
             $stringBuffer->append($self->{stringUtil}->toString($self->{selectedInput}));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             $self->{inputMapping}->getInputMapping()->add($self->{selectedGameKey}, $input);
             $self->{selectedInput} = $input;
             $self->update();
@@ -195,6 +208,7 @@ sub addNewMapping {
 # throws Exception
 sub deleteCurrentMapping {
     my ($self) = @_;
+    return $self->SUPER::deleteCurrentMapping(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deleteCurrentMapping');
         my $METHOD_NAME = "deleteCurrentMapping";
         my $list = $self->{inputMapping}->getInputMapping()->getMappedInput($self->{selectedGameKey});
         if ($list->size() > 1) {
@@ -204,7 +218,7 @@ sub deleteCurrentMapping {
             $stringBuffer->append($self->{stringUtil}->toString($self->{selectedGameKey}));
             $stringBuffer->append(" Input: ");
             $stringBuffer->append($self->{stringUtil}->toString($self->{selectedInput}));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $METHOD_NAME);
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             $self->{inputMapping}->getInputMapping()->remove($self->{selectedGameKey}, $self->{selectedInput});
             $self->{selectedInput} = $self->{NONE};
             $self->update();
@@ -217,6 +231,7 @@ sub deleteCurrentMapping {
 # throws Exception
 sub setDefault {
     my ($self) = @_;
+    return $self->SUPER::setDefault(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setDefault');
         $self->{inputMapping}->setDefault($self->{abeClientInformation});
         $self->{helpPaintable}->update($self->{NONE}, $self->{NONE});
         $self->{repaintBehavior}->onChangeRepaint($self);
@@ -226,6 +241,7 @@ sub setDefault {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{inputMapping}->update($self->{abeClientInformation});
         $self->{helpPaintable}->update($self->{selectedGameKey}, $self->{selectedInput});
         $self->{repaintBehavior}->onChangeRepaint($self);
@@ -234,6 +250,7 @@ sub update {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{colorFillPaintable}->paint($graphics);
         $self->{helpPaintable}->paint($graphics);
         $self->{paintable}->paint($graphics);

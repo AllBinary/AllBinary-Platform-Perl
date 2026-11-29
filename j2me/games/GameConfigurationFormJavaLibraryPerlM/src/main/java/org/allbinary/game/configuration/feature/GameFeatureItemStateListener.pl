@@ -49,7 +49,7 @@ sub new {
 
 sub add {
     my ($class, $gameFeature) = @_;
-        if (!$org::allbinary::game::configuration::feature::GameFeatureItemStateListener::toggleList->contains($gameFeature)) {
+        if (!($org::allbinary::game::configuration::feature::GameFeatureItemStateListener::toggleList->contains($gameFeature))) {
             $org::allbinary::game::configuration::feature::GameFeatureItemStateListener::toggleList->add($gameFeature);
         }
 }
@@ -59,7 +59,7 @@ sub itemStateChanged {
     my ($self, $item) = @_;
         try {
             my $itemLabel = $item->getLabel();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($itemLabel)->toString(), $self, "itemStateChanged");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($itemLabel)), $self, "itemStateChanged");
             if ((Scalar::Util::blessed($item) && $item->isa('org::allbinary::game::configuration::GameConfigurationGauge'))) {
                 'org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->change($self->{gameOptionsForm}, $item);
             } elsif ((Scalar::Util::blessed($item) && $item->isa('javax::microedition::lcdui::ChoiceGroup'))) {

@@ -47,7 +47,8 @@ sub new {
         $self->getBufferedImages()->[1] = $bufferedImage2;
         $self->{imageHeight} = $bufferedImage->getHeight();
         $self->{imageWidth} = $bufferedImage->getWidth();
-        if ($bufferedImage->getHeight() != $bufferedImage2->getHeight()) {
+        if (!java::lang::Object::jsame($bufferedImage->getHeight(), $bufferedImage2->getHeight())
+            ) {
             $self->{isSameHeight} = 0;
             if ($self->{imageHeight} > $bufferedImage2->getHeight()) {
                 $self->{imageHeight} = $bufferedImage2->getHeight();
@@ -55,7 +56,8 @@ sub new {
         } else {
             $self->{isSameHeight} = 1;
         }
-        if ($bufferedImage->getWidth() != $bufferedImage2->getWidth()) {
+        if (!java::lang::Object::jsame($bufferedImage->getWidth(), $bufferedImage2->getWidth())
+            ) {
             $self->{isSameWidth} = 0;
             if ($self->{imageWidth} > $bufferedImage2->getWidth()) {
                 $self->{imageWidth} = $bufferedImage2->getWidth();
@@ -63,7 +65,7 @@ sub new {
         } else {
             $self->{isSameWidth} = 1;
         }
-        if (!$self->{isSameWidth} || !$self->{isSameHeight}) {
+        if (!($self->{isSameWidth}) || !($self->{isSameHeight})) {
             my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
             $self->{logUtil}->putF("Images were not the same size? Most likely a resolution change.", $self, $self->{commonStrings}->{CONSTRUCTOR});
             $self->{logUtil}->putF("1: " . $imageUtil->toString($bufferedImage), $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -114,7 +116,7 @@ sub setBufferedImages {
 
 sub getTolerance {
     my ($self) = @_;
-        return $self->{tolerance};
+        return unpack('l', pack('L', ($self->{tolerance}) & 0xffffffff));
 }
 
 

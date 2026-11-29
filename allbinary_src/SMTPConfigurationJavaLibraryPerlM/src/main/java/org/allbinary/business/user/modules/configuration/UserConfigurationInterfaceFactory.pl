@@ -32,7 +32,7 @@ sub new {
 # throws Exception
 sub getInstance_j1_1 {
     my ($class, $document) = @_;
-        my $configurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME, $document->getChildNodes());
+        my $configurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'NAME')), $document->getChildNodes());
         return 'org::allbinary::business::user::modules::configuration::UserConfigurationView'->new($configurationNode)->getUserConfigurationInterface();
 }
 
@@ -40,8 +40,8 @@ sub getInstance_j1_1 {
 # throws Exception
 sub getInstance_j1_2 {
     my ($class, $userRole) = @_;
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{USERCONFIGURATIONPATH}, $org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory::configurationName . $userRole->toString() . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . $org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION);
-        my $documentString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION, $org::allbinary::business::user::modules::configuration::UserConfigurationData::ENCRYPTED_EXTENSION)->get($abPath);
+        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{USERCONFIGURATIONPATH}, $org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory::configurationName . java::lang::Object::jstring($userRole) . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . ($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'UNCRYPTED_EXTENSION')));
+        my $documentString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new(($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'UNCRYPTED_EXTENSION')), ($org::allbinary::business::user::modules::configuration::UserConfigurationData::ENCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'ENCRYPTED_EXTENSION')))->get($abPath);
         my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($documentString);
         return 'org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'->getInstance($document);
 }
@@ -55,15 +55,15 @@ sub getInstance_j0 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
+    return getInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 sub getInstance_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getInstance_j1_2(@arguments);
+    return getInstance_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Document'));
+    return getInstance_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

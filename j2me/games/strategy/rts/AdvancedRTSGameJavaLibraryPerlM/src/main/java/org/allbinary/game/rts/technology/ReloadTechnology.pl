@@ -50,13 +50,13 @@ sub getPercentComplete {
 
 sub getLevel {
     my ($self) = @_;
-        return $self->{level};
+        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
 }
 
 
 sub getMaxLevel {
     my ($self) = @_;
-        return $self->{maxLevel};
+        return unpack('l', pack('L', ($self->{maxLevel}) & 0xffffffff));
 }
 
 
@@ -85,7 +85,7 @@ sub isDowngradeable {
 
 sub getUpgradeCost {
     my ($self) = @_;
-        return ($self->getLevel() * $self->getLevel()) * 1000;
+        return unpack('l', pack('L', (($self->getLevel() * $self->getLevel()) * 1000) & 0xffffffff));
 }
 
 

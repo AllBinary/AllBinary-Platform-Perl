@@ -35,6 +35,7 @@ sub new {
 
 sub getList {
     my ($self) = @_;
+    return $self->SUPER::getList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getList');
         return $self->{list};
 }
 

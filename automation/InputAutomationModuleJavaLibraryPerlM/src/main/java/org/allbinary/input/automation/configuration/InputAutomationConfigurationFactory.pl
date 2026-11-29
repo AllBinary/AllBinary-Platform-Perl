@@ -75,7 +75,7 @@ sub init {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::File ();
-# use java::io::FileInputStream ();
+use java::io::FileInputStream ();
 # use java::util::List ();
 # use javax::xml::bind::JAXBContext ();
 # use javax::xml::bind::JAXBElement ();

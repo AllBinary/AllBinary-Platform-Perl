@@ -51,8 +51,8 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

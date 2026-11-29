@@ -30,6 +30,7 @@ sub new {
 
 sub visit {
     my ($self, $anyType) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
 }
 

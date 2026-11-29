@@ -45,7 +45,7 @@ sub getInstance {
 sub getChoiceGroup {
     my ($self, $hashtable, $name, $option) = @_;
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $choiceGroup = 'javax::microedition::lcdui::ChoiceGroup'->new($name, $option, 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance(), $javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY);
+        my $choiceGroup = 'javax::microedition::lcdui::ChoiceGroup'->new($name, $option, 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance(), ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY')));
         my $list = $hashtable->get($name);
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $ADD_CHOICE = ": Adding Choice: ";
@@ -53,9 +53,9 @@ sub getChoiceGroup {
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $gameFeature = $list->{objectArray}->[$index];
-            $stringMaker->delete(0, $stringMaker->length());
-            $self->{logUtil}->putF($stringMaker->append($name)->append($ADD_CHOICE)->append($gameFeature->toString())->toString(), $self, $GET_CHOICE_GROUP);
-            $choiceGroup->append($gameFeature->toString(), $javax::microedition::lcdui::NullImage::NULL_IMAGE);
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($name)->append($ADD_CHOICE)->append(java::lang::Object::jstring($gameFeature))), $self, $GET_CHOICE_GROUP);
+            $choiceGroup->append(java::lang::Object::jstring($gameFeature), ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')));
             if ($features->isFeature($gameFeature)) {
                 $choiceGroup->setSelectedIndex($index, 1);
             }
@@ -74,8 +74,8 @@ sub addChoiceGroup {
         my $name = undef;
         for (my $index = 0; $index < $size; $index++) {
             $name = $objectArray->[$index];
-            $stringMaker->delete(0, $stringMaker->length());
-            $self->{logUtil}->putF($stringMaker->append($ADDING_CHOICE_GROUP)->append($name)->toString(), $self, $ADD_CHOICE_GROUP);
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($ADDING_CHOICE_GROUP)->append($name)), $self, $ADD_CHOICE_GROUP);
             $self->{meUtil}->appendItem($form, $self->getChoiceGroup($hashtable, $name, $option));
         }
 }

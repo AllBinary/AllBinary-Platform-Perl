@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::game::input::GameInputInterface';
 
 sub getPlayerGameInput {
     my ($self) = @_;
+    return $self->SUPER::getPlayerGameInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPlayerGameInput');
     die "abstract method getPlayerGameInput";
 }
 

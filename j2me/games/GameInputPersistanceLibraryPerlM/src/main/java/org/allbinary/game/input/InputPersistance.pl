@@ -77,9 +77,11 @@ sub loadAll {
                         $inputId = $value;
                         $gameActionInput = $gameKeyFactory->getGameKey($gameActionInputId);
                         $input = $inputFactory->getInstanceById($inputId);
-                        if ($input == $inputFactory->{NO_INPUT} || !defined($gameActionInput)) {
+                        if (java::lang::Object::jsame($input, $inputFactory->{NO_INPUT})
+             || !defined($gameActionInput)) {
                             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-                            if ($input == $inputFactory->{NO_INPUT}) {
+                            if (java::lang::Object::jsame($input, $inputFactory->{NO_INPUT})
+            ) {
                                 $stringBuffer->append($self->{persistanceStrings}->{ERROR_LOADING_ID});
                                 $stringBuffer->appendlong($inputId);
                                 $stringBuffer->append($self->{persistanceStrings}->{GAME_ACTION_INPUT});

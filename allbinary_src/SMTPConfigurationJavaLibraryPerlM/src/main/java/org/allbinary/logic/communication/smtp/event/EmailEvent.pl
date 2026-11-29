@@ -41,32 +41,36 @@ sub new {
 
 sub getEmailInfo {
     my ($self) = @_;
+    return $self->SUPER::getEmailInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmailInfo');
         return $self->{emailInfo};
 }
 
 
 sub getAttempts {
     my ($self) = @_;
-        return $self->{attempts};
+    return $self->SUPER::getAttempts(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAttempts');
+        return unpack('l', pack('L', ($self->{attempts}) & 0xffffffff));
 }
 
 
 sub setAttempts {
     my ($self, $attempts) = @_;
+    return $self->SUPER::setAttempts(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAttempts');
         $self->{attempts} = $attempts;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("EmailEvent Log: \n");
         $stringBuffer->append("Event Name: ");
-        $stringBuffer->append($self->{userEmailEventNameData}->toString());
-        $stringBuffer->append($self->getEmailInfo()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{userEmailEventNameData}));
+        $stringBuffer->append(java::lang::Object::jstring($self->getEmailInfo()));
         $stringBuffer->append("\nNumber of Attempts: ");
         $stringBuffer->appendint($self->getAttempts());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

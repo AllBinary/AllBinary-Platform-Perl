@@ -53,64 +53,74 @@ sub new {
 
 sub init {
     my ($self, $anyType) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         $self->setSource($anyType);
 }
 
 
 sub setRepeatEvents {
     my ($self, $repeated) = @_;
+    return $self->SUPER::setRepeatEvents(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRepeatEvents');
         $self->{repeated} = $repeated;
 }
 
 
 sub hasRepeatEvents {
     my ($self) = @_;
+    return $self->SUPER::hasRepeatEvents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::hasRepeatEvents');
         return $self->{repeated};
 }
 
 
 sub getKey {
     my ($self) = @_;
-        return $self->{key};
+    return $self->SUPER::getKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKey');
+        return unpack('l', pack('L', ($self->{key}) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("\nKey: ");
         $stringBuffer->appendint($self->getKey());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getOriginalKey {
     my ($self) = @_;
-        return $self->{originalKey};
+    return $self->SUPER::getOriginalKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOriginalKey');
+        return unpack('l', pack('L', ($self->{originalKey}) & 0xffffffff));
 }
 
 
 sub setOriginalKey {
     my ($self, $originalKey) = @_;
+    return $self->SUPER::setOriginalKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setOriginalKey');
         $self->{originalKey} = $originalKey;
 }
 
 
 sub getGameActionKey {
     my ($self) = @_;
-        return $self->{gameActionKey};
+    return $self->SUPER::getGameActionKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameActionKey');
+        return unpack('l', pack('L', ($self->{gameActionKey}) & 0xffffffff));
 }
 
 
 sub setGameActionKey {
     my ($self, $gameActionKey) = @_;
+    return $self->SUPER::setGameActionKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setGameActionKey');
         $self->{gameActionKey} = $gameActionKey;
 }
 
 
 sub getSourceId {
     my ($self) = @_;
-        return $self->{sourceId};
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
+        return unpack('l', pack('L', ($self->{sourceId}) & 0xffffffff));
 }
 
 use java::lang::Object ();

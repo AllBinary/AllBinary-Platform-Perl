@@ -51,13 +51,13 @@ sub new {
 
 sub getType {
     my ($self) = @_;
-        return $self->{type};
+        return unpack('l', pack('L', ($self->{type}) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($self->{type})->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($self->{type}));
 }
 
 use java::lang::Object ();

@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
     $self->{highScores} = 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance();
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{charHeight} = 0 unless exists $self->{charHeight};
 }
 
@@ -42,6 +42,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{charHeight} = $font->getHeight();
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -50,6 +51,7 @@ sub updateMeasurement {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         my $colorChangeEvent = $eventObject;
         $self->{basicColor} = $colorChangeEvent->getBasicColorP();
 }
@@ -57,6 +59,7 @@ sub onEvent {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLastWidth();
         my $height = $self->{displayInfoSingleton}->getLastHeight();
@@ -96,18 +99,21 @@ sub paint {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
 }
 
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 
 
 sub setHighScores {
     my ($self, $highScores) = @_;
+    return $self->SUPER::setHighScores(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHighScores');
         $self->{highScores} = $highScores;
 }
 

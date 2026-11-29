@@ -102,7 +102,7 @@ sub readAgain {
                 my $licenseIdDecoded = pack("C*", @{$decodedByteArray});
                 $initInfo->setLicenseId('org::allbinary::logic::system::security::crypt::WeakCrypt'->new(1)->decrypt($licenseIdDecoded));
                 my $numberOfLicenseServers = $iData->readInt();
-                my $NEXT_FILE = 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append(" License Server From File: ")->toString();
+                my $NEXT_FILE = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append(" License Server From File: "));
                 my $licenseServerDecoded = undef;
                 for (my $index = 0; $index < $numberOfLicenseServers; $index++) {
                     $decodedByteArray = 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($iData->readUTF());

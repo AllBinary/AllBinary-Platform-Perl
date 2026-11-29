@@ -34,7 +34,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
@@ -45,7 +45,7 @@ sub _new1_1 {
     _init_fields($self);
         $self->{userConfigurationInterface} = 'org::allbinary::business::user::modules::configuration::UserConfiguration'->new();
         my $childNodeList = $node->getChildNodes();
-        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME, $childNodeList);
+        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData', 'NAME')), $childNodeList);
         my $userEmailConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'->new($emailConfigurationNode);
         my $userEmailConfigurationInterface = $userEmailConfigurationView->getEmailConfigurationInterface();
         $self->{userConfigurationInterface}->setUserEmailConfigurationInterface($userEmailConfigurationInterface);
@@ -77,7 +77,7 @@ sub getUserConfigurationInterface {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME);
+        my $node = $document->createElement(($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'NAME')));
         my $userEmailConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'->new($self->{userConfigurationInterface}->getUserEmailConfigurationInterface());
         $node->appendChild($userEmailConfigurationView->toXmlNode($document));
         my $timeCreatedView = 'org::allbinary::business::time::created::TimeCreatedView'->new($self->{userConfigurationInterface}->getTimeCreated());

@@ -38,7 +38,7 @@ sub getInstance {
 sub create {
     my ($self, $path) = @_;
         my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
-        if (!$file->isFile()) {
+        if (!($file->isFile())) {
             $file->createNewFile();
         }
 }

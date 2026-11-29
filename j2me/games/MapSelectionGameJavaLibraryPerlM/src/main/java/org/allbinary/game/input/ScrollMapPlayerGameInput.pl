@@ -50,6 +50,7 @@ sub new {
 # throws Exception
 sub move {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::move(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::move');
         my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         $terrainTiledLayer->moveDXY(-$dx, -$dy);
         $self->{scrollMapEvent}->setDxDy(-$dx, -$dy);
@@ -59,6 +60,7 @@ sub move {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{maxBottom} = $self->getSpecialHeight();
         $self->{maxRight} = $self->getSpecialWidth();
 }
@@ -67,6 +69,7 @@ sub init {
 # throws Exception
 sub scrollMiddleX {
     my ($self) = @_;
+    return $self->SUPER::scrollMiddleX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::scrollMiddleX');
         my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
         $self->move(-$terrainTiledLayer->getXP(), 0);
@@ -83,15 +86,16 @@ sub scrollMiddleX {
 # throws Exception
 sub scrollY {
     my ($self, $anchor) = @_;
+    return $self->SUPER::scrollY(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::scrollY');
         my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        if ($anchor == $javax::microedition::lcdui::Graphics::TOP) {
+        if ($anchor == ($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP'))) {
             $self->{logUtil}->putF("Top", $self, "scrollY");
-        } elsif ($anchor == $javax::microedition::lcdui::Graphics::BOTTOM) {
+        } elsif ($anchor == ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM'))) {
             $self->{logUtil}->putF("Bottom", $self, "scrollY");
             my $diffY = ($terrainTiledLayer->getHeight() - $displayInfo->getLastHeight());
             $self->move(0, $diffY);
-        } elsif ($anchor == $javax::microedition::lcdui::Graphics::VCENTER) {
+        } elsif ($anchor == ($javax::microedition::lcdui::Graphics::VCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'VCENTER'))) {
             $self->{logUtil}->putF("Center", $self, "scrollY");
             my $diffY = ($terrainTiledLayer->getHeight() - $displayInfo->getLastHeight()) / 2;
             $self->move(0, $diffY);
@@ -104,6 +108,7 @@ sub scrollY {
 # throws Exception
 sub up {
     my ($self) = @_;
+    return $self->SUPER::up(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::up');
         my $y = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() - 10;
         if ($self->keepOnMapMinY($y)) {
             $self->move(0, -10);
@@ -114,6 +119,7 @@ sub up {
 # throws Exception
 sub down {
     my ($self) = @_;
+    return $self->SUPER::down(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::down');
         my $y = -$self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() + 10;
         if ($self->keepOnMapMaxY($y)) {
             $self->move(0, 10);
@@ -124,6 +130,7 @@ sub down {
 # throws Exception
 sub right {
     my ($self) = @_;
+    return $self->SUPER::right(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::right');
         my $x = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() + 10;
         if ($self->keepOnMapMinX($x)) {
             $self->move(10, 0);
@@ -134,6 +141,7 @@ sub right {
 # throws Exception
 sub left {
     my ($self) = @_;
+    return $self->SUPER::left(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::left');
         my $x = -$self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() - 10;
         if ($self->keepOnMapMaxX($x)) {
             $self->move(-10, 0);
@@ -143,10 +151,11 @@ sub left {
 
 sub initInputProcessors {
     my ($self) = @_;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::UP] = 'org::allbinary::game::input::ScrollMapUpGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::DOWN] = 'org::allbinary::game::input::ScrollMapDownGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM9] = 'org::allbinary::game::input::ScrollMapRightGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM7] = 'org::allbinary::game::input::ScrollMapLeftGameInputProcessor'->new($self);
+    return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = 'org::allbinary::game::input::ScrollMapUpGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = 'org::allbinary::game::input::ScrollMapDownGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9'))] = 'org::allbinary::game::input::ScrollMapRightGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7'))] = 'org::allbinary::game::input::ScrollMapLeftGameInputProcessor'->new($self);
         'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
 }
 
@@ -154,13 +163,15 @@ sub initInputProcessors {
 # throws Exception
 sub processInputKey {
     my ($self, $key) = @_;
-        $self->{inputProcessorArray}->[$key]->processEvent('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance(), $org::allbinary::game::input::event::GameKeyEvent::NONE);
+    return $self->SUPER::processInputKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInputKey');
+        $self->{inputProcessorArray}->[$key]->processEvent('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance(), ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')));
 }
 
 
 # throws Exception
 sub processInput {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
         try {
             my $size = $self->{inputList}->size();
             my $key = 0;
@@ -182,30 +193,33 @@ sub processInput {
 
 sub getSpecialHeight {
     my ($self) = @_;
+    return $self->SUPER::getSpecialHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSpecialHeight');
         my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
         if ($terrainTiledLayer->getHeight() > $displayInfo->getLastHeight()) {
-            return $terrainTiledLayer->getHeight() - $displayInfo->getLastHeight();
+            return unpack('l', pack('L', ($terrainTiledLayer->getHeight() - $displayInfo->getLastHeight()) & 0xffffffff));
         } else {
-            return $displayInfo->getLastHeight() - $terrainTiledLayer->getHeight() + $terrainTiledLayer->getCellHeight();
+            return unpack('l', pack('L', ($displayInfo->getLastHeight() - $terrainTiledLayer->getHeight() + $terrainTiledLayer->getCellHeight()) & 0xffffffff));
         }
 }
 
 
 sub getSpecialWidth {
     my ($self) = @_;
+    return $self->SUPER::getSpecialWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSpecialWidth');
         my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
         if ($terrainTiledLayer->getWidth() > $displayInfo->getLastWidth()) {
-            return $terrainTiledLayer->getWidth() - $displayInfo->getLastWidth();
+            return unpack('l', pack('L', ($terrainTiledLayer->getWidth() - $displayInfo->getLastWidth()) & 0xffffffff));
         } else {
-            return $displayInfo->getLastWidth() - $terrainTiledLayer->getWidth() + $terrainTiledLayer->getCellWidth();
+            return unpack('l', pack('L', ($displayInfo->getLastWidth() - $terrainTiledLayer->getWidth() + $terrainTiledLayer->getCellWidth()) & 0xffffffff));
         }
 }
 
 
 sub keepOnMapMaxY {
     my ($self, $newY) = @_;
+    return $self->SUPER::keepOnMapMaxY(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keepOnMapMaxY');
         my $y = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP();
         if ($y > $self->{maxBottom} + $self->{border}) {
             return 0;
@@ -217,6 +231,7 @@ sub keepOnMapMaxY {
 
 sub keepOnMapMinY {
     my ($self, $newY) = @_;
+    return $self->SUPER::keepOnMapMinY(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keepOnMapMinY');
         my $y = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP();
         if ($y < -$self->{border}) {
             return 0;
@@ -228,6 +243,7 @@ sub keepOnMapMinY {
 
 sub keepOnMapMaxX {
     my ($self, $newX) = @_;
+    return $self->SUPER::keepOnMapMaxX(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keepOnMapMaxX');
         my $x = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getXP();
         if ($x < -$self->{maxRight} - $self->{border}) {
             return 0;
@@ -239,6 +255,7 @@ sub keepOnMapMaxX {
 
 sub keepOnMapMinX {
     my ($self, $newX) = @_;
+    return $self->SUPER::keepOnMapMinX(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keepOnMapMinX');
         my $x = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getXP();
         if ($x > $self->{border}) {
             return 0;

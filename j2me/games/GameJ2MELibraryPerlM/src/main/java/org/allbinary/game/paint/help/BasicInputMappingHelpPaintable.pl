@@ -40,6 +40,7 @@ sub new {
 
 sub update {
     my ($self, $selectedGameKey, $selectedInput) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::update');
         my $gameKeyMapping = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance();
         my $EQUAL = " = ";
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
@@ -52,8 +53,8 @@ sub update {
             $gameInputMapping = $self->{gameInputMappingArray}->[$index];
             $gameKey = $gameInputMapping->getGameKey();
             $list = $gameKeyMapping->getInputMapping()->getMappedInput($gameKey);
-            $stringMaker->delete(0, $stringMaker->length());
-            $keyInfo->[$index] = $stringMaker->append($gameInputMapping->getName())->append($EQUAL)->append($self->get($list))->toString();
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $keyInfo->[$index] = java::lang::Object::jstring($stringMaker->append($gameInputMapping->getName())->append($EQUAL)->append($self->get($list)));
         }
         $self->SUPER::setInputInfoP($keyInfo);
 }
@@ -61,6 +62,7 @@ sub update {
 
 sub get {
     my ($self, $keyList) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::get');
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $AND = "and ";
@@ -82,7 +84,7 @@ sub get {
                 }
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

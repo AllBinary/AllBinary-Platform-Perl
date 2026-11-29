@@ -77,7 +77,7 @@ sub difference {
         my $size = $self->{paymentTypeVector}->size();
         for (my $i = 0; $i < $size; $i++) {
             my $paymentType = $self->{paymentTypeVector}->get($i);
-            if (!$a_PaymentTypeVector->contains($paymentType)) {
+            if (!($a_PaymentTypeVector->contains($paymentType))) {
                 $diff->add($paymentType);
             }
         }

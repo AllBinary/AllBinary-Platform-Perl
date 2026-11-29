@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimationInterface';
 
 sub setLastFrame {
     my ($self) = @_;
+    return $self->SUPER::setLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setLastFrame');
     die "abstract method setLastFrame";
 }
 
 
 sub isComplete {
     my ($self) = @_;
+    return $self->SUPER::isComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isComplete');
     die "abstract method isComplete";
 }
 

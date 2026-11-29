@@ -64,7 +64,7 @@ sub isCollidable {
 # throws Exception
 sub collide {
     my ($self, $ownerLayer, $allbinaryCollidableLayer) = @_;
-        die ('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{NOT_IMPLEMENTED})->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->append(ref($self))->toString());
+        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{NOT_IMPLEMENTED})->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->append(ref($self))));
 }
 
 

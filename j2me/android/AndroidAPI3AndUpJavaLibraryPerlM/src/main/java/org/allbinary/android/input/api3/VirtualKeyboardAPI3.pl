@@ -48,12 +48,14 @@ sub new {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onVirtualKeyboardEvent {
     my ($self, $virtualKeyboardEvent) = @_;
+    return $self->SUPER::onVirtualKeyboardEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::event::VirtualKeyboardEvent'))) && __PACKAGE__->can('SUPER::onVirtualKeyboardEvent');
         my $isShow = $virtualKeyboardEvent->getSource();
         if ($isShow) {
             $self->showVirtualKeyboard();
@@ -65,12 +67,14 @@ sub onVirtualKeyboardEvent {
 
 sub forceHide {
     my ($self) = @_;
+    return $self->SUPER::forceHide(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::forceHide');
         $self->hideVirtualKeyboard();
 }
 
 
 sub hide {
     my ($self) = @_;
+    return $self->SUPER::hide(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::hide');
         if ($self->{virtualKeyboard}) {
             $self->forceHide();
         }
@@ -79,6 +83,7 @@ sub hide {
 
 sub showVirtualKeyboard {
     my ($self) = @_;
+    return $self->SUPER::showVirtualKeyboard(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showVirtualKeyboard');
         $self->{activity}->runOnUiThread($self->{showVirtualKeyboardRunnable});
         $self->{virtualKeyboard} = 1;
 }
@@ -86,6 +91,7 @@ sub showVirtualKeyboard {
 
 sub hideVirtualKeyboard {
     my ($self) = @_;
+    return $self->SUPER::hideVirtualKeyboard(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::hideVirtualKeyboard');
         $self->{activity}->runOnUiThread($self->{hideVirtualKeyboardRunnable});
         $self->{virtualKeyboard} = 0;
 }

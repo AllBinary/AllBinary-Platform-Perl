@@ -82,7 +82,7 @@ sub init_j2 {
     my ($self, $abeClientInformation, $node) = @_;
         my $nodeList = $node->getChildNodes();
         if (defined($nodeList)) {
-            my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::DynamicObjectData::NAME, $nodeList);
+            my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $nodeList);
             if (defined($classNameNode)) {
                 $self->setClassName('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($classNameNode));
                 $self->init($abeClientInformation);
@@ -90,7 +90,7 @@ sub init_j2 {
                 $self->{logUtil}->putF("Class Node Null", $self, $self->{commonStrings}->{INIT});
             }
         } else {
-            $self->{logUtil}->putF($org::allbinary::input::automation::InputAutomationData::NAME . " Node Has No Children", $self, "Contructor");
+            $self->{logUtil}->putF(($org::allbinary::input::automation::InputAutomationData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::InputAutomationData', 'NAME')) . " Node Has No Children", $self, "Contructor");
         }
 }
 
@@ -109,8 +109,8 @@ sub init_j1 {
 
 sub init {
     my ($invocant, @arguments) = @_;
-    return $invocant->init_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->init_j1(@arguments) if scalar(@arguments) == 1;
+    return init_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return init_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method init takes " . scalar(@arguments) . " arguments";
 }
 
@@ -118,8 +118,8 @@ sub init {
 # throws Exception
 sub toDomNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::module::InputAutomationModuleData::NAME);
-        my $classNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::business::DynamicObjectData::NAME, $self->getClassName());
+        my $node = $document->createElement(($org::allbinary::input::automation::module::InputAutomationModuleData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'NAME')));
+        my $classNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $self->getClassName());
         $node->appendChild($classNameNode);
         return $node;
 }

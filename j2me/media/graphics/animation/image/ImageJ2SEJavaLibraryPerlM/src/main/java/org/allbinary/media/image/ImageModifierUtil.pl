@@ -134,7 +134,7 @@ sub getImageArray {
             for (my $index = 0; $index < $size; $index++) {
                 $originalImage = $originalImageArray->[$index];
                 my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
-                $image->getGraphics()->drawImage($originalImage, 0, 0, $org::allbinary::graphics::Anchor::TOP_LEFT);
+                $image->getGraphics()->drawImage($originalImage, 0, 0, ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT')));
                 $newImageArray->[$index] = $image;
             }
             return $newImageArray;

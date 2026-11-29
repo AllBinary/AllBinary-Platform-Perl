@@ -69,11 +69,12 @@ sub goTowardNextChosenOnPathPosition {
         my $keyDirection = -1;
         my $goToGeographicMapCellPosition = $self->{geographicMapCellPathHistoryInfo}->getNextChosenOnPathGeographicMapCellPosition();
         my $geographicMapDirectionData = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToAdjacentCellPosition($currentGeographicMapCellPosition, $goToGeographicMapCellPosition);
-        if ($geographicMapDirectionData == 'org::allbinary::direction::DirectionFactory'->getInstance()->{NOT_BORDERED_WITH}) {
+        if (java::lang::Object::jsame($geographicMapDirectionData, 'org::allbinary::direction::DirectionFactory'->getInstance()->{NOT_BORDERED_WITH})
+            ) {
             $geographicMapDirectionData = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToCellPosition($currentGeographicMapCellPosition, $goToGeographicMapCellPosition);
         }
         $keyDirection = $self->{basicAI}->getAIKeyPressedFromDirection($geographicMapDirectionData);
-        return $keyDirection;
+        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
 }
 
 
@@ -95,7 +96,7 @@ sub processAI {
         } else {
             $keyDirection = $self->goTowardNextChosenOnPathPosition($currentGeographicMapCellPosition);
         }
-        return $keyDirection;
+        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
 }
 
 

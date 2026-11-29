@@ -36,6 +36,7 @@ sub getInstance {
 
 sub add {
     my ($self, $damage) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
 }
 
 use java::lang::Object ();

@@ -55,7 +55,7 @@ sub disposeImage {
 
 sub disposeResource {
     my ($self, $resource) = @_;
-        if (!$resource->isDisposed()) {
+        if (!($resource->isDisposed())) {
             print($self->{commonStrings}->{CLOSE}, "\n");
             $resource->dispose();
         }
@@ -65,7 +65,7 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Image ();
 use org::allbinary::string::CommonStrings ();
-# use org::eclipse::swt::graphics::Resource ();
+BEGIN { require org::eclipse::swt::graphics::Resource if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Resource.pm" } @INC; }
 use org::microemu::device::swt::SwtMutableImage ();
 use java::lang::System ();
 

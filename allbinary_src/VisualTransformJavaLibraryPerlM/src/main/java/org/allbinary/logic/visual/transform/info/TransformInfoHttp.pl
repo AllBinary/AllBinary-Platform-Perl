@@ -50,8 +50,8 @@ sub _new3_1 {
     _init_fields($self);
         # super(...) made $self above
         $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HashMap, PageContext, boolean)");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($propertiesHashMap), $self, "Constructor(HashMap, PageContext, boolean)");
         }
         $self->override($propertiesHashMap);
     return $self;
@@ -64,8 +64,8 @@ sub _new3_2 {
     _init_fields($self);
         # super(...) made $self above
         $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HttpServletRequest, HashMap, PageContext)");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($propertiesHashMap), $self, "Constructor(HttpServletRequest, HashMap, PageContext)");
         }
         $self->set('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
         $self->override($propertiesHashMap);
@@ -79,8 +79,8 @@ sub _new3_3 {
     _init_fields($self);
         # super(...) made $self above
         $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HashMap, HashMap, PageContext)");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($propertiesHashMap), $self, "Constructor(HashMap, HashMap, PageContext)");
         }
         $self->set($databaseHashMap);
     return $self;
@@ -93,8 +93,8 @@ sub _new2 {
     _init_fields($self);
         # super(...) made $self above
         $self->{abContext} = 'org::allbinary::business::context::AbContext'->new($propertiesHashMap, $pageContext);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, "Constructor(HashMap, PageContext)");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($propertiesHashMap), $self, "Constructor(HashMap, PageContext)");
         }
         $self->set($propertiesHashMap);
     return $self;
@@ -114,8 +114,9 @@ sub _new1 {
 # throws Exception
 sub set {
     my ($self, $hashMap) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $hashMap->toString(), $self, "set()");
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($hashMap), $self, "set()");
         }
         my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
         $self->setName($hashMap->get($transformInfoData->{NAME}));
@@ -124,19 +125,19 @@ sub set {
         $self->setObject($hashMap->get($transformInfoData->{OBJECT}));
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
         my $objectConfigString = $hashMap->get($transformInfoData->{OBJECTCONFIG});
-        if ($stringValidationUtil->isValidRequired($objectConfigString, 10, $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB)) {
+        if ($stringValidationUtil->isValidRequired($objectConfigString, 10, ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')))) {
             $self->setObjectConfig($objectConfigString);
         } else {
-            $self->setObjectConfig('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($self)->toString());
+            $self->setObjectConfig(java::lang::Object::jstring('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($self)));
         }
-        if (!$stringValidationUtil->isEmpty($hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME}))) {
+        if (!($stringValidationUtil->isEmpty($hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME})))) {
             $self->setObjectConfigFile($hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME}));
         }
         $self->setTemplateFile($hashMap->get($transformInfoData->{TEMPLATEFILENAME}));
         $self->setTemplate($hashMap->get($transformInfoData->{TEMPLATE}));
         $self->setDataFile($hashMap->get($transformInfoData->{DATAFILENAME}));
         $self->setData($hashMap->get($transformInfoData->{DATA}));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
             $self->{logUtil}->putF($self->log(), $self, "set()");
         }
 }
@@ -144,18 +145,21 @@ sub set {
 
 sub getWeblisketSession {
     my ($self) = @_;
+    return $self->SUPER::getWeblisketSession(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWeblisketSession');
         return $self->{abContext}->getWeblisketSession();
 }
 
 
 sub getPageContext {
     my ($self) = @_;
+    return $self->SUPER::getPageContext(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPageContext');
         return $self->{abContext}->getPageContext();
 }
 
 
 sub getPropertiesHashMap {
     my ($self) = @_;
+    return $self->SUPER::getPropertiesHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPropertiesHashMap');
         return $self->{abContext}->getPropertiesHashMap();
 }
 
@@ -163,6 +167,7 @@ sub getPropertiesHashMap {
 # throws Exception
 sub getTemplateFilePath {
     my ($self) = @_;
+    return $self->SUPER::getTemplateFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTemplateFilePath');
         return 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH}, $self->getTemplateFile());
 }
 
@@ -170,6 +175,7 @@ sub getTemplateFilePath {
 # throws Exception
 sub getObjectConfigFilePath {
     my ($self) = @_;
+    return $self->SUPER::getObjectConfigFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getObjectConfigFilePath');
         return 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH}, $self->getObjectConfigFile());
 }
 
@@ -177,6 +183,7 @@ sub getObjectConfigFilePath {
 # throws Exception
 sub getDataFilePath {
     my ($self) = @_;
+    return $self->SUPER::getDataFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDataFilePath');
         return 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH}, $self->getDataFile());
 }
 

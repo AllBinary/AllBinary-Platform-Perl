@@ -29,6 +29,7 @@ sub new {
 
 sub getDefault {
     my ($self) = @_;
+    return $self->SUPER::getDefault(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDefault');
         return 'org::allbinary::game::input::MotionJ2MEDefaultGameInputMapping'->new()->getInputMapping();
 }
 

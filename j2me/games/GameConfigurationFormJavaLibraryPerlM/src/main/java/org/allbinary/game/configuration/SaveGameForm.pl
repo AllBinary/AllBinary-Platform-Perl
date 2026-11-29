@@ -49,7 +49,7 @@ sub new {
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         my $timeString = ("" . ('org::allbinary::logic::ABSystemWrapper'->getInstance()->currentTimeMillis()));
-        $self->{meUtil}->appendItem($self, 'javax::microedition::lcdui::TextField'->new("Name: ", $timeString, 30, $javax::microedition::lcdui::TextField::ANY));
+        $self->{meUtil}->appendItem($self, 'javax::microedition::lcdui::TextField'->new("Name: ", $timeString, 30, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY'))));
         $self->initCommands($commandListener);
     return $self;
 }
@@ -57,6 +57,7 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
         $self->removeAllCommands();
         $self->addCommand($gameCommandsFactory->{SAVE});

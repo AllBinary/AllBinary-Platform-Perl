@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::osgi::OSGIServiceInterface';
 
 sub getInputRobotInterfaceArray {
     my ($self) = @_;
+    return $self->SUPER::getInputRobotInterfaceArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputRobotInterfaceArray');
     die "abstract method getInputRobotInterfaceArray";
 }
 

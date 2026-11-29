@@ -38,7 +38,7 @@ sub addCommands {
     my ($self, $canvas) = @_;
         my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
         my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
-        if (!$operatingSystemInterface->isOverScan()) {
+        if (!($operatingSystemInterface->isOverScan())) {
             $canvas->addCommand($gameCommandsFactory->{TOGGLE_KEYBOARD});
         }
         'org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'->getInstance()->addCommands($canvas);

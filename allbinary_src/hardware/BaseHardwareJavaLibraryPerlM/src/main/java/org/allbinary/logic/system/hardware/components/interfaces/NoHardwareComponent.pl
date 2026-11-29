@@ -36,7 +36,8 @@ sub getInstance {
 
 sub compareTo {
     my ($self, $componentInterface) = @_;
-        if ($self == $componentInterface) {
+        if (java::lang::Object::jsame($self, $componentInterface)
+            ) {
             return 1;
         }
         return 0;

@@ -41,6 +41,7 @@ sub new {
 
 sub gravity {
     my ($self) = @_;
+    return $self->SUPER::gravity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::gravity');
         if ($self->{gravityActionIndex} == 0) {
             $self->{gravityActionIndex}++;
             $self->{isFallingWithoutJumpAttempt} = 1;
@@ -50,6 +51,7 @@ sub gravity {
 
 sub land {
     my ($self, $velocityProperties) = @_;
+    return $self->SUPER::land(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::physics::velocity::VelocityProperties'))) && __PACKAGE__->can('SUPER::land');
         $velocityProperties->getVelocityYBasicDecimalP()->setint(0);
         $self->landReset();
 }
@@ -57,6 +59,7 @@ sub land {
 
 sub landReset {
     my ($self) = @_;
+    return $self->SUPER::landReset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::landReset');
         $self->{gravityActionIndex} = 0;
         $self->{isFallingWithoutJumpAttempt} = 0;
         $self->{isJumpAction} = 1;
@@ -66,7 +69,8 @@ sub landReset {
 
 sub up {
     my ($self, $velocityProperties, $acceleration, $jumpBehavior, $accelerationMultiplier) = @_;
-        if (!$self->{isJumpOver}) {
+    return $self->SUPER::up(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::physics::velocity::VelocityProperties')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::physics::acceleration::BasicAccelerationProperties'))) && __PACKAGE__->can('SUPER::up');
+        if (!($self->{isJumpOver})) {
             if ($self->{gravityActionIndex} < $self->{maxGravityActionIndex}) {
                 my $acceleration2 = -$acceleration->getForward() * $accelerationMultiplier;
                 $velocityProperties->getVelocityYBasicDecimalP()->addint($acceleration2);
@@ -85,6 +89,7 @@ sub up {
 
 sub inputFrames {
     my ($self, $velocityProperties) = @_;
+    return $self->SUPER::inputFrames(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::physics::velocity::VelocityProperties'))) && __PACKAGE__->can('SUPER::inputFrames');
         if ($self->{gravityActionIndex} > 0 && $velocityProperties->getVelocityYBasicDecimalP()->getUnscaled() > 0) {
             $self->{isJumpOver} = 1;
         }

@@ -37,12 +37,14 @@ sub new {
 
 sub setInputToGameKeyMapping {
     my ($self, $inputToGameKeyMapping) = @_;
+    return $self->SUPER::setInputToGameKeyMapping(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::mapping::InputToGameKeyMapping'))) && __PACKAGE__->can('SUPER::setInputToGameKeyMapping');
         $self->{inputToGameKeyMapping} = $inputToGameKeyMapping;
 }
 
 
 sub getInputToGameKeyMapping {
     my ($self) = @_;
+    return $self->SUPER::getInputToGameKeyMapping(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputToGameKeyMapping');
         return $self->{inputToGameKeyMapping};
 }
 

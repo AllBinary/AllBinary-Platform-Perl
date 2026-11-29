@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onDownGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownGameKeyEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDownGameKeyEvent');
     die "abstract method onDownGameKeyEvent";
 }
 

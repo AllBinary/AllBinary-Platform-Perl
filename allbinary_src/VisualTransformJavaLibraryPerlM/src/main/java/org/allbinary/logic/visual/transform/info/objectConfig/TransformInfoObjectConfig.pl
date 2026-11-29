@@ -44,7 +44,7 @@ sub _new1 {
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->createDocument();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->{ownerTransformInfoInterface})) {
@@ -53,8 +53,8 @@ sub _new1 {
                 $stringBuffer->append("No Owner!?#\@");
             }
             $stringBuffer->append("\nConstructed with document: ");
-            $stringBuffer->append($self->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(TransformInfoInterface)");
+            $stringBuffer->append(java::lang::Object::jstring($self));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "Constructor(TransformInfoInterface)");
         }
     return $self;
 }
@@ -70,7 +70,7 @@ sub _new2 {
         if (defined($node)) {
             $self->setOutputTypeName('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node));
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->{ownerTransformInfoInterface})) {
@@ -79,8 +79,8 @@ sub _new2 {
                 $stringBuffer->append("No Owner!?#\@");
             }
             $stringBuffer->append("\nConstructed with document: ");
-            $stringBuffer->append($self->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(TransformInfoInterface, Document)");
+            $stringBuffer->append(java::lang::Object::jstring($self));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "Constructor(TransformInfoInterface, Document)");
         }
     return $self;
 }
@@ -96,7 +96,7 @@ sub _new3 {
         $configNameAttr->setValue($name);
         my $objectConfigNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
         $objectConfigNode->appendChild($configNameAttr);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->{ownerTransformInfoInterface})) {
@@ -105,8 +105,8 @@ sub _new3 {
                 $stringBuffer->append("No Owner!?#\@");
             }
             $stringBuffer->append("\nConstructed with document: ");
-            $stringBuffer->append($self->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "Constructor(TransformInfoInterface, name, type)");
+            $stringBuffer->append(java::lang::Object::jstring($self));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "Constructor(TransformInfoInterface, name, type)");
         }
     return $self;
 }
@@ -187,13 +187,13 @@ sub getNodeVector {
         if (defined($componentsNodeList) && $componentsNodeList->getLength() > 0) {
             my $viewNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $componentsNodeList->item(0)->getChildNodes());
             my $numberOfViews = $viewNodeVector->size();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Number Of ");
                 $stringBuffer->append($nodeName);
                 $stringBuffer->append(" Nodes: ");
                 $stringBuffer->appendint($numberOfViews);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "getNodeVector(nodename)");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getNodeVector(nodename)");
             }
             return $viewNodeVector;
         }
@@ -232,7 +232,7 @@ sub getTransforms_j1 {
 # throws Exception
 sub getTransformsGroup {
     my ($self, $group) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Started: " . $group, $self, "getTransformsGroup()");
         }
         my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
@@ -253,7 +253,7 @@ sub getTransformsGroup {
             }
             my $viewNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $componentsNode->getChildNodes());
             my $numberOfViews = $viewNodeVector->size();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Number Of Nodes: " . $numberOfViews, $self, "getTransformsGroup()");
             }
             my $size = $viewNodeVector->size();
@@ -262,7 +262,7 @@ sub getTransformsGroup {
                 $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode));
             }
         } else {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 if (!defined($componentsNodeList)) {
                     $self->{logUtil}->putF("Number Of Nodes: NULL", $self, "getTransformsGroup()");
                 } else {
@@ -282,8 +282,8 @@ sub getTransformDomNodes_j0 {
 
 sub getTransformDomNodes {
     my ($invocant, @arguments) = @_;
-    return $invocant->getTransformDomNodes_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getTransformDomNodes_j0(@arguments) if scalar(@arguments) == 0;
+    return getTransformDomNodes_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getTransformDomNodes_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method getTransformDomNodes takes " . scalar(@arguments) . " arguments";
 }
 
@@ -296,8 +296,8 @@ sub getTransforms_j0 {
 
 sub getTransforms {
     my ($invocant, @arguments) = @_;
-    return $invocant->getTransforms_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getTransforms_j0(@arguments) if scalar(@arguments) == 0;
+    return getTransforms_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getTransforms_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method getTransforms takes " . scalar(@arguments) . " arguments";
 }
 
@@ -368,7 +368,7 @@ sub toString {
                 return undef;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->putF("DOM Document error", $self, $self->{commonStrings}->{TOSTRING});
             }
             return undef;

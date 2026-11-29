@@ -39,6 +39,7 @@ sub new {
 # throws LicensingException
 sub generateSelect {
     my ($self) = @_;
+    return $self->SUPER::generateSelect(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::generateSelect');
         try {
             my $anyType = $self->getTagHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $method = ref($anyType)->getMethod("generateSelect", undef);
@@ -53,6 +54,7 @@ sub generateSelect {
 # throws LicensingException
 sub install {
     my ($self) = @_;
+    return $self->SUPER::install(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::install');
         try {
             my $anyType = $self->getTagRequestHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $method = ref($anyType)->getMethod("install", undef);
@@ -67,6 +69,7 @@ sub install {
 # throws LicensingException
 sub sendStoreCreatedEmails {
     my ($self) = @_;
+    return $self->SUPER::sendStoreCreatedEmails(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::sendStoreCreatedEmails');
         try {
             my $anyType = $self->getTagRequestHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $method = ref($anyType)->getMethod("sendStoreCreatedEmails", undef);
@@ -81,6 +84,7 @@ sub sendStoreCreatedEmails {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
@@ -90,21 +94,22 @@ sub doStartTag {
                     } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL}) == 0) {
                         $self->getPropertiesHashMap()->put("current", $self->getCurrent());
                         $self->getPropertiesHashMap()->put("total", $self->getTotal());
-                        if (int($self->getCurrent()) == int($self->getTotal())) {
-                            return $javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE;
+                        if (java::lang::Object::jsame(int($self->getCurrent()), int($self->getTotal()))
+            ) {
+                            return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 0xffffffff));
                         }
                         $self->install();
                     } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL_COMPLETE}) == 0) {
                         $self->sendStoreCreatedEmails();
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                     }
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::StoreFrontsTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::StoreFrontsTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::StoreFrontsTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::StoreFrontsTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

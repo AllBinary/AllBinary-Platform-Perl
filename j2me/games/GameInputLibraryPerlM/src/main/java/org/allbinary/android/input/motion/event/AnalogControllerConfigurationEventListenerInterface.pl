@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onAnalogControllerConfigurationEvent {
     my ($self, $analogControllerConfigurationEvent) = @_;
+    return $self->SUPER::onAnalogControllerConfigurationEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onAnalogControllerConfigurationEvent');
     die "abstract method onAnalogControllerConfigurationEvent";
 }
 

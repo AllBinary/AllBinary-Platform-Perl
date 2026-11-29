@@ -41,6 +41,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         if ($self->{gameCanvas}->getStartIntermissionInterface()->getTimeDelayHelper()->isElapsedTNT($self->{WAIT})) {
             $self->{logUtil}->putF("Intermission End", $self, $self->{commonStrings}->{PROCESS});
             $self->{gameCanvas}->getStartIntermissionInterface()->setEnabled(0);

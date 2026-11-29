@@ -35,7 +35,7 @@ sub getInstance {
         $stringbuffer->appendint($width);
         $stringbuffer->appendint($height);
         $stringbuffer->appendint($type);
-        my $key = $stringbuffer->toString();
+        my $key = java::lang::Object::jstring($stringbuffer);
         my $bufferedImageInfo = $org::allbinary::media::image::cache::BufferedImageInfoFactory::hashMap->get($key);
         if (!defined($bufferedImageInfo)) {
             $bufferedImageInfo = 'org::allbinary::media::image::cache::BufferedImageInfo'->new($width, $height, $type);

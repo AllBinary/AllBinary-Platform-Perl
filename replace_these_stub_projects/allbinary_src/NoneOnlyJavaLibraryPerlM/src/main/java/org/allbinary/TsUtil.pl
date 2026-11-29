@@ -37,7 +37,7 @@ sub getInstance {
 
 sub hashCode {
     my ($self, $anyType) = @_;
-        return $anyType->hashCode();
+        return unpack('l', pack('L', (java::lang::Object::jhash($anyType)) & 0xffffffff));
 }
 
 
@@ -45,7 +45,7 @@ sub hashCode {
 sub waitFor {
     my ($self, $any, $timeoutMillis) = @_;
         my $anyType = $any;
-        $anyType->wait($timeoutMillis);
+        java::lang::Object::wait($anyType, $timeoutMillis);
 }
 
 
@@ -57,7 +57,7 @@ sub getRecord {
 
 sub compareTo {
     my ($self, $a, $b) = @_;
-        return ($a cmp $b);
+        return unpack('l', pack('L', (($a cmp $b)) & 0xffffffff));
 }
 
 
@@ -69,19 +69,19 @@ sub equalIgnoreCase {
 
 sub equalsNotstring {
     my ($self, $anyType, $object2) = @_;
-        return $anyType->equals($object2);
+        return java::lang::Object::jequals($anyType, $object2);
 }
 
 
 sub toNumberFromChar {
     my ($self, $value) = @_;
-        return ord($value);
+        return unpack('l', pack('L', (ord($value)) & 0xffffffff));
 }
 
 
 sub toNumber {
     my ($self, $value) = @_;
-        return $value;
+        return unpack('l', pack('L', ($value) & 0xffffffff));
 }
 
 

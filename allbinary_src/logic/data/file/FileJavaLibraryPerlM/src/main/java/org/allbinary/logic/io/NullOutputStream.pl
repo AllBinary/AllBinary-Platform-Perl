@@ -41,14 +41,16 @@ sub write_j3 {
 
 sub write {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->write_j3(@arguments) if scalar(@arguments) == 3;
+    return write_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return write_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::write(@arguments) if __PACKAGE__->can('SUPER::write');
     die "No method write takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 use java::lang::Object ();

@@ -32,7 +32,7 @@ sub getInstance {
     my ($class, $value) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append("PropertyInitUtil: ")->appendint($value)->toString(), $logUtil, $commonStrings->{CONSTRUCTOR});
+        $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("PropertyInitUtil: ")->appendint($value)), $logUtil, $commonStrings->{CONSTRUCTOR});
         return $org::allbinary::logic::PropertyInitUtil::instance;
 }
 

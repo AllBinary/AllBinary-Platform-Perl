@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub get {
     my ($self, $anyType) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::get');
         try {
             my $param = 'org::allbinary::util::BasicArrayListD'->new();
             my $serverUrl = $self->getClientInfo()->getLicenseServer($self->getServer());
@@ -49,11 +50,11 @@ sub get {
             my $hashtable = $anyType;
             $param->add($hashtable);
             my $result = $xmlRpcClient->executeWithCrypt($self->getRemoteMethod(), $param, $self->{noCrypt});
-            print('org::allbinary::string::CommonLabels'->getInstance()->{RESULT_} + 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE} . $result->toString(), "\n");
+            print('org::allbinary::string::CommonLabels'->getInstance()->{RESULT_} + 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE} . java::lang::Object::jstring($result), "\n");
             return $result;
         } catch ($e) {
             print("IOException Trying Other Servers", "\n");
-            if (!("" . $e)->startsWith(java::lang::Object::jstatic('org::allbinary::logic::communication::log::XmlRpcRemoteLogClient', 'HOST_NOT_RESOLVED'))) {
+            if (!(("" . $e)->startsWith(java::lang::Object::jstatic('org::allbinary::logic::communication::log::XmlRpcRemoteLogClient', 'HOST_NOT_RESOLVED')))) {
                 return $self->tryAnother($anyType);
             } else {
                 die (java::lang::Object::jstatic('org::allbinary::logic::communication::log::XmlRpcRemoteLogClient', 'HOST_NOT_RESOLVED_MSG'));

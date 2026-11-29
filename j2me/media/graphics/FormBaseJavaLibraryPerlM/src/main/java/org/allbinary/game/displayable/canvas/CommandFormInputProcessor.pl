@@ -49,13 +49,14 @@ sub new {
 # throws Exception
 sub processInput {
     my ($self, $key) = @_;
-        if ($key == $javax::microedition::lcdui::Canvas::LEFT || $key == $javax::microedition::lcdui::Canvas::RIGHT || $key == $javax::microedition::lcdui::Canvas::UP || $key == $javax::microedition::lcdui::Canvas::DOWN) {
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInput');
+        if ($key == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')) || $key == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')) || $key == ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')) || $key == ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))) {
             'org::allbinary::media::audio::PrimaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
             $self->{form}->processInputKey($key);
             return 1;
-        } elsif ($key == $javax::microedition::lcdui::Canvas::FIRE) {
+        } elsif ($key == ($javax::microedition::lcdui::Canvas::FIRE // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'FIRE'))) {
             'org::allbinary::media::audio::PrimaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
-            return $self->processCommand();
+            return unpack('l', pack('L', ($self->processCommand()) & 0xffffffff));
         }
         return 0;
 }
@@ -63,18 +64,21 @@ sub processInput {
 
 sub processCommand {
     my ($self) = @_;
+    return $self->SUPER::processCommand(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processCommand');
         my $commandCurrentSelectionForm = $self->{form};
         my $command = $commandCurrentSelectionForm->getSelectedCommand();
-        $self->{logUtil}->putF($command->toString(), $self, $self->{PROCESS_COMMAND});
+        $self->{logUtil}->putF(java::lang::Object::jstring($command), $self, $self->{PROCESS_COMMAND});
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-        if ($org::allbinary::game::layer::SWTUtil::isSWT && $features->isFeature($openGLFeatureFactory->{OPENGL}) && $command != 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_COMMAND}) {
+        if (($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT')) && $features->isFeature($openGLFeatureFactory->{OPENGL}) && !java::lang::Object::jsame($command, 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{EXIT_COMMAND})
+            ) {
             'org::allbinary::game::displayable::canvas::CommandRunnable'->new($self, $command)->run();
         } else {
             'org::allbinary::thread::PrimaryThreadPool'->getInstance()->runTask('org::allbinary::game::displayable::canvas::CommandRunnable'->new($self, $command));
         }
-        if ($command == 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{QUIT_COMMAND}) {
-            return -1;
+        if (java::lang::Object::jsame($command, 'org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{QUIT_COMMAND})
+            ) {
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         } else {
             return 1;
         }
@@ -84,6 +88,7 @@ sub processCommand {
 # throws Exception
 sub processInputList {
     my ($self) = @_;
+    return $self->SUPER::processInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processInputList');
         try {
             my $motionInputsIndex = $self->processMotionInputs();
             my $list = $self->getGameKeyEventList();
@@ -103,11 +108,11 @@ sub processInputList {
             if ($size > 0 || $motionInputsIndex >= 0) {
                 return 1;
             } else {
-                return -1;
+                return unpack('l', pack('L', (-1) & 0xffffffff));
             }
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{PROCESS_INPUT}, $e);
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         }
 }
 
@@ -115,22 +120,25 @@ sub processInputList {
 # throws Exception
 sub processMotionInputs {
     my ($self) = @_;
+    return $self->SUPER::processMotionInputs(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processMotionInputs');
         my $lastIndex = $self->{motionGestureEventList}->size() - 1;
         if ($lastIndex >= 0) {
             my $motionGestureEvent = $self->{motionGestureEventList}->{objectArray}->[$lastIndex];
             $self->processMotionInput($motionGestureEvent);
         }
         $self->{motionGestureEventList}->clear();
-        return $lastIndex;
+        return unpack('l', pack('L', ($lastIndex) & 0xffffffff));
 }
 
 
 # throws Exception
 sub processMotionInput {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::processMotionInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::processMotionInput');
         my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
         my $motionGestureInput = $motionGestureEvent->getMotionGesture();
-        if ($motionGestureInput == $touchMotionGestureFactory->{RELEASED}) {
+        if (java::lang::Object::jsame($motionGestureInput, $touchMotionGestureFactory->{RELEASED})
+            ) {
             my $point = $motionGestureEvent->getCurrentPoint();
             if ($self->{form}->isInForm($point)) {
                 my $index = $self->{form}->getSelectedIndexForPoint($point);
@@ -147,7 +155,7 @@ sub processMotionInput {
                 }
             }
             if ($self->{hasPressed}) {
-                if (!$self->{doubleClickTimeHelper}->isTimeTNT()) {
+                if (!($self->{doubleClickTimeHelper}->isTimeTNT())) {
                     $self->{logUtil}->putF("Double Press", $self, $self->{gameInputStrings}->{PROCESS_MOTION_INPUT});
                     $self->processCommand();
                 }
@@ -155,7 +163,8 @@ sub processMotionInput {
                 $self->{doubleClickTimeHelper}->setStartTimeTNT();
             }
             $self->{hasPressed} = 0;
-        } elsif ($motionGestureInput == $touchMotionGestureFactory->{PRESSED}) {
+        } elsif (java::lang::Object::jsame($motionGestureInput, $touchMotionGestureFactory->{PRESSED})
+            ) {
             $self->{doubleClickTimeHelper}->{delay} = 0;
             $self->{hasPressed} = 1;
         }
@@ -164,7 +173,8 @@ sub processMotionInput {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append($self->{NAME_LABEL})->append($self->{form}->toString())->toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append($self->{NAME_LABEL})->append(java::lang::Object::jstring($self->{form})));
 }
 
 use java::lang::Object ();

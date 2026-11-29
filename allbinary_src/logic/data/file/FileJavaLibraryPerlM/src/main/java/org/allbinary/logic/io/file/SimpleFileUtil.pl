@@ -47,19 +47,19 @@ sub getInstance {
 
 sub nullOutputStream {
     my ($class) = @_;
-        return $org::allbinary::logic::io::NullOutputStream::NULL_OUTPUT_STREAM;
+        return ($org::allbinary::logic::io::NullOutputStream::NULL_OUTPUT_STREAM // java::lang::Object::jstatic('org::allbinary::logic::io::NullOutputStream', 'NULL_OUTPUT_STREAM'));
 }
 
 
 sub nullWriter {
     my ($class) = @_;
-        return $org::allbinary::logic::io::NullWriter::NULL_WRITER;
+        return ($org::allbinary::logic::io::NullWriter::NULL_WRITER // java::lang::Object::jstatic('org::allbinary::logic::io::NullWriter', 'NULL_WRITER'));
 }
 
 
 sub nullReader {
     my ($class) = @_;
-        return $org::allbinary::logic::io::NullReader::NULL_READER;
+        return ($org::allbinary::logic::io::NullReader::NULL_READER // java::lang::Object::jstatic('org::allbinary::logic::io::NullReader', 'NULL_READER'));
 }
 
 
@@ -118,13 +118,13 @@ sub createStringFromArrayOfStrings {
         for (my $index = 0; $index < $size; $index++) {
             $stringMaker->append($stringArray->[$index]);
         }
-        return $stringMaker->toString();
+        return java::lang::Object::jstring($stringMaker);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::InputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 # use java::io::Reader ();
 # use java::io::Writer ();

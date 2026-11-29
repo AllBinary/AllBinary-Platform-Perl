@@ -71,6 +71,7 @@ sub _new1 {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->setJPopupMenu('javax::swing::JPopupMenu'->new());
         my $jMenuItemEdit = 'javax::swing::JMenuItem'->new($EDIT);
         my $jMenuItemDelete = 'javax::swing::JMenuItem'->new($DELETE);
@@ -84,24 +85,28 @@ sub init {
 # throws Exception
 sub process {
     my ($self, $frame) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         die ("RuntimeException");
 }
 
 
 sub getJPopupMenu {
     my ($self) = @_;
+    return $self->SUPER::getJPopupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getJPopupMenu');
         return $self->{jPopupMenu};
 }
 
 
 sub showDialog {
     my ($self) = @_;
+    return $self->SUPER::showDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showDialog');
         die ("RuntimeException");
 }
 
 
 sub actionPerformed {
     my ($self, $actionEvent) = @_;
+    return $self->SUPER::actionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::actionPerformed');
         if ($actionEvent->getActionCommand()->compareTo($org::allbinary::input::automation::actions::script::ProfileActionScriptItem::EDIT) == 0) {
             $self->showDialog();
         }
@@ -110,6 +115,7 @@ sub actionPerformed {
 
 sub setJPopupMenu {
     my ($self, $jPopupMenu) = @_;
+    return $self->SUPER::setJPopupMenu(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setJPopupMenu');
         $self->{jPopupMenu} = $jPopupMenu;
 }
 

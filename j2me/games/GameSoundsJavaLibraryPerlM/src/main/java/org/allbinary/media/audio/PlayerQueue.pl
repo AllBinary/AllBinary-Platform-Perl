@@ -41,7 +41,7 @@ sub new {
 sub add {
     my ($self, $sound) = @_;
         try {
-            if (!$self->{list}->contains($sound)) {
+            if (!($self->{list}->contains($sound))) {
                 $self->{list}->add($sound);
             }
         } catch ($e) {
@@ -71,7 +71,7 @@ sub process {
             if (defined($sound)) {
                 $resource = $sound->getResource();
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($resource)->toString(), $self, $self->{commonStrings}->{PROCESS});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($resource)), $self, $self->{commonStrings}->{PROCESS});
             return 0;
         }
 }
@@ -85,7 +85,7 @@ sub clear {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($org::allbinary::media::audio::PlayerQueue::TOTAL)->appendint($self->{list}->size())->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($org::allbinary::media::audio::PlayerQueue::TOTAL)->appendint($self->{list}->size()));
 }
 
 use java::lang::Object ();

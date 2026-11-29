@@ -60,8 +60,8 @@ sub toString {
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append(ref($self));
         $stringBuffer->append(" ");
-        $stringBuffer->append($self->getKey()->toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self->getKey()));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

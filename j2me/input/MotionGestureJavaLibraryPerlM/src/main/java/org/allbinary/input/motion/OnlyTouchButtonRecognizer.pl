@@ -39,6 +39,7 @@ sub new {
 # throws Exception
 sub processStartMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processStartMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processStartMotionEvent');
         if ($self->{touchButtonRecognizer}->pressTouchButtonInput($x, $y, $deviceId)) {
             $self->{touchButtonProcessing} = 1;
         }
@@ -48,6 +49,7 @@ sub processStartMotionEvent {
 # throws Exception
 sub processEndMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processEndMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processEndMotionEvent');
         if ($self->{touchButtonProcessing}) {
             $self->{touchButtonProcessing} = 0;
         }
@@ -60,6 +62,7 @@ sub processEndMotionEvent {
 # throws Exception
 sub processDraggedMotionEvent {
     my ($self, $x, $y, $deviceId, $modifiers) = @_;
+    return $self->SUPER::processDraggedMotionEvent(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::processDraggedMotionEvent');
         if ($self->{touchButtonProcessing}) {
             $self->{touchButtonRecognizer}->pressTouchButtonInput($x, $y, $deviceId);
         }

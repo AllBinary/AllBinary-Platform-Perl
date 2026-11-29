@@ -53,19 +53,19 @@ sub setPoint {
 
 sub getMaxX {
     my ($self) = @_;
-        return $self->{point}->getX() + $self->{width};
+        return unpack('l', pack('L', ($self->{point}->getX() + $self->{width}) & 0xffffffff));
 }
 
 
 sub getMaxY {
     my ($self) = @_;
-        return $self->{point}->getY() + $self->{height};
+        return unpack('l', pack('L', ($self->{point}->getY() + $self->{height}) & 0xffffffff));
 }
 
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{width};
+        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
 }
 
 
@@ -77,7 +77,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{height};
+        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
 }
 
 
@@ -90,7 +90,7 @@ sub setHeight {
 sub toString {
     my ($self) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->getPoint()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getPoint()));
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{WIDTH_LABEL});
         $stringBuffer->appendint($self->getWidth());
@@ -101,7 +101,7 @@ sub toString {
         $stringBuffer->appendint($self->getMaxX());
         $stringBuffer->append(" MaxY: ");
         $stringBuffer->appendint($self->getMaxY());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

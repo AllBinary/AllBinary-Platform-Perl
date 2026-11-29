@@ -96,8 +96,8 @@ sub stringWidth_j3 {
 
 sub stringWidth {
     my ($invocant, @arguments) = @_;
-    return $invocant->stringWidth_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->stringWidth_j3(@arguments) if scalar(@arguments) == 3;
+    return stringWidth_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return stringWidth_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method stringWidth takes " . scalar(@arguments) . " arguments";
 }
 

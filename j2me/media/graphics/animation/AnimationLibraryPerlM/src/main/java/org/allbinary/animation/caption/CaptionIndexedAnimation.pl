@@ -59,6 +59,7 @@ sub new {
 # throws Exception
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
             $self->{movieIndexedAnimationInterface}->nextFrame();
         }
@@ -70,6 +71,7 @@ sub nextFrame {
 
 sub isLastFrame {
     my ($self) = @_;
+    return $self->SUPER::isLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLastFrame');
         if ($self->{movieIndexedAnimationInterface}->getFrame() == $self->getSize() - 1) {
             return 1;
         } else {
@@ -80,41 +82,48 @@ sub isLastFrame {
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
         $self->{movieIndexedAnimationInterface}->previousFrame();
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->{movieIndexedAnimationInterface}->setFrame($index);
 }
 
 
 sub getFrame {
     my ($self) = @_;
-        return $self->{movieIndexedAnimationInterface}->getFrame();
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
+        return unpack('l', pack('L', ($self->{movieIndexedAnimationInterface}->getFrame()) & 0xffffffff));
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return $self->{movieIndexedAnimationInterface}->getSize();
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
+        return unpack('l', pack('L', ($self->{movieIndexedAnimationInterface}->getSize()) & 0xffffffff));
 }
 
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{animationInterface}->paintXY($graphics, $x + $self->{captionDx}, $y + $self->{captionDy});
         $self->{movieIndexedAnimationInterface}->paintXY($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy});
 }
@@ -122,6 +131,7 @@ sub paintXY {
 
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
+    return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
         $self->{animationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx}, $y + $self->{captionDy}, $z);
         $self->{movieIndexedAnimationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy}, $z);
 }

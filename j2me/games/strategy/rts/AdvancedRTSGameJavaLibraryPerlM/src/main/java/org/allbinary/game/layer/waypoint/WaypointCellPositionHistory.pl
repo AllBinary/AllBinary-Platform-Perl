@@ -109,7 +109,7 @@ sub getLayerInterface {
         if ($index >= 0) {
             return $self->{layerList}->get($index);
         } else {
-            return $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+            return ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
         }
 }
 

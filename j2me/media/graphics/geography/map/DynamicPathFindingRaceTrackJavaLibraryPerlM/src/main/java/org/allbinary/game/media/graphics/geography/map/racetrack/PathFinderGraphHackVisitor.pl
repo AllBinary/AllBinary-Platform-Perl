@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub visit {
     my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::graph::SimpleWeightedGraph')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::visit');
         $self->fixStart($graph, $startPathFindingNodeList);
         $self->fixEnd($graph, $endPathFindingNodeList);
         $self->fixOverPassEdges($graph);
@@ -47,6 +48,7 @@ sub visit {
 # throws Exception
 sub fixStart {
     my ($self, $graph, $startPathFindingNodeList) = @_;
+    return $self->SUPER::fixStart(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::graph::SimpleWeightedGraph')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::fixStart');
         my $geographicMapCellPositionFactory = $self->{geographicMapInterface}->getGeographicMapCellPositionFactory();
         my $tiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         for (my $index = $startPathFindingNodeList->size() - 1; $index >= 0; $index--) {
@@ -66,6 +68,7 @@ sub fixStart {
 # throws Exception
 sub fixEnd {
     my ($self, $graph, $endPathFindingNodeList) = @_;
+    return $self->SUPER::fixEnd(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::graph::SimpleWeightedGraph')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::fixEnd');
         my $geographicMapCellPositionFactory = $self->{geographicMapInterface}->getGeographicMapCellPositionFactory();
         my $tiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
         for (my $index = $endPathFindingNodeList->size() - 1; $index >= 0; $index--) {
@@ -86,6 +89,7 @@ sub fixEnd {
 # throws Exception
 sub fixOverPassEdges {
     my ($self, $graph) = @_;
+    return $self->SUPER::fixOverPassEdges(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::graph::SimpleWeightedGraph'))) && __PACKAGE__->can('SUPER::fixOverPassEdges');
         my $geographicMapCellPositionFactory = $self->{geographicMapInterface}->getGeographicMapCellPositionFactory();
         my $raceTrackGeographicMap = $self->{geographicMapInterface};
         my $CellPositionArray = $raceTrackGeographicMap->getRaceTrackData()->getOverPassGeographicMapCellPositionArray();
@@ -107,6 +111,7 @@ sub fixOverPassEdges {
 # throws Exception
 sub fixPath {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
+    return $self->SUPER::fixPath(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::fixPath');
         for (my $index = $startPathFindingNodeList->size() - 1; $index >= 0; $index--) {
             my $endPathFindingNode = $endPathFindingNodeList->get($index);
             my $startPathFindingNode = $startPathFindingNodeList->get($index);
@@ -124,6 +129,7 @@ sub fixPath {
 # throws Exception
 sub removeOverPassEdges {
     my ($self, $pathList) = @_;
+    return $self->SUPER::removeOverPassEdges(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::removeOverPassEdges');
         my $geographicMapCellPositionFactory = $self->{geographicMapInterface}->getGeographicMapCellPositionFactory();
         my $raceTrackGeographicMap = $self->{geographicMapInterface};
         my $CellPositionArray = $raceTrackGeographicMap->getRaceTrackData()->getOverPassGeographicMapCellPositionArray();
@@ -140,6 +146,7 @@ sub removeOverPassEdges {
 
 sub isValid {
     my ($self, $graphPath) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::GraphPath'))) && __PACKAGE__->can('SUPER::isValid');
         if ($graphPath->getEdgeList()->size() > $self->{edgeMinimum} && $graphPath->getWeight() < $self->{maxPathWeight} && $graphPath->getWeight() > $self->{minPathWeight}) {
             return 1;
         } else {

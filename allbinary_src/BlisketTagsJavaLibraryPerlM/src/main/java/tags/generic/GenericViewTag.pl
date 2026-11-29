@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
@@ -41,6 +41,7 @@ sub new {
 
 sub setOutput {
     my ($self, $value) = @_;
+    return $self->SUPER::setOutput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setOutput');
         $self->{output} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{NAME}, $self->{output});
 }
@@ -48,6 +49,7 @@ sub setOutput {
 
 sub setFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFile');
         $self->{file} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{FILE}, $self->{file});
 }

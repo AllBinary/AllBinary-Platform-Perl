@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
     $self->{imageCreationUtil} = 'org::allbinary::media::image::ImageCreationUtil'->getInstance();
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{gameFeatureFactory} = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
     $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
     $self->{NO_COPY} = "J2ME does not need to copy images after initial loading";
@@ -57,7 +57,7 @@ sub createImageForRotation {
 # throws Exception
 sub createImage {
     my ($self, $originalImage) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->put($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR}, ("Exception"));
             return $originalImage;
         }
@@ -74,7 +74,7 @@ sub createImage {
 # throws Exception
 sub createImageScale {
     my ($self, $originalImage, $canvasScale, $resize) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->put($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR}, ("Exception"));
             return $originalImage;
         }

@@ -32,9 +32,9 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $profileActionScriptInputInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::NAME, $node->getChildNodes()))) {
+        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'NAME')), $node->getChildNodes()))) {
             $profileActionScriptInputInterface = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME, $node->getChildNodes()))) {
+        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'NAME')), $node->getChildNodes()))) {
             $profileActionScriptInputInterface = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'->new($node);
         } else {
             die ("No Such ActionScript Input");

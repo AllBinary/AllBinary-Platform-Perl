@@ -38,33 +38,38 @@ sub new {
 
 sub createTableStatement {
     my ($self) = @_;
+    return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
         my $abeHttpRequestInfoData = 'org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{sqlStrings}->{ID})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{HTTP_USER_AGENT})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REMOTE_HOST})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($abeHttpRequestInfoData->{REMOTE_ADDRESS})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REQUEST_FILE_PATH})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REMOTE_PORT})->append($self->{sqlTypeStrings}->{MAX_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{sqlStrings}->{ID})->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub createTable {
     my ($self) = @_;
+    return $self->SUPER::createTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTable');
         return $self->SUPER::createTable($self->createTableStatement());
 }
 
 
 sub deleteWhere {
     my ($self, $key, $value) = @_;
+    return $self->SUPER::deleteWhere(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::deleteWhere');
         $self->SUPER::deleteWhere($key, $value);
 }
 
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
         $self->SUPER::insert($values);
 }
 
 
 sub dropTable {
     my ($self) = @_;
+    return $self->SUPER::dropTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::dropTable');
         return $self->SUPER::dropTable();
 }
 

@@ -41,18 +41,21 @@ sub new {
 
 sub getColumn {
     my ($self) = @_;
-        return $self->{column};
+    return $self->SUPER::getColumn(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColumn');
+        return unpack('l', pack('L', ($self->{column}) & 0xffffffff));
 }
 
 
 sub getRow {
     my ($self) = @_;
-        return $self->{row};
+    return $self->SUPER::getRow(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRow');
+        return unpack('l', pack('L', ($self->{row}) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         return 'org::allbinary::graphics::CellPosition'->toStringColRow($self->getColumn(), $self->getRow());
 }
 
@@ -72,13 +75,14 @@ sub toStringColRow {
         $stringBuffer->append($commonSeps->{COMMA});
         $stringBuffer->appendint($i_row);
         $stringBuffer->append($commonSeps->{PARENTHESIS_CLOSE});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getId {
     my ($self) = @_;
-        return $self->{id};
+    return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
+        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
 }
 
 use java::lang::Object ();

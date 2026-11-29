@@ -84,15 +84,15 @@ sub getInstance_j2_2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 sub getInstance_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j2_1(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY') && !ref($arguments[1]);
-    return $invocant->getInstance_j2_2(@arguments);
+    return getInstance_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY') && !ref($arguments[1]);
+    return getInstance_j2_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

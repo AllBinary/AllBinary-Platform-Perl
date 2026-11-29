@@ -41,7 +41,7 @@ sub new {
 sub process {
     my ($self, $imageComparisonInfo, $point) = @_;
         my $isCollsionWithAvoidRectangles = $self->{imageComparatorConstraintsInterface}->isCollisionWithAvoidRectangles($point);
-        if (!$isCollsionWithAvoidRectangles) {
+        if (!($isCollsionWithAvoidRectangles)) {
             my $rgb1 = $imageComparisonInfo->getBufferedImages()->[0]->getRGB($point->getX(), $point->getY());
             my $rgb2 = $imageComparisonInfo->getBufferedImages()->[1]->getRGB($point->getX(), $point->getY());
             my $automaticCacheInterface = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance();
@@ -91,8 +91,8 @@ sub compare_j6 {
 
 sub compare {
     my ($invocant, @arguments) = @_;
-    return $invocant->compare_j5(@arguments) if scalar(@arguments) == 5;
-    return $invocant->compare_j6(@arguments) if scalar(@arguments) == 6;
+    return compare_j5($invocant, @arguments) if scalar(@arguments) == 5;
+    return compare_j6($invocant, @arguments) if scalar(@arguments) == 6;
     die "No method compare takes " . scalar(@arguments) . " arguments";
 }
 

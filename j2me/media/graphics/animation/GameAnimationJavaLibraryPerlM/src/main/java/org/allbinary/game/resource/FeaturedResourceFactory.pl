@@ -53,7 +53,7 @@ sub init {
             my $featureInterface = $self->{list}->{objectArray}->[$index];
             my $isLoadingLevel = $featureInterface->isLoadingLevel($level);
             my $isFeature = $featureInterface->isFeature();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{GAME_FEATURE_CONTROLLED})->append($featureInterface->toString())->append($self->{IS_LOADING_LEVEL_LABEL})->append('org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance()->getLevelString($level))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP})->appendboolean($isLoadingLevel)->append($self->{IS_FEATURE})->appendboolean($isFeature)->toString(), $self, $self->{commonStrings}->{INIT});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{GAME_FEATURE_CONTROLLED})->append(java::lang::Object::jstring($featureInterface))->append($self->{IS_LOADING_LEVEL_LABEL})->append('org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance()->getLevelString($level))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP})->appendboolean($isLoadingLevel)->append($self->{IS_FEATURE})->appendboolean($isFeature)), $self, $self->{commonStrings}->{INIT});
             if ($isLoadingLevel && $isFeature) {
                 $featureInterface->init($level);
             }
@@ -65,9 +65,9 @@ sub init {
         $stringBuffer->appendboolean($features->isFeature($graphicsFeatureFactory->{VECTOR_GRAPHICS}));
         $stringBuffer->append($self->{IMAGE_LABEL});
         $stringBuffer->appendboolean($features->isFeature($graphicsFeatureFactory->{IMAGE_GRAPHICS}));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{INIT});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{INIT});
         if ($features->isFeature($graphicsFeatureFactory->{IMAGE_GRAPHICS})) {
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($self->{IMAGE_GRAPHICS_ARRAY});
             $stringBuffer->appendboolean($features->isFeature($graphicsFeatureFactory->{IMAGE_TO_ARRAY_GRAPHICS}));
             $stringBuffer->append($self->{IMAGE_GRAPHICS_ROTATION});
@@ -76,7 +76,7 @@ sub init {
             $stringBuffer->appendboolean($features->isFeature($graphicsFeatureFactory->{SPRITE_QUARTER_ROTATION_GRAPHICS}));
             $stringBuffer->append($self->{SPRITE_FULL});
             $stringBuffer->appendboolean($features->isFeature($graphicsFeatureFactory->{SPRITE_FULL_GRAPHICS}));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{INIT});
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{INIT});
         }
 }
 
@@ -89,7 +89,7 @@ sub clear {
 
 sub add {
     my ($self, $featureInterface) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($featureInterface))->toString(), $self, $self->{commonStrings}->{ADD});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($featureInterface))), $self, $self->{commonStrings}->{ADD});
         $self->{list}->add($featureInterface);
 }
 

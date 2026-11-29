@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $TOP_LEFT, 'java::lang::LazyStatic', sub { $javax::microedition::lcdui::Graphics::TOP & $javax::microedition::lcdui::Graphics::LEFT };
+tie our $TOP_LEFT, 'java::lang::LazyStatic', sub { ($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'LEFT')) };
 
 sub new {
     my ($class) = @_;

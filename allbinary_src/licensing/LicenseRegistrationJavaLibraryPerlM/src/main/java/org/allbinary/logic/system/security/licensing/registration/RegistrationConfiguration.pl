@@ -61,7 +61,7 @@ sub read {
         my $fileInputStream = $fileInputStreamFactory->getFileInputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
         my $dataInputStream = 'java::io::DataInputStream'->new($fileInputStream);
         $self->setRegistrationCode($dataInputStream->readUTF());
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Read Configuration: ")->append($self->toString())->toString(), $self, "read");
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Read Configuration: ")->append(java::lang::Object::jstring($self))), $self, "read");
 }
 
 
@@ -70,7 +70,7 @@ sub write {
     my ($self) = @_;
         my $dataOutputStream = undef;
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Write Configuration: ")->append($self->toString())->toString(), $self, "write");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Write Configuration: ")->append(java::lang::Object::jstring($self))), $self, "write");
             my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
             my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
             $dataOutputStream = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
@@ -84,7 +84,7 @@ sub write {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("Registration Code: ")->append($self->getRegistrationCode())->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Registration Code: ")->append($self->getRegistrationCode()));
 }
 
 
@@ -101,8 +101,8 @@ sub getRegistrationCode {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::DataInputStream ();
-# use java::io::InputStream ();
+use java::io::DataInputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 use org::allbinary::logic::io::AbDataOutputStream ();
 use org::allbinary::logic::io::FileStreamFactory ();

@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub setObjectConfigFile {
     my ($self, $value) = @_;
+    return $self->SUPER::setObjectConfigFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectConfigFile');
         $self->setObjectConfigFileName($value);
         $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory'->getInstance()->getInstance($self, $self->getObjectConfigFilePath()));
 }
@@ -40,6 +41,7 @@ sub setObjectConfigFile {
 # throws Exception
 sub setObjectConfig {
     my ($self, $value) = @_;
+    return $self->SUPER::setObjectConfig(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectConfig');
         die ("Should not set from config");
 }
 

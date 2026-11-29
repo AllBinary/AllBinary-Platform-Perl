@@ -46,6 +46,7 @@ sub new {
 
 sub initVertices {
     my ($self) = @_;
+    return $self->SUPER::initVertices(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initVertices');
         $self->{textureVertexFloatBuffer}->put(0);
         $self->{textureVertexFloatBuffer}->put(1);
         $self->{textureVertexFloatBuffer}->put(1);
@@ -60,10 +61,11 @@ sub initVertices {
 
 sub set {
     my ($self, $gl) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         my $gl10 = $gl;
         if ($self->SUPER::initTexture($gl10)) {
-            $self->{textureFactory}->load($gl10, $javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, 0, $self, 0, 1);
-            $gl10->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
+            $self->{textureFactory}->load($gl10, ($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), 0, $self, 0, 1);
+            $gl10->glDisable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
             'org::allbinary::graphics::opengles::OpenGLLogUtil'->getInstance()->logError($gl10, $self);
         }
 }
@@ -71,6 +73,7 @@ sub set {
 
 sub drawRegion {
     my ($self, $gl, $viewHeight, $x_src, $y_src, $width, $height, $x, $y, $z) = @_;
+    return $self->SUPER::drawRegion(@_[1..$#_]) if (@_ != 10) && __PACKAGE__->can('SUPER::drawRegion');
         $self->{regionRectangleFloatArray}->[0] = $x;
         $self->{regionRectangleFloatArray}->[7] = $viewHeight - $y;
         $self->{regionRectangleFloatArray}->[1] = $self->{regionRectangleFloatArray}->[7] - $height;
@@ -88,22 +91,23 @@ sub drawRegion {
         $self->{regionTextureRectangleFloatArray}->[6] = $self->{regionTextureRectangleFloatArray}->[2];
         $self->{regionTextureRectangleFloatArray}->[7] = $self->{regionTextureRectangleFloatArray}->[5];
         $self->{glUtil}->position($self->{regionRectangleVertexFloatBuffer}, 0);
-        $gl->glVertexPointer(3, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{regionRectangleVertexFloatBuffer});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glEnable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-        $gl->glBindTexture($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $self->{openGLESImageProperties}->{textureID});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
+        $gl->glVertexPointer(3, ($javax::microedition::khronos::opengles::GL10::GL_FLOAT // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_FLOAT')), 0, $self->{regionRectangleVertexFloatBuffer});
+        $gl->glEnableClientState(($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_VERTEX_ARRAY')));
+        $gl->glEnable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
+        $gl->glBindTexture(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), $self->{openGLESImageProperties}->{textureID});
+        $gl->glEnableClientState(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_COORD_ARRAY')));
         $self->{glUtil}->position($self->{regionTextureVertexFloatBuffer}, 0);
-        $gl->glTexCoordPointer(2, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{regionTextureVertexFloatBuffer});
-        $gl->glDrawArrays($javax::microedition::khronos::opengles::GL10::GL_TRIANGLE_STRIP, 0, 4);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
-        $gl->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
+        $gl->glTexCoordPointer(2, ($javax::microedition::khronos::opengles::GL10::GL_FLOAT // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_FLOAT')), 0, $self->{regionTextureVertexFloatBuffer});
+        $gl->glDrawArrays(($javax::microedition::khronos::opengles::GL10::GL_TRIANGLE_STRIP // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TRIANGLE_STRIP')), 0, 4);
+        $gl->glDisableClientState(($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_VERTEX_ARRAY')));
+        $gl->glDisableClientState(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_COORD_ARRAY')));
+        $gl->glDisable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
 }
 
 
 sub draw {
     my ($self, $gl, $x, $y, $z) = @_;
+    return $self->SUPER::draw(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::draw');
         $self->{regionRectangleFloatArray}->[0] = $x;
         $self->{regionRectangleFloatArray}->[7] = ('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHeight() - $y);
         $self->{regionRectangleFloatArray}->[1] = $self->{regionRectangleFloatArray}->[7] - $self->getHeight();
@@ -113,17 +117,17 @@ sub draw {
         $self->{regionRectangleFloatArray}->[9] = $self->{regionRectangleFloatArray}->[3];
         $self->{regionRectangleFloatArray}->[10] = $self->{regionRectangleFloatArray}->[7];
         $self->{glUtil}->position($self->{regionRectangleVertexFloatBuffer}, 0);
-        $gl->glVertexPointer(3, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{regionRectangleVertexFloatBuffer});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glEnable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-        $gl->glBindTexture($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $self->{openGLESImageProperties}->{textureID});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
+        $gl->glVertexPointer(3, ($javax::microedition::khronos::opengles::GL10::GL_FLOAT // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_FLOAT')), 0, $self->{regionRectangleVertexFloatBuffer});
+        $gl->glEnableClientState(($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_VERTEX_ARRAY')));
+        $gl->glEnable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
+        $gl->glBindTexture(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), $self->{openGLESImageProperties}->{textureID});
+        $gl->glEnableClientState(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_COORD_ARRAY')));
         $self->{glUtil}->position($self->{textureVertexFloatBuffer}, 0);
-        $gl->glTexCoordPointer(2, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{textureVertexFloatBuffer});
-        $gl->glDrawArrays($javax::microedition::khronos::opengles::GL10::GL_TRIANGLE_STRIP, 0, 4);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
-        $gl->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
+        $gl->glTexCoordPointer(2, ($javax::microedition::khronos::opengles::GL10::GL_FLOAT // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_FLOAT')), 0, $self->{textureVertexFloatBuffer});
+        $gl->glDrawArrays(($javax::microedition::khronos::opengles::GL10::GL_TRIANGLE_STRIP // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TRIANGLE_STRIP')), 0, 4);
+        $gl->glDisableClientState(($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_VERTEX_ARRAY')));
+        $gl->glDisableClientState(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_COORD_ARRAY')));
+        $gl->glDisable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
 }
 
 use java::lang::Object ();

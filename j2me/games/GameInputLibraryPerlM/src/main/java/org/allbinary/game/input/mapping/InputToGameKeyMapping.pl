@@ -32,7 +32,8 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::mapping::InputToGameKeyMapping::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::mapping::InputToGameKeyMapping::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::mapping::InputToGameKeyMapping::instance = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->new();
         }
         return $org::allbinary::game::input::mapping::InputToGameKeyMapping::instance;
@@ -51,6 +52,7 @@ sub new {
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         for (my $index = scalar(@{$self->{platformToGameKeyMapping}}) - 1; $index >= 0; $index--) {
             $self->{platformToGameKeyMapping}->[$index] = $self->{gameKeyFactory}->{NONE};
         }
@@ -59,6 +61,7 @@ sub clear {
 
 sub removeAll {
     my ($self) = @_;
+    return $self->SUPER::removeAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAll');
         $self->SUPER::removeAll();
         $self->clear();
 }
@@ -66,9 +69,11 @@ sub removeAll {
 
 sub addMapping {
     my ($self, $inputToGameKeyMapping) = @_;
+    return $self->SUPER::addMapping(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addMapping');
         for (my $index = $inputToGameKeyMapping->getMaxMappable() - 1; $index >= 0; $index--) {
             my $input = $inputToGameKeyMapping->getInstance($index);
-            if ($input != $self->{gameKeyFactory}->{NONE}) {
+            if (!java::lang::Object::jsame($input, $self->{gameKeyFactory}->{NONE})
+            ) {
                 $self->addAll($input, $inputToGameKeyMapping->getMappedInput($input));
             }
         }
@@ -77,6 +82,7 @@ sub addMapping {
 
 sub addAll {
     my ($self, $input, $list) = @_;
+    return $self->SUPER::addAll(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::Input')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::addAll');
         for (my $index = $list->size() - 1; $index >= 0; $index--) {
             my $mappedToInput = $list->{objectArray}->[$index];
             $self->add($input, $mappedToInput);
@@ -86,6 +92,7 @@ sub addAll {
 
 sub add {
     my ($self, $input, $mappedToInput) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::Input')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::add');
         $self->SUPER::add($input, $mappedToInput);
         $self->set($input, $mappedToInput);
 }
@@ -93,7 +100,8 @@ sub add {
 
 sub remove {
     my ($self, $input, $mappedToInput) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($input))->append(" == ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($mappedToInput))->toString(), $self, "InputToGameKeyMapping::remove");
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::Input')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::remove');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($input))->append(" == ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($mappedToInput))), $self, "InputToGameKeyMapping::remove");
         $self->SUPER::remove($input, $mappedToInput);
         $self->set($input, $self->{gameKeyFactory}->{NONE});
 }
@@ -101,6 +109,7 @@ sub remove {
 
 sub set {
     my ($self, $input, $mappedToInput) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::Input')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::set');
         my $id = $mappedToInput->getId();
         if ($id >= 0 && $id < scalar(@{$self->{platformToGameKeyMapping}})) {
             $self->{platformToGameKeyMapping}->[$id] = $input;
@@ -110,12 +119,14 @@ sub set {
 
 sub getMaxMappable {
     my ($self) = @_;
-        return scalar(@{$self->{platformToGameKeyMapping}});
+    return $self->SUPER::getMaxMappable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxMappable');
+        return unpack('l', pack('L', (scalar(@{$self->{platformToGameKeyMapping}})) & 0xffffffff));
 }
 
 
 sub getReverseInstance {
     my ($self, $id) = @_;
+    return $self->SUPER::getReverseInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getReverseInstance');
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         my $inputFactory = 'org::allbinary::game::input::InputFactory'->getInstance();
         for (my $index = 0; $index < scalar(@{$self->{platformToGameKeyMapping}}); $index++) {
@@ -133,15 +144,17 @@ sub getReverseInstance {
 # throws Exception
 sub initGameKey {
     my ($self, $canvas, $gameKey) = @_;
+    return $self->SUPER::initGameKey(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::GameKey'))) && __PACKAGE__->can('SUPER::initGameKey');
         my $key = $canvas->getKeyCode($gameKey->getId());
         if ($key < 0 && -$key < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
             $self->{negativePlatformToGameKeyMapping}->[-$key] = $gameKey;
         } elsif ($key > 0) {
-            if ($self->{platformToGameKeyMapping}->[$key] == $self->{gameKeyFactory}->{NONE}) {
+            if (java::lang::Object::jsame($self->{platformToGameKeyMapping}->[$key], $self->{gameKeyFactory}->{NONE})
+            ) {
                 $self->{platformToGameKeyMapping}->[$key] = $gameKey;
             }
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE('org::allbinary::logic::string::StringMaker'->new()->append($gameKey->toString())->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP})->appendint($key)->toString(), $self, $self->{commonStrings}->{INIT}, ("Exception"));
+            'org::allbinary::logic::communication::log::PreLogUtil'->putOE(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($gameKey))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP})->appendint($key)), $self, $self->{commonStrings}->{INIT}, ("Exception"));
         }
 }
 
@@ -149,6 +162,7 @@ sub initGameKey {
 # throws Exception
 sub getSmallestCanvasGameKeyCode {
     my ($self, $canvas) = @_;
+    return $self->SUPER::getSmallestCanvasGameKeyCode(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getSmallestCanvasGameKeyCode');
         my $nextKey = 0;
         my $smallestKey = 0;
         for (my $index = scalar(@{$self->{mappedGameKeys}}); --$index >= 0; ) {
@@ -157,12 +171,13 @@ sub getSmallestCanvasGameKeyCode {
                 $smallestKey = $nextKey;
             }
         }
-        return $smallestKey;
+        return unpack('l', pack('L', ($smallestKey) & 0xffffffff));
 }
 
 
 sub init {
     my ($self, $canvas) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         try {
             my $negativePlatformToGameKeyMapping = [(undef) x (0)];
             my $smallestKey = $self->getSmallestCanvasGameKeyCode($canvas);
@@ -188,6 +203,7 @@ sub init {
 
 sub getInstanceForCanvas {
     my ($self, $canvas, $id) = @_;
+    return $self->SUPER::getInstanceForCanvas(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getInstanceForCanvas');
         if ($id >= 0 && $id < scalar(@{$self->{platformToGameKeyMapping}})) {
             return $self->{platformToGameKeyMapping}->[$id];
         } elsif ($id < 0 && -$id < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
@@ -200,6 +216,7 @@ sub getInstanceForCanvas {
 
 sub getInstance {
     my ($self, $id) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         if ($id >= 0 && $id < scalar(@{$self->{platformToGameKeyMapping}})) {
             return $self->{platformToGameKeyMapping}->[$id];
         } elsif ($id < 0 && -$id < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {

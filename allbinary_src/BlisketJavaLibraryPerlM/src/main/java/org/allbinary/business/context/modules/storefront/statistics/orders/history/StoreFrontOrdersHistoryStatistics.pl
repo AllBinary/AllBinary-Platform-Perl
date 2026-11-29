@@ -90,11 +90,11 @@ sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         my $storeFrontOrdersHistoryStatisticsData = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'->getInstance();
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{NUMBEROFORDERS}, $self->getNumberOfOrders()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SUBTOTAL}, $self->getSubTotal()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SHIPPINGCOST}, $self->getShippingCost()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TAXES}, $self->getTaxes()->toString());
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TOTAL}, $self->getTotal()->toString());
+        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{NUMBEROFORDERS}, java::lang::Object::jstring($self->getNumberOfOrders()));
+        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SUBTOTAL}, java::lang::Object::jstring($self->getSubTotal()));
+        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SHIPPINGCOST}, java::lang::Object::jstring($self->getShippingCost()));
+        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TAXES}, java::lang::Object::jstring($self->getTaxes()));
+        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TOTAL}, java::lang::Object::jstring($self->getTotal()));
         return $hashMap;
 }
 

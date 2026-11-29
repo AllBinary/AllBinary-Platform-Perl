@@ -41,6 +41,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         try {
             $self->{paintableTable} = $self->createPaintableTable();
         } catch ($e) {
@@ -53,6 +54,7 @@ sub init {
 # throws Exception
 sub createPaintableTable {
     my ($self) = @_;
+    return $self->SUPER::createPaintableTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createPaintableTable');
         my $totalColumns = $self->{touchButtonLocationHelper}->getTotalColumns();
         my $totalRows = $self->{touchButtonLocationHelper}->getTotalRows();
         my $paintableTable = [map { [(undef) x ($totalRows)] } 1 .. ($totalColumns)];
@@ -69,6 +71,7 @@ sub createPaintableTable {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $totalColumns = $self->{touchButtonLocationHelper}->getTotalColumns();
         my $totalRows = $self->{touchButtonLocationHelper}->getTotalRows();
         for (my $index = $totalColumns - 1; $index >= 0; $index--) {

@@ -43,8 +43,9 @@ sub getInstance {
 
 sub add {
     my ($self, $string) = @_;
-        if ($self->{stringBuffer}->length() > 12000) {
-            $self->{stringBuffer}->delete(0, $self->{stringBuffer}->length());
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
+        if (java::lang::Object::jstring_call($self->{stringBuffer}, 'length') > 12000) {
+            $self->{stringBuffer}->delete(0, java::lang::Object::jstring_call($self->{stringBuffer}, 'length'));
             $self->{stringBuffer}->append("Old Stats Cleared");
         }
         $self->{stringBuffer}->append($string);
@@ -53,7 +54,8 @@ sub add {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append($self->{stringBuffer}->toString())->toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append(java::lang::Object::jstring($self->{stringBuffer})));
 }
 
 use java::lang::Object ();

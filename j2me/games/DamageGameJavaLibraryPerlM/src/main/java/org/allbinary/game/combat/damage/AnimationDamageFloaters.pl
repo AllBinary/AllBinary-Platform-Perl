@@ -49,6 +49,7 @@ sub new {
 
 sub add {
     my ($self, $damage) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         my $i = $self->{circularIndexUtil}->getIndex();
         $self->{animationInterfaceArray}->[$i]->setFrame(0);
         $self->{circularIndexUtil}->next();
@@ -57,6 +58,7 @@ sub add {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         try {
             my $viewPosition = $self->{layerInterface}->getViewPosition();
             my $x = $viewPosition->getX();

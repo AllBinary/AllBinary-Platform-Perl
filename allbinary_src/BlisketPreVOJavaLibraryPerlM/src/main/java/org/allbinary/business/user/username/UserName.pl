@@ -53,7 +53,7 @@ sub _new1 {
     my ($class, $hashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{userName} = $hashMap->get($org::allbinary::business::user::UserData::USERNAME);
+        $self->{userName} = $hashMap->get(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
     return $self;
 }
 
@@ -63,7 +63,7 @@ sub isValid_j0 {
         try {
             return $self->isValid($self->{userName});
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, "isUserNameValid()", $e);
             }
             return 0;
@@ -83,18 +83,18 @@ sub isValid_j1 {
         try {
             my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
             my $valid = $booleanFactory->{TRUE};
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VALIDATION})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VALIDATION})) {
                 $self->{logUtil}->putF("UserName: " . $aUserName, $self, $commonStrings->{IS_VALID});
             }
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($aUserName, 5, $org::allbinary::business::user::UserData::MAXLEN)) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VALIDATION})) {
+            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($aUserName, 5, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN'))))) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VALIDATION})) {
                     $self->{logUtil}->putF("UserName is invalid", $self, $commonStrings->{IS_VALID});
                 }
                 $valid = $booleanFactory->{FALSE};
             }
             return $valid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $commonStrings->{IS_VALID}, $e);
             }
             return 0;
@@ -103,15 +103,15 @@ sub isValid_j1 {
 
 sub isValid {
     my ($invocant, @arguments) = @_;
-    return $invocant->isValid_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->isValid_j1(@arguments) if scalar(@arguments) == 1;
+    return isValid_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return isValid_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method isValid takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub getValidationInfo {
     my ($class, $aUserName) = @_;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($aUserName, 5, $org::allbinary::business::user::UserData::MAXLEN)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($aUserName, 5, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN'))))) {
             return "Please enter a User Name with more than 5 characters.<br/>";
         }
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};

@@ -41,7 +41,7 @@ sub new {
         $self->setExtra($extra);
         $self->setTime($time);
         $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->put('org::allbinary::logic::string::StringMaker'->new()->append($self->getGameSkillType()->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)->toString(), $self);
+        $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->getGameSkillType()->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)), $self);
     return $self;
 }
 
@@ -72,7 +72,7 @@ sub setExtra {
 
 sub getTime {
     my ($self) = @_;
-        return $self->{time};
+        return unpack('l', pack('L', ($self->{time}) & 0xffffffff));
 }
 
 
@@ -96,7 +96,7 @@ sub getProperties {
 
 sub getInstance {
     my ($class, $gameSkillType, $extra) = @_;
-        return $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->get('org::allbinary::logic::string::StringMaker'->new()->append($gameSkillType->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)->toString());
+        return $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->get(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($gameSkillType->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)));
 }
 
 
@@ -105,14 +105,14 @@ sub toString {
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($self->{GAME_SKILL_LABEL});
-        $stringBuffer->append($self->getGameSkillType()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getGameSkillType()));
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append($self->{EXTRA_LABEL});
         $stringBuffer->append($self->getExtra());
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append($self->{TIME_LABEL});
         $stringBuffer->appendlong($self->getTime());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

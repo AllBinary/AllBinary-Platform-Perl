@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub processAt {
     my ($self, $allBinaryLayerManager, $layerInterface, $startIndex) = @_;
+    return $self->SUPER::processAt(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::processAt');
         my $collidableInterfaceCompositeInterface = $layerInterface;
         my $collidableBase = $collidableInterfaceCompositeInterface->getCollidableInferface();
         if ($collidableBase->isCollidable($collidableInterfaceCompositeInterface)) {
@@ -53,6 +54,7 @@ sub processAt {
 
 sub isProcessorLayer {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::isProcessorLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::isProcessorLayer');
         if ($layerInterface->implmentsCollidableInterface()) {
             return 1;
         } else {

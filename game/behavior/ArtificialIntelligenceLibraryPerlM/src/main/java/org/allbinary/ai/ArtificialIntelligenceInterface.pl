@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::graphics::IdentifierInterface';
 # throws Exception
 sub processAI {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
     die "abstract method processAI";
 }
 

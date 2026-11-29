@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $highScoresFactoryInterface, $highScoresHelper, $abeClientInformation, $gameInfo, $cmdListener, $name, $highScore, $backgrounBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($cmdListener, "New High Score Enter Name:", $name, 12, $javax::microedition::lcdui::TextField::ANY, 'javax::microedition::lcdui::Font'->getDefaultFont(), $backgrounBasicColor, $foregroundBasicColor);
+    my $self = $class->SUPER::new($cmdListener, "New High Score Enter Name:", $name, 12, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), 'javax::microedition::lcdui::Font'->getDefaultFont(), $backgrounBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{highScoreUtil} = 'org::allbinary::game::score::displayable::HighScoreUtil'->new($highScoresFactoryInterface, $highScoresHelper, $abeClientInformation, $gameInfo, $cmdListener, $name, $highScore);
@@ -47,15 +47,17 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         'org::allbinary::PostGameCommandFactory'->getInstance()->addCommands($self);
-        $self->addCommand($org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND);
+        $self->addCommand(($org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND // java::lang::Object::jstatic('org::allbinary::game::score::displayable::HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND')));
         $self->setCommandListener($cmdListener);
 }
 
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         $self->{virtualKeyboardEventHandler}->open();
         $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
         $self->SUPER::open();
@@ -65,11 +67,12 @@ sub open {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->{virtualKeyboardEventHandler}->close();
         $self->{paintable} = $self->{pleaseWait};
         $self->{repaintBehavior}->onChangeRepaint($self);
         $self->SUPER::close();
-        $self->removeCommand($org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND);
+        $self->removeCommand(($org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND // java::lang::Object::jstatic('org::allbinary::game::score::displayable::HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND')));
         $self->update();
         if ($self->{submitted}) {
             $self->{highScoreUtil}->saveHighScore();
@@ -83,6 +86,7 @@ sub close {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $name = $self->getTextFieldItem()->getString();
         $self->{highScoreUtil}->update($name);
         $self->SUPER::update();
@@ -91,6 +95,7 @@ sub update {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
         $self->{paintable}->paint($graphics);
 }
@@ -98,12 +103,14 @@ sub paint {
 
 sub saveHighScore {
     my ($self) = @_;
+    return $self->SUPER::saveHighScore(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::saveHighScore');
         $self->{highScoreUtil}->saveHighScore();
 }
 
 
 sub submit {
     my ($self) = @_;
+    return $self->SUPER::submit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::submit');
         $self->{highScoreUtil}->submit($self);
 }
 

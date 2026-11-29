@@ -38,47 +38,55 @@ sub new {
 
 sub setOwner {
     my ($self, $owner) = @_;
+    return $self->SUPER::setOwner(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setOwner');
 }
 
 
 sub getMinimumWidth {
     my ($self) = @_;
-        return $self->{tiledLayer}->getWidth();
+    return $self->SUPER::getMinimumWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumWidth');
+        return unpack('l', pack('L', ($self->{tiledLayer}->getWidth()) & 0xffffffff));
 }
 
 
 sub getMinimumHeight {
     my ($self) = @_;
-        return $self->{tiledLayer}->getHeight();
+    return $self->SUPER::getMinimumHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumHeight');
+        return unpack('l', pack('L', ($self->{tiledLayer}->getHeight()) & 0xffffffff));
 }
 
 
 sub getMinContentHeight {
     my ($self) = @_;
-        return $self->{tiledLayer}->getHeight();
+    return $self->SUPER::getMinContentHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinContentHeight');
+        return unpack('l', pack('L', ($self->{tiledLayer}->getHeight()) & 0xffffffff));
 }
 
 
 sub getMinContentWidth {
     my ($self) = @_;
-        return $self->{tiledLayer}->getWidth();
+    return $self->SUPER::getMinContentWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinContentWidth');
+        return unpack('l', pack('L', ($self->{tiledLayer}->getWidth()) & 0xffffffff));
 }
 
 
 sub getPrefContentHeight {
     my ($self, $width) = @_;
-        return $self->{tiledLayer}->getHeight();
+    return $self->SUPER::getPrefContentHeight(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getPrefContentHeight');
+        return unpack('l', pack('L', ($self->{tiledLayer}->getHeight()) & 0xffffffff));
 }
 
 
 sub getPrefContentWidth {
     my ($self, $height) = @_;
-        return $self->{tiledLayer}->getWidth();
+    return $self->SUPER::getPrefContentWidth(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getPrefContentWidth');
+        return unpack('l', pack('L', ($self->{tiledLayer}->getWidth()) & 0xffffffff));
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{tiledLayer}->setPosition($x, $y, $self->{tiledLayer}->getZP());
         $self->{tiledLayer}->paint($graphics);
 }
@@ -86,11 +94,13 @@ sub paintXY {
 
 sub paintUnselected {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintUnselected(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintUnselected');
 }
 
 
 sub getLabel {
     my ($self) = @_;
+    return $self->SUPER::getLabel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLabel');
         return $self->SUPER::getLabel();
 }
 

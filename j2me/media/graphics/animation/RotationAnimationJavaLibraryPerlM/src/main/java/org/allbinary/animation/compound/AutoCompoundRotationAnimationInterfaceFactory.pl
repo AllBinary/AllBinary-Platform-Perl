@@ -31,12 +31,14 @@ sub new {
 
 sub createArray {
     my ($self, $size) = @_;
+    return $self->SUPER::createArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createArray');
         return [(undef) x ($size)];
 }
 
 
 sub createAnimation {
     my ($self, $animationInterfaceArray) = @_;
+    return $self->SUPER::createAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createAnimation');
         return 'org::allbinary::animation::compound::AutoCompoundRotationAnimation'->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 

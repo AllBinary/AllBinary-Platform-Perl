@@ -40,7 +40,7 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->appendboolean($self->{shouldScale})->append("scaleX: ")->appendfloat($self->{scaleX})->append("scaleY: ")->appendfloat($self->{scaleY})->append("scaleWidth: ")->appendint($self->{scaleWidth})->append("scaleHeight: ")->appendint($self->{scaleHeight})->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->appendboolean($self->{shouldScale})->append("scaleX: ")->appendfloat($self->{scaleX})->append("scaleY: ")->appendfloat($self->{scaleY})->append("scaleWidth: ")->appendint($self->{scaleWidth})->append("scaleHeight: ")->appendint($self->{scaleHeight}));
 }
 
 use java::lang::Object ();

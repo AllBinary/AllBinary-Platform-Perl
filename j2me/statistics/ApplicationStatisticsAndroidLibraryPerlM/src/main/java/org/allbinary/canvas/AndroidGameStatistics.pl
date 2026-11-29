@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::canvas::BaseGameStatistics';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{view} = $org::allbinary::android::view::BaseViewWrapper::NULL_VIEW_WRAPPER;
+    $self->{view} = ($org::allbinary::android::view::BaseViewWrapper::NULL_VIEW_WRAPPER // java::lang::Object::jstatic('org::allbinary::android::view::BaseViewWrapper', 'NULL_VIEW_WRAPPER'));
     $self->{totalOnDraws} = 0 unless exists $self->{totalOnDraws};
     $self->{ANDROID_STRING_ARRAY} = [(undef) x (14)];
     $self->{TOTAL_ONDRAWS} = " Total onDraws: ";
@@ -44,6 +44,7 @@ sub new {
 
 sub initView {
     my ($self, $view) = @_;
+    return $self->SUPER::initView(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initView');
         $self->SUPER::init();
         $self->{view} = 'org::allbinary::android::view::ViewWrapper'->new($view);
         $self->{totalOnDraws} = 0;
@@ -52,18 +53,21 @@ sub initView {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{view}->postInvalidate();
 }
 
 
 sub nextOnDraw {
     my ($self) = @_;
+    return $self->SUPER::nextOnDraw(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextOnDraw');
         $self->{totalOnDraws}++;
 }
 
 
 sub toStringArray {
     my ($self) = @_;
+    return $self->SUPER::toStringArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toStringArray');
         my $stringArray = $self->SUPER::toStringArray();
         for (my $index = 0; $index < scalar(@{$stringArray}); $index++) {
             $self->{ANDROID_STRING_ARRAY}->[$index] = $stringArray->[$index];
@@ -80,6 +84,7 @@ sub toStringArray {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $totalTime = $self->getTimeDelayHelper()->getElapsed($self->{gameTickTimeDelayHelper}->{startTime});
         $totalTime = (int($totalTime / 1000));
         if ($totalTime > 0) {
@@ -92,7 +97,7 @@ sub toString {
                 my $drawsOverTime = ("" . (int($self->{totalOnDraws} / $totalTime)));
                 $stringBuffer->append($drawsOverTime);
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } else {
             return $self->{NOT};
         }

@@ -29,7 +29,7 @@ sub _init_fields {
     $self->{efficiencyHud} = undef unless exists $self->{efficiencyHud};
     $self->{healthHud} = undef unless exists $self->{healthHud};
     $self->{maxHealthHud} = undef unless exists $self->{maxHealthHud};
-    $self->{rtsLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+    $self->{rtsLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
     $self->{currentHealth} = 0;
 }
 
@@ -72,6 +72,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         my $totalLength = length($self->{HEALTH}) + 'org::allbinary::logic::math::MathUtil'->getInstance()->getTotalDigits($self->{currentHealth});
         $self->{maxHealthHud}->setX($self->{textX} + 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, $totalLength));
@@ -81,6 +82,7 @@ sub updateMeasurement {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->SUPER::setBasicColorP($basicColor);
         $self->{productivityHud}->setBasicColorP($basicColor);
         $self->{efficiencyHud}->setBasicColorP($basicColor);
@@ -91,6 +93,7 @@ sub setBasicColorP {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
         $self->{myFontProcessor}->process($graphics);
         $self->{productivityHud}->paint($graphics);
@@ -103,6 +106,7 @@ sub paint {
 
 sub updateSelectionInfo {
     my ($self) = @_;
+    return $self->SUPER::updateSelectionInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSelectionInfo');
         my $buildingLayer = $self->{rtsLayer};
         $self->setName($buildingLayer->getName());
         $self->setAnimationInterface($buildingLayer->getVerticleBuildAnimationInterface());
@@ -117,6 +121,7 @@ sub updateSelectionInfo {
 
 sub setRtsLayer {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::setRtsLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::setRtsLayer');
         $self->{rtsLayer} = $rtsLayer;
 }
 {
@@ -154,7 +159,8 @@ sub setRtsLayer {
 
     sub updateMeasurement {
         my ($self, $graphics) = @_;
-            if (!$self->{positionBeforeMeasurement}) {
+        return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
+            if (!($self->{positionBeforeMeasurement})) {
                 $self->SUPER::updateMeasurement($graphics);
             }
             my $font = $graphics->getFont();

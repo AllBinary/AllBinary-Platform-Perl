@@ -39,7 +39,7 @@ sub new {
     _init_fields($self);
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $gameFeatureFactory = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-        if ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed() && !$features->isFeature($gameFeatureFactory->{COLLISIONS_FORCED_TWO_DIMENSIONAL})) {
+        if ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed() && !($features->isFeature($gameFeatureFactory->{COLLISIONS_FORCED_TWO_DIMENSIONAL}))) {
             $self->{collisionProcessor} = 'org::allbinary::game::collision::CollisionThreedProcessor'->new();
         } else {
             $self->{collisionProcessor} = 'org::allbinary::game::collision::Collision2DProcessor'->new();

@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimationInterface','or
 
 sub getPoints {
     my ($self, $frame) = @_;
+    return $self->SUPER::getPoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getPoints');
     die "abstract method getPoints";
 }
 

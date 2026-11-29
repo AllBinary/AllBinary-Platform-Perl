@@ -76,7 +76,7 @@ sub toString {
         $stringBuffer->appendshort($self->{angle});
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getAngleIncrementInfo()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

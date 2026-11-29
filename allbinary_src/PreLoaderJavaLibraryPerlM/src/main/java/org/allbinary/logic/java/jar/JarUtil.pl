@@ -44,19 +44,19 @@ sub show {
             while (1) {
                 my $entry = $jis->getNextJarEntry();
                 if (defined($entry)) {
-                    if (!$entry->isDirectory()) {
+                    if (!($entry->isDirectory())) {
                         my $offset = 0;
                         my $i = 0;
                         while ((($i = $jis->read($cache, $offset, scalar(@{$cache}) - $offset))) != -1) {
                             $offset += $i;
                             if ($offset >= scalar(@{$cache})) {
                                 my $newcache = [(0) x (scalar(@{$cache}) + 1024)];
-                                @{$newcache}[0 .. 0 + scalar(@{$cache}) - 1] = @{$cache}[0 .. 0 + scalar(@{$cache}) - 1];
+                                java::lang::System::arraycopy($cache, 0, $newcache, 0, scalar(@{$cache}));
                                 $cache = $newcache;
                             }
                         }
                         my $tmp = [(0) x ($offset)];
-                        @{$tmp}[0 .. 0 + $offset - 1] = @{$cache}[0 .. 0 + $offset - 1];
+                        java::lang::System::arraycopy($cache, 0, $tmp, 0, $offset);
                         print($entry->getName(), "\n");
                     }
                 } else {

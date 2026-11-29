@@ -32,6 +32,7 @@ sub new {
 
 sub init {
     my ($self, $maxConcurrentPaths, $maxPaths) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         if ($maxConcurrentPaths != $self->{maxConcurrentPaths}) {
             for (my $index = $maxConcurrentPaths; $index >= $self->{maxConcurrentPaths}; $index--) {
                 $self->{list}->add('org::allbinary::util::BasicArrayListS'->new($maxPaths));
@@ -44,6 +45,7 @@ sub init {
 
 sub getPath {
     my ($self) = @_;
+    return $self->SUPER::getPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPath');
         if ($self->{list}->size() > 0) {
             return $self->{list}->removeAt(0);
         } else {
@@ -54,6 +56,7 @@ sub getPath {
 
 sub release {
     my ($self, $list) = @_;
+    return $self->SUPER::release(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::release');
         $list->clear();
         $self->{list}->add($list);
 }

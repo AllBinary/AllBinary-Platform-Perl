@@ -43,7 +43,7 @@ sub isNotified {
         my $urlArray = $org::allbinary::logic::java::help::JavaHelpSetNotifier::vector->toArray();
         for (my $i = 0; $i < $size; $i++) {
             my $nextURL = $urlArray->[$i];
-            if (($url->toString() cmp $nextURL->toString()) == 0) {
+            if ((java::lang::Object::jstring($url) cmp java::lang::Object::jstring($nextURL)) == 0) {
                 $isNotified = 1;
             }
         }

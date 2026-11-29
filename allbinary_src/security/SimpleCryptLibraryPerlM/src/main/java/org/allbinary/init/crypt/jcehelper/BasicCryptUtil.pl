@@ -65,9 +65,9 @@ sub getDecryptedInputStream {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::InputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::InputStream ();
 use org::allbinary::TsUtil ();
 use org::allbinary::logic::communication::log::LogUtil ();
 

@@ -34,7 +34,7 @@ sub _init_fields {
     $self->{dy} = undef unless exists $self->{dy};
     $self->{time} = undef unless exists $self->{time};
     $self->{soundInterface} = undef unless exists $self->{soundInterface};
-    $self->{scaleProperties} = $org::allbinary::media::ScaleProperties::instance;
+    $self->{scaleProperties} = ($org::allbinary::media::ScaleProperties::instance // java::lang::Object::jstatic('org::allbinary::media::ScaleProperties', 'instance'));
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
 }
 
@@ -43,7 +43,8 @@ sub new {
     my ($class, $captionImage, $spriteMovieImage, $soundInterface, $frameWidth, $frameHeight, $captionDx, $captionDy, $dx, $dy, $time, $animationBehaviorFactory) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($animationBehaviorFactory == 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance()) {
+        if (java::lang::Object::jsame($animationBehaviorFactory, 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance())
+            ) {
             'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
         }
         $self->{captionImage} = $captionImage;

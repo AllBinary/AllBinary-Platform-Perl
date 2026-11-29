@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::logic::visual::transform::info::Transform
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
     die "abstract method setStoreName";
 }
 
 
 sub getStoreName {
     my ($self) = @_;
+    return $self->SUPER::getStoreName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStoreName');
     die "abstract method getStoreName";
 }
 

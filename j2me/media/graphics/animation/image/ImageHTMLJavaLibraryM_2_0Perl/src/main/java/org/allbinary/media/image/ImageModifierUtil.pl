@@ -127,7 +127,7 @@ sub copy {
         try {
             my $image2 = 'javax::microedition::lcdui::Image'->createImageWH(int($image3->width()), int($image3->height()));
             my $graphics = $image2->getGraphics();
-            $graphics->drawImage($image, 0, 0, $org::allbinary::graphics::Anchor::TOP_LEFT);
+            $graphics->drawImage($image, 0, 0, ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT')));
             $imageArray->[$index] = $image2;
         } catch ($e) {
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION_LABEL} + $self->{resourceCallbackStrings}->{DONE}, $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
@@ -188,7 +188,7 @@ sub reset {
         my ($self, $e) = @_;
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             my $resourceCallbackStrings = $self->{imageModifierUtil}->{resourceCallbackStrings};
-            $logUtil->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{imageModifierUtil}->{commonStrings}->{EXCEPTION_LABEL})->append($resourceCallbackStrings->{ERROR})->append($self->{image}->getName())->toString(), $self, $resourceCallbackStrings->{HANDLE_IMAGE}, $e);
+            $logUtil->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{imageModifierUtil}->{commonStrings}->{EXCEPTION_LABEL})->append($resourceCallbackStrings->{ERROR})->append($self->{image}->getName())), $self, $resourceCallbackStrings->{HANDLE_IMAGE}, $e);
     }
     }
 

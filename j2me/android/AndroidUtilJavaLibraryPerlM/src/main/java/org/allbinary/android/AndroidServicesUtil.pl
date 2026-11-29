@@ -46,7 +46,7 @@ sub getInstance {
 
 sub isServiceRunning {
     my ($self, $name) = @_;
-        my $activityManager = $self->{resourceUtil}->getContext()->getSystemService($android::content::Context::ACTIVITY_SERVICE);
+        my $activityManager = $self->{resourceUtil}->getContext()->getSystemService(($android::content::Context::ACTIVITY_SERVICE // java::lang::Object::jstatic('android::content::Context', 'ACTIVITY_SERVICE')));
         my $runningServicesList = $activityManager->getRunningServices($self->{SERVICE_LIMIT_MAX});
         my $runningServiceInfo = undef;
         my $serviceComponent = undef;
@@ -55,7 +55,7 @@ sub isServiceRunning {
         for (my $index = 0; $index < $size; $index++) {
             $runningServiceInfo = $runningServicesList->get($index);
             $serviceComponent = $runningServiceInfo->{service};
-            $serviceName = $serviceComponent->toString();
+            $serviceName = java::lang::Object::jstring($serviceComponent);
             if (index($serviceName, $name) >= 0) {
                 return 1;
             }

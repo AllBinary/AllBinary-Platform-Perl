@@ -30,14 +30,14 @@ sub getInstance {
 
 sub notifyObject {
     my ($self, $anyType) = @_;
-        $anyType->notify();
+        java::lang::Object::notify($anyType);
 }
 
 
 # throws Exception
 sub waitObject {
     my ($self, $anyType) = @_;
-        $anyType->wait();
+        java::lang::Object::wait($anyType);
 }
 
 

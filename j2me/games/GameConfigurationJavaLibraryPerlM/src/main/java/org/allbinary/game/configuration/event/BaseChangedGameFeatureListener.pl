@@ -44,7 +44,7 @@ sub onEvent {
 
 sub onGameFeatureChange {
     my ($self, $gameFeatureEvent) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameFeatureUtil}->{GAME_FEATURE_CHANGED})->append($gameFeatureEvent->getWhatChanged())->toString(), $self, $self->{gameFeatureUtil}->{ON_GAME_FEATURE_CHANGE});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameFeatureUtil}->{GAME_FEATURE_CHANGED})->append($gameFeatureEvent->getWhatChanged())), $self, $self->{gameFeatureUtil}->{ON_GAME_FEATURE_CHANGE});
         $self->{list}->add($gameFeatureEvent->getGameOption());
         $self->setChanged(1);
 }
@@ -65,7 +65,7 @@ sub remove {
 sub setChanged {
     my ($self, $initialized) = @_;
         $self->{changed} = $initialized;
-        if (!$self->isChanged()) {
+        if (!($self->isChanged())) {
             $self->{list}->clear();
         }
 }
@@ -81,7 +81,7 @@ sub isChangedFeature {
         $stringBuffer->appendboolean('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($gameFeature));
         $stringBuffer->append(" isChanged: ");
         $stringBuffer->appendboolean($isChanged);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "isChanged");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "isChanged");
         return $isChanged;
 }
 

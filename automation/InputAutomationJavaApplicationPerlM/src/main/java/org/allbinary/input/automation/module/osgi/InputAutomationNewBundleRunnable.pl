@@ -89,13 +89,13 @@ sub getAllJarSymbolicNameHashMap {
         my $file = undef;
         for (my $index = 0; $index < $size; $index++) {
             $file = $jarFileBasicArrayList->get($index);
-            if (!$file->isDirectory()) {
+            if (!($file->isDirectory())) {
                 my $fileInputStream = 'java::io::FileInputStream'->new($file);
                 my $jarInputStream = 'java::util::jar::JarInputStream'->new($fileInputStream);
                 my $manifest = $jarInputStream->getManifest();
                 if (!defined($manifest)) {
                 } else {
-                    my $symbolicName = $manifest->getMainAttributes()->getValue($org::osgi::framework::Constants::BUNDLE_SYMBOLICNAME);
+                    my $symbolicName = $manifest->getMainAttributes()->getValue(($org::osgi::framework::Constants::BUNDLE_SYMBOLICNAME // java::lang::Object::jstatic('org::osgi::framework::Constants', 'BUNDLE_SYMBOLICNAME')));
                     if (defined($symbolicName)) {
                         $hashMap->put($symbolicName, 'java::net::URL'->new($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE + $file->getAbsolutePath()));
                     }
@@ -111,7 +111,7 @@ sub getJarModuleFileBasicArrayList {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getJarModuleFileBasicArrayList");
         my $baseJarPath = 'java::lang::System'->getProperty($JAR_DIR_PROP);
         if ((index($baseJarPath, $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE) == 0)) {
-            $baseJarPath = substr($baseJarPath, $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE->length());
+            $baseJarPath = substr($baseJarPath, java::lang::Object::jstring_call($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE, 'length'));
         }
         my $jarFileFilter = 'org::allbinary::logic::io::file::filter::BasicFileFilterUtil'->getInstance(".jar");
         my $path = $baseJarPath . $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH;
@@ -169,7 +169,7 @@ sub findNewModules {
         my $size = scalar(@{$symbolicNameArray});
         for (my $index = 0; $index < $size; $index++) {
             my $symbolicName = $symbolicNameArray->[$index];
-            if (!$self->isInstalled($symbolicName)) {
+            if (!($self->isInstalled($symbolicName))) {
                 $vector->add($hashMap->get($symbolicName));
             }
         }
@@ -182,7 +182,7 @@ sub install {
     my ($self, $url) = @_;
         $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} + $url, $self, "install");
         my $bundleContext = 'bundle::input::automation::InputAutomationBundleActivator'->getBundleContext();
-        return $bundleContext->installBundle($url->toString());
+        return $bundleContext->installBundle(java::lang::Object::jstring($url));
 }
 
 
@@ -207,7 +207,7 @@ sub run {
 use java::lang::Object ();
 use java::io::File ();
 # use java::io::FileFilter ();
-# use java::io::FileInputStream ();
+use java::io::FileInputStream ();
 # use java::net::URL ();
 use java::util::HashMap ();
 use java::util::Set ();

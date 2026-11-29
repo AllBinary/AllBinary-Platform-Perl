@@ -53,7 +53,7 @@ sub init {
         $stringBuffer->appendint($columns);
         $stringBuffer->append(" rows: ");
         $stringBuffer->appendint($rows);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{INIT});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{INIT});
         $self->{cellPositionArray} = [map { [(undef) x ($rows)] } 1 .. ($columns)];
         $self->{columns} = $columns;
         $self->{rows} = $rows;
@@ -71,7 +71,7 @@ sub getInstanceColRow {
             return $self->{cellPositionArray}->[$i_column]->[$i_row];
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append("columns: ")->appendint($self->getColumns())->append(" rows: ")->appendint($self->getRows())->append(" col: ")->appendint($i_column)->append(" row: ")->appendint($i_row)->toString(), $self, $commonStrings->{GET_INSTANCE}, $e);
+            $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("columns: ")->appendint($self->getColumns())->append(" rows: ")->appendint($self->getRows())->append(" col: ")->appendint($i_column)->append(" row: ")->appendint($i_row)), $self, $commonStrings->{GET_INSTANCE}, $e);
             return $self->{NONE};
         }
 }
@@ -90,13 +90,13 @@ sub createInstance {
 
 sub getColumns {
     my ($self) = @_;
-        return $self->{columns};
+        return unpack('l', pack('L', ($self->{columns}) & 0xffffffff));
 }
 
 
 sub getRows {
     my ($self) = @_;
-        return $self->{rows};
+        return unpack('l', pack('L', ($self->{rows}) & 0xffffffff));
 }
 
 use java::lang::Object ();

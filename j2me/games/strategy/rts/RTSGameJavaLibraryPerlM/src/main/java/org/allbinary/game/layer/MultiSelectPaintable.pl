@@ -42,6 +42,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
         $self->{totalWidth} = $font->stringWidth($self->{TOTAL});
@@ -51,12 +52,13 @@ sub updateMeasurement {
 
 sub update {
     my ($self, $list) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::update');
         $self->clear();
         my $size = $list->size();
         $self->{totalCharArray} = $self->getPrimitiveLongUtil()->getCharArray($size);
         for (my $index = $list->size() - 1; $index >= 0; $index--) {
             my $rtsLayer = $list->get($index);
-            if (!$self->{rootNameList}->contains($rtsLayer->getRootName())) {
+            if (!($self->{rootNameList}->contains($rtsLayer->getRootName()))) {
                 $self->{rootNameList}->add($rtsLayer->getRootName());
             }
         }
@@ -69,18 +71,20 @@ sub update {
                 $stringBuffer->append($COMMA_SEP);
             }
         }
-        $self->{rootNamesString} = $stringBuffer->toString();
+        $self->{rootNamesString} = java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         $self->{rootNameList}->clear();
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $graphics->setColor($self->{backgroundColor});
         $graphics->drawRect($self->getX(), $self->{y}, $self->getWidth(), $self->getHeight());
         $graphics->setColor($self->getColor());

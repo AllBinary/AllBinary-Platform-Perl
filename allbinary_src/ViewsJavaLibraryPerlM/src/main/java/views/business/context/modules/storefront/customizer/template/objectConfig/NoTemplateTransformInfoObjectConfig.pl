@@ -66,8 +66,9 @@ sub _new3 {
 # throws Exception
 sub generate {
     my ($self, $objectConfigDocument) = @_;
+    return $self->SUPER::generate(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::generate');
         my $docString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($objectConfigDocument);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Initial ObjectConfig: " . $docString, $self, "generate()");
         }
         my $storeName = $self->getTransformInfoInterface()->getStoreName();
@@ -80,7 +81,7 @@ sub generate {
         $hashMap->put($VARKEY . 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{PARTIAL}, $pageName);
         my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap);
         my $newObjectConfigDocument = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($replace->all($docString));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Final ObjectConfig: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($newObjectConfigDocument), $self, "generate()");
         }
         return $newObjectConfigDocument;

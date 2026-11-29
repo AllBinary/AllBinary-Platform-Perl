@@ -56,12 +56,14 @@ sub new {
 
 sub addOption {
     my ($self, $key) = @_;
+    return $self->SUPER::addOption(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addOption');
         $self->{options}->add($key);
 }
 
 
 sub addOptions {
     my ($self, $fileName) = @_;
+    return $self->SUPER::addOptions(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addOptions');
         try {
             my $lineReader = 'org::allbinary::logic::io::LineReader'->new($fileName);
             while ($lineReader->hasNext()) {
@@ -76,24 +78,28 @@ sub addOptions {
 
 sub setSelected {
     my ($self, $selected) = @_;
+    return $self->SUPER::setSelected(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSelected');
         $self->{selected} = $selected;
 }
 
 
 sub isMultiple {
     my ($self) = @_;
+    return $self->SUPER::isMultiple(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isMultiple');
         return $self->{isMultipleSelect};
 }
 
 
 sub setMultiple {
     my ($self, $value) = @_;
+    return $self->SUPER::setMultiple(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMultiple');
         $self->{isMultipleSelect} = $value;
 }
 
 
 sub getOptions {
     my ($self) = @_;
+    return $self->SUPER::getOptions(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOptions');
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $optionsArray = $self->{options}->toArray();
@@ -113,6 +119,7 @@ sub getOptions {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();

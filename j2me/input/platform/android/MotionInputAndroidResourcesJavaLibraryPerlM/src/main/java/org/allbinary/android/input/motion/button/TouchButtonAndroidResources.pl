@@ -29,6 +29,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
         my $androidResources = 'org::allbinary::AndroidResources'->getInstance();
         my $RESOURCE_STRING_ARRAY = ['org::allbinary::input::motion::button::TouchButtonBlankResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonGenericActionResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonStartResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonUpResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonDownResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonTurnLeftResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonTurnRightResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonStrafeLeftResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonStrafeRightResource'->getInstance()];

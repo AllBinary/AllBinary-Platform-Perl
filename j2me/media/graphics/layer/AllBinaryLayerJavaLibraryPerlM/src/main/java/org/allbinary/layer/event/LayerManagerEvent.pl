@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{layerInterface} = $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+    $self->{layerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
     $self->{crud} = undef unless exists $self->{crud};
 }
 
@@ -39,25 +39,28 @@ sub new {
 
 sub getLayerInterface {
     my ($self) = @_;
+    return $self->SUPER::getLayerInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerInterface');
         return $self->{layerInterface};
 }
 
 
 sub setLayerInterface {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::setLayerInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::setLayerInterface');
         $self->{layerInterface} = $layerInterface;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("LayerManagerEvent: \n");
         $stringBuffer->append("LayerInterface: ");
-        $stringBuffer->append($self->getLayerInterface()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getLayerInterface()));
         $stringBuffer->append("\nCRUD: ");
         $stringBuffer->append($self->{crud});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

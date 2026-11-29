@@ -43,7 +43,7 @@ sub viewAll {
             $stringBuffer->append(")");
             $stringBuffer->append($lineBreak);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

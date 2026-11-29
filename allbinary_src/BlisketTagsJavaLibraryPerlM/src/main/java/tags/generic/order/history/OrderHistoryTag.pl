@@ -37,6 +37,7 @@ sub new {
 
 sub setStatus {
     my ($self, $value) = @_;
+    return $self->SUPER::setStatus(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStatus');
         $self->{status} = $value;
 }
 
@@ -44,6 +45,7 @@ sub setStatus {
 # throws LicensingException
 sub setOrderStatus {
     my ($self) = @_;
+    return $self->SUPER::setOrderStatus(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setOrderStatus');
         try {
             my $anyType = 'taghelpers::OrderHistoryHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -59,23 +61,24 @@ sub setOrderStatus {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             $self->setName("Basic Order History View");
             $self->setObjectFile("views.generic.order.history.ValidationView");
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS) == 0) {
-                    $self->getPropertiesHashMap()->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS, $self->{status});
+                if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SETSTATUS'))) == 0) {
+                    $self->getPropertiesHashMap()->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')), $self->{status});
                     $self->{pageContext}->getOut()->print($self->setOrderStatus());
-                } elsif ($self->getCommand()->compareTo($org::allbinary::globals::GLOBALS2::VIEW) == 0) {
+                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                 } else {
                     die ("No Such View Command: " . $self->getCommand());
                 }
-                return $self->SUPER::doStartTag();
+                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
             }
             die ("Command Null");
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::generic::order::history::OrderHistoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::generic::order::history::OrderHistoryTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

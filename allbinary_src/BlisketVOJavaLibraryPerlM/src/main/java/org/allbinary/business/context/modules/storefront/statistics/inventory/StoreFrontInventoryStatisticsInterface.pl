@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
 
 sub getNumber {
     my ($self) = @_;
+    return $self->SUPER::getNumber(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNumber');
     die "abstract method getNumber";
 }
 
 
 sub getTotal {
     my ($self) = @_;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
     die "abstract method getTotal";
 }
 

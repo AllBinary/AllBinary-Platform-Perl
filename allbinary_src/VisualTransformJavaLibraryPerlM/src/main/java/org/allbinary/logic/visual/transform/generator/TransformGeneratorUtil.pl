@@ -45,7 +45,7 @@ sub new {
 sub generate_j3_1 {
     my ($self, $abeClientInformation, $transformInfoInterface, $ownerTransformInfoInterface) = @_;
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Generating View: " . $transformInfoInterface->getName(), $self, "generate()");
             }
             my $componentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface->getName(), $ownerTransformInfoInterface);
@@ -59,7 +59,7 @@ sub generate_j3_1 {
             }
             'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'->new($componentInterface->getTransformInfoInterface())->process($result);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate a view", $self, "generate()", $e);
             }
             die $e;
@@ -75,14 +75,14 @@ sub generate_j3_2 {
 
 sub generate {
     my ($invocant, @arguments) = @_;
-    return $invocant->generate_j3(@arguments) if scalar(@arguments) == 3;
+    return generate_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method generate takes " . scalar(@arguments) . " arguments";
 }
 
 sub generate_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->generate_j3_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
-    return $invocant->generate_j3_2(@arguments);
+    return generate_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface')) && (!defined($arguments[2]) || UNIVERSAL::isa($arguments[2], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface'));
+    return generate_j3_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

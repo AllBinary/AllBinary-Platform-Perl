@@ -37,12 +37,14 @@ sub getInstance {
 # throws Exception
 sub onDisplayChangeEvent {
     my ($self, $allBinaryGameCanvas, $displayChangeEvent) = @_;
+    return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
         $allBinaryGameCanvas->updateMenuFromEvent($displayChangeEvent);
 }
 
 
 sub initSpecialPaint {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::initSpecialPaint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initSpecialPaint');
         $allBinaryGameCanvas->setNonBotPaintableP('org::allbinary::game::displayable::canvas::GameCanvasNonBotPaintable'->new($allBinaryGameCanvas));
 }
 
@@ -50,6 +52,7 @@ sub initSpecialPaint {
 # throws Exception
 sub initMenu {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::initMenu(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initMenu');
         $allBinaryGameCanvas->initMenu2();
 }
 
@@ -57,6 +60,7 @@ sub initMenu {
 # throws Exception
 sub updateMenu {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::updateMenu(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMenu');
         $allBinaryGameCanvas->initMenu2();
 }
 
@@ -64,12 +68,14 @@ sub updateMenu {
 # throws Exception
 sub popupMenu {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::popupMenu(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::popupMenu');
         $allBinaryGameCanvas->popupMenu2();
 }
 
 
 sub closeMenu {
     my ($self, $allBinaryGameCanvas) = @_;
+    return $self->SUPER::closeMenu(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::closeMenu');
         $allBinaryGameCanvas->closeMenu2();
 }
 

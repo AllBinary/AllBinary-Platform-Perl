@@ -36,7 +36,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()) {
+        if (java::lang::Object::jsame($org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance())
+            ) {
             $org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance = 'org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory'->new();
         }
         return $org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance;

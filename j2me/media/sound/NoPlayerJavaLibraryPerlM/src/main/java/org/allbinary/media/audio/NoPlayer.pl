@@ -31,23 +31,27 @@ sub new {
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 
 sub getContentType {
     my ($self) = @_;
+    return $self->SUPER::getContentType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getContentType');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING};
 }
 
 
 sub getControl {
     my ($self, $controlType) = @_;
+    return $self->SUPER::getControl(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getControl');
         return 'org::allbinary::media::audio::NullControl'->new();
 }
 
 
 sub getControls {
     my ($self) = @_;
+    return $self->SUPER::getControls(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getControls');
         return [(undef) x (0)];
 }
 

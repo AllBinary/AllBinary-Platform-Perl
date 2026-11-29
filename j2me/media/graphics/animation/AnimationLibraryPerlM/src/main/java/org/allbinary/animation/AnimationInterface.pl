@@ -25,12 +25,14 @@ use parent -norequire,'org::allbinary::graphics::paint::LocationPaintableInterfa
 # throws Exception
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
     die "abstract method nextFrame";
 }
 
 
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
+    return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
     die "abstract method paintThreedXYZ";
 }
 

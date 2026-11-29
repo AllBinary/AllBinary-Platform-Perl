@@ -48,11 +48,13 @@ sub new {
 # throws Exception
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{animationInterface}->paintXY($graphics, $x + $self->{captionDx}, $y + $self->{captionDy});
         $self->{overlayAnimationInterface}->paintXY($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy});
 }
@@ -60,6 +62,7 @@ sub paintXY {
 
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
+    return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
         $self->{animationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx}, $y + $self->{captionDy}, $z);
         $self->{overlayAnimationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy}, $z);
 }

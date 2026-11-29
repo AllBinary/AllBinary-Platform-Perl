@@ -41,9 +41,9 @@ sub _new2 {
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START} . $label, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::TYPE, $node->getChildNodes());
+        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::TYPE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'TYPE')), $node->getChildNodes());
         my $inputTypeString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($actionNode);
-        my $timeNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY, $node->getChildNodes());
+        my $timeNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'DELAY')), $node->getChildNodes());
         if (defined($timeNode)) {
             my $delayString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($timeNode);
             $self->setTime(int(("" . ($delayString))));
@@ -73,22 +73,25 @@ sub _new1 {
 
 sub getTime {
     my ($self) = @_;
-        return $self->{time};
+    return $self->SUPER::getTime(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTime');
+        return unpack('l', pack('L', ($self->{time}) & 0xffffffff));
 }
 
 
 sub setTime {
     my ($self, $time) = @_;
+    return $self->SUPER::setTime(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTime');
         $self->{time} = $time;
 }
 
 
 sub BasicProfileActionScriptInput_toHashMap {
     my ($self) = @_;
+    return $self->SUPER::BasicProfileActionScriptInput_toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::BasicProfileActionScriptInput_toHashMap');
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::TYPE, $self->getInputRobotInterface()->getName());
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY, ("" . ($self->getTime())));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::TYPE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'TYPE')), $self->getInputRobotInterface()->getName());
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'DELAY')), ("" . ($self->getTime())));
+        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -96,27 +99,31 @@ sub BasicProfileActionScriptInput_toHashMap {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME, $self->BasicProfileActionScriptInput_toHashMap());
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'NAME')), $self->BasicProfileActionScriptInput_toHashMap());
         return $node;
 }
 
 
 sub setInputRobotInterface {
     my ($self, $inputRobotInterface) = @_;
+    return $self->SUPER::setInputRobotInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::robot::InputRobotInterface'))) && __PACKAGE__->can('SUPER::setInputRobotInterface');
         $self->{inputRobotInterface} = $inputRobotInterface;
 }
 
 
 sub getInputRobotInterface {
     my ($self) = @_;
+    return $self->SUPER::getInputRobotInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputRobotInterface');
         return $self->{inputRobotInterface};
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append(" Input Type: ");
         if (defined($self->getInputRobotInterface())) {
             $stringBuffer->append($self->getInputRobotInterface()->getName());
@@ -125,7 +132,7 @@ sub toString {
         }
         $stringBuffer->append(" Time: ");
         $stringBuffer->appendlong($self->getTime());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

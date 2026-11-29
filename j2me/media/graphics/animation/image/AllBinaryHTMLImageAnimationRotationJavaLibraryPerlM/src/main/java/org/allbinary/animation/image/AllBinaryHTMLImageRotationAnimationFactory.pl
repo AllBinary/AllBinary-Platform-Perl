@@ -47,6 +47,7 @@ sub new {
 
 sub init {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $self->{animationFactoryInitializationVisitor}->{dx} = $dx;
         $self->{animationFactoryInitializationVisitor}->{dy} = $dy;
         $self->{animationFactoryInitializationVisitor}->{originalDx} = $dx;
@@ -57,6 +58,7 @@ sub init {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $scaledImage = $self->{animationFactoryImageScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
         my $copyOfScaledImage = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($scaledImage);
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
@@ -70,6 +72,7 @@ sub getInstance {
 
 sub getAngleIncrement {
     my ($self) = @_;
+    return $self->SUPER::getAngleIncrement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngleIncrement');
         return $self->{angleIncrement};
 }
 

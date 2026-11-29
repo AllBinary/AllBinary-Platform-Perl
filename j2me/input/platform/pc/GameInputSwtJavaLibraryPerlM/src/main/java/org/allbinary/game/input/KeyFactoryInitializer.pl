@@ -35,6 +35,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
         'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->initWithRange(0x2D0, 6);
 }

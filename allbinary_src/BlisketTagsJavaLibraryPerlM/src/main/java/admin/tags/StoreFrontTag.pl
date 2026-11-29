@@ -39,12 +39,14 @@ sub new {
 
 sub setCommand {
     my ($self, $command) = @_;
+    return $self->SUPER::setCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCommand');
         $self->{command} = $command;
 }
 
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $value;
 }
 
@@ -52,6 +54,7 @@ sub setStoreName {
 # throws LicensingException
 sub getCurrentLocation {
     my ($self) = @_;
+    return $self->SUPER::getCurrentLocation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentLocation');
         try {
             my $anyType = 'admin::taghelpers::StoreFrontHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("getCurrentLocation", undef);
@@ -66,6 +69,7 @@ sub getCurrentLocation {
 # throws LicensingException
 sub getCurrentHomeLocation {
     my ($self) = @_;
+    return $self->SUPER::getCurrentHomeLocation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentHomeLocation');
         try {
             my $anyType = 'admin::taghelpers::StoreFrontHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("getCurrentHomeLocation", undef);
@@ -80,20 +84,21 @@ sub getCurrentHomeLocation {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->{command})) {
                 $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
                 $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $org::allbinary::globals::GLOBALS2::GETCURRENTLOCATION) == 0) {
+                if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::GETCURRENTLOCATION // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'GETCURRENTLOCATION'))) == 0) {
                     $self->{pageContext}->getOut()->print($self->getCurrentLocation());
-                } elsif (($self->{command} cmp $org::allbinary::globals::GLOBALS2::GETCURRENTHOMELOCATION) == 0) {
+                } elsif (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::GETCURRENTHOMELOCATION // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'GETCURRENTHOMELOCATION'))) == 0) {
                     $self->{pageContext}->getOut()->print($self->getCurrentHomeLocation());
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::StoreFrontTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::StoreFrontTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::StoreFrontTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::StoreFrontTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

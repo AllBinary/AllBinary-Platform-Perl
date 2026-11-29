@@ -58,19 +58,19 @@ sub save_j2 {
     my ($self, $imageComparisonResult, $frame) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $filePathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer->append($org::allbinary::input::automation::ImageOutputData::SAVE_PATH);
+        $filePathStringBuffer->append(($org::allbinary::input::automation::ImageOutputData::SAVE_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::ImageOutputData', 'SAVE_PATH')));
         $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($frame))));
         $filePathStringBuffer->append($org::allbinary::media::image::comparison::ComparisonImageInputOutput::ROOT_NAME);
         my $filePathStringBuffer1 = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer1->append($filePathStringBuffer->toString());
+        $filePathStringBuffer1->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer1->append("_1");
         $filePathStringBuffer1->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
-        my $filePath1 = $filePathStringBuffer1->toString();
+        my $filePath1 = java::lang::Object::jstring($filePathStringBuffer1);
         my $filePathStringBuffer2 = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer2->append($filePathStringBuffer->toString());
+        $filePathStringBuffer2->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer2->append("_2");
         $filePathStringBuffer2->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
-        my $filePath2 = $filePathStringBuffer2->toString();
+        my $filePath2 = java::lang::Object::jstring($filePathStringBuffer2);
         my $bufferedImageCacheables = 'org::allbinary::media::image::comparison::ChangedPixelsUtil'->generateBufferedImageChacheables($imageComparisonResult);
         $self->{logUtil}->putF("Comparison Image File Path 1: " . $filePath1, $self, $commonStrings->{SAVE});
         $self->{logUtil}->putF("Comparison Image File Path 2: " . $filePath2, $self, $commonStrings->{SAVE});
@@ -84,8 +84,8 @@ sub save_j2 {
 
 sub save {
     my ($invocant, @arguments) = @_;
-    return $invocant->save_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->save_j2(@arguments) if scalar(@arguments) == 2;
+    return save_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return save_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method save takes " . scalar(@arguments) . " arguments";
 }
 

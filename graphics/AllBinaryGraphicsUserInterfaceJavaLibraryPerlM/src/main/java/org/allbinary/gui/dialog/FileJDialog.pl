@@ -59,41 +59,46 @@ sub _new2 {
 
 sub addFinishedListener {
     my ($self, $finishedListenerInterface) = @_;
+    return $self->SUPER::addFinishedListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addFinishedListener');
         $self->{finishedListenerInterface} = $finishedListenerInterface;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jFileChooser1} = 'javax::swing::JFileChooser'->new();
-        $self->setDefaultCloseOperation($javax::swing::WindowConstants::DISPOSE_ON_CLOSE);
+        $self->setDefaultCloseOperation(($javax::swing::WindowConstants::DISPOSE_ON_CLOSE // java::lang::Object::jstatic('javax::swing::WindowConstants', 'DISPOSE_ON_CLOSE')));
         $self->{jFileChooser1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN66294 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::gui::dialog::FileJDialog::AnonymousN66294 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jFileChooser1ActionPerformed($evt);
+                $self->{jouter}->jFileChooser1ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN66294'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66294'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66294')
+            my $anonymous = 'org::allbinary::gui::dialog::FileJDialog::AnonymousN66294'->can('new') ? 'org::allbinary::gui::dialog::FileJDialog::AnonymousN66294'->new() : bless({}, 'org::allbinary::gui::dialog::FileJDialog::AnonymousN66294'); $anonymous->{jouter} = $self; $anonymous
         });
         my $layout = 'org::jdesktop::layout::GroupLayout'->new($self->getContentPane());
         $self->getContentPane()->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{TRAILING}, $layout->createSequentialGroup()->addContainerGap($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)->add($self->{jFileChooser1}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addContainerGap()));
-        $layout->setVerticalGroup($layout->createParallelGroup($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{LEADING})->add($layout->createSequentialGroup()->addContainerGap()->add($self->{jFileChooser1}, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE}, 357, $org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{PREFERRED_SIZE})->addContainerGap($org::allbinary::gui::dialog::org::jdesktop->{layout}->{GroupLayout}->{DEFAULT_SIZE}, 32767)));
+        $layout->setHorizontalGroup($layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }), $layout->createSequentialGroup()->addContainerGap((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)->add($self->{jFileChooser1}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->addContainerGap()));
+        $layout->setVerticalGroup($layout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($layout->createSequentialGroup()->addContainerGap()->add($self->{jFileChooser1}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), 357, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->addContainerGap((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)));
         $self->pack();
 }
 
 
 sub jFileChooser1ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jFileChooser1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jFileChooser1ActionPerformed');
         $self->{logUtil}->putF("Starting Action Command: " . $evt->getActionCommand(), $self, "ActionPerformed");
         my $files = $self->getJFileChooser1()->getSelectedFiles();
-        if ($evt->getActionCommand() == $self->getJFileChooser1()->{CANCEL_SELECTION}) {
+        if (java::lang::Object::jsame($evt->getActionCommand(), $self->getJFileChooser1()->{CANCEL_SELECTION})
+            ) {
             $self->setVisible(0);
         }
-        if ($evt->getActionCommand() == $self->getJFileChooser1()->{APPROVE_SELECTION}) {
+        if (java::lang::Object::jsame($evt->getActionCommand(), $self->getJFileChooser1()->{APPROVE_SELECTION})
+            ) {
             if (defined($files) && scalar(@{$files}) > 0) {
                 $self->{finishedListenerInterface}->onFiles($files);
             }
@@ -104,7 +109,7 @@ sub jFileChooser1ActionPerformed {
 sub main {
     my ($class, $args) = @_;
         'java::awt::EventQueue'->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN67615 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+            package org::allbinary::gui::dialog::FileJDialog::AnonymousN67615 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
             sub run {
@@ -112,19 +117,21 @@ sub main {
                 'org::allbinary::gui::dialog::FileJDialog'->new('javax::swing::JFrame'->new(), 1)->setVisible(1);
             }
             }
-            'org::allbinary::thread::ARunnable::AnonymousN67615'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN67615'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN67615')
+            my $anonymous = 'org::allbinary::gui::dialog::FileJDialog::AnonymousN67615'->can('new') ? 'org::allbinary::gui::dialog::FileJDialog::AnonymousN67615'->new() : bless({}, 'org::allbinary::gui::dialog::FileJDialog::AnonymousN67615'); $anonymous
         });
 }
 
 
 sub getJFileChooser1 {
     my ($self) = @_;
+    return $self->SUPER::getJFileChooser1(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getJFileChooser1');
         return $self->{jFileChooser1};
 }
 
 
 sub setJFileChooser1 {
     my ($self, $jFileChooser1) = @_;
+    return $self->SUPER::setJFileChooser1(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setJFileChooser1');
         $self->{jFileChooser1} = $jFileChooser1;
 }
 

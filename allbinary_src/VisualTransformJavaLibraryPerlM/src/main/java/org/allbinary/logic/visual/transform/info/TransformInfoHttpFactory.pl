@@ -34,7 +34,7 @@ sub getInstance {
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         try {
             my $weblisketSession = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($propertiesHashMap, $pageContext);
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($weblisketSession->getStoreName())) {
+            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($weblisketSession->getStoreName()))) {
                 my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($weblisketSession->getStoreName());
                 if (defined($storeFrontInterface)) {
                     return 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'->new($storeFrontInterface, $propertiesHashMap, $pageContext);
@@ -45,7 +45,7 @@ sub getInstance {
                 return 'org::allbinary::logic::visual::transform::info::TransformInfoHttpContext'->new($propertiesHashMap, $pageContext);
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $logUtil->put($commonStrings->{EXCEPTION}, "TransformInfoFactory", $commonStrings->{GET_INSTANCE}, $e);
             }

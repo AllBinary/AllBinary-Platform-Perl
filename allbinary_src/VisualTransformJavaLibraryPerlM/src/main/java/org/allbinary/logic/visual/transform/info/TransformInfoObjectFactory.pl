@@ -45,7 +45,7 @@ sub new {
 sub getInstance_j2 {
     my ($self, $abeClientInformation, $transformInfoInterface) = @_;
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->putF("Creating View: " . $transformInfoInterface->getName(), $self, $commonStrings->{GET_INSTANCE});
             }
@@ -61,7 +61,7 @@ sub getInstance_j2 {
                     $stringBuffer->append($transformInfoInterface->getName());
                     $stringBuffer->append("\nNo Such View Object: ");
                     $stringBuffer->append($transformInfoInterface->getObjectFile());
-                    die ($stringBuffer->toString());
+                    die (java::lang::Object::jstring($stringBuffer));
                 } else {
                     die ("No Such View Object since transformInfo is null");
                 }
@@ -72,7 +72,7 @@ sub getInstance_j2 {
             if (defined($transformInfoInterface)) {
                 $error = $error . $transformInfoInterface->getName();
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($error, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
@@ -82,8 +82,8 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

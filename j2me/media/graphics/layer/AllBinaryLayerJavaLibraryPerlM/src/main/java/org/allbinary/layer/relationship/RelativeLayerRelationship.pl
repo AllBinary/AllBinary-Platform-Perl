@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::RelativeRelationship';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{layer} = $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+    $self->{layer} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
 }
 
 
@@ -38,19 +38,22 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->{layer}->getXP() + $self->SUPER::getX();
+    return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
+        return unpack('l', pack('L', ($self->{layer}->getXP() + $self->SUPER::getX()) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->{layer}->getYP() + $self->SUPER::getY();
+    return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
+        return unpack('l', pack('L', ($self->{layer}->getYP() + $self->SUPER::getY()) & 0xffffffff));
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->{layer}->getZP() + $self->SUPER::getZ();
+    return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
+        return unpack('l', pack('L', ($self->{layer}->getZP() + $self->SUPER::getZ()) & 0xffffffff));
 }
 
 use java::lang::Object ();

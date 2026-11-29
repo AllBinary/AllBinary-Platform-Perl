@@ -85,7 +85,7 @@ sub toString {
         $result .= "\" ";
         $result .= $self->{END};
         for (my $i = 0; $i < $inputSize; $i++) {
-            $result .= $inputArray->[$i]->toString();
+            $result .= java::lang::Object::jstring($inputArray->[$i]);
             $result .= " ";
         }
         $result .= $self->{FORMEND};

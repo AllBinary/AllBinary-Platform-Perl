@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::game::score::HighScoresResultsListener';
 
-tie our $SUBMIT_TEXTBOX_COMMAND, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Submit", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1) };
+tie our $SUBMIT_TEXTBOX_COMMAND, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Submit", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -66,7 +66,7 @@ sub update {
 
 sub saveHighScore {
     my ($self) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{highScore}))->toString(), $self, "saveHighScore");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{highScore}))), $self, "saveHighScore");
         my $size = scalar(@{$self->{highScoresArray}});
         if ($self->{firstTime} && $size == 0) {
             $self->{logUtil}->putF("Games canvas did not give us any HighScores", $self, "saveHighScore");
@@ -78,8 +78,8 @@ sub saveHighScore {
         for (my $index = 0; $index < $size; $index++) {
             $highScores = $self->{highScoresArray}->[$index];
             $highScores->addHighScore($self->{highScore});
-            $highScoresAsString = $highScores->toString();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Added/Adding Score: ")->append($highScoresAsString)->toString(), $self, "saveHighScore");
+            $highScoresAsString = java::lang::Object::jstring($highScores);
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Added/Adding Score: ")->append($highScoresAsString)), $self, "saveHighScore");
         }
         $self->{highScoresHelper}->setHighScoresArray($self->{highScoresArray});
 }

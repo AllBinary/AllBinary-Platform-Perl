@@ -24,30 +24,35 @@ use parent -norequire,'org::allbinary::data::tables::TableMappingInterface';
 
 sub getNumberOfOrders {
     my ($self) = @_;
+    return $self->SUPER::getNumberOfOrders(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNumberOfOrders');
     die "abstract method getNumberOfOrders";
 }
 
 
 sub getSubTotal {
     my ($self) = @_;
+    return $self->SUPER::getSubTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSubTotal');
     die "abstract method getSubTotal";
 }
 
 
 sub getShippingCost {
     my ($self) = @_;
+    return $self->SUPER::getShippingCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getShippingCost');
     die "abstract method getShippingCost";
 }
 
 
 sub getTaxes {
     my ($self) = @_;
+    return $self->SUPER::getTaxes(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTaxes');
     die "abstract method getTaxes";
 }
 
 
 sub getTotal {
     my ($self) = @_;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
     die "abstract method getTotal";
 }
 

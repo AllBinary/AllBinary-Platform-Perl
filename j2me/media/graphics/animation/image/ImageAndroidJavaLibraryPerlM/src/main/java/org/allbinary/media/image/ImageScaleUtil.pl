@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{imageBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
     $self->{scaledImageBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
     $self->{scaleXBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
@@ -97,7 +97,7 @@ sub createImage {
 # throws Exception
 sub getScaledImage {
     my ($self, $imageCache, $originalImage, $scaleX, $scaleY, $width, $height, $cached) = @_;
-        my $image = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+        my $image = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
         if ($cached) {
             $image = $imageCache->get(ref($self), $width, $height);
         } else {

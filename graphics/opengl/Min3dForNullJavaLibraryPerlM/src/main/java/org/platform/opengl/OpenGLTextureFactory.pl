@@ -31,6 +31,7 @@ sub new {
 
 sub load {
     my ($self, $gl, $target, $level, $image, $border, $flip) = @_;
+    return $self->SUPER::load(@_[1..$#_]) if (@_ != 7) && __PACKAGE__->can('SUPER::load');
         die ("RuntimeException");
 }
 

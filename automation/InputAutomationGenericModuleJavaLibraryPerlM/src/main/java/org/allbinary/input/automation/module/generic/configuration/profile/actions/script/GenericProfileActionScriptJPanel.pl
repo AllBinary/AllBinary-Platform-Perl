@@ -44,6 +44,7 @@ sub new {
 
 sub updateJTree {
     my ($self) = @_;
+    return $self->SUPER::updateJTree(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateJTree');
         my $defaultTreeModel = 'javax::swing::tree::DefaultTreeModel'->new($self->getGenericProfileActionScript());
         $self->getActionScriptJTree()->setModel($defaultTreeModel);
         $self->repaint();
@@ -53,50 +54,55 @@ sub updateJTree {
 
 sub getGenericProfileActionScript {
     my ($self) = @_;
+    return $self->SUPER::getGenericProfileActionScript(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGenericProfileActionScript');
         return $self->{genericProfileActionScript};
 }
 
 
 sub setGenericProfileActionScript {
     my ($self, $genericProfileActionScript) = @_;
+    return $self->SUPER::setGenericProfileActionScript(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setGenericProfileActionScript');
         $self->{genericProfileActionScript} = $genericProfileActionScript;
 }
 
 
 sub getActionScriptJTree {
     my ($self) = @_;
+    return $self->SUPER::getActionScriptJTree(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getActionScriptJTree');
         return $self->{actionScriptJTree};
 }
 
 
 sub setActionScriptJTree {
     my ($self, $actionScriptJTree) = @_;
+    return $self->SUPER::setActionScriptJTree(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setActionScriptJTree');
         $self->{actionScriptJTree} = $actionScriptJTree;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jScrollPane1} = 'javax::swing::JScrollPane'->new();
         $self->{actionScriptJTree} = 'javax::swing::JTree'->new();
         $self->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{actionScriptJTree}->setPreferredSize('java::awt::Dimension'->new(500, 500));
         $self->{actionScriptJTree}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66909 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel::AnonymousN66909 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mouseClicked {
                 my ($self, $evt) = @_;
-                $self->actionScriptJTreeMouseClicked($evt);
+                $self->{jouter}->actionScriptJTreeMouseClicked($evt);
             }
             
 
             sub mouseReleased {
                 my ($self, $evt) = @_;
-                $self->actionScriptJTreeMouseReleased($evt);
+                $self->{jouter}->actionScriptJTreeMouseReleased($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN66909'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66909'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66909')
+            my $anonymous = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel::AnonymousN66909'->can('new') ? 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel::AnonymousN66909'->new() : bless({}, 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel::AnonymousN66909'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jScrollPane1}->setViewportView($self->{actionScriptJTree});
         $self->add($self->{jScrollPane1});
@@ -105,8 +111,9 @@ sub initComponents {
 
 sub actionScriptJTreeMouseReleased {
     my ($self, $evt) = @_;
+    return $self->SUPER::actionScriptJTreeMouseReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::actionScriptJTreeMouseReleased');
         my $button = $evt->getButton();
-        if ($button == $java::awt::event::MouseEvent::BUTTON3) {
+        if ($button == ($java::awt::event::MouseEvent::BUTTON3 // java::lang::Object::jstatic('java::awt::event::MouseEvent', 'BUTTON3'))) {
             my $treePath = $self->getActionScriptJTree()->getSelectionPath();
             if (defined($treePath)) {
                 my $anyType = $treePath->getLastPathComponent();
@@ -122,6 +129,7 @@ sub actionScriptJTreeMouseReleased {
 
 sub actionScriptJTreeMouseClicked {
     my ($self, $evt) = @_;
+    return $self->SUPER::actionScriptJTreeMouseClicked(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::actionScriptJTreeMouseClicked');
 }
 
 use java::lang::Object ();

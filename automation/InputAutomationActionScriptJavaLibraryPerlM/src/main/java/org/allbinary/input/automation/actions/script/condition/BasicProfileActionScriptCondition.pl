@@ -45,12 +45,13 @@ sub _new2 {
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $actionItemNode = $nodeList->item($index);
-            if ($actionItemNode->getNodeType() == $org::w3c::dom::Node::ELEMENT_NODE) {
-                if ($actionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME) == 0) {
+            if (java::lang::Object::jsame($actionItemNode->getNodeType(), ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE')))
+            ) {
+                if ($actionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData', 'NAME'))) == 0) {
                     $self->addCondition('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'->getInstance($actionItemNode));
-                } elsif ($actionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME) == 0) {
+                } elsif ($actionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'NAME'))) == 0) {
                     $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'->getInstance($actionItemNode));
-                } elsif ($actionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME) == 0) {
+                } elsif ($actionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData', 'NAME'))) == 0) {
                     $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'->getInstance($actionItemNode));
                 }
             }
@@ -62,12 +63,13 @@ sub _new2 {
 # throws Exception
 sub addProcessorNodes {
     my ($self, $node) = @_;
+    return $self->SUPER::addProcessorNodes(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Node'))) && __PACKAGE__->can('SUPER::addProcessorNodes');
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $processorActionItemNode = $nodeList->item($index);
-            if ($processorActionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME) == 0) {
+            if ($processorActionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'NAME'))) == 0) {
                 $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'->getInstance($processorActionItemNode));
-            } elsif ($processorActionItemNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME) == 0) {
+            } elsif ($processorActionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData', 'NAME'))) == 0) {
                 $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'->getInstance($processorActionItemNode));
             }
         }
@@ -86,6 +88,7 @@ sub _new1 {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->setProfileActionProcessorInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
         $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
         $self->getJPopupMenu()->add($self->getConditionJPopupMenu());
@@ -96,6 +99,7 @@ sub init {
 
 sub getConditionJPopupMenu {
     my ($self) = @_;
+    return $self->SUPER::getConditionJPopupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getConditionJPopupMenu');
         my $jMenu = 'javax::swing::JMenu'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_CONDITION'));
         my $jMenuItemColorAt = 'javax::swing::JMenuItem'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_COLOR_AT'));
         my $jMenuItemAlways = 'javax::swing::JMenuItem'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_ALWAYS'));
@@ -112,6 +116,7 @@ sub getConditionJPopupMenu {
 
 sub getInputJPopupMenu {
     my ($self) = @_;
+    return $self->SUPER::getInputJPopupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputJPopupMenu');
         my $jMenu = 'javax::swing::JMenu'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_INPUT'));
         my $jMenuItemKey = 'javax::swing::JMenuItem'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_KEY_INPUT'));
         my $jMenuItemMouse = 'javax::swing::JMenuItem'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_MOUSE_INPUT'));
@@ -128,6 +133,7 @@ sub getInputJPopupMenu {
 
 sub getOutputJPopupMenu {
     my ($self) = @_;
+    return $self->SUPER::getOutputJPopupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOutputJPopupMenu');
         my $jMenu = 'javax::swing::JMenu'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_OUTPUT'));
         my $jMenuItemImage = 'javax::swing::JMenuItem'->new(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_IMAGE_OUTPUT'));
         $jMenuItemImage->addActionListener($self);
@@ -138,6 +144,7 @@ sub getOutputJPopupMenu {
 
 sub addProcessor {
     my ($self, $profileActionProcessorInterface) = @_;
+    return $self->SUPER::addProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface'))) && __PACKAGE__->can('SUPER::addProcessor');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addInput");
         $self->getProfileActionProcessorInterfaceVector()->add($profileActionProcessorInterface);
         $self->add($profileActionProcessorInterface);
@@ -146,6 +153,7 @@ sub addProcessor {
 
 sub removeProcessor {
     my ($self, $profileActionProcessorInterface) = @_;
+    return $self->SUPER::removeProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface'))) && __PACKAGE__->can('SUPER::removeProcessor');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeInput");
         $self->getProfileActionProcessorInterfaceVector()->remove($profileActionProcessorInterface);
         $self->remove($profileActionProcessorInterface);
@@ -154,6 +162,7 @@ sub removeProcessor {
 
 sub removeCondition {
     my ($self, $profileActionScriptNodeInterface) = @_;
+    return $self->SUPER::removeCondition(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface'))) && __PACKAGE__->can('SUPER::removeCondition');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "removeCondition");
         $self->getProfileActionConditionInterfaceVector()->remove($profileActionScriptNodeInterface);
         $self->remove($profileActionScriptNodeInterface);
@@ -162,6 +171,7 @@ sub removeCondition {
 
 sub addCondition {
     my ($self, $profileActionScriptNodeInterface) = @_;
+    return $self->SUPER::addCondition(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface'))) && __PACKAGE__->can('SUPER::addCondition');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "addCondition");
         $self->getProfileActionConditionInterfaceVector()->add($profileActionScriptNodeInterface);
         $self->add($profileActionScriptNodeInterface);
@@ -171,7 +181,8 @@ sub addCondition {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME);
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
+        my $node = $document->createElement(($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData', 'NAME')));
         my $profileActionConditionInterfaceVector = $self->getProfileActionConditionInterfaceVector();
         my $size = $profileActionConditionInterfaceVector->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -190,18 +201,21 @@ sub toXmlNode {
 
 sub getProfileActionConditionInterfaceVector {
     my ($self) = @_;
+    return $self->SUPER::getProfileActionConditionInterfaceVector(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getProfileActionConditionInterfaceVector');
         return $self->{profileActionConditionInterfaceVector};
 }
 
 
 sub setProfileActionConditionInterfaceVector {
     my ($self, $profileActionConditionInterfaceVector) = @_;
+    return $self->SUPER::setProfileActionConditionInterfaceVector(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::setProfileActionConditionInterfaceVector');
         $self->{profileActionConditionInterfaceVector} = $profileActionConditionInterfaceVector;
 }
 
 
 sub actionPerformed {
     my ($self, $actionEvent) = @_;
+    return $self->SUPER::actionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::actionPerformed');
         try {
             $self->SUPER::actionPerformed($actionEvent);
             if ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'DELETE')) == 0) {
@@ -237,18 +251,21 @@ sub actionPerformed {
 
 sub getProfileActionProcessorInterfaceVector {
     my ($self) = @_;
+    return $self->SUPER::getProfileActionProcessorInterfaceVector(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getProfileActionProcessorInterfaceVector');
         return $self->{profileActionProcessorInterfaceVector};
 }
 
 
 sub setProfileActionProcessorInterfaceVector {
     my ($self, $profileActionProcessorInterfaceVector) = @_;
+    return $self->SUPER::setProfileActionProcessorInterfaceVector(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::setProfileActionProcessorInterfaceVector');
         $self->{profileActionProcessorInterfaceVector} = $profileActionProcessorInterfaceVector;
 }
 
 
 sub updateTree {
     my ($self) = @_;
+    return $self->SUPER::updateTree(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTree');
         'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
         my $treePath = 'javax::swing::tree::TreePath'->new($self);
         'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->getActionScriptJTree()->expandPath($treePath);
@@ -258,11 +275,12 @@ sub updateTree {
 # throws Exception
 sub shouldProcess {
     my ($self, $frame) = @_;
+    return $self->SUPER::shouldProcess(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::shouldProcess');
         my $profileActionConditionInterfaceVector = $self->getProfileActionConditionInterfaceVector();
         my $size = $profileActionConditionInterfaceVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $profileActionScriptConditionInterface = $profileActionConditionInterfaceVector->get($index);
-            if (!$profileActionScriptConditionInterface->shouldProcess($frame)) {
+            if (!($profileActionScriptConditionInterface->shouldProcess($frame))) {
                 return 0;
             }
         }
@@ -273,7 +291,8 @@ sub shouldProcess {
 # throws Exception
 sub process {
     my ($self, $frame) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing ")->appendint($self->getProfileActionProcessorInterfaceVector()->size())->append(" inputs")->toString(), $self, $self->{commonStrings}->{PROCESS});
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing ")->appendint($self->getProfileActionProcessorInterfaceVector()->size())->append(" inputs")), $self, $self->{commonStrings}->{PROCESS});
         my $profileActionProcessorInterfaceVector = $self->getProfileActionProcessorInterfaceVector();
         my $size = $profileActionProcessorInterfaceVector->size();
         for (my $index = 0; $index < $size; $index++) {

@@ -23,7 +23,7 @@ tie our $NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, 'java::lang::LazyStatic', sub { '
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicWeaponPart} = $org::allbinary::game::part::weapon::BasicWeaponPart::NULL_BASIC_WEAPON_PART;
+    $self->{basicWeaponPart} = ($org::allbinary::game::part::weapon::BasicWeaponPart::NULL_BASIC_WEAPON_PART // java::lang::Object::jstatic('org::allbinary::game::part::weapon::BasicWeaponPart', 'NULL_BASIC_WEAPON_PART'));
 }
 
 sub new {

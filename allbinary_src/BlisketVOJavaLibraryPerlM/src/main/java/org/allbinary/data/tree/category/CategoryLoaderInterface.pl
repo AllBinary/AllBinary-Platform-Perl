@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::data::tree::category::CategoryModifierTre
 
 sub getDoc {
     my ($self, $categoryInterface) = @_;
+    return $self->SUPER::getDoc(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::category::CategoryInterface'))) && __PACKAGE__->can('SUPER::getDoc');
     die "abstract method getDoc";
 }
 
 
 sub get {
     my ($self, $categoryInterface) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::category::CategoryInterface'))) && __PACKAGE__->can('SUPER::get');
     die "abstract method get";
 }
 
 
 sub getAll {
     my ($self, $categoryInterface) = @_;
+    return $self->SUPER::getAll(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::category::CategoryInterface'))) && __PACKAGE__->can('SUPER::getAll');
     die "abstract method getAll";
 }
 

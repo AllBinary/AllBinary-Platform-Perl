@@ -12,7 +12,7 @@ tie our $NULL_PAINTABLE_FORM, 'java::lang::LazyStatic', sub { 'org::allbinary::l
 sub _init_fields {
     my ($self) = @_;
     $self->{canvasStrings} = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
-    $self->{rectangle} = $org::allbinary::graphics::RectangleFactory::SINGLETON;
+    $self->{rectangle} = ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON'));
     $self->{x} = 0 unless exists $self->{x};
     $self->{y} = 0 unless exists $self->{y};
     $self->{formType} = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{NULL_FORM_TYPE};
@@ -21,7 +21,8 @@ sub _init_fields {
 
 sub getNullPaintableForm {
     my ($class) = @_;
-        if ($org::allbinary::graphics::form::PaintableForm::NULL_PAINTABLE_FORM == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::graphics::form::PaintableForm::NULL_PAINTABLE_FORM, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::graphics::form::PaintableForm::NULL_PAINTABLE_FORM = 'org::allbinary::graphics::form::PaintableForm'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, [(undef) x (0)], 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::form::PaintableForm::NULL_PAINTABLE_FORM;
@@ -41,6 +42,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $rectangle, $formType) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->{rectangle} = $rectangle;
         my $point = $self->{rectangle}->getPoint();
         $self->{x} = $point->getX();
@@ -51,7 +53,8 @@ sub init {
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{rectangle}->getWidth();
+    return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
+        return unpack('l', pack('L', ($self->{rectangle}->getWidth()) & 0xffffffff));
 }
 
 use java::lang::Object ();

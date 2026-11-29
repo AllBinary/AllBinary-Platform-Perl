@@ -41,12 +41,14 @@ sub new {
 
 sub get {
     my ($self) = @_;
-        return $self->{position};
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
+        return unpack('l', pack('L', ($self->{position}) & 0xffffffff));
 }
 
 
 sub set {
     my ($self, $position) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         $self->{position} = $position;
         $self->{positionString} = 'org::allbinary::game::layer::hud::basic::PositionWidget'->toString($self->get());
 }
@@ -54,6 +56,7 @@ sub set {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paintString($graphics, $self->{positionString});
 }
 
@@ -71,7 +74,7 @@ sub toString {
         } else {
             $stringBuffer->append("th");
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

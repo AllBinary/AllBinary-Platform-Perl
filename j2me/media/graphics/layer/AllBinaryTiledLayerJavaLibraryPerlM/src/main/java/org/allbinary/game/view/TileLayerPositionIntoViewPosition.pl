@@ -37,24 +37,28 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->SUPER::getX() - $self->{tiledLayer}->getXP();
+    return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
+        return unpack('l', pack('L', ($self->SUPER::getX() - $self->{tiledLayer}->getXP()) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->SUPER::getY() - $self->{tiledLayer}->getYP();
+    return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
+        return unpack('l', pack('L', ($self->SUPER::getY() - $self->{tiledLayer}->getYP()) & 0xffffffff));
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->SUPER::getZ() - $self->{tiledLayer}->getZP();
+    return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
+        return unpack('l', pack('L', ($self->SUPER::getZ() - $self->{tiledLayer}->getZP()) & 0xffffffff));
 }
 
 
 sub setTiledLayer {
     my ($self, $tiledLayer) = @_;
+    return $self->SUPER::setTiledLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryTiledLayer'))) && __PACKAGE__->can('SUPER::setTiledLayer');
         $self->{tiledLayer} = $tiledLayer;
 }
 

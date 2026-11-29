@@ -23,12 +23,12 @@ our $MAX_IMAGES = 4;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameCanvas} = $javax::microedition::lcdui::NullCanvas::NULL_CANVAS;
+    $self->{gameCanvas} = ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS'));
     $self->{offScreenImage} = [(undef) x ($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES)];
-    $self->{previousImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+    $self->{previousImage} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
     $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES);
     $self->{drawCircularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstanceAt($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES - 1, $org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES);
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
@@ -43,6 +43,7 @@ sub new {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         my $myCanvas = ($self->{gameCanvas});
         $myCanvas->draw($self->{offScreenImage}->[$self->{circularIndexUtil}->getIndex()]->getGraphics());
         $self->{circularIndexUtil}->next();
@@ -52,6 +53,7 @@ sub process {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{previousImage} = $self->{offScreenImage}->[$self->{drawCircularIndexUtil}->getIndex()];
         $graphics->drawImage($self->{previousImage}, 0, 0, $self->{anchor});
 }

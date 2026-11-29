@@ -43,18 +43,21 @@ sub new {
 
 sub onHealthChange {
     my ($self) = @_;
+    return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onHealthChange');
         $self->{animationInterface}->onHealthChange($self->{healthInterface}->getHealth() * $self->{allbinaryLayer}->getWidth() / $self->{healthInterface}->getMaxHealth());
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{animationInterface}->paintXY($graphics, 0, 0);
 }
 
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
         $self->{animationInterface}->paintThreedXYZ($graphics, 0, 0, 0);
 }
 

@@ -44,7 +44,7 @@ sub new {
         $self->{pageContext} = $pageContext;
         $self->{request} = $pageContext->getRequest();
         my $storeName = $propertiesHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        $self->{newStatus} = $propertiesHashMap->get($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
+        $self->{newStatus} = $propertiesHashMap->get(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')));
         if (defined($storeName)) {
             $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
         }
@@ -55,40 +55,42 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
-        $self->{id} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderData::ID);
-        $self->{groupId} = $self->{request}->getParameter($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP);
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
+        $self->{id} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::order::OrderData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ID')));
+        $self->{groupId} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'GROUP')));
         if (!defined($self->{newStatus})) {
-            $self->{newStatus} = $self->{request}->getParameter($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS);
+            $self->{newStatus} = $self->{request}->getParameter(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')));
         }
 }
 
 
 sub setOrderStatus {
     my ($self) = @_;
+    return $self->SUPER::setOrderStatus(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setOrderStatus');
         try {
             my $success = "Status successfully set to: " . $self->{status};
             my $orderReviewInterface = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{id});
             my $status = $orderReviewInterface->getStatus();
-            if (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED) == 0) {
+            if (($status cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'CANCELLED'))) == 0) {
                 return "Order " . $self->{id} . " Already Cancelled<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPED) == 0) {
+            } elsif (($status cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPED // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SHIPPED'))) == 0) {
                 return "Order " . $self->{id} . " Already Shipped. You can't cancel a shipped order.<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSING) == 0) {
+            } elsif (($status cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PREPROCESSING // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'PREPROCESSING'))) == 0) {
                 return "Order " . $self->{id} . " has been cancelled.<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPED) == 0) {
+            } elsif (($status cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PARTIALLYSHIPPED // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'PARTIALLYSHIPPED'))) == 0) {
                 return "Order " . $self->{id} . " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>";
-            } elsif (($status cmp $org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSING) == 0) {
+            } elsif (($status cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::PROCESSING // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'PROCESSING'))) == 0) {
                 my $orderHistoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance();
                 $orderHistoryEntityInterface->setStatus($self->{id}, $self->{newStatus});
                 return "Order " . $self->{id} . " has been cancelled.<br/>";
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "setOrderStatus()");
             }
             return "Error Setting Order Status";
         } catch ($e) {
             my $error = "Failed to set order status";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setOrderStatus()", $e);
             }
             return $error . "<br/>" . "Exception: " . $e . "<br/>";

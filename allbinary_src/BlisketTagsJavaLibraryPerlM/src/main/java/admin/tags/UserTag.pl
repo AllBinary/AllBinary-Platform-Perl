@@ -39,13 +39,15 @@ sub new {
 
 sub setRole {
     my ($self, $value) = @_;
+    return $self->SUPER::setRole(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRole');
         $self->{role} = $value;
-        $self->getPropertiesHashMap()->put($org::allbinary::business::user::role::UserRoleData::NAME, $self->{role});
+        $self->getPropertiesHashMap()->put(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')), $self->{role});
 }
 
 
 sub setEnable {
     my ($self, $value) = @_;
+    return $self->SUPER::setEnable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setEnable');
         $self->{enable} = $value;
         $self->getPropertiesHashMap()->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enable});
 }
@@ -54,14 +56,15 @@ sub setEnable {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
-                return $self->SUPER::doStartTag();
+                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
             }
-            return java::lang::Object::jstatic('admin::tags::UserTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::UserTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::UserTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::UserTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

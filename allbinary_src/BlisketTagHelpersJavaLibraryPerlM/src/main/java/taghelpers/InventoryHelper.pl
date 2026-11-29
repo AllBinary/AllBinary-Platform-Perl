@@ -54,22 +54,24 @@ sub new {
 
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->{id} = $self->{request}->getParameter($self->{basicItemData}->{ID});
 }
 
 
 sub viewSummary {
     my ($self) = @_;
+    return $self->SUPER::viewSummary(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::viewSummary');
         try {
             my $inventoryViewSearchInterface = 'views::admin::inventory::listings::InventoryViewFactory'->getInstance($self->{searchRequest});
             my $result = $inventoryViewSearchInterface->getProduct($self->{id});
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF("Successfull Inventory View Summary", $self, "viewSummary()");
             }
             return $result;
         } catch ($e) {
             my $error = "Failed to View Summary";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "viewSummary()", $e);
             }
             return $error . "<br>" . "Exception: " . $e . "<br>";
@@ -79,6 +81,7 @@ sub viewSummary {
 
 sub search {
     my ($self) = @_;
+    return $self->SUPER::search(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::search');
         try {
             my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
             my $keywords = $self->{searchRequest}->getParams()->get()->get($self->{basicItemData}->{KEYWORDS});
@@ -87,13 +90,13 @@ sub search {
             }
             my $inventoryViewSearchInterface = 'views::admin::inventory::listings::InventoryViewFactory'->getInstance($self->{searchRequest});
             my $result = $inventoryViewSearchInterface->searchSingleDynamicPage();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF("Successful Inventory Dynamic Search", $self, "searchSingleDynamicPage()");
             }
             return $result;
         } catch ($e) {
             my $error = "Failed to search Inventory by keyword";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "searchSingleDynamicPage()", $e);
             }
             return $error . "<br>" . "Exception: " . $e . "<br>";

@@ -47,7 +47,7 @@ sub getInventoryEntityInstance {
             return 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'->new();
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getInventoryEntityInstance()", $e);
             }
             return undef;

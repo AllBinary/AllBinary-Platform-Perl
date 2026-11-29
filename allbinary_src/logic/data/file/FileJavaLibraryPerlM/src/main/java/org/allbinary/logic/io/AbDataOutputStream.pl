@@ -17,7 +17,7 @@ use strict;
 use warnings;
 use feature 'try';
 no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
+use parent -norequire,'java::io::DataOutputStream';
 
 
 
@@ -29,7 +29,7 @@ sub new {
 }
 
 use java::lang::Object ();
-# use java::io::DataOutputStream ();
+use java::io::DataOutputStream ();
 # use java::io::OutputStream ();
 
 1;

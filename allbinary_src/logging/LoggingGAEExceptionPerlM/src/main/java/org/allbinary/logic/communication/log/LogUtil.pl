@@ -63,7 +63,7 @@ sub putL {
                     $className = (($clazz) =~ s/::/./gr);
                 }
                 my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-                $self->{logger}->log($java::util::logging::Level::INFO, $message);
+                $self->{logger}->log(($java::util::logging::Level::INFO // java::lang::Object::jstatic('java::util::logging::Level', 'INFO')), $message);
             }
         } catch ($e) {
         }
@@ -80,9 +80,9 @@ sub put {
             }
             my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
             if (defined($exception)) {
-                $self->{logger}->log($java::util::logging::Level::SEVERE, $message, $exception);
+                $self->{logger}->log(($java::util::logging::Level::SEVERE // java::lang::Object::jstatic('java::util::logging::Level', 'SEVERE')), $message, $exception);
             } else {
-                $self->{logger}->log($java::util::logging::Level::INFO, $message);
+                $self->{logger}->log(($java::util::logging::Level::INFO // java::lang::Object::jstatic('java::util::logging::Level', 'INFO')), $message);
             }
         } catch ($e) {
         }

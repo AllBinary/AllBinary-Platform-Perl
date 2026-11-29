@@ -105,16 +105,16 @@ sub getFiles_j3 {
 
 sub getFiles {
     my ($invocant, @arguments) = @_;
-    return $invocant->getFiles_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getFiles_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->getFiles_j3(@arguments) if scalar(@arguments) == 3;
+    return getFiles_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getFiles_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return getFiles_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method getFiles takes " . scalar(@arguments) . " arguments";
 }
 
 sub getFiles_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getFiles_j2_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || ref($arguments[1]) eq 'ARRAY');
-    return $invocant->getFiles_j2_2(@arguments);
+    return getFiles_j2_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || ref($arguments[1]) eq 'ARRAY');
+    return getFiles_j2_2($invocant, @arguments);
 }
 
 
@@ -154,14 +154,14 @@ sub getTrackedFiles_j2_2 {
 
 sub getTrackedFiles {
     my ($invocant, @arguments) = @_;
-    return $invocant->getTrackedFiles_j2(@arguments) if scalar(@arguments) == 2;
+    return getTrackedFiles_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getTrackedFiles takes " . scalar(@arguments) . " arguments";
 }
 
 sub getTrackedFiles_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getTrackedFiles_j2_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || ref($arguments[1]) eq 'ARRAY');
-    return $invocant->getTrackedFiles_j2_2(@arguments);
+    return getTrackedFiles_j2_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || ref($arguments[1]) eq 'ARRAY');
+    return getTrackedFiles_j2_2($invocant, @arguments);
 }
 
 

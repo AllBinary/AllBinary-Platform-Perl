@@ -39,6 +39,7 @@ sub new {
 
 sub onPressGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onPressGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onPressGameKeyEvent');
         try {
             $self->SUPER::onPressGameKeyEvent($gameKeyEvent);
             if ($self->{timeHelper}->isTimeTNT()) {
@@ -53,6 +54,7 @@ sub onPressGameKeyEvent {
 
 sub onDownGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onDownGameKeyEvent');
         try {
             $self->SUPER::onDownGameKeyEvent($gameKeyEvent);
             if ($self->{timeHelper}->isTimeTNT()) {
@@ -67,6 +69,7 @@ sub onDownGameKeyEvent {
 
 sub onUpGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onUpGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onUpGameKeyEvent');
         try {
             $self->SUPER::onUpGameKeyEvent($gameKeyEvent);
             if ($self->{timeHelper}->isTimeTNT()) {
@@ -81,6 +84,7 @@ sub onUpGameKeyEvent {
 
 sub onMotionGestureEvent {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::onMotionGestureEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::onMotionGestureEvent');
         try {
             $self->SUPER::onMotionGestureEvent($motionGestureEvent);
             if ($self->{timeHelper}->isTimeTNT()) {

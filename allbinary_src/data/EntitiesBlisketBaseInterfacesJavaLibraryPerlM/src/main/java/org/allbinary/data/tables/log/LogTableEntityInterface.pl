@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
 
 sub deleteWhere {
     my ($self, $key, $value) = @_;
+    return $self->SUPER::deleteWhere(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::deleteWhere');
     die "abstract method deleteWhere";
 }
 
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
     die "abstract method insert";
 }
 

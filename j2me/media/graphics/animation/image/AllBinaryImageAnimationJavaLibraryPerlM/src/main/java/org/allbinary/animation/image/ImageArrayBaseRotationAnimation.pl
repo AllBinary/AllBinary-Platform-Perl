@@ -24,10 +24,10 @@ sub _init_fields {
     my ($self) = @_;
     $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
     $self->{originalImageArray} = undef unless exists $self->{originalImageArray};
-    $self->{imageArray} = $javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY;
+    $self->{imageArray} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY'));
     $self->{currentImage} = undef unless exists $self->{currentImage};
     $self->{totalFrames} = 0 unless exists $self->{totalFrames};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
@@ -46,12 +46,14 @@ sub new {
 # throws Exception
 sub getAnimationSize {
     my ($self) = @_;
-        return $self->getSize();
+    return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
+        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
 }
 
 
 sub setAlpha {
     my ($self, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlpha');
         if ($self->{alphaP} != $alpha) {
             $self->SUPER::setAlpha($alpha);
             $self->{imageModifierUtil}->reset();
@@ -63,6 +65,7 @@ sub setAlpha {
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
         $self->SUPER::nextRotation();
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->{imageModifierUtil}->setAlpha($self->{originalImageArray}->[$index], $self->{imageArray}->[$index], $index, $self->{alphaP});
@@ -72,6 +75,7 @@ sub nextRotation {
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
         $self->SUPER::previousRotation();
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->{imageModifierUtil}->setAlpha($self->{originalImageArray}->[$index], $self->{imageArray}->[$index], $index, $self->{alphaP});
@@ -81,6 +85,7 @@ sub previousRotation {
 
 sub setFrame {
     my ($self, $index2) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->SUPER::setFrame($index2);
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->{imageModifierUtil}->setAlpha($self->{originalImageArray}->[$index], $self->{imageArray}->[$index], $index, $self->{alphaP});
@@ -90,17 +95,20 @@ sub setFrame {
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 
 
 sub setImageArray {
     my ($self, $imageArray) = @_;
+    return $self->SUPER::setImageArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setImageArray');
         $self->{imageArray} = $imageArray;
         $self->{totalFrames} = scalar(@{$imageArray});
         $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($self->{totalFrames});
@@ -109,6 +117,7 @@ sub setImageArray {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $graphics->drawImage($self->{currentImage}, $x, $y, $self->{anchor});
 }
 
@@ -116,6 +125,7 @@ sub paintXY {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
         my $size2 = scalar(@{$self->{imageArray}});
         for (my $index = 0; $index < $size2; $index++) {
@@ -132,6 +142,7 @@ sub close {
 # throws Throwable
 sub finalize {
     my ($self) = @_;
+    return $self->SUPER::finalize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finalize');
         my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
         my $size2 = scalar(@{$self->{imageArray}});
         for (my $index = 0; $index < $size2; $index++) {

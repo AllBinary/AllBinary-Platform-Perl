@@ -52,37 +52,37 @@ sub new {
 
 sub getTotalColumns {
     my ($self) = @_;
-        return $self->{totalColumns};
+        return unpack('l', pack('L', ($self->{totalColumns}) & 0xffffffff));
 }
 
 
 sub getTotalRows {
     my ($self) = @_;
-        return $self->{totalRows};
+        return unpack('l', pack('L', ($self->{totalRows}) & 0xffffffff));
 }
 
 
 sub getColumnsRemainder {
     my ($self) = @_;
-        return $self->{columnsRemainder};
+        return unpack('l', pack('L', ($self->{columnsRemainder}) & 0xffffffff));
 }
 
 
 sub getRowsRemainder {
     my ($self) = @_;
-        return $self->{rowsRemainder};
+        return unpack('l', pack('L', ($self->{rowsRemainder}) & 0xffffffff));
 }
 
 
 sub getColumnsRemainderHalf {
     my ($self) = @_;
-        return $self->{columnsRemainderHalf};
+        return unpack('l', pack('L', ($self->{columnsRemainderHalf}) & 0xffffffff));
 }
 
 
 sub getRowsRemainderHalf {
     my ($self) = @_;
-        return $self->{rowsRemainderHalf};
+        return unpack('l', pack('L', ($self->{rowsRemainderHalf}) & 0xffffffff));
 }
 
 
@@ -101,7 +101,7 @@ sub toString {
         $stringBuffer->appendint($self->{columnsRemainderHalf});
         $stringBuffer->append(" rowsRemainderHalf: ");
         $stringBuffer->appendint($self->{rowsRemainderHalf});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

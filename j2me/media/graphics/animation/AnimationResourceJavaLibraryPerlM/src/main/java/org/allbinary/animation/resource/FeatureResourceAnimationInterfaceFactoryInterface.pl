@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::animation::resource::ResourceAnimationInt
 
 sub getHashtable {
     my ($self) = @_;
+    return $self->SUPER::getHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHashtable');
     die "abstract method getHashtable";
 }
 

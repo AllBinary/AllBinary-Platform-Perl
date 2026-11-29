@@ -34,8 +34,8 @@ sub getRootInstance_j1 {
 
 sub getRootInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getRootInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getRootInstance_j1(@arguments) if scalar(@arguments) == 1;
+    return getRootInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getRootInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getRootInstance takes " . scalar(@arguments) . " arguments";
 }
 
@@ -65,15 +65,15 @@ sub getInstance_j3_3 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j3(@arguments) if scalar(@arguments) == 3;
+    return getInstance_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 sub getInstance_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j3_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
-    return $invocant->getInstance_j3_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
-    return $invocant->getInstance_j3_3(@arguments);
+    return getInstance_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::category::CategoryInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::business::category::CategoryInterface')) && !ref($arguments[2]);
+    return getInstance_j3_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::category::CategoryInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::business::category::CategoryInterface')) && (!defined($arguments[2]) || UNIVERSAL::isa($arguments[2], 'org::w3c::dom::Node'));
+    return getInstance_j3_3($invocant, @arguments);
 }
 
 use java::util::HashMap ();

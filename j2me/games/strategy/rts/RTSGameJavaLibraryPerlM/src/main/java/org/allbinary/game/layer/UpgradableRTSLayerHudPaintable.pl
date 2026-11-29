@@ -54,6 +54,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
         $self->{charHeight} = $font->getHeight();
@@ -63,6 +64,7 @@ sub updateMeasurement {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::update();
         my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
         $self->{costY} = ($self->{y} + $commonButtons->{STANDARD_BUTTON_SIZE});
@@ -79,6 +81,7 @@ sub update {
 
 sub updateSelectionInfo {
     my ($self) = @_;
+    return $self->SUPER::updateSelectionInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSelectionInfo');
         my $rtsLayer = $self->getRtsLayer();
         $self->{rtsLayerCompositePaintableLateInit}->update($rtsLayer);
         $self->setAnimationInterface($rtsLayer->getVerticleBuildAnimationInterface());
@@ -88,6 +91,7 @@ sub updateSelectionInfo {
 
 sub updateInfo {
     my ($self) = @_;
+    return $self->SUPER::updateInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateInfo');
         my $rtsLayer = $self->getRtsLayer();
         $self->{percentComplete} = $rtsLayer->getPercentComplete();
         if ($self->{percentComplete} < 10) {
@@ -104,6 +108,7 @@ sub updateInfo {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
         $self->{rtsLayerCompositePaintableLateInit}->paint($graphics);
         $graphics->drawChars($self->{percentCompleteArray}, 0, $self->{currentTotalDigits}, $self->{imageX} + $self->{percentCompleteX}, $self->{costY}, 0);
@@ -114,12 +119,14 @@ sub paint {
 
 sub setRtsLayer {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::setRtsLayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRtsLayer');
         $self->{rtsLayer} = $rtsLayer;
 }
 
 
 sub getRtsLayer {
     my ($self) = @_;
+    return $self->SUPER::getRtsLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRtsLayer');
         return $self->{rtsLayer};
 }
 

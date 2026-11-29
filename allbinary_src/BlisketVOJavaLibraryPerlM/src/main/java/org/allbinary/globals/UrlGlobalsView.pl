@@ -32,8 +32,8 @@ sub new {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::globals::UrlGlobalsData::WEBAPPPATH, 'org::allbinary::globals::URLGLOBALS'->getWebappPath());
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::globals::UrlGlobalsData::NAME, $hashMap);
+        $hashMap->put(($org::allbinary::globals::UrlGlobalsData::WEBAPPPATH // java::lang::Object::jstatic('org::allbinary::globals::UrlGlobalsData', 'WEBAPPPATH')), 'org::allbinary::globals::URLGLOBALS'->getWebappPath());
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::globals::UrlGlobalsData::NAME // java::lang::Object::jstatic('org::allbinary::globals::UrlGlobalsData', 'NAME')), $hashMap);
         return $node;
 }
 

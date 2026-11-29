@@ -93,8 +93,8 @@ sub readAsString_j2 {
 
 sub readAsString {
     my ($invocant, @arguments) = @_;
-    return $invocant->readAsString_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->readAsString_j2(@arguments) if scalar(@arguments) == 2;
+    return readAsString_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return readAsString_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method readAsString takes " . scalar(@arguments) . " arguments";
 }
 
@@ -124,8 +124,8 @@ sub main {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::File ();
-# use java::io::FileInputStream ();
-# use java::io::InputStream ();
+use java::io::FileInputStream ();
+use java::io::InputStream ();
 use org::allbinary::logic::NullUtil ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::string::StringUtil ();

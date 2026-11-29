@@ -54,7 +54,7 @@ sub _init_fields {
     $self->{rtsLogHelper} = 'org::allbinary::game::layer::RTSLayerLogHelper'->getInstance();
     $self->{rotationAnimationInterfaceP} = undef unless exists $self->{rotationAnimationInterfaceP};
     $self->{movementAngle} = $self->{angleFactory}->{NOT_ANGLE};
-    $self->{steeringInsideGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    $self->{steeringInsideGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
     $self->{sensorGeographicMapCellPositionList} = 'org::allbinary::util::BasicArrayListD'->new();
     $self->{CAPITAL_EVENT} = 'org::allbinary::game::layer::capital::event::CapitalEvent'->new($self);
 }
@@ -98,6 +98,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         $self->{initPathAnimation}->setAllBinaryGameLayerManager($allBinaryGameLayerManager);
 }
@@ -106,10 +107,11 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub updateWaypointBehavior {
     my ($self, $geographicMapInterface) = @_;
+    return $self->SUPER::updateWaypointBehavior(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::updateWaypointBehavior');
         my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
         $hashtable->put($self->{groupCommonFactory}->{ID}, $self->getGroupInterface());
-        $hashtable->put($org::allbinary::layer::Layer::ID, $self);
-        $hashtable->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $self->{allBinaryGameLayerManagerP});
+        $hashtable->put(($org::allbinary::layer::Layer::ID // java::lang::Object::jstatic('org::allbinary::layer::Layer', 'ID')), $self);
+        $hashtable->put(($org::allbinary::game::layer::AllBinaryGameLayerManager::ID // java::lang::Object::jstatic('org::allbinary::game::layer::AllBinaryGameLayerManager', 'ID')), $self->{allBinaryGameLayerManagerP});
         $self->setWaypointBehavior('org::allbinary::game::layer::unit::UnitWaypointBehavior2'->new($self, $self->{waypointLayerInterfaceFactoryInterface}->getNextInstance($hashtable, $self->{x}, $self->{y}, $self->{z})));
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $waypoint = ('org::allbinary::J2MEUtil'->isHTML() ? 'org::allbinary::game::layer::waypoint::MultipassNoCacheWaypoint'->new($self, 'org::allbinary::media::audio::AttackSound'->getInstance()) : 'org::allbinary::game::layer::waypoint::NoCacheWaypoint'->new($self, 'org::allbinary::media::audio::AttackSound'->getInstance()));
@@ -122,6 +124,7 @@ sub updateWaypointBehavior {
 # throws Exception
 sub construct {
     my ($self, $rtsPlayerLayerInterface) = @_;
+    return $self->SUPER::construct(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface'))) && __PACKAGE__->can('SUPER::construct');
         $self->SUPER::construct($rtsPlayerLayerInterface);
         'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->addListenerInterface($self);
         'org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory'->getInstance($self->getGroupInterface()->[0])->addListenerInterface($self->getUnitWaypointBehavior());
@@ -135,6 +138,7 @@ sub construct {
 # throws Exception
 sub updateSensorGeographicMapCellPositionList {
     my ($self) = @_;
+    return $self->SUPER::updateSensorGeographicMapCellPositionList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSensorGeographicMapCellPositionList');
         if ('org::allbinary::game::input::form::VisibleCellPositionsSingleton'->getInstance()->shouldProcess()) {
             my $currentGeographicMapCellPosition = $self->getCurrentGeographicMapCellPosition();
             $self->{sensorGeographicMapCellPositionList}->clear();
@@ -166,7 +170,7 @@ sub updateSensorGeographicMapCellPositionList {
             for (my $index = $lastColumn - 1; $index >= $firstColumn; $index--) {
                 for (my $index2 = $lastRow - 1; $index2 >= $firstRow; $index2--) {
                     my $geographicMapCellPosition = $geographicMapCellPositionFactory->getAt($index, $index2);
-                    if (!$self->{sensorGeographicMapCellPositionList}->contains($geographicMapCellPosition)) {
+                    if (!($self->{sensorGeographicMapCellPositionList}->contains($geographicMapCellPosition))) {
                         $self->{sensorGeographicMapCellPositionList}->add($geographicMapCellPosition);
                     }
                 }
@@ -177,12 +181,14 @@ sub updateSensorGeographicMapCellPositionList {
 
 sub getSensorGeographicMapCellPositionList {
     my ($self) = @_;
+    return $self->SUPER::getSensorGeographicMapCellPositionList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSensorGeographicMapCellPositionList');
         return $self->{sensorGeographicMapCellPositionList};
 }
 
 
 sub select {
     my ($self) = @_;
+    return $self->SUPER::select(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::select');
         $self->{pathAnimation} = $self->{initPathAnimation};
         $self->SUPER::select();
 }
@@ -190,6 +196,7 @@ sub select {
 
 sub deselect {
     my ($self) = @_;
+    return $self->SUPER::deselect(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deselect');
         $self->{pathAnimation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
         $self->SUPER::deselect();
 }
@@ -197,6 +204,7 @@ sub deselect {
 
 sub setSelected {
     my ($self, $selected) = @_;
+    return $self->SUPER::setSelected(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSelected');
         $self->SUPER::setSelected($selected);
         if ($selected) {
             if ($self->{debug}) {
@@ -215,6 +223,7 @@ sub setSelected {
 # throws Exception
 sub setClosestGeographicMapCellHistory {
     my ($self, $pathsList) = @_;
+    return $self->SUPER::setClosestGeographicMapCellHistory(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::setClosestGeographicMapCellHistory');
         $self->{rtsLogHelper}->setClosestGeographicMapCellHistory($self, $pathsList);
         my $closestIndex = -1;
         my $shortestDistance = 2147483647;
@@ -239,15 +248,18 @@ sub setClosestGeographicMapCellHistory {
 # throws Exception
 sub init {
     my ($self, $geographicMapCellHistory, $geographicMapCellPositionBasicArrayList) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellHistory')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::init');
         $geographicMapCellHistory->trackAll($geographicMapCellPositionBasicArrayList);
 }
 
 
 sub onMovement {
     my ($self, $trackingEvent) = @_;
+    return $self->SUPER::onMovement(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::tracking::TrackingEvent'))) && __PACKAGE__->can('SUPER::onMovement');
         try {
             my $layerInterface = $trackingEvent->getLayerInterface();
-            if ($layerInterface->getGroupInterface()->[0] != $self->getGroupInterface()->[0]) {
+            if (!java::lang::Object::jsame($layerInterface->getGroupInterface()->[0], $self->getGroupInterface()->[0])
+            ) {
                 $self->getUnitWaypointBehavior()->getPossibleTargetList()->add($layerInterface);
                 $layerInterface->onMovementFound($self->getTrackingEvent());
             }
@@ -260,8 +272,10 @@ sub onMovement {
 # throws Exception
 sub onMovementFound {
     my ($self, $trackingEvent) = @_;
+    return $self->SUPER::onMovementFound(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::tracking::TrackingEvent'))) && __PACKAGE__->can('SUPER::onMovementFound');
         my $layerInterface = $trackingEvent->getLayerInterface();
-        if ($layerInterface->getGroupInterface()->[0] != $self->getGroupInterface()->[0]) {
+        if (!java::lang::Object::jsame($layerInterface->getGroupInterface()->[0], $self->getGroupInterface()->[0])
+            ) {
             $self->getUnitWaypointBehavior()->getPossibleTargetList()->add($layerInterface);
         }
 }
@@ -269,6 +283,7 @@ sub onMovementFound {
 
 sub initRangeHack {
     my ($self) = @_;
+    return $self->SUPER::initRangeHack(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initRangeHack');
         my $basicWeaponPart = $self->getPartInterfaceArray()->[0];
         my $weaponProperties = $basicWeaponPart->getWeaponProperties();
         $self->{weaponRange} = $weaponProperties->getRange();
@@ -283,12 +298,13 @@ sub initRangeHack {
 # throws Exception
 sub processBuiltTick {
     my ($self, $allBinaryLayerManager) = @_;
-        if (!$self->getHealthInterface()->isAlive()) {
+    return $self->SUPER::processBuiltTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processBuiltTick');
+        if (!($self->getHealthInterface()->isAlive())) {
             if ($self->isReadyForExplosion()) {
                 my $currentFrame = $self->{destroyAnimationInterface}->getFrame();
                 my $size = $self->{destroyAnimationInterface}->getSize() - 1;
                 if ($currentFrame == $size) {
-                    if (!$self->getHealthInterface()->isAlive()) {
+                    if (!($self->getHealthInterface()->isAlive())) {
                         $self->setDestroyed(1);
                     }
                 } else {
@@ -311,6 +327,7 @@ sub processBuiltTick {
 
 sub teleportTo {
     my ($self, $geographicMapCellPosition) = @_;
+    return $self->SUPER::teleportTo(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::teleportTo');
         my $point = $geographicMapCellPosition->getMidPoint();
         $self->setPosition($point->getX() - $self->getHalfWidth(), $point->getY() - $self->getHalfHeight(), $self->{z});
 }
@@ -319,11 +336,12 @@ sub teleportTo {
 # throws Exception
 sub getCurrentGeographicMapCellPosition {
     my ($self) = @_;
+    return $self->SUPER::getCurrentGeographicMapCellPosition(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentGeographicMapCellPosition');
         my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         my $geographicMapCellPosition = $geographicMapInterface->getCellPositionAtXY($self->{x} + $self->getHalfWidth(), $self->{y} + $self->getHalfHeight());
         my $raceTrackGeographicMap = $geographicMapInterface;
-        if (!$raceTrackGeographicMap->isValid($geographicMapCellPosition)) {
+        if (!($raceTrackGeographicMap->isValid($geographicMapCellPosition))) {
             die ("Position is not really on the map: " . $geographicMapCellPosition);
         }
         return $geographicMapCellPosition;
@@ -333,6 +351,7 @@ sub getCurrentGeographicMapCellPosition {
 # throws Exception
 sub fire {
     my ($self, $layerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::fire(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::fire');
         if ($self->{fireTimeHelper}->isTimeTNT()) {
             $self->fireAll($layerManager);
         } else {
@@ -344,6 +363,7 @@ sub fire {
 # throws Exception
 sub left {
     my ($self) = @_;
+    return $self->SUPER::left(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::left');
         $self->{initResourceAnimation}->previousRotation();
         $self->{decalAnimation}->previousRotation();
         $self->{rotationAnimationInterfaceP}->previousRotation();
@@ -353,6 +373,7 @@ sub left {
 # throws Exception
 sub right {
     my ($self) = @_;
+    return $self->SUPER::right(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::right');
         $self->{initResourceAnimation}->nextRotation();
         $self->{decalAnimation}->nextRotation();
         $self->{rotationAnimationInterfaceP}->nextRotation();
@@ -361,8 +382,9 @@ sub right {
 
 sub down {
     my ($self) = @_;
+    return $self->SUPER::down(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::down');
         my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
-        if (!$velocityProperties->isOverXYMaxForwardVelocity()) {
+        if (!($velocityProperties->isOverXYMaxForwardVelocity())) {
             $self->accelerate($self->{decelerationBasicDecimal});
         }
 }
@@ -370,8 +392,9 @@ sub down {
 
 sub up {
     my ($self) = @_;
+    return $self->SUPER::up(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::up');
         my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
-        if (!$velocityProperties->isOverXYMaxForwardVelocity()) {
+        if (!($velocityProperties->isOverXYMaxForwardVelocity())) {
             $self->accelerate($self->{accelerationBasicDecimal});
         }
 }
@@ -379,12 +402,13 @@ sub up {
 
 sub initInputProcessors {
     my ($self) = @_;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::RIGHT] = 'org::allbinary::game::layer::special::SpecialRightGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::LEFT] = 'org::allbinary::game::layer::special::SpecialLeftGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM0] = 'org::allbinary::game::layer::special::SpecialFireGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_POUND] = $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM0];
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::DOWN] = 'org::allbinary::game::layer::special::SpecialDownGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::UP] = 'org::allbinary::game::layer::special::SpecialUpGameInputProcessor'->new($self);
+    return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = 'org::allbinary::game::layer::special::SpecialRightGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = 'org::allbinary::game::layer::special::SpecialLeftGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = 'org::allbinary::game::layer::special::SpecialFireGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_POUND // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_POUND'))] = $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))];
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = 'org::allbinary::game::layer::special::SpecialDownGameInputProcessor'->new($self);
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = 'org::allbinary::game::layer::special::SpecialUpGameInputProcessor'->new($self);
         $self->SUPER::initInputProcessors();
 }
 
@@ -392,12 +416,13 @@ sub initInputProcessors {
 # throws Exception
 sub processInput {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
         my $list = $self->getGameKeyEventList();
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->get($index);
             my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
-            $self->{inputProcessorArray}->[$key]->processEvent($layerManager, $org::allbinary::game::input::event::GameKeyEvent::NONE);
+            $self->{inputProcessorArray}->[$key]->processEvent($layerManager, ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')));
         }
         $list->clear();
         $self->groundFriction();
@@ -407,6 +432,7 @@ sub processInput {
 
 sub accelerate {
     my ($self, $accelerate) = @_;
+    return $self->SUPER::accelerate(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::math::BasicDecimal'))) && __PACKAGE__->can('SUPER::accelerate');
         $self->getVehicleProperties()->getVelocityProperties()->addVelocityi($accelerate->getUnscaled(), int($self->{rotationAnimationInterfaceP}->getAngleInfoP()->getAngle()), 90);
 }
 
@@ -414,6 +440,7 @@ sub accelerate {
 # throws Exception
 sub fireAll {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::fireAll(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::fireAll');
         my $angleInfo = $self->{rotationAnimationInterfaceP}->getAngleInfoP();
         my $angle = int(($angleInfo->getAngle() + $self->{slightAngle}));
         $self->{hashtable}->put('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(1), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(int('org::allbinary::math::AngleFactory'->getInstance()->getAt($angle)->getValue())));
@@ -424,6 +451,7 @@ sub fireAll {
 
 sub downgrade {
     my ($self) = @_;
+    return $self->SUPER::downgrade(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::downgrade');
         if ($self->getLevel() > 1) {
             $self->SUPER::downgrade();
         }
@@ -432,6 +460,7 @@ sub downgrade {
 
 sub upgrade {
     my ($self) = @_;
+    return $self->SUPER::upgrade(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::upgrade');
         $self->SUPER::upgrade();
         $self->initRangeHack();
 }
@@ -439,6 +468,7 @@ sub upgrade {
 
 sub groundFriction {
     my ($self) = @_;
+    return $self->SUPER::groundFriction(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::groundFriction');
         my $vehicleFrictionProperties = $self->getVehicleProperties()->getVehicleFrictionProperties();
         $self->getVehicleProperties()->getVehicleFrictionProperties()->friction($self->getVehicleProperties()->getVelocityProperties(), $vehicleFrictionProperties->getTireFrictionNominator());
 }
@@ -447,6 +477,7 @@ sub groundFriction {
 # throws Exception
 sub trackTo {
     my ($self, $reason) = @_;
+    return $self->SUPER::trackTo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::trackTo');
         my $waypointBehaviorBase = $self->{waypointBehaviorBase};
         my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
         my $point = $nextUnvisitedPathGeographicMapCellPosition->getMidPoint();
@@ -460,6 +491,7 @@ sub trackTo {
 # throws Exception
 sub trackToDXY {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::trackToDXY(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::trackToDXY');
         my $angleOfTarget = 0;
         $self->trackToDXYTargetAngle($dx, $dy, $angleOfTarget);
 }
@@ -468,10 +500,12 @@ sub trackToDXY {
 # throws Exception
 sub turnTo {
     my ($self, $dx, $dy, $targetAngle) = @_;
+    return $self->SUPER::turnTo(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::turnTo');
         my $waypointBehaviorBase = $self->{waypointBehaviorBase};
         my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
         my $evading = 0;
-        if ($self->getUnitWaypointBehavior()->getSensorAction() == 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{EVADE}) {
+        if (java::lang::Object::jsame($self->getUnitWaypointBehavior()->getSensorAction(), 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{EVADE})
+            ) {
             $self->{rtsLogHelper}->evade($self);
             $evading = 1;
             $targetAngle += 180;
@@ -484,32 +518,42 @@ sub turnTo {
             $self->{rtsLogHelper}->doneMoving($self);
             return 1;
         } elsif ((int($self->{movementAngle}->getValue())) == $angle) {
-            if ($dx > 0 && $self->{movementAngle} == $self->{angleFactory}->{LEFT}) {
+            if ($dx > 0 && java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{LEFT})
+            ) {
                 $self->{rtsLogHelper}->movingLeft($self);
                 return 0;
             }
-            if ($dx < 0 && $self->{movementAngle} == $self->{angleFactory}->{RIGHT}) {
+            if ($dx < 0 && java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{RIGHT})
+            ) {
                 $self->{rtsLogHelper}->movingRight($self);
                 return 0;
             }
-            if ($dy > 0 && $self->{movementAngle} == $self->{angleFactory}->{UP}) {
+            if ($dy > 0 && java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{UP})
+            ) {
                 $self->{rtsLogHelper}->movingUp($self);
                 return 0;
             }
-            if ($dy < 0 && $self->{movementAngle} == $self->{angleFactory}->{DOWN}) {
+            if ($dy < 0 && java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{DOWN})
+            ) {
                 $self->{rtsLogHelper}->movingDown($self);
                 return 0;
             }
             $self->{rtsLogHelper}->currentMoveEnded($self);
-            if ($self->{movementAngle} == $self->{angleFactory}->{LEFT} || $self->{movementAngle} == $self->{angleFactory}->{RIGHT}) {
+            if (java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{LEFT})
+             || java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{RIGHT})
+            ) {
                 $self->handleDeltalY($dx, $dy);
-            } elsif ($self->{movementAngle} == $self->{angleFactory}->{UP} || $self->{movementAngle} == $self->{angleFactory}->{DOWN}) {
+            } elsif (java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{UP})
+             || java::lang::Object::jsame($self->{movementAngle}, $self->{angleFactory}->{DOWN})
+            ) {
                 $self->handleDeltalX($dx, $dy);
             }
             return 1;
         } else {
-            if ($nextUnvisitedPathGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-                if ($self->{steeringInsideGeographicMapCellPosition} != $nextUnvisitedPathGeographicMapCellPosition) {
+            if (!java::lang::Object::jsame($nextUnvisitedPathGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+            ) {
+                if (!java::lang::Object::jsame($self->{steeringInsideGeographicMapCellPosition}, $nextUnvisitedPathGeographicMapCellPosition)
+            ) {
                     if (abs($dx) > abs($dy) && $dy != 0) {
                         $self->handleDeltalY($dx, $dy);
                     } elsif ($dx != 0) {
@@ -521,10 +565,10 @@ sub turnTo {
                 my $deltaAngle2 = $self->{movementAngle}->getValue() - $angle;
                 if ($deltaAngle2 > 0) {
                     $self->{rtsLogHelper}->rotateRight($self);
-                    $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::RIGHT));
+                    $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))));
                 } else {
                     $self->{rtsLogHelper}->rotateLeft($self);
-                    $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::LEFT));
+                    $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))));
                 }
                 return 1;
             } else {
@@ -537,6 +581,7 @@ sub turnTo {
 
 sub handleDeltalX {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::handleDeltalX(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::handleDeltalX');
         my $waypointBehaviorBase = $self->{waypointBehaviorBase};
         my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
         if ($dx > 0) {
@@ -552,6 +597,7 @@ sub handleDeltalX {
 
 sub handleDeltalY {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::handleDeltalY(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::handleDeltalY');
         my $waypointBehaviorBase = $self->{waypointBehaviorBase};
         my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
         if ($dy > 0) {
@@ -568,6 +614,7 @@ sub handleDeltalY {
 # throws Exception
 sub trackToDXYTargetAngle {
     my ($self, $dx, $dy, $targetAngle) = @_;
+    return $self->SUPER::trackToDXYTargetAngle(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::trackToDXYTargetAngle');
         my $list = $self->getUnitWaypointBehavior()->getSteeringVisitorList();
         if ($list->size() > 0) {
             for (my $index = $list->size() - 1; $index >= 0; $index--) {
@@ -578,7 +625,7 @@ sub trackToDXYTargetAngle {
                 }
             }
             $self->fireOrMove();
-        } elsif (!$self->turnTo($dx, $dy, $targetAngle)) {
+        } elsif (!($self->turnTo($dx, $dy, $targetAngle))) {
             $self->fireOrMove();
         }
 }
@@ -587,18 +634,19 @@ sub trackToDXYTargetAngle {
 # throws Exception
 sub fireOrMove {
     my ($self) = @_;
+    return $self->SUPER::fireOrMove(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::fireOrMove');
         my $gameKeyEventFactory = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
         if ($self->getUnitWaypointBehavior()->needToMove()) {
             $self->{rtsLayer2LogHelper}->steeringUp($self);
-            if ($self->{showMoreCaptionStates} && !$self->{captionAnimationHelper}->isShowing()) {
+            if ($self->{showMoreCaptionStates} && !($self->{captionAnimationHelper}->isShowing())) {
                 $self->{captionAnimationHelper}->update($org::allbinary::game::layer::unit::UnitLayer::MOVE, $self->{basicColorFactory}->{GREEN});
             }
-            $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::UP));
+            $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))));
         } else {
             $self->{captionAnimationHelper}->update('org::allbinary::string::CommonPhoneStrings'->getInstance()->{FIRE}, $self->{basicColorFactory}->{RED});
             $self->{rtsLayer2LogHelper}->steeringFireOrStop($self);
             $self->allStop();
-            $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::KEY_NUM0));
+            $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))));
             'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->fireEvent($self->getTrackingEvent());
         }
 }
@@ -606,6 +654,7 @@ sub fireOrMove {
 
 sub move {
     my ($self) = @_;
+    return $self->SUPER::move(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::move');
         try {
             my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
             my $velocityXScaled = int($velocityProperties->getVelocityXBasicDecimalP()->getScaled());
@@ -617,7 +666,8 @@ sub move {
                 my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
                 $self->{layerPartialCellPositionsUtil}->getAllDXY($geographicMapInterface, $self, $velocityXScaled, $velocityYScaled, 'org::allbinary::game::layer::unit::UnitLayer'->getPartialpositionlist());
                 my $cellPosition = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getCellPositionWithDrop('org::allbinary::game::layer::unit::UnitLayer'->getPartialpositionlist());
-                if ($cellPosition == $self->{cellPositionFactory}->{NONE}) {
+                if (java::lang::Object::jsame($cellPosition, $self->{cellPositionFactory}->{NONE})
+            ) {
                     my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
                     my $tiledLayerUtil = 'org::allbinary::game::layer::TiledLayerUtil'->getInstance();
                     my $x = $self->{x} + $velocityXScaled;
@@ -647,6 +697,7 @@ sub move {
 
 sub allStop {
     my ($self) = @_;
+    return $self->SUPER::allStop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::allStop');
         my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
         $velocityProperties->getVelocityXBasicDecimalP()->setint(0);
         $velocityProperties->getVelocityYBasicDecimalP()->setint(0);
@@ -655,6 +706,7 @@ sub allStop {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         if ($self->isVisible()) {
             $self->SUPER::paint($graphics);
             my $viewPosition = $self->getViewPosition();
@@ -675,6 +727,7 @@ sub paint {
 # throws Exception
 sub onBuildingEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onBuildingEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayerEvent'))) && __PACKAGE__->can('SUPER::onBuildingEvent');
         my $buildingLayer = $event->getRtsLayer();
         $self->getUnitWaypointBehavior()->moveAwayFromBuilding($buildingLayer);
 }
@@ -682,6 +735,7 @@ sub onBuildingEvent {
 
 sub getVehicleProperties {
     my ($self) = @_;
+    return $self->SUPER::getVehicleProperties(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getVehicleProperties');
         return $self->{vehicleProperties};
 }
 
@@ -689,6 +743,7 @@ sub getVehicleProperties {
 # throws Exception
 sub damage {
     my ($self, $damage, $damageType) = @_;
+    return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
         $self->SUPER::damage($damage, $damageType);
         $self->{damageFloaters}->add($damage);
         if ($damage > 0) {
@@ -700,6 +755,7 @@ sub damage {
 # throws Exception
 sub getDamage {
     my ($self, $damageType) = @_;
+    return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
         return 0;
 }
 
@@ -707,13 +763,14 @@ sub getDamage {
 # throws Exception
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "setDestroyed");
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
             'org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory'->getInstance($self->getGroupInterface()->[0])->removeListener($self->getUnitWaypointBehavior());
             'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->removeListener($self);
             'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->removeListener($self);
-            if (!$self->getHealthInterface()->isAlive()) {
+            if (!($self->getHealthInterface()->isAlive())) {
                 my $damage = $self->getHealthInterface()->getMaxHealth();
                 if ($damage > 10) {
                     'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'->getInstance());
@@ -735,13 +792,15 @@ sub setDestroyed {
 
 sub getLoad {
     my ($self) = @_;
-        return $self->{resourceLoad};
+    return $self->SUPER::getLoad(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLoad');
+        return unpack('l', pack('L', ($self->{resourceLoad}) & 0xffffffff));
 }
 
 
 # throws Exception
 sub clearResourceAnimation {
     my ($self) = @_;
+    return $self->SUPER::clearResourceAnimation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clearResourceAnimation');
         $self->{resourceAnimation} = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance()->getInstance(0);
 }
 
@@ -749,6 +808,7 @@ sub clearResourceAnimation {
 # throws Exception
 sub setLoad {
     my ($self, $resource) = @_;
+    return $self->SUPER::setLoad(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLoad');
         if ($resource > 0) {
             $self->{resourceAnimation} = $self->{initResourceAnimation};
         } else {
@@ -760,6 +820,7 @@ sub setLoad {
 
 sub addLoad {
     my ($self, $resource) = @_;
+    return $self->SUPER::addLoad(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addLoad');
         $self->{resourceLoad} += $resource;
 }
 
@@ -767,6 +828,7 @@ sub addLoad {
 # throws Exception
 sub handleCost {
     my ($self, $ownerLayer) = @_;
+    return $self->SUPER::handleCost(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::handleCost');
         if ($self->getLoad() > 0) {
             $self->{CAPITAL_EVENT}->setValue($self->getLoad());
             'org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory'->getInstance($ownerLayer->getGroupInterface()->[0])->fireEvent($self->{CAPITAL_EVENT});
@@ -777,6 +839,7 @@ sub handleCost {
 
 sub createHudPaintable {
     my ($self) = @_;
+    return $self->SUPER::createHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHudPaintable');
         my $rtsLayerHudPaintable = 'org::allbinary::game::layer::RTSLayerHudPaintable'->getInstance();
         $rtsLayerHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
         $rtsLayerHudPaintable->setRtsLayer($self);
@@ -786,6 +849,7 @@ sub createHudPaintable {
 
 sub getHudPaintable {
     my ($self) = @_;
+    return $self->SUPER::getHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHudPaintable');
         my $rtsLayerHudPaintable = 'org::allbinary::game::layer::RTSLayerHudPaintable'->getInstance();
         return $rtsLayerHudPaintable;
 }
@@ -793,6 +857,7 @@ sub getHudPaintable {
 
 sub getType {
     my ($self) = @_;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
         return 1;
 }
 
@@ -805,30 +870,35 @@ sub getStaticType {
 
 sub getUnitWaypointBehavior {
     my ($self) = @_;
+    return $self->SUPER::getUnitWaypointBehavior(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUnitWaypointBehavior');
         return $self->getWaypointBehavior();
 }
 
 
 sub getTrackingEvent {
     my ($self) = @_;
+    return $self->SUPER::getTrackingEvent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTrackingEvent');
         return $self->{trackingEvent};
 }
 
 
 sub getCaptionAnimationHelper {
     my ($self) = @_;
+    return $self->SUPER::getCaptionAnimationHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCaptionAnimationHelper');
         return $self->{captionAnimationHelper};
 }
 
 
 sub isSelfUpgradeable {
     my ($self) = @_;
+    return $self->SUPER::isSelfUpgradeable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isSelfUpgradeable');
         return 0;
 }
 
 
 sub getMaxResourceLoad {
     my ($self) = @_;
+    return $self->SUPER::getMaxResourceLoad(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxResourceLoad');
         return $self->{maxResourceLoad};
 }
 

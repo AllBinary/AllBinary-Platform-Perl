@@ -19,40 +19,47 @@ sub new {
 
 sub keyPressed {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
 }
 
 
 sub paintUnselected {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintUnselected(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintUnselected');
 }
 
 
 sub getLabelStringComponent {
     my ($self) = @_;
-        return $org::allbinary::graphics::form::item::ABStringComponent::NULL_STRING_COMPONENT;
+    return $self->SUPER::getLabelStringComponent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLabelStringComponent');
+        return ($org::allbinary::graphics::form::item::ABStringComponent::NULL_STRING_COMPONENT // java::lang::Object::jstatic('org::allbinary::graphics::form::item::ABStringComponent', 'NULL_STRING_COMPONENT'));
 }
 
 
 sub getMinimumWidth {
     my ($self) = @_;
-        return $self->SUPER::getMinimumWidth();
+    return $self->SUPER::getMinimumWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumWidth');
+        return unpack('l', pack('L', ($self->SUPER::getMinimumWidth()) & 0xffffffff));
 }
 
 
 sub getMinimumHeight {
     my ($self) = @_;
-        return $self->SUPER::getMinimumHeight();
+    return $self->SUPER::getMinimumHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumHeight');
+        return unpack('l', pack('L', ($self->SUPER::getMinimumHeight()) & 0xffffffff));
 }
 
 
 sub getLabel {
     my ($self) = @_;
+    return $self->SUPER::getLabel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLabel');
         return $self->SUPER::getLabel();
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->SUPER::paintXY($graphics, $x, $y);
 }
 

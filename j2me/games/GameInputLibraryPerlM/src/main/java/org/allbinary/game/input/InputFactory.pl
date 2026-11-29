@@ -35,7 +35,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::InputFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::InputFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::InputFactory::instance = 'org::allbinary::game::input::InputFactory'->new();
         }
         return $org::allbinary::game::input::InputFactory::instance;
@@ -66,7 +67,7 @@ sub getInstanceById {
             $id = -$id;
         }
         if ($id > scalar(@{$self->{inputIntegerArray}})) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Warning id: ")->appendint($id)->toString(), $self, $self->{commonStrings}->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Warning id: ")->appendint($id)), $self, $self->{commonStrings}->{GET_INSTANCE});
             return $self->{NO_INPUT};
         }
         return $self->{inputIntegerArray}->[$id];

@@ -36,7 +36,8 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if ($org::allbinary::midlet::AllBinaryMidlet::NULL_ALLBINARY_MIDLET == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::midlet::AllBinaryMidlet::NULL_ALLBINARY_MIDLET, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::midlet::AllBinaryMidlet::NULL_ALLBINARY_MIDLET = 'org::allbinary::midlet::AllBinaryMidlet'->new();
         }
         return $org::allbinary::midlet::AllBinaryMidlet::NULL_ALLBINARY_MIDLET;
@@ -54,10 +55,12 @@ sub new {
 
 sub setDisplay {
     my ($self, $newDisplay) = @_;
+    return $self->SUPER::setDisplay(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDisplay');
         my $title = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if ($newDisplay != $javax::microedition::lcdui::NullCanvas::NULL_CANVAS) {
+        if (!java::lang::Object::jsame($newDisplay, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')))
+            ) {
             $title = $newDisplay->getTitle();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{SETTING_})->append($title)->append($self->{_DISPLAY_})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($newDisplay))->toString(), $self, $self->{SET_DISPLAY});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{SETTING_})->append($title)->append($self->{_DISPLAY_})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($newDisplay))), $self, $self->{SET_DISPLAY});
         }
         my $display = $self->getDisplay();
         $display->setCurrent($newDisplay);
@@ -66,24 +69,28 @@ sub setDisplay {
 
 sub getDisplay {
     my ($self) = @_;
+    return $self->SUPER::getDisplay(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDisplay');
         return 'javax::microedition::lcdui::Display'->getDisplay($self);
 }
 
 
 sub getCurrentDisplayable {
     my ($self) = @_;
+    return $self->SUPER::getCurrentDisplayable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentDisplayable');
         return 'javax::microedition::lcdui::Display'->getDisplay($self)->getCurrent();
 }
 
 
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{midletDestroyed} = $destroyed;
 }
 
 
 sub isDestroyed {
     my ($self) = @_;
+    return $self->SUPER::isDestroyed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDestroyed');
         return $self->{midletDestroyed};
 }
 
@@ -91,23 +98,27 @@ sub isDestroyed {
 # throws MIDletStateChangeException
 sub startApp {
     my ($self) = @_;
+    return $self->SUPER::startApp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::startApp');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub pauseApp {
     my ($self) = @_;
+    return $self->SUPER::pauseApp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pauseApp');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub destroyAppInRunnable {
     my ($self, $unconditional, $isProgress) = @_;
+    return $self->SUPER::destroyAppInRunnable(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::destroyAppInRunnable');
 }
 
 
 sub destroyApp {
     my ($self, $unconditional) = @_;
+    return $self->SUPER::destroyApp(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::destroyApp');
         my $METHOD_NAME = "AllBinaryMidlet::destroyApp";
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $METHOD_NAME);
@@ -122,7 +133,8 @@ sub destroyApp {
 # throws Exception
 sub setStartStateHashtable {
     my ($self, $hashtable) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))->toString(), $self, "setStartStateHashtable");
+    return $self->SUPER::setStartStateHashtable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::setStartStateHashtable');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))), $self, "setStartStateHashtable");
         $self->{hashtable} = $hashtable;
 }
 
@@ -130,7 +142,8 @@ sub setStartStateHashtable {
 # throws Exception
 sub getStartStateHashtable {
     my ($self) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{hashtable}))->toString(), $self, "getStartStateHashtable");
+    return $self->SUPER::getStartStateHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartStateHashtable');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{hashtable}))), $self, "getStartStateHashtable");
         return $self->{hashtable};
 }
 
@@ -138,6 +151,7 @@ sub getStartStateHashtable {
 # throws Exception
 sub getCurrentStateHashtable {
     my ($self) = @_;
+    return $self->SUPER::getCurrentStateHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentStateHashtable');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getStateHashtable");
         return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
 }
@@ -145,6 +159,7 @@ sub getCurrentStateHashtable {
 
 sub commandAction {
     my ($self, $command, $displayable) = @_;
+    return $self->SUPER::commandAction(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::commandAction');
 }
 
 use java::lang::Object ();

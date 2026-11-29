@@ -66,7 +66,7 @@ sub getCurrent {
 }
 
 use java::lang::Object ();
-# use java::io::BufferedReader ();
+use java::io::BufferedReader ();
 # use java::io::FileReader ();
 use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::io::file::AbFileNativeUtil ();

@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             $self->{streetAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($self->getRequest());
             my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getTransformInfoInterface()->getStoreName());
@@ -45,7 +46,8 @@ sub isValid {
             if (!defined($taxInterface)) {
                 return 0;
             }
-            if ($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface) == 0) {
+            if (java::lang::Object::jsame($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface), 0)
+            ) {
                 return 0;
             }
             my $billingAddressesEntity = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'->new($self->getWeblisketSession()->getUserName());
@@ -56,13 +58,13 @@ sub isValid {
             my $size = $streetAddressList->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $aStreetAddress = $streetAddressList->get($index);
-                if ($aStreetAddress->getName()->compareTo($org::allbinary::business::user::address::ShippingAddressData::TAX) == 0) {
+                if ($aStreetAddress->getName()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
                     return 0;
                 }
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -73,6 +75,7 @@ sub isValid {
 # throws Exception
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getTransformInfoInterface()->getStoreName());
@@ -80,7 +83,8 @@ sub validationInfo {
             if (!defined($taxInterface)) {
                 $stringBuffer->append("Unable to Load Tax Component<br/>");
             } else {
-                if ($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface) == 0) {
+                if (java::lang::Object::jsame($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface), 0)
+            ) {
                     $stringBuffer->append("Unable to validate address with Tax Component<br/>");
                 }
             }
@@ -89,13 +93,13 @@ sub validationInfo {
             my $size = $streetAddressList->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $aStreetAddress = $streetAddressList->get($index);
-                if ($aStreetAddress->getName()->compareTo($org::allbinary::business::user::address::ShippingAddressData::TAX) == 0) {
+                if ($aStreetAddress->getName()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
                     $stringBuffer->append("Not a valid tax location<br/>");
                 }
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to create validateInfo", $self, "validationInfo()", $e);
             }
             return "Error Creating ValidationInfo";
@@ -105,12 +109,14 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -118,6 +124,7 @@ sub toValidationInfoNode {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

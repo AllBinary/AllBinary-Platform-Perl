@@ -46,12 +46,12 @@ sub new {
             my $data = pack("C*", @{$bytes});
             my $endIndex = rindex($data, ">");
             my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create(substr($data, 0, ($endIndex + 1) - (0)));
-            my $nodeList = $document->getElementsByTagName($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData::NAME);
+            my $nodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData', 'NAME')));
             $self->{logUtil}->putF("Number Of Profiles Specified: " . $nodeList->getLength(), $self, "Contructor");
             if (defined($nodeList)) {
                 $self->initProfiles($nodeList->item(0));
             } else {
-                die ($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME . " Name Node Node Children");
+                die (($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')) . " Name Node Node Children");
             }
             $self->{logUtil}->putF("Loaded: " . $self->{hashMap}->size() . " Configuration Profile Actions", $self, "Contructor");
         } else {
@@ -68,7 +68,7 @@ sub initProfiles {
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $profileNameNode = $nodeList->item($index);
-            if ($profileNameNode->getNodeName()->compareTo($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME) == 0) {
+            if ($profileNameNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData', 'NAME'))) == 0) {
                 my $genericProfile = 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'->new($profileNameNode);
                 $self->{hashMap}->put($genericProfile->getName(), $genericProfile);
                 $self->getDefaultListModelHelper()->add($genericProfile->getName());
@@ -118,7 +118,7 @@ sub remove {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData::NAME);
+        my $node = $document->createElement(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfilesData', 'NAME')));
         my $set = $self->{hashMap}->keySet();
         my $nameArray = $set->toArray();
         my $size = scalar(@{$nameArray});
@@ -151,10 +151,10 @@ sub save {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::DataOutputStream ();
+use java::io::DataOutputStream ();
 use java::io::File ();
-# use java::io::FileInputStream ();
-# use java::io::FileOutputStream ();
+use java::io::FileInputStream ();
+use java::io::FileOutputStream ();
 use java::util::HashMap ();
 use java::util::Set ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();

@@ -25,18 +25,21 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrac
 # throws Exception
 sub getFirstWaveWithTrack {
     my ($self, $track) = @_;
+    return $self->SUPER::getFirstWaveWithTrack(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFirstWaveWithTrack');
     die "abstract method getFirstWaveWithTrack";
 }
 
 
 sub getTotalTracks {
     my ($self) = @_;
+    return $self->SUPER::getTotalTracks(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotalTracks');
     die "abstract method getTotalTracks";
 }
 
 
 sub getTotalLevels {
     my ($self) = @_;
+    return $self->SUPER::getTotalLevels(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotalLevels');
     die "abstract method getTotalLevels";
 }
 

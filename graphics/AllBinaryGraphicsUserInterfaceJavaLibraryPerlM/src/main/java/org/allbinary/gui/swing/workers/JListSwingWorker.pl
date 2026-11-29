@@ -39,36 +39,42 @@ sub new {
 
 sub doInBackground {
     my ($self) = @_;
+    return $self->SUPER::doInBackground(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doInBackground');
         return undef;
 }
 
 
 sub done {
     my ($self) = @_;
+    return $self->SUPER::done(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::done');
         $self->getJList()->setModel($self->getListModel());
 }
 
 
 sub getJList {
     my ($self) = @_;
+    return $self->SUPER::getJList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getJList');
         return $self->{jList};
 }
 
 
 sub setJList {
     my ($self, $jList) = @_;
+    return $self->SUPER::setJList(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setJList');
         $self->{jList} = $jList;
 }
 
 
 sub getListModel {
     my ($self) = @_;
+    return $self->SUPER::getListModel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getListModel');
         return $self->{listModel};
 }
 
 
 sub setListModel {
     my ($self, $listModel) = @_;
+    return $self->SUPER::setListModel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setListModel');
         $self->{listModel} = $listModel;
 }
 

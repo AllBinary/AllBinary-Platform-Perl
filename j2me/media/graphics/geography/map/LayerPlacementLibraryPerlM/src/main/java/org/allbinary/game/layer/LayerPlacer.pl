@@ -80,13 +80,15 @@ sub getPoint {
     my ($self, $layerPlacementInterface) = @_;
         my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
         my $layerPlacementType = $layerPlacementInterface->getLayerType();
-        if ($layerPlacementType == 'org::allbinary::game::layer::LayerPlacementTypeFactory'->getInstance()->{MAP}) {
+        if (java::lang::Object::jsame($layerPlacementType, 'org::allbinary::game::layer::LayerPlacementTypeFactory'->getInstance()->{MAP})
+            ) {
             my $width = $layerPlacementInterface->getWidth();
             my $height = $layerPlacementInterface->getHeight();
             my $x = (($self->{dimension}->getX() - $width) / 2);
             my $y = (($self->{dimension}->getY() - $height) / 2);
             return $pointFactory->createXY($x, $y);
-        } elsif ($layerPlacementType == 'org::allbinary::game::layer::LayerPlacementTypeFactory'->getInstance()->{UP}) {
+        } elsif (java::lang::Object::jsame($layerPlacementType, 'org::allbinary::game::layer::LayerPlacementTypeFactory'->getInstance()->{UP})
+            ) {
             my $width = $layerPlacementInterface->getWidth();
             my $height = $layerPlacementInterface->getHeight();
             my $x = (($self->{dimension}->getX() - $width) / 2);

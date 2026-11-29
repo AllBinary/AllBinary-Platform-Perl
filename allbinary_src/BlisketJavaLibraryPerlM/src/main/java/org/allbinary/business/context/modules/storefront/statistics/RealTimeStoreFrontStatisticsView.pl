@@ -50,7 +50,8 @@ sub toXmlNode {
         my $storeFrontOrdersHistoryStatisticsInterface = $self->{storeFrontStatisticsInterface}->getOrders();
         my $storeFrontOrdersHistoryStatisticsDomNodeInterface = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView'->new($storeFrontOrdersHistoryStatisticsInterface);
         $node->appendChild($storeFrontOrdersHistoryStatisticsDomNodeInterface->toXmlNode($document));
-        if ($self->{userRole} == 'org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{ADMINISTRATOR}) {
+        if (java::lang::Object::jsame($self->{userRole}, 'org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{ADMINISTRATOR})
+            ) {
             my $storeFrontUsersStatisticsInterface = $self->{storeFrontStatisticsInterface}->getUsers();
             my $storeFrontUsersStatisticsDomNodeInterface = 'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView'->new($storeFrontUsersStatisticsInterface);
             $node->appendChild($storeFrontUsersStatisticsDomNodeInterface->toXmlNode($document));

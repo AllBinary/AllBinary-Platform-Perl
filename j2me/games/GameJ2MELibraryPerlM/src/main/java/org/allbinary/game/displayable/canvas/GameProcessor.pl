@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{gameCanvas}->processPlayingGame();
 }
 

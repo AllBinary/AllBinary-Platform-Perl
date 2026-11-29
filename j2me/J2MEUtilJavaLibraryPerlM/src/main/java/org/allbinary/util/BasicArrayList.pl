@@ -36,10 +36,10 @@ sub addAt {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         }
         $self->ensureCapacity($self->{currentIndex} + 1);
-        @{$self->{objectArray}}[$index + 1 .. $index + 1 + $self->{currentIndex} - $index - 1] = @{$self->{objectArray}}[$index .. $index + $self->{currentIndex} - $index - 1];
+        java::lang::System::arraycopy($self->{objectArray}, $index, $self->{objectArray}, $index + 1, $self->{currentIndex} - $index);
         $self->{objectArray}->[$index] = $element;
         $self->{currentIndex}++;
 }
@@ -61,12 +61,12 @@ sub removeAt {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         }
         my $oldValue = $self->{objectArray}->[$index];
         my $numMoved = $self->{currentIndex} - $index - 1;
         if ($numMoved > 0) {
-            @{$self->{objectArray}}[$index .. $index + $numMoved - 1] = @{$self->{objectArray}}[$index + 1 .. $index + 1 + $numMoved - 1];
+            java::lang::System::arraycopy($self->{objectArray}, $index + 1, $self->{objectArray}, $index, $numMoved);
         }
         $self->{objectArray}->[--$self->{currentIndex}] = undef;
         return $oldValue;
@@ -80,7 +80,7 @@ sub remove {
                 if (!defined($self->{objectArray}->[$index])) {
                     my $numMoved = $self->{currentIndex} - $index - 1;
                     if ($numMoved > 0) {
-                        @{$self->{objectArray}}[$index .. $index + $numMoved - 1] = @{$self->{objectArray}}[$index + 1 .. $index + 1 + $numMoved - 1];
+                        java::lang::System::arraycopy($self->{objectArray}, $index + 1, $self->{objectArray}, $index, $numMoved);
                     }
                     $self->{objectArray}->[--$self->{currentIndex}] = undef;
                     return 1;
@@ -88,10 +88,11 @@ sub remove {
             }
         } else {
             for (my $index = 0; $index < $self->{currentIndex}; $index++) {
-                if ($anyType == $self->{objectArray}->[$index] || $anyType->equals($self->{objectArray}->[$index])) {
+                if (java::lang::Object::jsame($anyType, $self->{objectArray}->[$index])
+             || java::lang::Object::jequals($anyType, $self->{objectArray}->[$index])) {
                     my $numMoved = $self->{currentIndex} - $index - 1;
                     if ($numMoved > 0) {
-                        @{$self->{objectArray}}[$index .. $index + $numMoved - 1] = @{$self->{objectArray}}[$index + 1 .. $index + 1 + $numMoved - 1];
+                        java::lang::System::arraycopy($self->{objectArray}, $index + 1, $self->{objectArray}, $index, $numMoved);
                     }
                     $self->{objectArray}->[--$self->{currentIndex}] = undef;
                     return 1;
@@ -138,7 +139,7 @@ sub addAll {
     my ($self, $newObjectArray) = @_;
         my $numSize = scalar(@{$newObjectArray});
         $self->ensureCapacity($self->{currentIndex} + $numSize);
-        @{$self->{objectArray}}[$self->{currentIndex} .. $self->{currentIndex} + $numSize - 1] = @{$newObjectArray}[0 .. 0 + $numSize - 1];
+        java::lang::System::arraycopy($newObjectArray, 0, $self->{objectArray}, $self->{currentIndex}, $numSize);
         $self->{currentIndex} += $numSize;
         return $numSize != 0;
 }
@@ -171,17 +172,17 @@ sub indexOf {
         if (!defined($anyType)) {
             for (my $i = 0; $i < $self->{currentIndex}; $i++) {
                 if (!defined($self->{objectArray}->[$i])) {
-                    return $i;
+                    return unpack('l', pack('L', ($i) & 0xffffffff));
                 }
             }
         } else {
             for (my $i = 0; $i < $self->{currentIndex}; $i++) {
-                if ($anyType->equals($self->{objectArray}->[$i])) {
-                    return $i;
+                if (java::lang::Object::jequals($anyType, $self->{objectArray}->[$i])) {
+                    return unpack('l', pack('L', ($i) & 0xffffffff));
                 }
             }
         }
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
@@ -190,17 +191,17 @@ sub lastIndexOf {
         if (!defined($anyType)) {
             for (my $i = $self->{currentIndex} - 1; $i >= 0; $i--) {
                 if (!defined($self->{objectArray}->[$i])) {
-                    return $i;
+                    return unpack('l', pack('L', ($i) & 0xffffffff));
                 }
             }
         } else {
             for (my $i = $self->{currentIndex} - 1; $i >= 0; $i--) {
-                if ($anyType->equals($self->{objectArray}->[$i])) {
-                    return $i;
+                if (java::lang::Object::jequals($anyType, $self->{objectArray}->[$i])) {
+                    return unpack('l', pack('L', ($i) & 0xffffffff));
                 }
             }
         }
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
@@ -212,7 +213,7 @@ sub get {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         }
         return $self->{objectArray}->[$index];
 }
@@ -226,7 +227,7 @@ sub set {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         }
         my $oldValue = $self->{objectArray}->[$index];
         $self->{objectArray}->[$index] = $element;
@@ -245,7 +246,7 @@ sub clear {
 
 sub size {
     my ($self) = @_;
-        return $self->{currentIndex};
+        return unpack('l', pack('L', ($self->{currentIndex}) & 0xffffffff));
 }
 
 
@@ -272,7 +273,7 @@ sub toArrayType {
         if (scalar(@{$objectArray}) < $self->{currentIndex}) {
             return $self->{arrayUtil}->copyOfType($self->{objectArray}, $self->{currentIndex}, ref($objectArray));
         }
-        @{$objectArray}[0 .. 0 + $self->{currentIndex} - 1] = @{$self->{objectArray}}[0 .. 0 + $self->{currentIndex} - 1];
+        java::lang::System::arraycopy($self->{objectArray}, 0, $objectArray, 0, $self->{currentIndex});
         if (scalar(@{$objectArray}) > $self->{currentIndex}) {
             $objectArray->[$self->{currentIndex}] = undef;
         }
@@ -298,10 +299,10 @@ sub toString {
         my $COMMA_SEP = 'org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP};
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         for (my $index = 0; $index < $self->{currentIndex}; $index++) {
-            $stringBuffer->append($self->{objectArray}->[$index]->toString());
+            $stringBuffer->append(java::lang::Object::jstring($self->{objectArray}->[$index]));
             $stringBuffer->append($COMMA_SEP);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

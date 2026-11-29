@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onGeographicMapCellPositionEvent {
     my ($self, $geographicMapCellPositionEvent) = @_;
+    return $self->SUPER::onGeographicMapCellPositionEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onGeographicMapCellPositionEvent');
     die "abstract method onGeographicMapCellPositionEvent";
 }
 
@@ -32,6 +33,7 @@ sub onGeographicMapCellPositionEvent {
 # throws Exception
 sub onRemoveGeographicMapCellPositionEvent {
     my ($self, $geographicMapCellPositionEvent) = @_;
+    return $self->SUPER::onRemoveGeographicMapCellPositionEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onRemoveGeographicMapCellPositionEvent');
     die "abstract method onRemoveGeographicMapCellPositionEvent";
 }
 

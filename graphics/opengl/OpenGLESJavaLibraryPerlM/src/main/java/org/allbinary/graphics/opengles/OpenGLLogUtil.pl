@@ -33,20 +33,20 @@ sub getInstance {
 sub logError_j1 {
     my ($self, $gl) = @_;
         my $error = $gl->glGetError();
-        if ($error != $javax::microedition::khronos::opengles::GL10::GL_NO_ERROR) {
+        if ($error != ($javax::microedition::khronos::opengles::GL10::GL_NO_ERROR // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_NO_ERROR'))) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append('org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{GL_ERROR_LABEL});
             $stringBuffer->appendint($error);
             if ($error == 1281) {
                 $stringBuffer->append($self->{MAX_TEXTURE});
                 my $maxTextureSize = [(0) x (1)];
-                $gl->glGetIntegerv($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE, $maxTextureSize, 0);
+                $gl->glGetIntegerv(($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_MAX_TEXTURE_SIZE')), $maxTextureSize, 0);
                 $stringBuffer->appendint($maxTextureSize->[0]);
             }
             if ($error == 1280) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, 'org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{SET});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, 'org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{SET});
             } else {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log($stringBuffer->toString(), $self);
+                'org::allbinary::logic::communication::log::ForcedLogUtil'->log(java::lang::Object::jstring($stringBuffer), $self);
             }
         }
 }
@@ -55,26 +55,26 @@ sub logError_j1 {
 sub logError_j2 {
     my ($self, $gl, $image) = @_;
         my $error = $gl->glGetError();
-        if ($error != $javax::microedition::khronos::opengles::GL10::GL_NO_ERROR) {
+        if ($error != ($javax::microedition::khronos::opengles::GL10::GL_NO_ERROR // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_NO_ERROR'))) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append('org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{GL_ERROR_LABEL});
             $stringBuffer->appendint($error);
             if ($error == 1281) {
                 $stringBuffer->append($self->{MAX_TEXTURE});
                 my $maxTextureSize = [(0) x (1)];
-                $gl->glGetIntegerv($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE, $maxTextureSize, 0);
+                $gl->glGetIntegerv(($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_MAX_TEXTURE_SIZE')), $maxTextureSize, 0);
                 $stringBuffer->appendint($maxTextureSize->[0]);
             }
             $stringBuffer->append($self->{IMAGE});
-            $stringBuffer->append($image->toString());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $self->{LOG_ERROR});
+            $stringBuffer->append(java::lang::Object::jstring($image));
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $self->{LOG_ERROR});
         }
 }
 
 sub logError {
     my ($invocant, @arguments) = @_;
-    return $invocant->logError_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->logError_j2(@arguments) if scalar(@arguments) == 2;
+    return logError_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return logError_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method logError takes " . scalar(@arguments) . " arguments";
 }
 

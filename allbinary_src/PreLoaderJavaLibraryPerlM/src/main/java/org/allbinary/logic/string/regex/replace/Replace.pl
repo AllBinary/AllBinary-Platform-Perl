@@ -106,23 +106,23 @@ sub upTo {
                     }
                     $nextKey = $keys->[0];
                     $end = $begin + length($nextKey);
-                    $newStringBuffer->delete(0, $newStringBuffer->length());
+                    $newStringBuffer->delete(0, java::lang::Object::jstring_call($newStringBuffer, 'length'));
                     $newStringBuffer->append(substr($replace, 0, ($begin) - (0)));
                     $newStringBuffer->append($values->[0]);
-                    $index = $newStringBuffer->length();
+                    $index = java::lang::Object::jstring_call($newStringBuffer, 'length');
                     $newStringBuffer->append(substr($replace, $end, (length($replace)) - ($end)));
-                    $replace = $newStringBuffer->toString();
+                    $replace = java::lang::Object::jstring($newStringBuffer);
                     if (scalar(@{$keys}) > 1) {
                         $nextSecondKey = $keys->[1];
                         $begin2 = index($replace, $nextSecondKey, $index);
                         if ($begin2 != -1) {
                             my $end2 = $begin2 + length($nextSecondKey);
-                            $newStringBuffer->delete(0, $newStringBuffer->length());
+                            $newStringBuffer->delete(0, java::lang::Object::jstring_call($newStringBuffer, 'length'));
                             $newStringBuffer->append(substr($replace, 0, ($begin2) - (0)));
                             $newStringBuffer->append($values->[1]);
-                            $index = $newStringBuffer->length();
+                            $index = java::lang::Object::jstring_call($newStringBuffer, 'length');
                             $newStringBuffer->append(substr($replace, $end2, (length($replace)) - ($end2)));
-                            $replace = $newStringBuffer->toString();
+                            $replace = java::lang::Object::jstring($newStringBuffer);
                         }
                     }
                     $totalNumberOfReplaces++;
@@ -135,7 +135,7 @@ sub upTo {
             }
         }
         if ($totalNumberOfReplaces > 0) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{REPLACE})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{REPLACE})) {
                 $self->{logUtil}->putF("Total Number Of Replaces: " . $totalNumberOfReplaces, $self, $self->{ALL});
             }
         }
@@ -156,16 +156,16 @@ sub line {
             $value = $self->{hashMap}->get($key);
             my $index = 0;
             while ($index < length($replace)) {
-                $newStringBuffer->delete(0, $newStringBuffer->length());
+                $newStringBuffer->delete(0, java::lang::Object::jstring_call($newStringBuffer, 'length'));
                 my $begin = index($replace, $key, $index);
                 if ($begin != -1) {
                     print($self->{FOUND_KEY}, "\n");
                     my $end = index($replace, "\n", $begin + length($key)) + 1;
                     if ($end >= 0) {
                         $newStringBuffer->append(substr($replace, 0, ($begin) - (0)));
-                        $index = $newStringBuffer->length();
+                        $index = java::lang::Object::jstring_call($newStringBuffer, 'length');
                         $newStringBuffer->append(substr($replace, $end, (length($replace)) - ($end)));
-                        $replace = $newStringBuffer->toString();
+                        $replace = java::lang::Object::jstring($newStringBuffer);
                         $totalNumberOfReplaces++;
                     }
                 } else {
@@ -173,7 +173,7 @@ sub line {
                 }
             }
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{REPLACE})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{REPLACE})) {
             $self->{logUtil}->putF("Total Number Of Replaces: " . $totalNumberOfReplaces, $self, $self->{ALL});
         }
         return $replace;

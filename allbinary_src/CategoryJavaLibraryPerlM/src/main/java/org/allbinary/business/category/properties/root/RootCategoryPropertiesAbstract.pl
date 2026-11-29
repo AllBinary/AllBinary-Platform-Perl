@@ -69,14 +69,14 @@ sub setRootFilePath_j1_2 {
 
 sub setRootFilePath {
     my ($invocant, @arguments) = @_;
-    return $invocant->setRootFilePath_j1(@arguments) if scalar(@arguments) == 1;
+    return setRootFilePath_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method setRootFilePath takes " . scalar(@arguments) . " arguments";
 }
 
 sub setRootFilePath_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->setRootFilePath_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->setRootFilePath_j1_2(@arguments);
+    return setRootFilePath_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbPath'));
+    return setRootFilePath_j1_2($invocant, @arguments);
 }
 
 

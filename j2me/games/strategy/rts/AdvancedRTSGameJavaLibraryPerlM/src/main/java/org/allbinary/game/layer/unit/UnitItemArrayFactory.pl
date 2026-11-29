@@ -55,7 +55,7 @@ sub createNamedFlagItem {
     my ($self, $flagResources, $name, $layerInterfaceFactoryInterface) = @_;
         my $IMAGE_CACHE = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance();
         my $image = $IMAGE_CACHE->getWithKey($flagResources->{RESOURCE_ICON});
-        my $item = 'org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem'->new($name, $image, $javax::microedition::lcdui::ImageItem::LAYOUT_DEFAULT, $flagResources->{NAME}, $self->{basicColor}, ['org::allbinary::game::layer::item::RTSLayerTextAnimation'->new('org::allbinary::game::layer::RTSGameStrings'->getInstance()->{DRAGGABLE}, $image)], $layerInterfaceFactoryInterface);
+        my $item = 'org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem'->new($name, $image, ($javax::microedition::lcdui::ImageItem::LAYOUT_DEFAULT // java::lang::Object::jstatic('javax::microedition::lcdui::ImageItem', 'LAYOUT_DEFAULT')), $flagResources->{NAME}, $self->{basicColor}, ['org::allbinary::game::layer::item::RTSLayerTextAnimation'->new('org::allbinary::game::layer::RTSGameStrings'->getInstance()->{DRAGGABLE}, $image)], $layerInterfaceFactoryInterface);
         return $item;
 }
 
@@ -76,11 +76,12 @@ sub getResources {
 sub indexOf {
     my ($self, $basicGameResources) = @_;
         for (my $index = scalar(@{$self->{resources}}) - 1; $index >= 0; $index--) {
-            if ($self->{resources}->[$index] == $basicGameResources) {
-                return $index;
+            if (java::lang::Object::jsame($self->{resources}->[$index], $basicGameResources)
+            ) {
+                return unpack('l', pack('L', ($index) & 0xffffffff));
             }
         }
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 use java::lang::Object ();

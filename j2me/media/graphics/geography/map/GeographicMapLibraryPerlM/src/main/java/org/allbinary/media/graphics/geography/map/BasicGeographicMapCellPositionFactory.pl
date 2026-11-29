@@ -79,7 +79,7 @@ sub visit {
             }
         } catch ($e) {
             my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-            $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($rows)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($columns)->append($commonSeps->{BRACKET_CLOSE})->toString(), $self, "visit", $e);
+            $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($rows)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($columns)->append($commonSeps->{BRACKET_CLOSE})), $self, "visit", $e);
             die $e;
         }
 }
@@ -113,13 +113,13 @@ sub createInstance {
 
 sub getColumns {
     my ($self) = @_;
-        return $self->{columns};
+        return unpack('l', pack('L', ($self->{columns}) & 0xffffffff));
 }
 
 
 sub getRows {
     my ($self) = @_;
-        return $self->{rows};
+        return unpack('l', pack('L', ($self->{rows}) & 0xffffffff));
 }
 
 use java::lang::Object ();

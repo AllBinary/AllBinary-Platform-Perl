@@ -24,10 +24,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::di
 sub _init_fields {
     my ($self) = @_;
     $self->{NO_COMMAND} = 'javax::microedition::lcdui::Command'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, -1, -1);
-    $self->{GAUGE_CHANGE} = 'javax::microedition::lcdui::Command'->new("GAUGE_CHANGE", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::ITEM, 1);
-    $self->{SET_DISPLAYABLE} = 'javax::microedition::lcdui::Command'->new("Display", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 2);
-    $self->{PAUSE_COMMAND} = 'javax::microedition::lcdui::Command'->new("Pause", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 0);
-    $self->{RESUME_COMMAND} = 'javax::microedition::lcdui::Command'->new("Resume", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 0);
+    $self->{GAUGE_CHANGE} = 'javax::microedition::lcdui::Command'->new("GAUGE_CHANGE", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::ITEM // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'ITEM')), 1);
+    $self->{SET_DISPLAYABLE} = 'javax::microedition::lcdui::Command'->new("Display", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2);
+    $self->{PAUSE_COMMAND} = 'javax::microedition::lcdui::Command'->new("Pause", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 0);
+    $self->{RESUME_COMMAND} = 'javax::microedition::lcdui::Command'->new("Resume", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 0);
 }
 
 

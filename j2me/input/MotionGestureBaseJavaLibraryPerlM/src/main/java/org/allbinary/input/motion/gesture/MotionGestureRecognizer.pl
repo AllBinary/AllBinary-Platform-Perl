@@ -87,7 +87,9 @@ sub processReleasedMotionEvent {
 # throws Exception
 sub processDraggedMotionEvent {
     my ($self, $current, $deviceId, $buttonMask) = @_;
-        if ($self->{previous} == $self->{origin} || $self->{intermediate} == $self->{origin}) {
+        if (java::lang::Object::jsame($self->{previous}, $self->{origin})
+             || java::lang::Object::jsame($self->{intermediate}, $self->{origin})
+            ) {
             $self->{previous} = $current;
             $self->{intermediate} = $current;
             return;

@@ -48,33 +48,37 @@ sub new {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onCompleteMotionGestureInputEvent {
     my ($self, $completeMotionGestureInputEvent) = @_;
+    return $self->SUPER::onCompleteMotionGestureInputEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::CompleteMotionGestureInputEvent'))) && __PACKAGE__->can('SUPER::onCompleteMotionGestureInputEvent');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onCompleteMotionGestureInputEvent");
             my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
             my $gameKeyCompleteMotionGestureInputEvent = $completeMotionGestureInputEvent;
             my $gameKey = $gameKeyCompleteMotionGestureInputEvent->getGameKey();
             my $motionGestureInput = $completeMotionGestureInputEvent->getMotionGestureInput();
-            if ($motionGestureInput == $touchMotionGestureFactory->{RELEASED}) {
+            if (java::lang::Object::jsame($motionGestureInput, $touchMotionGestureFactory->{RELEASED})
+            ) {
                 $self->{logUtil}->putF($self->{RELEASE}, $self, $self->{METHOD_NAME});
                 $self->{released} = 1;
                 return;
             }
-            if ($motionGestureInput == 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{NO_MOTION} && !$self->{timeHelper}->isTimeTNT()) {
+            if (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{NO_MOTION})
+             && !($self->{timeHelper}->isTimeTNT())) {
                 $self->{logUtil}->putF($self->{FAST_REPEAT}, $self, $self->{METHOD_NAME});
                 return;
             }
-            if (!$self->{released}) {
+            if (!($self->{released})) {
                 $self->{logUtil}->putF($self->{IGNORE}, $self, $self->{METHOD_NAME});
                 return;
             }
             $self->{released} = 0;
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("GameKey: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($gameKey))->append(" MotionGestureInput: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($motionGestureInput))->toString(), $self, $self->{METHOD_NAME});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("GameKey: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($gameKey))->append(" MotionGestureInput: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($motionGestureInput))), $self, $self->{METHOD_NAME});
             $self->{inputMappingInterface}->processInputMapping($gameKey, $motionGestureInput);
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{METHOD_NAME}, $e);
@@ -84,6 +88,7 @@ sub onCompleteMotionGestureInputEvent {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         'org::allbinary::game::input::CompleteMotionGestureInputEventHandler'->getInstance()->removeListener($self);
 }
 

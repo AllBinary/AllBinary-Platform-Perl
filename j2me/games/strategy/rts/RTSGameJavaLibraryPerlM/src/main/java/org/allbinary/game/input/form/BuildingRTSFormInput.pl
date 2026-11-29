@@ -60,6 +60,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
@@ -78,6 +79,7 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub processGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
+    return $self->SUPER::processGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processGameSpecific');
         $self->SUPER::process($layerManager);
         $self->buildFromMotionInput($rtsPlayerLayerInterface, $layerManager, $item, $itemIndex);
 }
@@ -85,12 +87,14 @@ sub processGameSpecific {
 
 sub isPositionBlocked {
     my ($self) = @_;
+    return $self->SUPER::isPositionBlocked(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPositionBlocked');
         return $self->{dropCellPositionHistory}->isCellPositionWithDrop($self->getSelectedGeographicCellPosition());
 }
 
 
 sub isDemoLocked {
     my ($self, $item) = @_;
+    return $self->SUPER::isDemoLocked(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::isDemoLocked');
         my $factoryItem = $item;
         my $layerInterfaceFactoryInterface = $factoryItem->getLayerInterfaceFactoryInterface();
         if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked() && $layerInterfaceFactoryInterface->isDemoLocked()) {
@@ -104,6 +108,7 @@ sub isDemoLocked {
 # throws Exception
 sub buildFromMotionInput {
     my ($self, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
+    return $self->SUPER::buildFromMotionInput(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::buildFromMotionInput');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         $self->{logUtil}->putF($commonStrings->{START}, $self, "buildFromMotionInput");
         if (!defined($layerManager)) {
@@ -117,12 +122,14 @@ sub buildFromMotionInput {
             return;
         }
         my $geographicMapCellPosition = $self->getSelectedGeographicCellPosition();
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            if (!$self->isPositionBlocked()) {
+        if (!java::lang::Object::jsame($geographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+            ) {
+            if (!($self->isPositionBlocked())) {
                 my $geographicMapCellType = $geographicMapInterface->getCellTypeAt($geographicMapCellPosition);
                 my $raceTrackGeographicMapCellTypeFactory = $geographicMapInterface->getGeographicMapCellTypeFactory();
-                if (!$raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellType)) {
-                    if ($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+                if (!($raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellType))) {
+                    if (java::lang::Object::jsame($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
                         $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = $self->getInstance($layerManager, $item, $geographicMapCellPosition);
                     } else {
                         my $positionedLayer = $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex];
@@ -134,19 +141,19 @@ sub buildFromMotionInput {
                     $self->attemptBuild($rtsPlayerLayerInterface, $layerManager, $rtsLayer, $itemIndex);
                 } else {
                     $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                    if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                    if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                         'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildOnPathGameNotificationEvent});
                     }
                 }
             } else {
                 $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{spotTakenGameNotificationEvent});
                 }
             }
         } else {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{selectBuildSpotGameNotificationEvent});
             }
         }
@@ -156,10 +163,11 @@ sub buildFromMotionInput {
 # throws Exception
 sub attemptBuild {
     my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface, $itemIndex) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Layer: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))->toString(), $self, "attemptBuild");
+    return $self->SUPER::attemptBuild(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::attemptBuild');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Layer: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))), $self, "attemptBuild");
         my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
         my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
-        if (!$self->isBuildAttemptValid($rtsPlayerLayerInterface, $layerInterface)) {
+        if (!($self->isBuildAttemptValid($rtsPlayerLayerInterface, $layerInterface))) {
             return 0;
         }
         my $geographicMapCellType = undef;
@@ -170,7 +178,7 @@ sub attemptBuild {
             my $raceTrackGeographicMapCellTypeFactory = $geographicMapInterface->getGeographicMapCellTypeFactory();
             if ($raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellType)) {
                 $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{roadCollisionGameNotificationEvent});
                 }
                 return 0;
@@ -185,7 +193,7 @@ sub attemptBuild {
         $stringBuffer->appendint($cost);
         $stringBuffer->append(" with ");
         $stringBuffer->appendint(int($capital->getTotalMoney()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "attemptBuild");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "attemptBuild");
         if ($cost <= $capital->getTotalMoney()) {
             $layerInterface->construct($rtsPlayerLayerInterface);
             $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
@@ -194,7 +202,7 @@ sub attemptBuild {
             return 1;
         } else {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
             }
             return 0;
@@ -205,25 +213,26 @@ sub attemptBuild {
 # throws Exception
 sub isBuildAttemptValid {
     my ($self, $rtsPlayerLayerInterface, $layerInterface) = @_;
+    return $self->SUPER::isBuildAttemptValid(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::isBuildAttemptValid');
         my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
         my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
         if ($self->{dropCellPositionHistory}->anyCellPositionWithDrop($occupyList)) {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildingCollisionGameNotificationEvent});
             }
             return 0;
         }
         if ($self->{isUnitProducer} && $self->{dropCellPositionHistory}->anyCellPositionWithDrop($geographicMapCellPositionArea->getSurroundingGeographicMapCellPositionList())) {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{structureToCloseCollisionGameNotificationEvent});
             }
             return 0;
         } else {
             if ($self->isSurroundingCellsOffMap($layerInterface)) {
                 $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+                if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                     'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{mapEdgeGameNotificationEvent});
                 }
                 return 0;
@@ -236,6 +245,7 @@ sub isBuildAttemptValid {
 # throws Exception
 sub add {
     my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::add');
         my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
         my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
         $self->{dropCellPositionHistory}->addAll($occupyList, $layerInterface);
@@ -243,7 +253,7 @@ sub add {
         $rtsPlayerGameInput->setSelectedRTSLayer($layerInterface, $self->getSelectedGeographicCellPosition());
         $layerManager->append($layerInterface);
         $rtsPlayerLayerInterface->add('org::allbinary::media::audio::BuildingSound'->getInstance());
-        if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+        if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
             'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildingGameNotificationEvent});
         }
 }
@@ -251,6 +261,7 @@ sub add {
 
 sub isSurroundingCellsOffMap {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::isSurroundingCellsOffMap(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::isSurroundingCellsOffMap');
         my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
         my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
         my $surroundList = $geographicMapCellPositionArea->getSurroundingGeographicMapCellPositionList();
@@ -263,7 +274,7 @@ sub isSurroundingCellsOffMap {
         $stringBuffer->appendint($surroundSize);
         $stringBuffer->append(" surroundList: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($surroundList));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "isSurroundingCellsOffMap");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "isSurroundingCellsOffMap");
         my $isSurroundOffMap = 0;
         if ($occupySize == 1 && $surroundSize != 8) {
             $isSurroundOffMap = 1;

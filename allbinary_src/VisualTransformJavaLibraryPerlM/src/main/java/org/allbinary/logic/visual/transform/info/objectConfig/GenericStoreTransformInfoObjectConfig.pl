@@ -70,7 +70,7 @@ sub _new4 {
 # throws Exception
 sub generate_j1 {
     my ($self, $objectConfigDocument) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->getTransformInfoInterface())) {
@@ -78,7 +78,7 @@ sub generate_j1 {
             } else {
                 $stringBuffer->append("No Owner!?#\@");
             }
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "generate()");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "generate()");
         }
         my $transformInfoHttpStoreInterface = $self->getTransformInfoInterface();
         my $objectConfigDocumentString = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($objectConfigDocument);
@@ -90,6 +90,7 @@ sub generate_j1 {
 # throws Exception
 sub createReplaceHashMap {
     my ($self, $transformInfoHttpStoreInterface, $objectConfigDocumentString) = @_;
+    return $self->SUPER::createReplaceHashMap(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::visual::transform::info::TransformInfoHttp'))) && __PACKAGE__->can('SUPER::createReplaceHashMap');
         my $storeName = $transformInfoHttpStoreInterface->getStoreName();
         my $hashMap = $self->createHashMap($transformInfoHttpStoreInterface, $objectConfigDocumentString);
         my $transformInfoObjectConfigData = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance();
@@ -103,21 +104,22 @@ sub createReplaceHashMap {
 # throws Exception
 sub createHashMap {
     my ($self, $transformInfoHttpStoreInterface, $objectConfigDocumentString) = @_;
+    return $self->SUPER::createHashMap(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::visual::transform::info::TransformInfoHttp'))) && __PACKAGE__->can('SUPER::createHashMap');
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         my $storeName = $transformInfoHttpStoreInterface->getStoreName();
         my $propertiesHashMap = $transformInfoHttpStoreInterface->getPropertiesHashMap();
         my $templateNameOverride = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($propertiesHashMap->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{PARTIAL}));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("TemplateNameOverride: " . $templateNameOverride, $self, "generate()");
         }
         my $templateNameStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $templateNameStringBuffer->append($storeName);
         $templateNameStringBuffer->append($templateNameOverride);
         $templateNameStringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $templateNameStringBuffer->append($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME);
+        $templateNameStringBuffer->append(($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME')));
         my $templateNameKey = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{VARKEY} + 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OWNER};
         if (index($objectConfigDocumentString, $templateNameKey) != -1) {
-            my $templateInterface = 'org::allbinary::logic::visual::transform::template::TransformTemplateFactory'->getInstance()->getInstance($self->{abeClientInformation}, $templateNameStringBuffer->toString(), $transformInfoHttpStoreInterface->getPropertiesHashMap(), $transformInfoHttpStoreInterface->getPageContext());
+            my $templateInterface = 'org::allbinary::logic::visual::transform::template::TransformTemplateFactory'->getInstance()->getInstance($self->{abeClientInformation}, java::lang::Object::jstring($templateNameStringBuffer), $transformInfoHttpStoreInterface->getPropertiesHashMap(), $transformInfoHttpStoreInterface->getPageContext());
             my $selectedTemplate = $templateInterface->getName();
             $hashMap->put($templateNameKey, $selectedTemplate);
         }
@@ -130,7 +132,7 @@ sub generate_j2 {
     my ($self, $objectConfigDocumentString, $hashMap) = @_;
         my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap);
         my $newObjectConfigDocument = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($replace->all($objectConfigDocumentString));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Final ObjectConfig: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($newObjectConfigDocument), $self, "generate()");
         }
         return $newObjectConfigDocument;
@@ -138,8 +140,9 @@ sub generate_j2 {
 
 sub generate {
     my ($invocant, @arguments) = @_;
-    return $invocant->generate_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->generate_j2(@arguments) if scalar(@arguments) == 2;
+    return generate_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return generate_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::generate(@arguments) if __PACKAGE__->can('SUPER::generate');
     die "No method generate takes " . scalar(@arguments) . " arguments";
 }
 

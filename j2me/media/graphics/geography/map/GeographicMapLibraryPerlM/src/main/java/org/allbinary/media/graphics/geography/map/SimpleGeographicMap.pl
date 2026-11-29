@@ -85,7 +85,7 @@ sub getCellTypeAt {
 
 sub getCellTypeFromMapCellTypeInt {
     my ($self, $cellTypeId) = @_;
-        return $self->{cellTypeIdToGeographicMapCellType}->[$cellTypeId];
+        return unpack('l', pack('L', ($self->{cellTypeIdToGeographicMapCellType}->[$cellTypeId]) & 0xffffffff));
 }
 
 

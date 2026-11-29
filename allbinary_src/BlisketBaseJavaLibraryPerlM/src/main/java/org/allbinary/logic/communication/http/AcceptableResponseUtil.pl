@@ -60,7 +60,7 @@ sub getTagName {
 
 sub size {
     my ($self) = @_;
-        return $self->{candidateVector}->size();
+        return unpack('l', pack('L', ($self->{candidateVector}->size()) & 0xffffffff));
 }
 
 use java::lang::Object ();

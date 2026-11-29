@@ -25,14 +25,14 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::th
 sub _init_fields {
     my ($self) = @_;
     $self->{glHolder} = do {
-        package org::allbinary::graphics::threed::GLHolder::AnonymousN65771 { our @ISA = ('org::allbinary::graphics::threed::GLHolder', 'java::lang::Object');
+        package org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771 { our @ISA = ('org::allbinary::graphics::threed::GLHolder', 'java::lang::Object');
         
 
         sub run {
             my ($self, $renderer) = @_;
         }
         }
-        'org::allbinary::graphics::threed::GLHolder::AnonymousN65771'->can('new') ? 'org::allbinary::graphics::threed::GLHolder::AnonymousN65771'->new() : bless({}, 'org::allbinary::graphics::threed::GLHolder::AnonymousN65771')
+        my $anonymous = 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'->can('new') ? 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'->new() : bless({}, 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'); $anonymous->{jouter} = $self; $anonymous
     };
 }
 

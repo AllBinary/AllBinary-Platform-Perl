@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onDownKeyEvent {
     my ($self, $keyInteger) = @_;
+    return $self->SUPER::onDownKeyEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDownKeyEvent');
     die "abstract method onDownKeyEvent";
 }
 
@@ -32,6 +33,7 @@ sub onDownKeyEvent {
 # throws Exception
 sub onDownKey {
     my ($self, $keyInteger) = @_;
+    return $self->SUPER::onDownKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDownKey');
     die "abstract method onDownKey";
 }
 

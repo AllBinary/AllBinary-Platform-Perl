@@ -44,6 +44,7 @@ sub getInstance {
 
 sub process {
     my ($self, $activity) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         my $touchScreenFactory = 'org::allbinary::input::motion::button::TouchScreenFactory'->getInstance();
         my $touchScreenTypeFactory = 'org::allbinary::input::motion::button::TouchScreenTypeFactory'->getInstance();
         $touchScreenFactory->setTouch($self->isTouch($activity));
@@ -51,30 +52,34 @@ sub process {
         $touchScreenFactory->setMultiTouchDistinct($self->isMultiTouchDistinct($activity));
         $touchScreenTypeFactory->update($activity);
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($touchScreenFactory->toString(), $self, $commonStrings->{PROCESS});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($touchScreenFactory), $self, $commonStrings->{PROCESS});
 }
 
 
 sub isTouch {
     my ($self, $activity) = @_;
+    return $self->SUPER::isTouch(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isTouch');
         return $self->isFeature($activity, $self->{FEATURE_TOUCHSCREEN});
 }
 
 
 sub isMultiTouch {
     my ($self, $activity) = @_;
+    return $self->SUPER::isMultiTouch(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isMultiTouch');
         return $self->isFeature($activity, $self->{FEATURE_TOUCHSCREEN_MULTITOUCH});
 }
 
 
 sub isMultiTouchDistinct {
     my ($self, $activity) = @_;
+    return $self->SUPER::isMultiTouchDistinct(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isMultiTouchDistinct');
         return $self->isFeature($activity, $self->{FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT});
 }
 
 
 sub isFeature {
     my ($self, $activity, $property) = @_;
+    return $self->SUPER::isFeature(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::isFeature');
         return $activity->getPackageManager()->hasSystemFeature($property);
 }
 

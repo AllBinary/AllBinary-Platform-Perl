@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::data::tables::BasicDataTableInterface';
 
 sub delete {
     my ($self, $value) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
     die "abstract method delete";
 }
 
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
     die "abstract method insert";
 }
 
 
 sub update {
     my ($self, $updatedValues) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
     die "abstract method update";
 }
 

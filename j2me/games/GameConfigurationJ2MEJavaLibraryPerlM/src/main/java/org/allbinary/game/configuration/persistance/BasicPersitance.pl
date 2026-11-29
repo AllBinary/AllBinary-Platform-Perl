@@ -63,9 +63,9 @@ sub deleteAll {
 # throws Exception
 sub delete {
     my ($self, $abeClientInformation, $deleteId) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{persistanceStrings}->{DELETING_WITH_ID})->appendint($deleteId)->toString(), $self, $self->{commonStrings}->{delete});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{persistanceStrings}->{DELETING_WITH_ID})->appendint($deleteId)), $self, $self->{commonStrings}->{delete});
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
             $recordStore->deleteRecord($deleteId);
         } catch ($e) {

@@ -176,7 +176,8 @@ sub endFromInitialLazyLoadingComplete {
 sub isInGame {
     my ($self) = @_;
     return $self->SUPER::isInGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isInGame');
-        if ($self->{inGameProcessor} == $self->{IN_GAME_PROCESSOR}) {
+        if (java::lang::Object::jsame($self->{inGameProcessor}, $self->{IN_GAME_PROCESSOR})
+            ) {
             return 1;
         }
         return 0;

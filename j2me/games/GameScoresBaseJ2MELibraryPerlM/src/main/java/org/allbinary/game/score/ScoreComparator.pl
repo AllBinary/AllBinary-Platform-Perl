@@ -60,9 +60,9 @@ sub compare {
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "compare", $e);
         }
         if ($self->{isHighestBest}) {
-            return $self->getHighTooLow($scoreOne, $scoreTwo);
+            return unpack('l', pack('L', ($self->getHighTooLow($scoreOne, $scoreTwo)) & 0xffffffff));
         } else {
-            return $self->getLowTooHigh($scoreOne, $scoreTwo);
+            return unpack('l', pack('L', ($self->getLowTooHigh($scoreOne, $scoreTwo)) & 0xffffffff));
         }
 }
 
@@ -70,11 +70,11 @@ sub compare {
 sub getHighTooLow {
     my ($self, $scoreOne, $scoreTwo) = @_;
         if ($scoreOne > $scoreTwo) {
-            return $javax::microedition::rms::RecordComparator::PRECEDES;
+            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'))) & 0xffffffff));
         } elsif ($scoreOne < $scoreTwo) {
-            return $javax::microedition::rms::RecordComparator::FOLLOWS;
+            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'))) & 0xffffffff));
         } else {
-            return $javax::microedition::rms::RecordComparator::EQUIVALENT;
+            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::EQUIVALENT // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'EQUIVALENT'))) & 0xffffffff));
         }
 }
 
@@ -82,17 +82,17 @@ sub getHighTooLow {
 sub getLowTooHigh {
     my ($self, $scoreOne, $scoreTwo) = @_;
         if ($scoreOne < $scoreTwo) {
-            return $javax::microedition::rms::RecordComparator::PRECEDES;
+            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'))) & 0xffffffff));
         } elsif ($scoreOne > $scoreTwo) {
-            return $javax::microedition::rms::RecordComparator::FOLLOWS;
+            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'))) & 0xffffffff));
         } else {
-            return $javax::microedition::rms::RecordComparator::EQUIVALENT;
+            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::EQUIVALENT // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'EQUIVALENT'))) & 0xffffffff));
         }
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::DataInputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::DataInputStream ();
 # use java::io::EOFException ();
 # use java::io::IOException ();
 use javax::microedition::rms::RecordComparator ();

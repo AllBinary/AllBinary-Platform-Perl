@@ -32,7 +32,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance = 'org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5'->new();
         }
         return $org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance;
@@ -55,6 +56,7 @@ sub new {
 
 sub isValid {
     my ($self, $pointerId) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isValid');
         if ($pointerId > $self->{TOTAL_MINUS_ONE}) {
             my $message = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ";
             'org::allbinary::logic::communication::log::ForcedLogUtil'->log($message . $pointerId, $self);
@@ -67,6 +69,7 @@ sub isValid {
 
 sub process {
     my ($self, $motionEvent) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         try {
             my $action = $motionEvent->getAction();
             my $total = scalar(@{$self->{motionRecognizerArray}});
@@ -77,7 +80,7 @@ sub process {
                 'org::allbinary::logic::communication::log::ForcedLogUtil'->log($message . $motionEvent->getPointerCount(), $self);
             }
             my $totalMinusOne = $total - 1;
-            if ($action == $android::view::MotionEvent::ACTION_DOWN) {
+            if ($action == ($android::view::MotionEvent::ACTION_DOWN // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_DOWN'))) {
                 for (my $pointerIndex = $totalMinusOne; $pointerIndex >= 0; $pointerIndex--) {
                     my $pointerId = $motionEvent->getPointerId($pointerIndex);
                     if ($self->isValid($pointerId)) {
@@ -87,7 +90,7 @@ sub process {
                         $self->{motionRecognizerArray}->[$pointerId]->processStartMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
                     }
                 }
-            } elsif ($action == $android::view::MotionEvent::ACTION_UP || $action == $android::view::MotionEvent::ACTION_CANCEL) {
+            } elsif ($action == ($android::view::MotionEvent::ACTION_UP // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_UP')) || $action == ($android::view::MotionEvent::ACTION_CANCEL // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_CANCEL'))) {
                 for (my $pointerIndex = $totalMinusOne; $pointerIndex >= 0; $pointerIndex--) {
                     my $pointerId = $motionEvent->getPointerId($pointerIndex);
                     if ($self->isValid($pointerId)) {
@@ -97,7 +100,7 @@ sub process {
                         $self->{motionRecognizerArray}->[$pointerId]->processEndMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
                     }
                 }
-            } elsif ($action == $android::view::MotionEvent::ACTION_MOVE) {
+            } elsif ($action == ($android::view::MotionEvent::ACTION_MOVE // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_MOVE'))) {
                 for (my $pointerIndex = $totalMinusOne; $pointerIndex >= 0; $pointerIndex--) {
                     my $pointerId = $motionEvent->getPointerId($pointerIndex);
                     if ($self->isValid($pointerId)) {

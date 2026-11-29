@@ -44,18 +44,21 @@ sub new {
 
 sub getPoint {
     my ($self) = @_;
+    return $self->SUPER::getPoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPoint');
         return $self->{point};
 }
 
 
 sub getMidPoint {
     my ($self) = @_;
+    return $self->SUPER::getMidPoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMidPoint');
         return $self->{midPoint};
 }
 
 
 sub setMidPoint {
     my ($self, $midPoint) = @_;
+    return $self->SUPER::setMidPoint(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::setMidPoint');
         $self->{midPoint} = $midPoint;
 }
 

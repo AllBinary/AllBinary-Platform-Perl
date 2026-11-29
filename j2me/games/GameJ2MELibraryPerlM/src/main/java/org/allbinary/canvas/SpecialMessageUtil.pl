@@ -39,7 +39,7 @@ sub get {
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append('org::allbinary::system::Memory'->getInfo());
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append('org::allbinary::canvas::GameStatisticsFactory'->getInstance()->toString());
+        $stringBuffer->append(java::lang::Object::jstring('org::allbinary::canvas::GameStatisticsFactory'->getInstance()));
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append(" Option: ");
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AUTO_SELECT})) {
@@ -47,7 +47,7 @@ sub get {
         } else {
             $stringBuffer->append('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_MINIMUM}->getName());
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

@@ -37,7 +37,7 @@ sub viewAll {
         for (my $index = 0; $index < scalar(@{$constructor}); $index++) {
             $stringBuffer->append('org::allbinary::logic::java::anyType::ConstructorUtil'->view($constructor->[$index], $lineBreak));
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -55,7 +55,7 @@ sub view {
                 $stringBuffer->appendint($index);
             }
             $stringBuffer->append($lineBreak);
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } else {
             return "Constructor Null";
         }

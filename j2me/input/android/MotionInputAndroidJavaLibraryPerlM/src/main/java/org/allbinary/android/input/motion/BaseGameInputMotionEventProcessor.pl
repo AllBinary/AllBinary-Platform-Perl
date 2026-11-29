@@ -39,11 +39,13 @@ sub new {
 
 sub process {
     my ($self, $motionEvent) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
 }
 
 
 sub addListener {
     my ($self) = @_;
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addListener');
         my $motionGesturesHandler = 'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance();
         $motionGesturesHandler->addListenerInterface($self->{gameMotionGestureListener});
 }

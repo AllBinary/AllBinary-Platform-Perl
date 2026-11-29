@@ -70,7 +70,7 @@ sub getAllAsVector {
 
 sub getIndex {
     my ($self) = @_;
-        return $self->{index};
+        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
 }
 
 use java::lang::Object ();

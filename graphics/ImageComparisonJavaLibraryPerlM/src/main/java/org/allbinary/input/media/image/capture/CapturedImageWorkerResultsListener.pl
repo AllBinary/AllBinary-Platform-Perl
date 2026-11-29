@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::BasicEventListenerInt
 
 sub onCaptureEvent {
     my ($self, $capturedimageworkerresultsevent) = @_;
+    return $self->SUPER::onCaptureEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onCaptureEvent');
     die "abstract method onCaptureEvent";
 }
 

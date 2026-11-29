@@ -52,7 +52,7 @@ sub process {
         my $osgiServiceInterface = undef;
         for (my $index = 0; $index < $size; $index++) {
             $osgiServiceInterface = $vector->get($index);
-            if (!$self->getOsgiServiceVisitorInterface()->visit($osgiServiceInterface)) {
+            if (!($self->getOsgiServiceVisitorInterface()->visit($osgiServiceInterface))) {
                 die ("Unable to process service: " . $osgiServiceInterface);
             }
         }

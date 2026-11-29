@@ -54,13 +54,13 @@ sub setSeed {
 sub getNextInt {
     my ($self, $range) = @_;
         my $div = (2147483647 / $range) + 1;
-        return int(($self->{rand}->nextInt() / $div));
+        return unpack('l', pack('L', (int(($self->{rand}->nextInt() / $div))) & 0xffffffff));
 }
 
 
 sub getAbsoluteNextInt {
     my ($self, $range) = @_;
-        return $self->{mathUtil}->abs($self->getNextInt($range));
+        return unpack('l', pack('L', ($self->{mathUtil}->abs($self->getNextInt($range))) & 0xffffffff));
 }
 
 
@@ -69,7 +69,7 @@ sub getAbsoluteNextIntAllowZero {
         if ($range == 0) {
             return 0;
         } else {
-            return $self->{mathUtil}->abs($self->getNextInt($range));
+            return unpack('l', pack('L', ($self->{mathUtil}->abs($self->getNextInt($range))) & 0xffffffff));
         }
 }
 
@@ -131,8 +131,8 @@ sub main {
         for (my $index = 0; $index < $size2; $index++) {
             $stringBuilder->appendint(int($randomFactory->getAbsoluteNextInt(3)))->append($commonSeps->{COMMA});
         }
-        print($stringBuilder->toString(), "\n");
-        $stringBuilder->delete(0, $stringBuilder->length());
+        print(java::lang::Object::jstring($stringBuilder), "\n");
+        $stringBuilder->delete(0, java::lang::Object::jstring_call($stringBuilder, 'length'));
         my $intArray = [(0) x (52)];
         my $intArray2 = [(0) x (52)];
         my $size = scalar(@{$intArray});
@@ -144,12 +144,12 @@ sub main {
         for (my $index = 0; $index < $size; $index++) {
             $stringBuilder->appendint($intArray->[$index])->append($commonSeps->{COMMA});
         }
-        print($stringBuilder->toString(), "\n");
-        $stringBuilder->delete(0, $stringBuilder->length());
+        print(java::lang::Object::jstring($stringBuilder), "\n");
+        $stringBuilder->delete(0, java::lang::Object::jstring_call($stringBuilder, 'length'));
         for (my $index = 0; $index < $size; $index++) {
             $stringBuilder->appendint($intArray2->[$index])->append($commonSeps->{COMMA});
         }
-        print($stringBuilder->toString(), "\n");
+        print(java::lang::Object::jstring($stringBuilder), "\n");
         my $found = 0;
         for (my $index = 0; $index < $size; $index++) {
             $found = 0;
@@ -158,7 +158,7 @@ sub main {
                     $found = 1;
                 }
             }
-            if (!$found) {
+            if (!($found)) {
                 die ("RuntimeException");
             }
         }

@@ -30,6 +30,7 @@ sub new {
 
 sub build {
     my ($self, $context, $command, $message, $integer, $pendingIntent) = @_;
+    return $self->SUPER::build(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::build');
         my $notification = 'android::app::Notification::Builder'->new($context)->setSmallIcon(int($integer))->setTicker($message)->setWhen(int(Time::HiRes::time() * 1000))->setContentTitle($command->getLabel())->setContentText($message)->setContentIntent($pendingIntent)->build();
         return $notification;
 }

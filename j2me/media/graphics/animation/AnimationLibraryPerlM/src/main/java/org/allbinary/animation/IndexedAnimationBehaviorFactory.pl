@@ -39,6 +39,7 @@ sub new {
 
 sub getOrCreateInstance {
     my ($self) = @_;
+    return $self->SUPER::getOrCreateInstance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOrCreateInstance');
         return 'org::allbinary::animation::IndexedAnimationBehavior'->new($self->{loopTotal}, $self->{frameDelayTime});
 }
 

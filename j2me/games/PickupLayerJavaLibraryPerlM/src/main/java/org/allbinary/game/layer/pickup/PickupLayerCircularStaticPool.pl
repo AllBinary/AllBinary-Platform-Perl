@@ -38,6 +38,7 @@ sub getInstance {
 # throws Exception
 sub getInstanceXYZ {
     my ($self, $pickedUpLayerInterfaceFactoryInterface, $x, $y, $z) = @_;
+    return $self->SUPER::getInstanceXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::getInstanceXYZ');
         my $pickupLayer = $self->getNextInstance();
         $pickupLayer->initXYZ($x, $y, $z);
         $pickupLayer->init($pickedUpLayerInterfaceFactoryInterface, $pickedUpLayerInterfaceFactoryInterface->getAnimationInterface());

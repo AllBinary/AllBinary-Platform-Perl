@@ -31,6 +31,7 @@ sub new {
 
 sub isAutoHide {
     my ($self) = @_;
+    return $self->SUPER::isAutoHide(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAutoHide');
         return 1;
 }
 

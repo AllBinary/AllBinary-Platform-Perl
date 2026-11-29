@@ -29,6 +29,7 @@ sub new {
 
 sub getKey {
     my ($self) = @_;
+    return $self->SUPER::getKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKey');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
 }
 

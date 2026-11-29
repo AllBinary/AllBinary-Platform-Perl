@@ -36,6 +36,7 @@ sub getInstance {
 
 sub paint {
     my ($self, $graphics, $point, $nextPoint, $tiledLayer) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::GPoint')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::GPoint')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::layer::Layer'))) && __PACKAGE__->can('SUPER::paint');
         $graphics->drawLine($nextPoint->getX() - $tiledLayer->getXP(), $nextPoint->getY() - $tiledLayer->getYP(), $point->getX() - $tiledLayer->getXP(), $point->getY() - $tiledLayer->getYP());
 }
 

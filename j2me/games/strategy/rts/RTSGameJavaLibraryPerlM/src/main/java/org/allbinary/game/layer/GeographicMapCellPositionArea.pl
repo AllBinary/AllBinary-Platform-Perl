@@ -46,6 +46,7 @@ sub new {
 # throws Exception
 sub update {
     my ($self, $geographicMapInterface) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::update');
         $self->{occupyingGeographicMapCellPositionList} = $self->{layerCoveringCellPositionsUtil}->getAllXY($geographicMapInterface, $self->{layerInterface}, $self->{layerInterface}->getXP(), $self->{layerInterface}->getYP(), $self->{reusableOccupyingGeographicMapCellPositionList});
         $self->{surroundingGeographicMapCellPositionList} = $self->{cellPositionsUtil}->getAllSurrounding($geographicMapInterface, $self->{occupyingGeographicMapCellPositionList}, $self->{reusableSurroundingGeographicMapCellPositionList});
         $self->{surroundingCircularIndexUtil}->setSize($self->{surroundingGeographicMapCellPositionList}->size());
@@ -54,18 +55,21 @@ sub update {
 
 sub getOccupyingGeographicMapCellPositionList {
     my ($self) = @_;
+    return $self->SUPER::getOccupyingGeographicMapCellPositionList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOccupyingGeographicMapCellPositionList');
         return $self->{occupyingGeographicMapCellPositionList};
 }
 
 
 sub getSurroundingGeographicMapCellPositionList {
     my ($self) = @_;
+    return $self->SUPER::getSurroundingGeographicMapCellPositionList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSurroundingGeographicMapCellPositionList');
         return $self->{surroundingGeographicMapCellPositionList};
 }
 
 
 sub getNextSurroundingGeographicMapCellPosition {
     my ($self) = @_;
+    return $self->SUPER::getNextSurroundingGeographicMapCellPosition(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNextSurroundingGeographicMapCellPosition');
         my $geographicMapCellPosition = $self->{surroundingGeographicMapCellPositionList}->get($self->{surroundingCircularIndexUtil}->getIndex());
         $self->{surroundingCircularIndexUtil}->next();
         return $geographicMapCellPosition;

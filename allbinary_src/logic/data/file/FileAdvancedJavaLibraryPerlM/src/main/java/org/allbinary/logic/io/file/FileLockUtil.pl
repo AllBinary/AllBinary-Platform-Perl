@@ -127,15 +127,15 @@ sub getLock_j1_3 {
 
 sub getLock {
     my ($invocant, @arguments) = @_;
-    return $invocant->getLock_j1(@arguments) if scalar(@arguments) == 1;
+    return getLock_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getLock takes " . scalar(@arguments) . " arguments";
 }
 
 sub getLock_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getLock_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getLock_j1_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getLock_j1_3(@arguments);
+    return getLock_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::file::AbFile'));
+    return getLock_j1_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::AbFileOutputStream'));
+    return getLock_j1_3($invocant, @arguments);
 }
 
 use java::lang::Object ();

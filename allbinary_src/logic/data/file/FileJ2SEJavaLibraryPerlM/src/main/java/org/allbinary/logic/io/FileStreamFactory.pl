@@ -24,7 +24,8 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::Null
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::logic::io::FileStreamFactory::SINGLETON == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::logic::io::FileStreamFactory::SINGLETON, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::logic::io::FileStreamFactory::SINGLETON = 'org::allbinary::logic::io::FileStreamFactory'->new();
         }
         return $org::allbinary::logic::io::FileStreamFactory::SINGLETON;

@@ -39,18 +39,21 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{animationInterface}->paintXY($graphics, $self->{x}, $self->{y});
 }
 
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
         $self->{animationInterface}->paintThreedXYZ($graphics, $self->{x}, $self->{y}, $self->{z});
 }
 
 
 sub getAnimationInterface {
     my ($self) = @_;
+    return $self->SUPER::getAnimationInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationInterface');
         return $self->{animationInterface};
 }
 

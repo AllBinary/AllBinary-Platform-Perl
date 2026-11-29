@@ -39,6 +39,7 @@ sub getInstance {
 # throws Exception
 sub remove {
     my ($self, $key) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $cacheableInterface = $self->SUPER::remove($key);
         my $allBinaryImageRotationAnimationInfo = $key;
         my $imageArrayRotationAnimationCacheable = ($cacheableInterface);

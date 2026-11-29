@@ -35,7 +35,7 @@ sub size {
 
 sub remove {
     my ($self, $layerId) = @_;
-        return $org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES;
+        return ($org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES // java::lang::Object::jstatic('org::allbinary::game::layer::resources::OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'));
 }
 
 use java::lang::Object ();

@@ -44,7 +44,7 @@ sub toString {
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append($positionStrings->{Z_LABEL});
         $stringBuffer->appendint($z);
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

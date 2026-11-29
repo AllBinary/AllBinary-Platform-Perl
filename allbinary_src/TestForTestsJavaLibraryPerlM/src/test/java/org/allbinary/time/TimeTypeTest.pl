@@ -18,10 +18,10 @@ sub new {
 sub millisForHourLocal {
     my ($class, $hour) = @_;
         my $cal = 'java::util::Calendar'->getInstance();
-        $cal->set($java::util::Calendar::HOUR_OF_DAY, $hour);
-        $cal->set($java::util::Calendar::MINUTE, 0);
-        $cal->set($java::util::Calendar::SECOND, 0);
-        $cal->set($java::util::Calendar::MILLISECOND, 0);
+        $cal->set(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')), $hour);
+        $cal->set(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE')), 0);
+        $cal->set(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND')), 0);
+        $cal->set(($java::util::Calendar::MILLISECOND // java::lang::Object::jstatic('java::util::Calendar', 'MILLISECOND')), 0);
         return $cal->getTimeInMillis();
 }
 
@@ -132,7 +132,8 @@ sub getInstance_returns_same_singleton {
 
     sub getHourOfDay {
         my ($self) = @_;
-            return $self->{hour};
+        return $self->SUPER::getHourOfDay(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHourOfDay');
+            return unpack('l', pack('L', ($self->{hour}) & 0xffffffff));
     }
     }
 

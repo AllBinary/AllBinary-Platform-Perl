@@ -38,6 +38,7 @@ sub new {
 
 sub add {
     my ($self, $e) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{name}, $self);
         return 1;
 }
@@ -45,12 +46,14 @@ sub add {
 
 sub addAt {
     my ($self, $index, $element) = @_;
+    return $self->SUPER::addAt(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addAt');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{name}, $self);
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         return $self->{name};
 }
 

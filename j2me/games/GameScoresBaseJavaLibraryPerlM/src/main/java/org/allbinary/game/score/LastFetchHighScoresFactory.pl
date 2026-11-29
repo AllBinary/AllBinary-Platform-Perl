@@ -36,7 +36,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::score::LastFetchHighScoresFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::score::LastFetchHighScoresFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::score::LastFetchHighScoresFactory::instance = 'org::allbinary::game::score::LastFetchHighScoresFactory'->new();
         }
         return $org::allbinary::game::score::LastFetchHighScoresFactory::instance;

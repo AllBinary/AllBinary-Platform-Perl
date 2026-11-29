@@ -36,7 +36,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->setLoopCount(0);
-        $self->setState($javax::microedition::media::Player::UNREALIZED);
+        $self->setState(($javax::microedition::media::Player::UNREALIZED // java::lang::Object::jstatic('javax::microedition::media::Player', 'UNREALIZED')));
     return $self;
 }
 
@@ -66,7 +66,7 @@ sub close {
 
 sub addPlayerListener {
     my ($self, $playerListener) = @_;
-        if (!$self->{listenersList}->contains($playerListener)) {
+        if (!($self->{listenersList}->contains($playerListener))) {
             $self->{listenersList}->add($playerListener);
         }
 }
@@ -80,7 +80,7 @@ sub removePlayerListener {
 
 sub getState {
     my ($self) = @_;
-        return $self->{stateP};
+        return unpack('l', pack('L', ($self->{stateP}) & 0xffffffff));
 }
 
 
@@ -139,7 +139,7 @@ sub setLoopCount {
 
 sub getLoopCount {
     my ($self) = @_;
-        return $self->{loopCountP};
+        return unpack('l', pack('L', ($self->{loopCountP}) & 0xffffffff));
 }
 
 
@@ -153,14 +153,14 @@ sub setMediaTime {
 # throws MediaException
 sub start {
     my ($self) = @_;
-        $self->setState($javax::microedition::media::Player::STARTED);
+        $self->setState(($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED')));
 }
 
 
 # throws MediaException
 sub stop {
     my ($self) = @_;
-        $self->setState($javax::microedition::media::Player::PREFETCHED);
+        $self->setState(($javax::microedition::media::Player::PREFETCHED // java::lang::Object::jstatic('javax::microedition::media::Player', 'PREFETCHED')));
 }
 
 

@@ -36,14 +36,14 @@ sub getInstance {
 
 sub dispose {
     my ($self, $resource) = @_;
-        if (!$resource->isDisposed()) {
+        if (!($resource->isDisposed())) {
             $resource->dispose();
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use org::eclipse::swt::graphics::Resource ();
+BEGIN { require org::eclipse::swt::graphics::Resource if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Resource.pm" } @INC; }
 
 1;
 

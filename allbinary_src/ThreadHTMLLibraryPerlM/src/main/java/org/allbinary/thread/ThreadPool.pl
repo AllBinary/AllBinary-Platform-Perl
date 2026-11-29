@@ -47,15 +47,17 @@ sub new {
 # throws Exception
 sub runAPriorityTask {
     my ($self) = @_;
-        if (!$self->{currentPriorityRunnable}->isDone()) {
+        if (!($self->{currentPriorityRunnable}->isDone())) {
             $self->{currentPriorityRunnable}->run();
         } else {
             my $runnable = $self->getTask();
-            if ($runnable == $self->{NULL_RUNNABLE}) {
+            if (java::lang::Object::jsame($runnable, $self->{NULL_RUNNABLE})
+            ) {
                 return;
             }
             $self->{currentPriorityRunnable} = $runnable;
-            if (!($self->{currentPriorityRunnable} == $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})) {
+            if (!((java::lang::Object::jsame($self->{currentPriorityRunnable}, $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})
+            ))) {
                 $self->{currentPriorityRunnable}->reset();
                 $self->{currentPriorityRunnable}->run();
             }
@@ -75,7 +77,7 @@ sub runATask {
 
 sub init {
     my ($self) = @_;
-        if (!$self->{isAlive}) {
+        if (!($self->{isAlive})) {
             $self->{isAlive} = 1;
             $self->{taskQueue} = 'org::allbinary::util::BasicArrayListD'->new();
         }
@@ -84,7 +86,7 @@ sub init {
 
 sub runTaskWithPriority {
     my ($self, $task) = @_;
-        if (!$self->{isAlive}) {
+        if (!($self->{isAlive})) {
             $self->init();
         }
         if (defined($task)) {
@@ -98,7 +100,8 @@ sub runTaskWithPriority {
                     last;
                 }
             }
-            if ($lowerPriorityRunnable == $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE}) {
+            if (java::lang::Object::jsame($lowerPriorityRunnable, $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})
+            ) {
                 $self->{taskQueue}->add($task);
             } else {
                 my $index = $self->{taskQueue}->indexOf($lowerPriorityRunnable);
@@ -110,7 +113,7 @@ sub runTaskWithPriority {
 
 sub runTask {
     my ($self, $task) = @_;
-        if (!$self->{isAlive}) {
+        if (!($self->{isAlive})) {
             $self->init();
         }
         if (defined($task)) {
@@ -155,7 +158,7 @@ sub join {
 
 sub isBusy {
     my ($self) = @_;
-        if (!$self->{isAlive}) {
+        if (!($self->{isAlive})) {
             return 0;
         }
         if ($self->{taskQueue}->size() > 0) {

@@ -31,12 +31,14 @@ sub new {
 
 sub getKey {
     my ($self) = @_;
+    return $self->SUPER::getKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKey');
         return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
 }
 

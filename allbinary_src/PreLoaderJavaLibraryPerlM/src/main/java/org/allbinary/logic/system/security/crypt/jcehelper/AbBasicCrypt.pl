@@ -64,7 +64,7 @@ sub init {
 sub encrypt {
     my ($self, $array) = @_;
         try {
-            $self->{cipher}->init($javax::crypto::Cipher::ENCRYPT_MODE, $self->{secretKey});
+            $self->{cipher}->init(($javax::crypto::Cipher::ENCRYPT_MODE // java::lang::Object::jstatic('javax::crypto::Cipher', 'ENCRYPT_MODE')), $self->{secretKey});
             my $ivArray = $self->{secretKey}->getEncoded();
             my $encrypted = $self->{cipher}->doFinal($array);
             my $result = [(0) x (scalar(@{$ivArray}) + scalar(@{$encrypted}))];
@@ -86,7 +86,7 @@ sub encrypt {
 sub decrypt {
     my ($self, $array) = @_;
         try {
-            $self->{cipher}->init($javax::crypto::Cipher::DECRYPT_MODE, $self->{secretKey});
+            $self->{cipher}->init(($javax::crypto::Cipher::DECRYPT_MODE // java::lang::Object::jstatic('javax::crypto::Cipher', 'DECRYPT_MODE')), $self->{secretKey});
             my $ivArray = [(0) x (8)];
             for (my $index = 0; $index < 8; $index++) {
                 $ivArray->[$index] = $array->[$index];

@@ -24,16 +24,16 @@ tie our $NULL_BASIC_WEAPON_PART, 'java::lang::LazyStatic', sub { 'org::allbinary
 sub _init_fields {
     my ($self) = @_;
     $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-    $self->{ownerLayerInterface} = $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
-    $self->{weaponProperties} = $org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES;
+    $self->{ownerLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
+    $self->{weaponProperties} = ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES'));
     $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
-    $self->{relativeRelationship} = $org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP;
+    $self->{relativeRelationship} = ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'));
 }
 
 
 sub createBasicWeaponPart {
     my ($class, $animationInterface) = @_;
-        return 'org::allbinary::game::part::weapon::BasicWeaponPart'->new($animationInterface, $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER, $org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES, 'org::allbinary::game::score::NoScoreable'->getInstance(), $org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP);
+        return 'org::allbinary::game::part::weapon::BasicWeaponPart'->new($animationInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES')), 'org::allbinary::game::score::NoScoreable'->getInstance(), ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP')));
 }
 
 

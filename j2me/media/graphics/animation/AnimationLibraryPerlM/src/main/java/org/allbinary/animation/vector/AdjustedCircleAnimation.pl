@@ -55,6 +55,7 @@ sub new {
 
 sub initXY {
     my ($self, $xAdjustment, $yAdjustment) = @_;
+    return $self->SUPER::initXY(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::initXY');
         $self->{xAdjustment} = $xAdjustment;
         $self->{yAdjustment} = $yAdjustment;
 }
@@ -62,6 +63,7 @@ sub initXY {
 
 sub init {
     my ($self, $innerWidth) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         if ('org::allbinary::AndroidUtil'->isAndroid()) {
             my $widthPortion = (int(((int($innerWidth / 3)) * 10) / 7));
             $self->{xAdjustment} = -((POSIX::floor(($self->{width}) / (2 ** (1)))) - $widthPortion);
@@ -75,6 +77,7 @@ sub init {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
         $graphics->drawArc($x + $self->{xAdjustment}, $y + $self->{yAdjustment}, $self->{width}, $self->{height}, 0, $self->{TOTAL_ANGLE});
 }

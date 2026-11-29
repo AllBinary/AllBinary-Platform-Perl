@@ -37,7 +37,7 @@ sub new {
 
 sub _new4 {
     my ($class, @arguments) = @_;
-    return _new4_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY')) && (!defined($arguments[3]) || (ref($arguments[3]) && ref($arguments[3]) ne 'ARRAY'));
+    return _new4_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::business::category::CategoryInterface')) && (!defined($arguments[2]) || UNIVERSAL::isa($arguments[2], 'org::allbinary::business::category::CategoryInterface')) && (!defined($arguments[3]) || UNIVERSAL::isa($arguments[3], 'org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface'));
     return _new4_2($class, @arguments);
 }
 
@@ -90,6 +90,7 @@ sub _new5 {
 
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->{transformInfoInterface};
 }
 
@@ -97,6 +98,7 @@ sub getTransformInfoInterface {
 # throws Exception
 sub addThemes {
     my ($self, $node) = @_;
+    return $self->SUPER::addThemes(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Node'))) && __PACKAGE__->can('SUPER::addThemes');
         my $themesNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::theme::ThemesData'->getInstance()->{NAME}, $node->getChildNodes());
         my $nodeList = $themesNode->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
@@ -110,12 +112,14 @@ sub addThemes {
 
 sub addTheme {
     my ($self, $themeValidation) = @_;
+    return $self->SUPER::addTheme(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::visual::theme::ThemeValidation'))) && __PACKAGE__->can('SUPER::addTheme');
         $self->{themeVector}->add($themeValidation);
 }
 
 
 sub getThemes {
     my ($self) = @_;
+    return $self->SUPER::getThemes(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getThemes');
         return $self->{themeVector};
 }
 
@@ -123,7 +127,8 @@ sub getThemes {
 # throws Exception
 sub isValid {
     my ($self) = @_;
-        if (!$self->SUPER::isValid()) {
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
+        if (!($self->SUPER::isValid())) {
             return 0;
         }
         return 1;
@@ -133,6 +138,7 @@ sub isValid {
 # throws Exception
 sub toHashMap {
     my ($self) = @_;
+    return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $categoryHashMap = $self->SUPER::toHashMap();
         $categoryHashMap->put('org::allbinary::logic::visual::theme::ThemesData'->getInstance()->{NAME}, $self->{themeVector});
         return $categoryHashMap;
@@ -142,6 +148,7 @@ sub toHashMap {
 # throws Exception
 sub toVector {
     my ($self) = @_;
+    return $self->SUPER::toVector(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toVector');
         my $categoryVector = $self->SUPER::toVector();
         return $categoryVector;
 }

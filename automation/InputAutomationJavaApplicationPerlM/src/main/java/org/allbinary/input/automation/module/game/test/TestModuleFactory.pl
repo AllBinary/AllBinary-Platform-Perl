@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationFactory';
 
-tie our $NAME, 'java::lang::LazyStatic', sub { "Test New Game" . $org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END };
+tie our $NAME, 'java::lang::LazyStatic', sub { "Test New Game" . ($org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'MODULE_NAME_END')) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -38,12 +38,14 @@ sub new {
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $org::allbinary::input::automation::module::game::test::TestModuleFactory::NAME;
 }
 
 
 sub getConfigurationJPanel {
     my ($self) = @_;
+    return $self->SUPER::getConfigurationJPanel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getConfigurationJPanel');
         return $self->{blankModuleConfigurationJPanel};
 }
 
@@ -51,6 +53,7 @@ sub getConfigurationJPanel {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInstance');
         return undef;
 }
 

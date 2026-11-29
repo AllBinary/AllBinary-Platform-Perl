@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onPressGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onPressGameKeyEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onPressGameKeyEvent');
     die "abstract method onPressGameKeyEvent";
 }
 

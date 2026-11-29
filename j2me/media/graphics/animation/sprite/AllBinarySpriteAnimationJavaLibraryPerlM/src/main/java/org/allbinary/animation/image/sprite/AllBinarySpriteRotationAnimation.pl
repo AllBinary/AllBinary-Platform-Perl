@@ -32,6 +32,7 @@ sub new {
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
         $self->{sprite}->nextFrame();
         $self->{angleInfo}->adjustAngle($self->{sprite}->getFrame());
 }
@@ -39,6 +40,7 @@ sub nextRotation {
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
         $self->{sprite}->prevFrame();
         $self->{angleInfo}->adjustAngle($self->{sprite}->getFrame());
 }
@@ -46,6 +48,7 @@ sub previousRotation {
 
 sub setFrameByDirection {
     my ($self, $direction) = @_;
+    return $self->SUPER::setFrameByDirection(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::direction::Direction'))) && __PACKAGE__->can('SUPER::setFrameByDirection');
         my $angle = $self->{directionUtil}->getFrameAngle($direction);
         $self->adjustFrameToAngle($angle);
 }
@@ -53,12 +56,14 @@ sub setFrameByDirection {
 
 sub setFrameToAngle {
     my ($self, $angle) = @_;
+    return $self->SUPER::setFrameToAngle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::math::Angle'))) && __PACKAGE__->can('SUPER::setFrameToAngle');
         $self->adjustFrameToAngle($angle);
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->{sprite}->setFrame($index);
         $self->{angleInfo}->adjustAngle($self->getFrame());
 }
@@ -66,12 +71,14 @@ sub setFrame {
 
 sub adjustFrameToAngle {
     my ($self, $angle) = @_;
+    return $self->SUPER::adjustFrameToAngle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::math::Angle'))) && __PACKAGE__->can('SUPER::adjustFrameToAngle');
         $self->adjustFrame($angle->getValue());
 }
 
 
 sub adjustFrame {
     my ($self, $angle) = @_;
+    return $self->SUPER::adjustFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFrame');
         $self->setFrame($self->{frameUtil}->getFrameForAngle($angle, int($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())));
 }
 

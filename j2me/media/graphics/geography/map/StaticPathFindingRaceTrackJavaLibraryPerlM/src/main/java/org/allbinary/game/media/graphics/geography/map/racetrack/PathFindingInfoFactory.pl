@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub getInstancePathFindingInfo {
     my ($self, $geographicMapInterface, $graphArray) = @_;
+    return $self->SUPER::getInstancePathFindingInfo(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::getInstancePathFindingInfo');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         'org::allbinary::logic::communication::log::PreLogUtil'->put($commonStrings->{START}, $self, $commonStrings->{GET_INSTANCE});
         my $pathFindingInfo = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase'->new(), 'org::allbinary::util::BasicArrayListS'->new(1), 'org::allbinary::util::BasicArrayListS'->new(1));

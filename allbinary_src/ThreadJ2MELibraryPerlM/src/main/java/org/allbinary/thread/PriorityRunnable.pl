@@ -23,18 +23,21 @@ no warnings 'experimental::try';
 
 sub getPriority {
     my ($self) = @_;
+    return $self->SUPER::getPriority(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPriority');
     die "abstract method getPriority";
 }
 
 
 sub isDone {
     my ($self) = @_;
+    return $self->SUPER::isDone(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDone');
     die "abstract method isDone";
 }
 
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
     die "abstract method reset";
 }
 

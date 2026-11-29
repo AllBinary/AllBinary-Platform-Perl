@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SAVE_PATH, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringMaker'->new()->append('java::lang::System'->getProperty("user.dir"))->appendchar('org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR})->append("saves")->appendchar('org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR})->toString() };
+tie our $SAVE_PATH, 'java::lang::LazyStatic', sub { java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('java::lang::System'->getProperty("user.dir"))->appendchar('org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR})->append("saves")->appendchar('org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR})) };
 
 
 sub new {

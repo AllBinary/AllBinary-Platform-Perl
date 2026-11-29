@@ -63,13 +63,13 @@ sub createPlayerFromInputStream {
 
 sub appendItem {
     my ($self, $form, $item) = @_;
-        return $form->append($item);
+        return unpack('l', pack('L', ($form->append($item)) & 0xffffffff));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::lcdui::Form ();
 use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::Item ();

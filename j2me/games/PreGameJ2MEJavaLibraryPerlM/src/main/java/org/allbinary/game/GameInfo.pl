@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameInfo'->new('org::allbinary::game::GameTypeFactory'->getInstance()->{NONE}, $org::allbinary::game::GameMode::NONE, 'org::allbinary::game::PlayerTypesFactory'->getInstance()->{PLAYER_TYPE_ONE}, -1, -1) };
+tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameInfo'->new('org::allbinary::game::GameTypeFactory'->getInstance()->{NONE}, ($org::allbinary::game::GameMode::NONE // java::lang::Object::jstatic('org::allbinary::game::GameMode', 'NONE')), 'org::allbinary::game::PlayerTypesFactory'->getInstance()->{PLAYER_TYPE_ONE}, -1, -1) };
 our $LEVEL_NAME = "LEVEL";
 
 sub _init_fields {
@@ -70,7 +70,7 @@ sub getPlayerType {
 
 sub getHighestLevel {
     my ($self) = @_;
-        return $self->{highestLevel};
+        return unpack('l', pack('L', ($self->{highestLevel}) & 0xffffffff));
 }
 
 
@@ -82,14 +82,14 @@ sub setHighestLevel {
 
 sub getCurrentLevel {
     my ($self) = @_;
-        return $self->{currentLevel};
+        return unpack('l', pack('L', ($self->{currentLevel}) & 0xffffffff));
 }
 
 
 sub setCurrentLevel {
     my ($self, $currentLevel) = @_;
         $self->{currentLevel} = $currentLevel;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())->toString(), $self, $self->{SET_CURRENT_LEVEL});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{SET_CURRENT_LEVEL});
 }
 
 
@@ -98,7 +98,7 @@ sub nextGameLevel {
         if ($self->getCurrentLevel() < $self->getHighestLevel()) {
             $self->{currentLevel}++;
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())->toString(), $self, $self->{NEXT_GAME_LEVEL});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{NEXT_GAME_LEVEL});
 }
 
 
@@ -123,9 +123,9 @@ sub isLastLevel {
 sub toHashtable {
     my ($self) = @_;
         my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        $hashtable->put($self->{gameInfoData}->{GAME_TYPE}, $self->getGameType()->toString());
-        $hashtable->put($self->{gameInfoData}->{GAME_MODE}, $self->{gameMode}->toString());
-        $hashtable->put($self->{gameInfoData}->{PLAYER_TYPE}, $self->{playerType}->toString());
+        $hashtable->put($self->{gameInfoData}->{GAME_TYPE}, java::lang::Object::jstring($self->getGameType()));
+        $hashtable->put($self->{gameInfoData}->{GAME_MODE}, java::lang::Object::jstring($self->{gameMode}));
+        $hashtable->put($self->{gameInfoData}->{PLAYER_TYPE}, java::lang::Object::jstring($self->{playerType}));
         $hashtable->put($self->{gameInfoData}->{HIGHEST_LEVEL}, ("" . ($self->getHighestLevel())));
         $hashtable->put($self->{gameInfoData}->{CURRENT_LEVEL}, ("" . ($self->{currentLevel})));
         return $hashtable;
@@ -138,11 +138,11 @@ sub toString {
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         $stringBuffer->append($self->{gameInfoData}->{GAME_TYPE});
         $stringBuffer->append($commonSeps->{EQUALS});
-        $stringBuffer->append($self->getGameType()->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->getGameType()));
         $stringBuffer->append($commonSeps->{COMMA_SEP});
         $stringBuffer->append($self->{gameInfoData}->{GAME_MODE});
         $stringBuffer->append($commonSeps->{EQUALS});
-        $stringBuffer->append($self->{gameMode}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{gameMode}));
         $stringBuffer->append($commonSeps->{COMMA_SEP});
         $stringBuffer->append($self->{gameInfoData}->{PLAYER_TYPE});
         $stringBuffer->append($commonSeps->{EQUALS});
@@ -155,7 +155,7 @@ sub toString {
         $stringBuffer->append($self->{gameInfoData}->{CURRENT_LEVEL});
         $stringBuffer->append($commonSeps->{EQUALS});
         $stringBuffer->appendint($self->{currentLevel});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

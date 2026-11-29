@@ -39,6 +39,7 @@ sub getInstance {
 # throws Exception
 sub getRectangle {
     my ($self, $resource) = @_;
+    return $self->SUPER::getRectangle(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getRectangle');
         return $self->getRectangleXY($resource, 0, 0);
 }
 
@@ -46,6 +47,7 @@ sub getRectangle {
 # throws Exception
 sub getRectangleXY {
     my ($self, $resource, $x, $y) = @_;
+    return $self->SUPER::getRectangleXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::getRectangleXY');
         my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
         my $list = $self->getList();
         my $scale = int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SCALE}->getValue());
@@ -54,18 +56,20 @@ sub getRectangleXY {
             my $featureInterface = $list->{objectArray}->[$index];
             if ($featureInterface->isFeature()) {
                 my $rectangle = $featureInterface->getRectangle($resource);
-                if ($rectangle != $org::allbinary::graphics::RectangleFactory::SINGLETON) {
+                if (!java::lang::Object::jsame($rectangle, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')))
+            ) {
                     return 'org::allbinary::graphics::Rectangle'->new($pointFactory->createXY($x, $y), (POSIX::floor((($rectangle->getWidth() * $scale)) / (2 ** (1)))), (POSIX::floor((($rectangle->getHeight() * $scale)) / (2 ** (1)))));
                 }
             }
         }
-        die ('org::allbinary::logic::string::StringMaker'->new()->append("No rectangle available for current feature selection or Resource: ")->append($resource)->toString());
+        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("No rectangle available for current feature selection or Resource: ")->append($resource)));
 }
 
 
 # throws Exception
 sub getProcedural {
     my ($self, $resource) = @_;
+    return $self->SUPER::getProcedural(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getProcedural');
         return $self->getBasicAnimationInterfaceFactoryInstance($resource);
 }
 
@@ -73,6 +77,7 @@ sub getProcedural {
 # throws Exception
 sub get {
     my ($self, $resource) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::get');
         return $self->getBasicAnimationInterfaceFactoryInstance($resource);
 }
 
@@ -80,6 +85,7 @@ sub get {
 # throws Exception
 sub getBasicAnimationInterfaceFactoryInstance {
     my ($self, $resource) = @_;
+    return $self->SUPER::getBasicAnimationInterfaceFactoryInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getBasicAnimationInterfaceFactoryInstance');
         my $list = $self->getList();
         my $resourceTypeAvailableList = 'org::allbinary::util::BasicArrayListD'->new();
         my $size = $self->getList()->size();
@@ -90,7 +96,8 @@ sub getBasicAnimationInterfaceFactoryInstance {
             if ($featureInterface->isFeature()) {
                 $resourceTypeAvailableList->add($featureInterface);
                 $animationInterfaceFactoryInterface = $featureInterface->getBasicAnimationInterfaceFactoryInstance($resource);
-                if ($animationInterfaceFactoryInterface != $org::allbinary::animation::NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY) {
+                if (!java::lang::Object::jsame($animationInterfaceFactoryInterface, ($org::allbinary::animation::NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY // java::lang::Object::jstatic('org::allbinary::animation::NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY')))
+            ) {
                     return $animationInterfaceFactoryInterface;
                 }
             }
@@ -109,7 +116,7 @@ sub getBasicAnimationInterfaceFactoryInstance {
             $stringBuffer->append($FOR_FACTORIES);
             my $size2 = $resourceTypeAvailableList->size();
             for (my $index = 0; $index < $size2; $index++) {
-                $stringBuffer->append($resourceTypeAvailableList->get($index)->toString());
+                $stringBuffer->append(java::lang::Object::jstring($resourceTypeAvailableList->get($index)));
                 $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP});
             }
             $stringBuffer->append($FOR_RESOURCE);
@@ -124,17 +131,17 @@ sub getBasicAnimationInterfaceFactoryInstance {
                     $stringBuffer->append($RESOURCES_LABEL);
                 }
             }
-            die ($stringBuffer->toString());
+            die (java::lang::Object::jstring($stringBuffer));
         } else {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             for (my $index = 0; $index < $size; $index++) {
                 $featureInterface = $list->{objectArray}->[$index];
-                $stringBuffer->append($featureInterface->toString());
+                $stringBuffer->append(java::lang::Object::jstring($featureInterface));
                 $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
             }
-            my $result = $stringBuffer->toString();
-            $stringBuffer->delete(0, $stringBuffer->length());
-            die ($stringBuffer->append("No feature resource type available for Resource: ")->append($resource)->append(" Resource Factories Available: ")->append($result)->toString());
+            my $result = java::lang::Object::jstring($stringBuffer);
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+            die (java::lang::Object::jstring($stringBuffer->append("No feature resource type available for Resource: ")->append($resource)->append(" Resource Factories Available: ")->append($result)));
         }
 }
 

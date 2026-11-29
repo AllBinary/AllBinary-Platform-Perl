@@ -45,6 +45,7 @@ sub new {
 
 sub findLoadedClass1 {
     my ($self, $name) = @_;
+    return $self->SUPER::findLoadedClass1(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::findLoadedClass1');
         return $org::allbinary::logic::system::loader::AbeClassLoader::classes->get($name);
 }
 
@@ -88,7 +89,7 @@ sub loadClass_j2 {
             $self->resolveClass($myClass);
             return $myClass;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
                 $logBuffer->logAll();
                 $self->{logUtil}->put("Failure loading: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}, $e);
             }
@@ -98,14 +99,16 @@ sub loadClass_j2 {
 
 sub loadClass {
     my ($invocant, @arguments) = @_;
-    return $invocant->loadClass_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->loadClass_j2(@arguments) if scalar(@arguments) == 2;
+    return loadClass_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return loadClass_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::loadClass(@arguments) if __PACKAGE__->can('SUPER::loadClass');
     die "No method loadClass takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub loadClassBytesFromFile {
     my ($self, $name) = @_;
+    return $self->SUPER::loadClassBytesFromFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::loadClassBytesFromFile');
         my $in = undef;
         my $cname = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
         try {
@@ -114,7 +117,7 @@ sub loadClassBytesFromFile {
             my $decrypted = $self->{abCryptUtil}->decrypt($in, $self->{key});
             return $decrypted;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
                 $self->{logUtil}->put("(Before LogBuffer Output) Failure loading Encrypted: " . $name . " File: " . $cname, "AbeClassLoader", "loadClassBytes", $e);
             }
             'org::allbinary::logic::io::StreamUtil'->getInstance()->close($in);
@@ -126,6 +129,7 @@ sub loadClassBytesFromFile {
 # throws ClassNotFoundException
 sub oldLoadClass {
     my ($self, $name, $resolve) = @_;
+    return $self->SUPER::oldLoadClass(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::oldLoadClass');
         my $loadedWith = "findLoadedClass1";
         try {
             my $myClass = $self->findLoadedClass1($name);
@@ -137,7 +141,7 @@ sub oldLoadClass {
                         return $normalClass;
                     }
                 } catch ($e) {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADER})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADER})) {
                         $self->{logUtil}->putF("Failed Loaded Class: " . $name . " with: " . $loadedWith, $self, $self->{LOAD_CLASS});
                     }
                 }
@@ -152,14 +156,14 @@ sub oldLoadClass {
                 }
                 $org::allbinary::logic::system::loader::AbeClassLoader::classes->put($name, $myClass);
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADER})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADER})) {
                     $self->{logUtil}->putF("Already Loaded: " . $name . " with: " . $loadedWith, $self, $self->{LOAD_CLASS});
                 }
             }
             $self->resolveClass($myClass);
             return $myClass;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
                 $self->{logUtil}->put("Failure loading: " . $name, "AbeClassLoader", $self->{LOAD_CLASS}, $e);
             }
             return undef;
@@ -168,7 +172,7 @@ sub oldLoadClass {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::FileInputStream ();
+use java::io::FileInputStream ();
 # use java::io::IOException ();
 # use java::util::Map ();
 use org::allbinary::logic::StdUtil ();

@@ -64,6 +64,7 @@ sub new {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         my $colorRangeInterface = $self->{colorAtActionScriptConditionInterface}->getColorRangeInterface();
         $self->getMinRedJTextField()->setText(("" . ($colorRangeInterface->getMinRed())));
         $self->getMaxRedJTextField()->setText(("" . ($colorRangeInterface->getMaxRed())));
@@ -79,6 +80,7 @@ sub set {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $colorRangeInterface = $self->{colorAtActionScriptConditionInterface}->getColorRangeInterface();
         $colorRangeInterface->setMinRed(int(("" . ($self->getMinRedJTextField()->getText()))));
         $colorRangeInterface->setMaxRed(int(("" . ($self->getMaxRedJTextField()->getText()))));
@@ -87,12 +89,12 @@ sub update {
         $colorRangeInterface->setMinBlue(int(("" . ($self->getMinBlueJTextField()->getText()))));
         $colorRangeInterface->setMaxBlue(int(("" . ($self->getMaxBlueJTextField()->getText()))));
         my $xString = $self->getColorAtXJTextField()->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($xString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($xString)) {
-            $self->{colorAtActionScriptConditionInterface}->getPoint()->{x} = int($xString);
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($xString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($xString)) {
+            $self->{colorAtActionScriptConditionInterface}->getPoint()->{x} = java::lang::Object::jparse_int($xString);
         }
         my $yString = $self->getColorAtYJTextField()->getText();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($yString) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($yString)) {
-            $self->{colorAtActionScriptConditionInterface}->getPoint()->{y} = int($xString);
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($yString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($yString)) {
+            $self->{colorAtActionScriptConditionInterface}->getPoint()->{y} = java::lang::Object::jparse_int($xString);
         }
         $self->{colorAtActionScriptConditionInterface}->log();
 }
@@ -100,126 +102,147 @@ sub update {
 
 sub getColorAtXJTextField {
     my ($self) = @_;
+    return $self->SUPER::getColorAtXJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColorAtXJTextField');
         return $self->{colorAtXJTextField};
 }
 
 
 sub setColorAtXJTextField {
     my ($self, $colorAtXJTextField) = @_;
+    return $self->SUPER::setColorAtXJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setColorAtXJTextField');
         $self->{colorAtXJTextField} = $colorAtXJTextField;
 }
 
 
 sub getColorAtYJTextField {
     my ($self) = @_;
+    return $self->SUPER::getColorAtYJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColorAtYJTextField');
         return $self->{colorAtYJTextField};
 }
 
 
 sub setColorAtYJTextField {
     my ($self, $colorAtYJTextField) = @_;
+    return $self->SUPER::setColorAtYJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setColorAtYJTextField');
         $self->{colorAtYJTextField} = $colorAtYJTextField;
 }
 
 
 sub getMaxBlueJTextField {
     my ($self) = @_;
+    return $self->SUPER::getMaxBlueJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxBlueJTextField');
         return $self->{maxBlueJTextField};
 }
 
 
 sub setMaxBlueJTextField {
     my ($self, $maxBlueJTextField) = @_;
+    return $self->SUPER::setMaxBlueJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMaxBlueJTextField');
         $self->{maxBlueJTextField} = $maxBlueJTextField;
 }
 
 
 sub getMaxGreenJTextField {
     my ($self) = @_;
+    return $self->SUPER::getMaxGreenJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxGreenJTextField');
         return $self->{maxGreenJTextField};
 }
 
 
 sub setMaxGreenJTextField {
     my ($self, $maxGreenJTextField) = @_;
+    return $self->SUPER::setMaxGreenJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMaxGreenJTextField');
         $self->{maxGreenJTextField} = $maxGreenJTextField;
 }
 
 
 sub getMaxRedJTextField {
     my ($self) = @_;
+    return $self->SUPER::getMaxRedJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxRedJTextField');
         return $self->{maxRedJTextField};
 }
 
 
 sub setMaxRedJTextField {
     my ($self, $maxRedJTextField) = @_;
+    return $self->SUPER::setMaxRedJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMaxRedJTextField');
         $self->{maxRedJTextField} = $maxRedJTextField;
 }
 
 
 sub getMinBlueJTextField {
     my ($self) = @_;
+    return $self->SUPER::getMinBlueJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinBlueJTextField');
         return $self->{minBlueJTextField};
 }
 
 
 sub setMinBlueJTextField {
     my ($self, $minBlueJTextField) = @_;
+    return $self->SUPER::setMinBlueJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMinBlueJTextField');
         $self->{minBlueJTextField} = $minBlueJTextField;
 }
 
 
 sub getMinGreenJTextField {
     my ($self) = @_;
+    return $self->SUPER::getMinGreenJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinGreenJTextField');
         return $self->{minGreenJTextField};
 }
 
 
 sub setMinGreenJTextField {
     my ($self, $minGreenJTextField) = @_;
+    return $self->SUPER::setMinGreenJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMinGreenJTextField');
         $self->{minGreenJTextField} = $minGreenJTextField;
 }
 
 
 sub getMinRedJTextField {
     my ($self) = @_;
+    return $self->SUPER::getMinRedJTextField(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinRedJTextField');
         return $self->{minRedJTextField};
 }
 
 
 sub setMinRedJTextField {
     my ($self, $minRedJTextField) = @_;
+    return $self->SUPER::setMinRedJTextField(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMinRedJTextField');
         $self->{minRedJTextField} = $minRedJTextField;
 }
 
 
 sub getYJLabel {
     my ($self) = @_;
+    return $self->SUPER::getYJLabel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getYJLabel');
         return $self->{yJLabel};
 }
 
 
 sub setYJLabel {
     my ($self, $yJLabel) = @_;
+    return $self->SUPER::setYJLabel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setYJLabel');
         $self->{yJLabel} = $yJLabel;
 }
 
 
 sub getColorAtActionJDialog {
     my ($self) = @_;
+    return $self->SUPER::getColorAtActionJDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColorAtActionJDialog');
         return $self->{colorAtActionJDialog};
 }
 
 
 sub setColorAtActionJDialog {
     my ($self, $colorAtActionJDialog) = @_;
+    return $self->SUPER::setColorAtActionJDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setColorAtActionJDialog');
         $self->{colorAtActionJDialog} = $colorAtActionJDialog;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{colorAtActionJDialog} = 'javax::swing::JDialog'->new();
         $self->{titleJLabel} = 'javax::swing::JLabel'->new();
         $self->{locationJLabel} = 'javax::swing::JLabel'->new();
@@ -255,43 +278,44 @@ sub initComponents {
         $self->{blueJLabel}->setText("Blue:");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70055 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN70055 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
+                $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70055'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70055'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70055')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN70055'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN70055'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN70055'); $anonymous->{jouter} = $self; $anonymous
         });
         my $colorAtActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{colorAtActionJDialog}->getContentPane());
         $self->{colorAtActionJDialog}->getContentPane()->setLayout($colorAtActionJDialogLayout);
-        $colorAtActionJDialogLayout->setHorizontalGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addComponent($self->{okJButton})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING}, 0)->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{blueJLabel})->addComponent($self->{greenJLabel})->addComponent($self->{redJLabel})->addComponent($self->{colorRangeJLabel}))->addGap(29, 29, 29))->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $colorAtActionJDialogLayout->createSequentialGroup()->addComponent($self->{locationJLabel})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{xJLabel})->addGap(18, 18, 18)))->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{minBlueJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 40, 32767)->addComponent($self->{minGreenJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 40, 32767)->addComponent($self->{minJLabel}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{minRedJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 40, 32767)->addComponent($self->{colorAtXJTextField}, $javax::swing::GroupLayout::DEFAULT_SIZE, 40, 32767))->addGap(16, 16, 16)))->addGap(6, 6, 6)->addComponent($self->{yJLabel})->addGap(24, 24, 24)->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{TRAILING})->addComponent($self->{maxJLabel}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addGroup($javax::swing::GroupLayout::Alignment->{LEADING}, $colorAtActionJDialogLayout->createSequentialGroup()->addGap(1, 1, 1)->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING}, 0)->addComponent($self->{maxBlueJTextField}, $javax::swing::GroupLayout::Alignment->{TRAILING})->addComponent($self->{maxRedJTextField}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 43, 32767)->addComponent($self->{maxGreenJTextField}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::PREFERRED_SIZE, 43, $javax::swing::GroupLayout::PREFERRED_SIZE)))->addComponent($self->{colorAtYJTextField}, $javax::swing::GroupLayout::Alignment->{LEADING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 44, 32767))->addGap(22, 22, 22))->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $colorAtActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(33, 33, 33)))));
-        $colorAtActionJDialogLayout->setVerticalGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGap(15, 15, 15)->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{xJLabel})->addComponent($self->{locationJLabel})->addComponent($self->{colorAtXJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{yJLabel}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{minJLabel})->addComponent($self->{colorRangeJLabel}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{minRedJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{redJLabel}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{greenJLabel})->addComponent($self->{minGreenJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{blueJLabel})->addComponent($self->{minBlueJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 17, 32767)->addComponent($self->{okJButton}))->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGap(14, 14, 14)->addComponent($self->{colorAtYJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{maxJLabel})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{maxRedJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{maxGreenJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{maxBlueJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)))->addContainerGap()));
+        $colorAtActionJDialogLayout->setHorizontalGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addComponent($self->{okJButton})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, 0)->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{blueJLabel})->addComponent($self->{greenJLabel})->addComponent($self->{redJLabel})->addComponent($self->{colorRangeJLabel}))->addGap(29, 29, 29))->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $colorAtActionJDialogLayout->createSequentialGroup()->addComponent($self->{locationJLabel})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{xJLabel})->addGap(18, 18, 18)))->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{minBlueJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 40, 32767)->addComponent($self->{minGreenJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 40, 32767)->addComponent($self->{minJLabel}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{minRedJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 40, 32767)->addComponent($self->{colorAtXJTextField}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 40, 32767))->addGap(16, 16, 16)))->addGap(6, 6, 6)->addComponent($self->{yJLabel})->addGap(24, 24, 24)->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addComponent($self->{maxJLabel}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, $colorAtActionJDialogLayout->createSequentialGroup()->addGap(1, 1, 1)->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, 0)->addComponent($self->{maxBlueJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING})->addComponent($self->{maxRedJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 43, 32767)->addComponent($self->{maxGreenJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 43, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))))->addComponent($self->{colorAtYJTextField}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 44, 32767))->addGap(22, 22, 22))->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $colorAtActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(33, 33, 33)))));
+        $colorAtActionJDialogLayout->setVerticalGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGap(15, 15, 15)->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{xJLabel})->addComponent($self->{locationJLabel})->addComponent($self->{colorAtXJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{yJLabel}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{minJLabel})->addComponent($self->{colorRangeJLabel}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{minRedJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{redJLabel}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{greenJLabel})->addComponent($self->{minGreenJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($colorAtActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{blueJLabel})->addComponent($self->{minBlueJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 17, 32767)->addComponent($self->{okJButton}))->addGroup($colorAtActionJDialogLayout->createSequentialGroup()->addGap(14, 14, 14)->addComponent($self->{colorAtYJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{maxJLabel})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{maxRedJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{maxGreenJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{maxBlueJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))))->addContainerGap()));
         $self->setPreferredSize('java::awt::Dimension'->new(100, 0));
         $self->{colorAtActionJButton}->setText("Edit");
         $self->{colorAtActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73808 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN73808 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->colorAtActionJButtonActionPerformed($evt);
+                $self->{jouter}->colorAtActionJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73808'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73808'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73808')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN73808'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN73808'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN73808'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Color At:");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 15, 32767)->addComponent($self->{colorAtActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{colorAtActionJButton})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 15, 32767)->addComponent($self->{colorAtActionJButton})));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{colorAtActionJButton})));
 }
 
 
 sub okJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         $self->update();
         $self->getColorAtActionJDialog()->setVisible(0);
 }
@@ -299,6 +323,7 @@ sub okJButtonActionPerformed {
 
 sub colorAtActionJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::colorAtActionJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::colorAtActionJButtonActionPerformed');
         $self->getColorAtActionJDialog()->setVisible(1);
 }
 

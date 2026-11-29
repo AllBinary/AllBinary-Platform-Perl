@@ -37,7 +37,7 @@ sub new {
 
 sub _new2 {
     my ($class, @arguments) = @_;
-    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
+    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
     return _new2_2($class, @arguments);
 }
 
@@ -53,9 +53,9 @@ sub _new2_1 {
         my $data = pack("C*", @{$bytes});
         my $endIndex = rindex($data, ">");
         my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create(substr($data, 0, ($endIndex + 1) - (0)));
-        my $nodeList = $document->getElementsByTagName($org::allbinary::input::automation::module::NewInputAutomationModulesData::NAME);
+        my $nodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::NewInputAutomationModulesData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::NewInputAutomationModulesData', 'NAME')));
         if ($nodeList->getLength() > 0) {
-            my $nameNodeList = $document->getElementsByTagName($org::allbinary::input::automation::module::InputAutomationModuleData::NAME);
+            my $nameNodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::InputAutomationModuleData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'NAME')));
             $self->{logUtil}->putF("Number Of Module(s) Specified: " . $nameNodeList->getLength(), $self, "Contructor");
             for (my $index = 0; $index < $nameNodeList->getLength(); $index++) {
                 my $node = $nameNodeList->item($index);
@@ -71,7 +71,7 @@ sub _new2_2 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->setHashMap('java::util::HashMap'->new());
-        my $nameNodeList = $document->getElementsByTagName($org::allbinary::input::automation::module::InputAutomationModuleData::NAME);
+        my $nameNodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::InputAutomationModuleData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'NAME')));
         $self->{logUtil}->putF("Number Of Module(s) Specified: " . $nameNodeList->getLength(), $self, "Contructor");
         for (my $index = 0; $index < $nameNodeList->getLength(); $index++) {
             my $node = $nameNodeList->item($index);
@@ -130,7 +130,7 @@ sub setHashMap {
 
 use java::lang::Object ();
 use java::io::File ();
-# use java::io::FileInputStream ();
+use java::io::FileInputStream ();
 use java::util::HashMap ();
 # use java::util::List ();
 use org::allbinary::data::tree::dom::document::DomDocumentHelper ();

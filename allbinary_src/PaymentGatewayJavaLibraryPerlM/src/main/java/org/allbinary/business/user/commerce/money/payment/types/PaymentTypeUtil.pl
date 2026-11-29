@@ -61,7 +61,7 @@ sub new {
         $stringBuffer->append($sep);
         $stringBuffer->append("gateway");
         $stringBuffer->append($sep);
-        $self->{PAYMENTGATEWAYFILEPATHSTRING} = $stringBuffer->toString();
+        $self->{PAYMENTGATEWAYFILEPATHSTRING} = java::lang::Object::jstring($stringBuffer);
     return $self;
 }
 
@@ -89,7 +89,7 @@ sub get {
 # throws Exception
 sub initDefault {
     my ($self, $storeName) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
             $self->{logUtil}->putF("initDefault Payment: " . $self->{defaultName}, $self, "initDefault");
         }
         if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{defaultName})) {
@@ -99,18 +99,18 @@ sub initDefault {
             $stringBuffer->append($storeName);
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
             $stringBuffer->append($self->{PAYMENTGATEWAYFILEPATHSTRING});
-            my $abPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), $self->{SHIPPINGMETHODSFILENAME});
+            my $abPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), $self->{SHIPPINGMETHODSFILENAME});
             my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($abPath);
             my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-            my $nodeList = $document->getElementsByTagName($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData::NAME);
+            my $nodeList = $document->getElementsByTagName(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData', 'NAME')));
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $node = $nodeList->item($index);
                 my $defaultPaymentGatewayNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, $node->getChildNodes());
                 my $defaultPaymentGatewayNodeValue = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($defaultPaymentGatewayNode);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
                     $self->{logUtil}->putF("DefaultPaymentGatewayNodeValue: " . $defaultPaymentGatewayNodeValue, $self, "initDefault");
                 }
-                if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($defaultPaymentGatewayNodeValue)) {
+                if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($defaultPaymentGatewayNodeValue))) {
                     $self->{defaultName} = $defaultPaymentGatewayNodeValue;
                 }
             }
@@ -121,11 +121,11 @@ sub initDefault {
 # throws Exception
 sub getDefault {
     my ($self, $storeName) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getDefault");
         }
         $self->initDefault($storeName);
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{defaultName})) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{defaultName}))) {
             return $self->get($self->{defaultName});
         }
         die ("No Default: " . $self->{defaultName});
@@ -144,7 +144,7 @@ sub difference {
         my $size = $self->{paymentTypeVector}->size();
         for (my $i = 0; $i < $size; $i++) {
             my $paymentType = $self->{paymentTypeVector}->get($i);
-            if (!$a_PaymentTypeVector->contains($paymentType)) {
+            if (!($a_PaymentTypeVector->contains($paymentType))) {
                 $diff->add($paymentType);
             }
         }

@@ -32,7 +32,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory::index++;
+        return unpack('l', pack('L', ($org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory::index++) & 0xffffffff));
 }
 
 

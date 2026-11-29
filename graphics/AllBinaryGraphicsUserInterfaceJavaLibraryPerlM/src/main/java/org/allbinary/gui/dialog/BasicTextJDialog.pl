@@ -48,12 +48,14 @@ sub _new3 {
 
 sub setText {
     my ($self, $text) = @_;
+    return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
         $self->{textJLabel}->setText($text);
 }
 
 
 sub addCloseListener {
     my ($self, $closeListenerInterface) = @_;
+    return $self->SUPER::addCloseListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addCloseListener');
         $self->{closeListenerInterface} = $closeListenerInterface;
 }
 
@@ -70,32 +72,34 @@ sub _new1 {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jButton1} = 'javax::swing::JButton'->new();
         $self->{textJLabel} = 'javax::swing::JLabel'->new();
-        $self->setDefaultCloseOperation($javax::swing::WindowConstants::DISPOSE_ON_CLOSE);
+        $self->setDefaultCloseOperation(($javax::swing::WindowConstants::DISPOSE_ON_CLOSE // java::lang::Object::jstatic('javax::swing::WindowConstants', 'DISPOSE_ON_CLOSE')));
         $self->{jButton1}->setText("OK");
         $self->{jButton1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN66400 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN66400 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jButton1ActionPerformed($evt);
+                $self->{jouter}->jButton1ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN66400'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66400'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66400')
+            my $anonymous = 'org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN66400'->can('new') ? 'org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN66400'->new() : bless({}, 'org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN66400'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{textJLabel}->setText("No Text Set");
         my $layout = 'javax::swing::GroupLayout'->new($self->getContentPane());
         $self->getContentPane()->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addGap(80, 80, 80)->addComponent($self->{jButton1}))->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{textJLabel}, $javax::swing::GroupLayout::DEFAULT_SIZE, 184, 32767)))->addContainerGap()));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addGap(20, 20, 20)->addComponent($self->{textJLabel}, $javax::swing::GroupLayout::PREFERRED_SIZE, 20, $javax::swing::GroupLayout::PREFERRED_SIZE)->addGap(30, 30, 30)->addComponent($self->{jButton1})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addGap(80, 80, 80)->addComponent($self->{jButton1}))->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{textJLabel}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 184, 32767)))->addContainerGap()));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addGap(20, 20, 20)->addComponent($self->{textJLabel}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 20, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addGap(30, 30, 30)->addComponent($self->{jButton1})));
         $self->pack();
 }
 
 
 sub jButton1ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jButton1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButton1ActionPerformed');
         $self->setVisible(0);
         if (defined($self->{closeListenerInterface})) {
             $self->{closeListenerInterface}->onClose();
@@ -106,7 +110,7 @@ sub jButton1ActionPerformed {
 sub main {
     my ($class, $args) = @_;
         'java::awt::EventQueue'->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN67327 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+            package org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN67327 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
             sub run {
@@ -114,7 +118,7 @@ sub main {
                 'org::allbinary::gui::dialog::BasicTextJDialog'->new('javax::swing::JFrame'->new(), 1, "Test")->setVisible(1);
             }
             }
-            'org::allbinary::thread::ARunnable::AnonymousN67327'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN67327'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN67327')
+            my $anonymous = 'org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN67327'->can('new') ? 'org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN67327'->new() : bless({}, 'org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN67327'); $anonymous
         });
 }
 

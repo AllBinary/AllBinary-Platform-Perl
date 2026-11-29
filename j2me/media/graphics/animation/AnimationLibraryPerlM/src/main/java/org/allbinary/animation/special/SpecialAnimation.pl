@@ -38,6 +38,7 @@ sub new {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         my $indexedAnimationBehavior = ($self->{animationBehaviorP});
         $indexedAnimationBehavior->{loopIndex}++;
 }
@@ -45,27 +46,32 @@ sub nextFrame {
 
 sub setLastFrame {
     my ($self) = @_;
+    return $self->SUPER::setLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setLastFrame');
 }
 
 
 sub isComplete {
     my ($self) = @_;
+    return $self->SUPER::isComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isComplete');
         return 0;
 }
 
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
 }
 
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
 }
 
 use java::lang::Object ();

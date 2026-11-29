@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onDemoStart {
     my ($self) = @_;
+    return $self->SUPER::onDemoStart(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onDemoStart');
     die "abstract method onDemoStart";
 }
 
 
 sub onGameStart {
     my ($self) = @_;
+    return $self->SUPER::onGameStart(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onGameStart');
     die "abstract method onGameStart";
 }
 
 
 sub onDemoGameMidletEvent {
     my ($self, $demoGameMidletEvent) = @_;
+    return $self->SUPER::onDemoGameMidletEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDemoGameMidletEvent');
     die "abstract method onDemoGameMidletEvent";
 }
 

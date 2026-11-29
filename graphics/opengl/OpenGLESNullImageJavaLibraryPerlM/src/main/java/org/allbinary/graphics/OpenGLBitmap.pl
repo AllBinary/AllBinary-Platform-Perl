@@ -25,16 +25,19 @@ sub new {
 
 sub getPixels {
     my ($self, $pixels, $offset, $stride, $x, $y, $width, $height) = @_;
+    return $self->SUPER::getPixels(@_[1..$#_]) if (@_ != 8) && __PACKAGE__->can('SUPER::getPixels');
 }
 
 
 sub setPixels {
     my ($self, $pixels, $offset, $stride, $x, $y, $width, $height) = @_;
+    return $self->SUPER::setPixels(@_[1..$#_]) if (@_ != 8) && __PACKAGE__->can('SUPER::setPixels');
 }
 
 
 sub recycle {
     my ($self) = @_;
+    return $self->SUPER::recycle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::recycle');
 }
 
 use java::lang::Object ();

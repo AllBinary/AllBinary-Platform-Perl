@@ -43,7 +43,8 @@ sub getInstance {
     my ($self) = @_;
         my $inputFactory = 'org::allbinary::game::input::InputFactory'->getInstance();
         my $input = $inputFactory->getInstanceById($org::allbinary::input::motion::gesture::observer::MotionEventFactory::index++);
-        if ($input == $inputFactory->{NO_INPUT}) {
+        if (java::lang::Object::jsame($input, $inputFactory->{NO_INPUT})
+            ) {
             return 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'->new($self->{source}, $self->{id}, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{NO_MOTION});
         } else {
             return 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'->new($self->{source}, $self->{id}, $input);

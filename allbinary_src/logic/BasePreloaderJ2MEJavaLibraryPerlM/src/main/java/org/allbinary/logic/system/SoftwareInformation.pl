@@ -34,7 +34,7 @@ sub new {
     _init_fields($self);
         $self->{name} = $name;
         $self->{version} = $version;
-        $self->{shortName} = 'org::allbinary::logic::string::StringMaker'->new()->append($shortName)->append('org::allbinary::KotlinUtil'->getShortName())->toString();
+        $self->{shortName} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($shortName)->append('org::allbinary::KotlinUtil'->getShortName()));
     return $self;
 }
 
@@ -67,7 +67,7 @@ sub toString {
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append($VERSION);
         $stringBuffer->append($self->getVersion());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

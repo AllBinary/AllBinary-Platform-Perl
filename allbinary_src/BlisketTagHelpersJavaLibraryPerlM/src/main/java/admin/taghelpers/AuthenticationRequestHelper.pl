@@ -65,10 +65,11 @@ sub _new2_2 {
 # throws Exception
 sub generateNewPassword {
     my ($self) = @_;
+    return $self->SUPER::generateNewPassword(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::generateNewPassword');
         if (defined($self->{weblisketSession}) && defined($self->{weblisketSession}->getId())) {
-            my $startIndex = $self->{weblisketSession}->getId()->length();
+            my $startIndex = java::lang::Object::jstring_call($self->{weblisketSession}->getId(), 'length');
             if ($startIndex >= 8) {
-                return $self->{weblisketSession}->getId()->substring($startIndex - 8);
+                return java::lang::Object::jstring_call($self->{weblisketSession}->getId(), 'substring', $startIndex - 8);
             } else {
                 die ("Error Generating New Password");
             }
@@ -80,17 +81,18 @@ sub generateNewPassword {
 
 sub newPassword {
     my ($self) = @_;
+    return $self->SUPER::newPassword(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::newPassword');
         try {
-            my $userName = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME);
-            my $email = $self->{request}->getParameter($org::allbinary::business::user::UserData::MAINEMAIL);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            my $userName = $self->{request}->getParameter(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEUSERNAME')));
+            my $email = $self->{request}->getParameter(($org::allbinary::business::user::UserData::MAINEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAINEMAIL')));
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                 $self->{logUtil}->putF("Generating New Password For: " . $userName, $self, "newPassword()");
             }
             my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
             my $userInterface = $userEntityInterface->getUser($userName);
             if ($userInterface->getMainEmail()->compareTo($email) != 0) {
                 if (defined($userInterface->getSecondaryEmail()) && $userInterface->getSecondaryEmail()->compareTo($email) != 0) {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                         $self->{logUtil}->putF("Requested Email Is Not In User Profile", $self, "newPassword()");
                     }
                     return 0;
@@ -101,12 +103,12 @@ sub newPassword {
             my $newPasswordHashMap = $userInterface->toPasswordHashMap();
             'org::allbinary::data::tables::user::UserEntityFactory'->getInstance()->update($userName, $newPasswordHashMap);
             'org::allbinary::logic::communication::smtp::email::NewPasswordEmail'->new($self->{abeClientInformation}, $userInterface, $newPassword)->process();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                 $self->{logUtil}->putF("Generated New Password For: " . $userName, $self, "newPassword()");
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "newPassword()", $e);
             }
             return 0;
@@ -116,23 +118,24 @@ sub newPassword {
 
 sub changePassword {
     my ($self) = @_;
+    return $self->SUPER::changePassword(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::changePassword');
         try {
-            my $userName = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME);
-            my $passwordString = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD);
-            my $newPassword = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLENEWPASSWORD);
-            my $newReenteredPassword = $self->{request}->getParameter($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEREENTERNEWPASSWORD);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            my $userName = $self->{request}->getParameter(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEUSERNAME')));
+            my $passwordString = $self->{request}->getParameter(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEPASSWORD')));
+            my $newPassword = $self->{request}->getParameter(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLENEWPASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLENEWPASSWORD')));
+            my $newReenteredPassword = $self->{request}->getParameter(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEREENTERNEWPASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEREENTERNEWPASSWORD')));
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                 $self->{logUtil}->putF("Changing Password For User: " . $userName, $self, "changePassword()");
             }
             my $password = 'org::allbinary::business::user::password::Password'->new($newPassword);
-            if (!$password->isValid()) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            if (!($password->isValid())) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                     $self->{logUtil}->putF("New Password Is Not Valid", $self, "changePassword()");
                 }
                 return 0;
             }
             if (($newPassword cmp $newReenteredPassword) != 0) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                     $self->{logUtil}->putF("New Password Fields Do Not Match", $self, "changePassword()");
                 }
                 return 0;
@@ -141,8 +144,8 @@ sub changePassword {
             my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
             my $userInterface = $userEntityInterface->getUser($userName);
             my $login = $userEntityInterface->login($userName, $passwordString);
-            if (($login cmp $org::allbinary::globals::GLOBALS2::LOGINSUCCESS) == 0) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            if (($login cmp ($org::allbinary::globals::GLOBALS2::LOGINSUCCESS // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'LOGINSUCCESS'))) == 0) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                     $self->{logUtil}->putF("Authentication Successful", $self, "changePassword()");
                 }
                 my $newPasswordHashMap = $password->toHashMap(undef);
@@ -150,12 +153,12 @@ sub changePassword {
                 'org::allbinary::logic::communication::smtp::email::NewPasswordEmail'->new($self->{abeClientInformation}, $userInterface, $newPassword)->process();
                 return 1;
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                 $self->{logUtil}->putF("Authentication Failed", $self, "changePassword()");
             }
             return 0;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put("Authentication Failed", $self, "changePassword()", $e);
             }
             return 0;
@@ -165,12 +168,13 @@ sub changePassword {
 
 sub isRoleValid {
     my ($self, $userName, $password, $roles) = @_;
+    return $self->SUPER::isRoleValid(@_[1..$#_]) if (@_ != 4 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::isRoleValid');
         try {
             my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
             my $userInterface = $userEntityInterface->getUser($userName);
             if (!defined($userInterface->getRole())) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
-                    $self->{logUtil}->putF("Role is null: " . $userInterface->getRole() . " Valid Roles: " . $roles->toString(), $self, "isRoleValid()");
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+                    $self->{logUtil}->putF("Role is null: " . $userInterface->getRole() . " Valid Roles: " . java::lang::Object::jstring($roles), $self, "isRoleValid()");
                 }
                 return 0;
             }
@@ -178,24 +182,24 @@ sub isRoleValid {
             my $size = scalar(@{$basicUserRoleArray});
             for (my $index = 0; $index < $size; $index++) {
                 my $nextRole = $basicUserRoleArray->[$index];
-                if ($userInterface->getRole()->getBasicUserRole()->equals($nextRole)) {
+                if (java::lang::Object::jequals($userInterface->getRole()->getBasicUserRole(), $nextRole)) {
                     $userInterface->validateSession($self->{weblisketSession});
-                    $self->{request}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME);
-                    $self->{request}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD);
+                    $self->{request}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEUSERNAME')));
+                    $self->{request}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEPASSWORD')));
                     return 1;
                 }
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Role is not valid: ");
-                $stringBuffer->append($userInterface->getRole()->toString());
+                $stringBuffer->append(java::lang::Object::jstring($userInterface->getRole()));
                 $stringBuffer->append(" Valid Roles: ");
-                $stringBuffer->append($roles->toString());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "isRoleValid()");
+                $stringBuffer->append(java::lang::Object::jstring($roles));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "isRoleValid()");
             }
             return 0;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isRoleValid()", $e);
             }
             return 0;

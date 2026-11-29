@@ -39,18 +39,21 @@ sub new {
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         return $self->{running};
 }
 
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{running} = $running;
 }
 
 
 sub onCaptureEvent {
     my ($self, $capturedImageEvent) = @_;
+    return $self->SUPER::onCaptureEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onCaptureEvent');
         $self->{capturedImageWorkerResultsEventVector}->add($capturedImageEvent);
         $self->run();
 }
@@ -58,12 +61,14 @@ sub onCaptureEvent {
 
 sub onEvent {
     my ($self, $allBinaryEventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         $self->onCaptureEvent($allBinaryEventObject);
 }
 
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);

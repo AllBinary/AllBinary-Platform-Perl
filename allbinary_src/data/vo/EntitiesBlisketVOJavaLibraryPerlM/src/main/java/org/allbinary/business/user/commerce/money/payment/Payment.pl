@@ -60,28 +60,28 @@ sub _new1_1 {
     my ($class, $payment) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{name} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME);
-        $self->{type} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE);
-        $self->{expiration} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION);
+        $self->{name} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NAME')));
+        $self->{type} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TYPE')));
+        $self->{expiration} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'EXPIRATION')));
         $self->{encryption} = $payment->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION});
-        $self->{number} = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(int($self->{encryption}))->decrypt($payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER));
-        $self->{id} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ID);
+        $self->{number} = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(int($self->{encryption}))->decrypt($payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NUMBER'))));
+        $self->{id} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ID')));
         my $def = $payment->get('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT});
         if (defined($def) && ($def cmp 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}) == 0) {
             $self->{isDefault} = 1;
         } else {
             $self->{isDefault} = 0;
         }
-        $self->{tenderType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE);
-        $self->{transactionType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE);
-        $self->{aba} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA);
-        $self->{account} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT);
-        $self->{accountType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE);
-        $self->{authorizationCode} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE);
-        $self->{checkNumber} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER);
-        $self->{checkType} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKTYPE);
-        $self->{driversLicense} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE);
-        $self->{magneticInkCheckReader} = $payment->get($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER);
+        $self->{tenderType} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TENDERTYPE')));
+        $self->{transactionType} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TRANSACTIONTYPE')));
+        $self->{aba} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ABA')));
+        $self->{account} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ACCOUNT')));
+        $self->{accountType} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ACCOUNTTYPE')));
+        $self->{authorizationCode} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'AUTHORIZATIONCODE')));
+        $self->{checkNumber} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHECKNUMBER')));
+        $self->{checkType} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHECKTYPE')));
+        $self->{driversLicense} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'DRIVERSLICENSE')));
+        $self->{magneticInkCheckReader} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MAGNETICINKCHECKREADER')));
     return $self;
 }
 
@@ -90,20 +90,20 @@ sub _new1_2 {
     my ($class, $request) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{name} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME);
-        $self->{type} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE);
-        $self->{expiration} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION);
-        $self->{number} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER);
-        $self->{tenderType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE);
-        $self->{transactionType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE);
-        $self->{aba} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA);
-        $self->{account} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT);
-        $self->{accountType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE);
-        $self->{authorizationCode} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE);
-        $self->{checkNumber} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER);
-        $self->{checkType} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKTYPE);
-        $self->{driversLicense} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE);
-        $self->{magneticInkCheckReader} = $request->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER);
+        $self->{name} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NAME')));
+        $self->{type} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TYPE')));
+        $self->{expiration} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'EXPIRATION')));
+        $self->{number} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NUMBER')));
+        $self->{tenderType} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TENDERTYPE')));
+        $self->{transactionType} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TRANSACTIONTYPE')));
+        $self->{aba} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ABA')));
+        $self->{account} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ACCOUNT')));
+        $self->{accountType} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ACCOUNTTYPE')));
+        $self->{authorizationCode} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'AUTHORIZATIONCODE')));
+        $self->{checkNumber} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHECKNUMBER')));
+        $self->{checkType} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHECKTYPE')));
+        $self->{driversLicense} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'DRIVERSLICENSE')));
+        $self->{magneticInkCheckReader} = $request->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MAGNETICINKCHECKREADER')));
     return $self;
 }
 
@@ -132,7 +132,7 @@ sub isValid {
         if (!defined($self->{number}) || ($self->{number} cmp $stringUtil->{EMPTY_STRING}) == 0) {
             return $aFalse;
         }
-        if (length($self->{number}) > $org::allbinary::business::user::commerce::money::payment::types::CreditCardType::MAXLEN) {
+        if (length($self->{number}) > ($org::allbinary::business::user::commerce::money::payment::types::CreditCardType::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::types::CreditCardType', 'MAXLEN'))) {
             return $aFalse;
         }
         return 1;
@@ -315,7 +315,7 @@ sub getMagneticInkCheckReader {
 
 sub getLastFour {
     my ($self) = @_;
-        if (length($self->{number}) > $org::allbinary::business::user::commerce::money::payment::PaymentData::MIN && length($self->{number}) <= $org::allbinary::business::user::commerce::money::payment::PaymentData::MAX) {
+        if (length($self->{number}) > ($org::allbinary::business::user::commerce::money::payment::PaymentData::MIN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MIN')) && length($self->{number}) <= ($org::allbinary::business::user::commerce::money::payment::PaymentData::MAX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MAX'))) {
             return substr($self->{number}, length($self->{number}) - 4);
         } else {
             return "Invalid #";
@@ -332,19 +332,19 @@ sub isDefault {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME, $self->{name});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE, $self->{type});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION, $self->{expiration});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER, $self->getLastFour());
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE, $self->{tenderType});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE, $self->{transactionType});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA, $self->{aba});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT, $self->{account});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE, $self->{accountType});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE, $self->{authorizationCode});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER, $self->{checkNumber});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE, $self->{driversLicense});
-        $hashMap->put($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER, $self->{magneticInkCheckReader});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NAME')), $self->{name});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TYPE')), $self->{type});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'EXPIRATION')), $self->{expiration});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NUMBER')), $self->getLastFour());
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TENDERTYPE')), $self->{tenderType});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TRANSACTIONTYPE')), $self->{transactionType});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::ABA // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ABA')), $self->{aba});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ACCOUNT')), $self->{account});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::ACCOUNTTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ACCOUNTTYPE')), $self->{accountType});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::AUTHORIZATIONCODE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'AUTHORIZATIONCODE')), $self->{authorizationCode});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHECKNUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHECKNUMBER')), $self->{checkNumber});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'DRIVERSLICENSE')), $self->{driversLicense});
+        $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MAGNETICINKCHECKREADER')), $self->{magneticInkCheckReader});
         if ($self->{isDefault}) {
             $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT});
         } else {
@@ -358,7 +358,7 @@ sub toHashMap {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $hashMap = $self->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT, $hashMap);
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'PAYMENT')), $hashMap);
         return $node;
 }
 

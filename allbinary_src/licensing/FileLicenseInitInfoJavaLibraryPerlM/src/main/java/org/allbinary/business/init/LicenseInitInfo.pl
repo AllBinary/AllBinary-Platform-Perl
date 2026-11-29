@@ -49,7 +49,7 @@ sub getServer {
 
 sub getNumberOfServers {
     my ($self) = @_;
-        return $self->{serverVector}->size();
+        return unpack('l', pack('L', ($self->{serverVector}->size()) & 0xffffffff));
 }
 
 
@@ -85,7 +85,8 @@ sub getServerList {
 
 sub setServerList {
     my ($self, $servers) = @_;
-        if ('org::allbinary::debug::DebugFactory'->getInstance() == 'org::allbinary::debug::NoDebug'->getInstance()) {
+        if (java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+            ) {
             $self->{serverVector} = $servers;
         }
 }

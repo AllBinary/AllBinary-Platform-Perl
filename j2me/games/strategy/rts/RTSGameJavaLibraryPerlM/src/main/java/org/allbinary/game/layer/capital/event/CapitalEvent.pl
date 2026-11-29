@@ -36,21 +36,24 @@ sub new {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("CapitalEvent: Value: \n");
         $stringBuffer->appendint($self->getValue());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getValue {
     my ($self) = @_;
-        return $self->{value};
+    return $self->SUPER::getValue(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getValue');
+        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
 }
 
 
 sub setValue {
     my ($self, $value) = @_;
+    return $self->SUPER::setValue(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setValue');
         $self->{value} = $value;
 }
 

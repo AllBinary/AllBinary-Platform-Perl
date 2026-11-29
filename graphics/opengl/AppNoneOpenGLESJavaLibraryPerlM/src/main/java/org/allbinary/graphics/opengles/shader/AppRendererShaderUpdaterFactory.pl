@@ -44,12 +44,14 @@ sub getInstance {
 
 sub getTestShaders {
     my ($self) = @_;
+    return $self->SUPER::getTestShaders(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTestShaders');
         return $self->{shaderOpenGLProcessorArray};
 }
 
 
 sub setShaderComposite {
     my ($self, $object3d) = @_;
+    return $self->SUPER::setShaderComposite(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setShaderComposite');
 }
 
 use java::lang::Object ();

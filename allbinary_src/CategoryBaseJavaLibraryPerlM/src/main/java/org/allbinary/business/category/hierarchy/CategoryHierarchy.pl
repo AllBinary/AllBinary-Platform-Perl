@@ -37,7 +37,7 @@ sub new {
 
 sub _new3 {
     my ($class, @arguments) = @_;
-    return _new3_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
+    return _new3_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::category::CategoryInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::business::category::CategoryInterface')) && !ref($arguments[2]);
     return _new3_2($class, @arguments);
 }
 
@@ -78,7 +78,7 @@ sub _new3_2 {
 
 sub getLevel {
     my ($self) = @_;
-        return $self->{level};
+        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
 }
 
 

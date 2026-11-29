@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{shakeListener} = undef unless exists $self->{shakeListener};
     $self->{vibration} = undef unless exists $self->{vibration};
     $self->{duration} = undef unless exists $self->{duration};
-    $self->{parentLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+    $self->{parentLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
     $self->{waypointBehaviorBase} = 'org::allbinary::game::tick::NullTickable'->getInstance();
 }
 
@@ -35,7 +35,7 @@ sub createSimulated {
     my ($class) = @_;
         my $nullAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance();
         my $nullIndexedAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance();
-        return 'org::allbinary::game::layer::AdvancedRTSGameLayer'->new($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO, $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER, 'org::allbinary::game::layer::AdvancedRTSProperties'->createPropertiesSimulated(), 'org::allbinary::game::identification::GroupFactory'->getInstance()->{NULL_GROUP_ARRAY}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $org::allbinary::game::health::Health::NULL_HEALTH, 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance(), $org::allbinary::graphics::RectangleFactory::SINGLETON, 0, 0, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
+        return 'org::allbinary::game::layer::AdvancedRTSGameLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), 'org::allbinary::game::layer::AdvancedRTSProperties'->createPropertiesSimulated(), 'org::allbinary::game::identification::GroupFactory'->getInstance()->{NULL_GROUP_ARRAY}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::game::health::Health::NULL_HEALTH // java::lang::Object::jstatic('org::allbinary::game::health::Health', 'NULL_HEALTH')), 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance(), ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 0, 0, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
 }
 
 
@@ -57,6 +57,7 @@ sub new {
 # throws Exception
 sub updateWaypointBehavior {
     my ($self, $geographicMapInterface) = @_;
+    return $self->SUPER::updateWaypointBehavior(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::updateWaypointBehavior');
         $self->SUPER::updateWaypointBehavior($geographicMapInterface);
         $self->getWaypointBehavior()->getWaypoint()->setAllBinaryGameLayerManager($self->{allBinaryGameLayerManagerP});
 }
@@ -64,8 +65,10 @@ sub updateWaypointBehavior {
 
 sub initVisibility {
     my ($self, $rtsPlayerLayerInterface) = @_;
+    return $self->SUPER::initVisibility(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initVisibility');
         my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
-        if ($advancedRTSPlayerLayerInterface->isLocalPlayer() || $advancedRTSPlayerLayerInterface->getGameType() == 'org::allbinary::game::GameTypeFactory'->getInstance()->{BOT}) {
+        if ($advancedRTSPlayerLayerInterface->isLocalPlayer() || java::lang::Object::jsame($advancedRTSPlayerLayerInterface->getGameType(), 'org::allbinary::game::GameTypeFactory'->getInstance()->{BOT})
+            ) {
             $self->setVisible(1);
         } else {
             $self->setVisible(0);
@@ -76,6 +79,7 @@ sub initVisibility {
 # throws Exception
 sub construct {
     my ($self, $rtsPlayerLayerInterface) = @_;
+    return $self->SUPER::construct(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::construct');
         $self->SUPER::construct($rtsPlayerLayerInterface);
         $self->initVisibility($rtsPlayerLayerInterface);
         'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->addListenerInterface($self->getWaypointBehavior()->getWaypoint());
@@ -85,6 +89,7 @@ sub construct {
 # throws Exception
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
             'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->removeListener($self->getWaypointBehavior()->getWaypoint());
@@ -97,49 +102,58 @@ sub setDestroyed {
 
 sub getParentLayer {
     my ($self) = @_;
+    return $self->SUPER::getParentLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getParentLayer');
         return $self->{parentLayer};
 }
 
 
 sub setParentLayer {
     my ($self, $parentLayer) = @_;
+    return $self->SUPER::setParentLayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setParentLayer');
         $self->{parentLayer} = $parentLayer;
 }
 
 
 sub getWaypointBehavior {
     my ($self) = @_;
+    return $self->SUPER::getWaypointBehavior(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWaypointBehavior');
         return $self->{waypointBehaviorBase};
 }
 
 
 sub setWaypointBehavior {
     my ($self, $unitWaypointHelper) = @_;
+    return $self->SUPER::setWaypointBehavior(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWaypointBehavior');
         $self->{waypointBehaviorBase} = $unitWaypointHelper;
 }
 
 
 sub getWaypointLogHelper {
     my ($self) = @_;
+    return $self->SUPER::getWaypointLogHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWaypointLogHelper');
         return $self->{waypointLogHelperP};
 }
 
 
 sub getWaypoint2LogHelper {
     my ($self) = @_;
+    return $self->SUPER::getWaypoint2LogHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWaypoint2LogHelper');
         return $self->{waypoint2LogHelperP};
 }
 
 
 sub getWaypointRunnableLogHelper {
     my ($self) = @_;
+    return $self->SUPER::getWaypointRunnableLogHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWaypointRunnableLogHelper');
         return $self->{waypointRunnableLogHelperP};
 }
 
 
 sub shouldAddWaypointFromBuilding {
     my ($self) = @_;
-        if ($self->{parentLayer} != $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER) {
+    return $self->SUPER::shouldAddWaypointFromBuilding(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::shouldAddWaypointFromBuilding');
+        if (!java::lang::Object::jsame($self->{parentLayer}, ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')))
+            ) {
             my $parentAdvancedRTSGameLayer = $self->{parentLayer};
             if ($parentAdvancedRTSGameLayer->getType() != 1) {
                 return 1;
@@ -151,6 +165,7 @@ sub shouldAddWaypointFromBuilding {
 
 sub isWaypointListEmptyOrOnlyTargets {
     my ($self) = @_;
+    return $self->SUPER::isWaypointListEmptyOrOnlyTargets(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isWaypointListEmptyOrOnlyTargets');
         if ($self->getType() != 1) {
             return 1;
         }
@@ -161,67 +176,72 @@ sub isWaypointListEmptyOrOnlyTargets {
 # throws Exception
 sub buildingChase {
     my ($self, $allbinaryLayer, $cellPosition) = @_;
+    return $self->SUPER::buildingChase(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::buildingChase');
         my $geographicMapCellPosition = $self->getCurrentGeographicMapCellPosition();
         my $buildingDirection = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance()->getDirectionFromCellPositionToAdjacentCellPosition($geographicMapCellPosition, $cellPosition);
         my $angleInfo = $self->getRotationAnimationInterface()->getAngleInfoP();
         my $angle = 'org::allbinary::math::FrameUtil'->getInstance()->adjustAngleToFrameAngle($angleInfo->getAngle() + 90);
         my $gameKeyEventFactory = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
-        if ($buildingDirection == 'org::allbinary::direction::DirectionFactory'->getInstance()->{UP}) {
+        if (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{UP})
+            ) {
             $self->{rtsLayer2LogHelper}->buildingAbove($self);
             if ($angle > 180 && $angle < 360) {
                 $self->{rtsLayer2LogHelper}->buildingChaseLeft($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::LEFT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))));
                 if ($angle <= 190) {
                     return 1;
                 }
             } else {
                 $self->{rtsLayer2LogHelper}->buildingChaseRight($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::RIGHT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))));
                 if ($angle >= 170) {
                     return 1;
                 }
             }
-        } elsif ($buildingDirection == 'org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN}) {
+        } elsif (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN})
+            ) {
             $self->{rtsLayer2LogHelper}->buildingDown($self);
             if ($angle > 180 && $angle < 360) {
                 $self->{rtsLayer2LogHelper}->buildingChaseLeft($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::RIGHT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))));
                 if ($angle > 315) {
                     return 1;
                 }
             } else {
                 $self->{rtsLayer2LogHelper}->buildingChaseRight($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::LEFT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))));
                 if ($angle < 45) {
                     return 1;
                 }
             }
-        } elsif ($buildingDirection == 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT}) {
+        } elsif (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT})
+            ) {
             $self->{rtsLayer2LogHelper}->buildingLeft();
             if ($angle > 90 && $angle < 270) {
                 $self->{rtsLayer2LogHelper}->buildingChaseDown($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::LEFT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))));
                 if ($angle < 135) {
                     return 1;
                 }
             } else {
                 $self->{rtsLayer2LogHelper}->buildingChaseUp($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::RIGHT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))));
                 if ($angle > 45) {
                     return 1;
                 }
             }
-        } elsif ($buildingDirection == 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT}) {
+        } elsif (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT})
+            ) {
             $self->{rtsLayer2LogHelper}->buildingRight();
             if ($angle > 90 && $angle < 270) {
                 $self->{rtsLayer2LogHelper}->buildingChaseDown($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::RIGHT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))));
                 if ($angle > 225) {
                     return 1;
                 }
             } else {
                 $self->{rtsLayer2LogHelper}->buildingChaseUp($self, $angle);
-                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::LEFT));
+                $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))));
                 if ($angle < 315 && $angle > 180) {
                     return 1;
                 }
@@ -236,6 +256,7 @@ sub buildingChase {
 # throws Exception
 sub getSurroundingGeographicMapCellPositionList {
     my ($self) = @_;
+    return $self->SUPER::getSurroundingGeographicMapCellPositionList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSurroundingGeographicMapCellPositionList');
         my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         $self->{geographicMapCellPositionAreaBase}->update($geographicMapInterface);
@@ -245,6 +266,7 @@ sub getSurroundingGeographicMapCellPositionList {
 
 sub setSelected {
     my ($self, $selected) = @_;
+    return $self->SUPER::setSelected(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSelected');
         $self->SUPER::setSelected($selected);
         if ($self->{debug}) {
             if ($selected) {
@@ -262,9 +284,11 @@ sub setSelected {
 
 sub onDestroyed {
     my ($self, $destroyedEvent) = @_;
+    return $self->SUPER::onDestroyed(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::combat::destroy::event::DestroyedEvent'))) && __PACKAGE__->can('SUPER::onDestroyed');
         try {
             my $layerInterface = $destroyedEvent->getLayerInterface();
-            if ($layerInterface == $self) {
+            if (java::lang::Object::jsame($layerInterface, $self)
+            ) {
                 'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance()->removeListener($self);
                 my $waypoint = $self->getWaypointBehavior()->getWaypoint();
                 $waypoint->reset();

@@ -42,9 +42,9 @@ sub _new4 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{label} = $label;
-        if ($htmlMetaAttributeData->equals('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{HTTP_EQUIV})) {
+        if (java::lang::Object::jequals($htmlMetaAttributeData, 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{HTTP_EQUIV})) {
             $self->{httpEquiv} = $attributeValue;
-        } elsif ($htmlMetaAttributeData->equals('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME})) {
+        } elsif (java::lang::Object::jequals($htmlMetaAttributeData, 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME})) {
             $self->{name} = $attributeValue;
         }
         $self->{content} = $contentValue;
@@ -63,11 +63,12 @@ sub _new1 {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $valid = 1;
             return $valid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -77,11 +78,12 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -91,24 +93,27 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
 
 sub toHashMap {
     my ($self) = @_;
+    return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         my $htmlMetaAttributeDataFactory = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance();
-        $hashMap->put('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'->getInstance()->{LABEL}->toString(), $self->{label});
-        $hashMap->put($htmlMetaAttributeDataFactory->{NAME}->toString(), $self->{name});
-        $hashMap->put($htmlMetaAttributeDataFactory->{HTTP_EQUIV}->toString(), $self->{httpEquiv});
-        $hashMap->put($htmlMetaAttributeDataFactory->{CONTENT}->toString(), $self->{content});
+        $hashMap->put(java::lang::Object::jstring('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'->getInstance()->{LABEL}), $self->{label});
+        $hashMap->put(java::lang::Object::jstring($htmlMetaAttributeDataFactory->{NAME}), $self->{name});
+        $hashMap->put(java::lang::Object::jstring($htmlMetaAttributeDataFactory->{HTTP_EQUIV}), $self->{httpEquiv});
+        $hashMap->put(java::lang::Object::jstring($htmlMetaAttributeDataFactory->{CONTENT}), $self->{content});
         return $hashMap;
 }
 
@@ -116,7 +121,8 @@ sub toHashMap {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'->getInstance()->{NAME}->toString(), $self->toHashMap());
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
+        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, java::lang::Object::jstring('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'->getInstance()->{NAME}), $self->toHashMap());
         return $node;
 }
 

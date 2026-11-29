@@ -32,24 +32,28 @@ sub new {
 
 sub isTimeTNT {
     my ($self) = @_;
+    return $self->SUPER::isTimeTNT(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isTimeTNT');
         return 1;
 }
 
 
 sub isTimeSinceTNT {
     my ($self, $delay) = @_;
+    return $self->SUPER::isTimeSinceTNT(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isTimeSinceTNT');
         return 1;
 }
 
 
 sub isTime {
     my ($self, $currentTime) = @_;
+    return $self->SUPER::isTime(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isTime');
         return 1;
 }
 
 
 sub isTimeSince {
     my ($self, $delay, $currentTime) = @_;
+    return $self->SUPER::isTimeSince(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::isTimeSince');
         return 1;
 }
 

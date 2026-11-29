@@ -73,9 +73,9 @@ sub isAnyDataWorkerRunning {
 # throws Exception
 sub startDataWorkers {
     my ($self) = @_;
-        if (!$self->isAnyDataWorkerRunning()) {
+        if (!($self->isAnyDataWorkerRunning())) {
             $self->{captureThread} = 'java::lang::Thread'->new($self->getCaptureWorker());
-            $self->{logUtil}->putF("Starting CaptureWorkers - Need more images - Thread State: " . $self->{captureThread}->getState()->toString(), $self, "startCaptureWorkers");
+            $self->{logUtil}->putF("Starting CaptureWorkers - Need more images - Thread State: " . java::lang::Object::jstring($self->{captureThread}->getState()), $self, "startCaptureWorkers");
             $self->{captureThread}->start();
         }
 }
@@ -86,7 +86,7 @@ sub waitForDataWorkers {
     my ($self) = @_;
         while ($self->isAnyDataWorkerRunning()) {
             $self->{logUtil}->putF("Waiting", $self, $self->{commonStrings}->{RUN});
-            Time::HiRes::sleep((250) / 1000);
+            'java::lang::Thread'->sleep(250);
         }
 }
 

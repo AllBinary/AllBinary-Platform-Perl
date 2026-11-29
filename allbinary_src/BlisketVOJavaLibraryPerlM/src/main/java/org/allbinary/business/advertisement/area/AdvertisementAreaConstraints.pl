@@ -63,8 +63,8 @@ sub getTwoDimensionContraints_j0 {
 
 sub getTwoDimensionContraints {
     my ($invocant, @arguments) = @_;
-    return $invocant->getTwoDimensionContraints_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getTwoDimensionContraints_j0(@arguments) if scalar(@arguments) == 0;
+    return getTwoDimensionContraints_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getTwoDimensionContraints_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method getTwoDimensionContraints takes " . scalar(@arguments) . " arguments";
 }
 

@@ -69,7 +69,7 @@ sub _new1 {
     my ($class, $itemHashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "Constructor(HashMap)");
         }
         $self->{itemId} = $itemHashMap->get($self->{basicItemData}->{ID});
@@ -109,7 +109,7 @@ sub _new0 {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         my $EMPTY = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
@@ -287,7 +287,7 @@ sub setCustoms {
 sub setDownloads {
     my ($self, $value) = @_;
         $self->{downloads} = $value;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{downloads})) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{downloads}))) {
             my $downloadInteger = ("" . ($self->{downloads}));
             if (int($downloadInteger) != 0) {
                 $self->setDownloadable(1);
@@ -522,7 +522,7 @@ sub getTotal {
 
 sub toHashMap {
     my ($self) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toHashMap");
         }
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
@@ -546,9 +546,9 @@ sub toHashMap {
         $hashMap->put($self->{basicItemData}->{MEDIUMIMAGE}, $self->{mediumImage});
         $hashMap->put($self->{basicItemData}->{LARGEIMAGE}, $self->{largeImage});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = $calendar->getTimeInMillis()->toString();
+        my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
         $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
-        $hashMap->put($self->{basicItemData}->{PRICE}, $self->{price}->toString());
+        $hashMap->put($self->{basicItemData}->{PRICE}, java::lang::Object::jstring($self->{price}));
         $hashMap->put($self->{basicItemData}->{COMMENT}, $self->{comment});
         $hashMap->put($self->{basicItemData}->{CUSTOMS}, $self->{customs});
         $hashMap->put($self->{basicItemData}->{DOWNLOADS}, $self->getDownloads());
@@ -562,7 +562,7 @@ sub toHashMap {
 
 sub toVector {
     my ($self) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toVector");
         }
         my $values = 'org::allbinary::util::BasicArrayListD'->new();
@@ -586,10 +586,10 @@ sub toVector {
         $values->add($self->getMediumImage());
         $values->add($self->getLargeImage());
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = $calendar->getTimeInMillis()->toString();
+        my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
         $values->add($time);
         $values->add($time);
-        $values->add($self->{price}->toString());
+        $values->add(java::lang::Object::jstring($self->{price}));
         $values->add($self->{comment});
         $values->add($self->{customs});
         $values->add($self->getDownloads());

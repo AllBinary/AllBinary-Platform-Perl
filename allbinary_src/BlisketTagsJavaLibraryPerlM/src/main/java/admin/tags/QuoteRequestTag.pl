@@ -39,6 +39,7 @@ sub new {
 
 sub setStoreName {
     my ($self, $storeName) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $storeName;
 }
 
@@ -46,6 +47,7 @@ sub setStoreName {
 # throws LicensingException
 sub email {
     my ($self) = @_;
+    return $self->SUPER::email(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::email');
         try {
             my $anyType = 'admin::taghelpers::QuoteHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -61,20 +63,21 @@ sub email {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
                 $self->getPropertiesHashMap()->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
                 if ($self->getCommand()->compareTo("EMAIL") == 0) {
                     $self->email();
-                    return $self->{EVAL_BODY_INCLUDE};
+                    return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
                 } else {
-                    return $self->SUPER::doStartTag();
+                    return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::QuoteRequestTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::QuoteRequestTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::QuoteRequestTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::QuoteRequestTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

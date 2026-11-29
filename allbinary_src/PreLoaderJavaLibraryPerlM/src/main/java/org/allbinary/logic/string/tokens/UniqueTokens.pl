@@ -81,7 +81,7 @@ sub getWhithoutDashesAndSkipNumberOnlyTokens {
                         my $subKeywordVector = $spaceTokenizer->getTokensFromString($cleanString, 'org::allbinary::util::BasicArrayListD'->new());
                         for (my $spaceIndex = 0; $spaceIndex < $subKeywordVector->size(); $spaceIndex++) {
                             my $subCleanString = $subKeywordVector->get($spaceIndex);
-                            if (!$self->isSpecialCharacter($subCleanString) && !$self->numberOnly($subCleanString)) {
+                            if (!($self->isSpecialCharacter($subCleanString)) && !($self->numberOnly($subCleanString))) {
                                 $hashSet->add($subCleanString);
                             }
                         }
@@ -99,7 +99,7 @@ sub getWhithoutDashesAndSkipNumberOnlyTokens {
 sub numberOnly {
     my ($self, $subCleaningString) = @_;
         try {
-            int($subCleaningString);
+            java::lang::Object::jparse_int($subCleaningString);
             return 1;
         } catch ($e) {
             return 0;

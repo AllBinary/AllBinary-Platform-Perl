@@ -42,19 +42,20 @@ sub new {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{removeJButton} = 'javax::swing::JButton'->new();
         $self->setLayout('java::awt::GridLayout'->new());
         $self->{removeJButton}->setText("Remove");
         $self->{removeJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN66292 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::RemoveActionScriptItemJPanel::AnonymousN66292 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->removeJButtonActionPerformed($evt);
+                $self->{jouter}->removeJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN66292'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66292'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66292')
+            my $anonymous = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::RemoveActionScriptItemJPanel::AnonymousN66292'->can('new') ? 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::RemoveActionScriptItemJPanel::AnonymousN66292'->new() : bless({}, 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::RemoveActionScriptItemJPanel::AnonymousN66292'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{removeJButton});
 }
@@ -62,6 +63,7 @@ sub initComponents {
 
 sub removeJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::removeJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeJButtonActionPerformed');
         my $genericProfileAction = $self->{genericProfileActionJPanel}->getGenericProfileAction();
         if (!defined($genericProfileAction)) {
             $self->{logUtil}->putF("GenericProfileAction was null", $self, "removeJButtonActionPerformed");

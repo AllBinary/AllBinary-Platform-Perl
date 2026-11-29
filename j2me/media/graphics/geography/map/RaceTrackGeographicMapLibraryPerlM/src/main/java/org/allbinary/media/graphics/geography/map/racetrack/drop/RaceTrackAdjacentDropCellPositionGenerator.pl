@@ -48,7 +48,8 @@ sub new {
 # throws Exception
 sub getFirstNonRoadAdjacentCellPosition {
     my ($self, $column, $row) = @_;
-        my $nonRoadGeographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    return $self->SUPER::getFirstNonRoadAdjacentCellPosition(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFirstNonRoadAdjacentCellPosition');
+        my $nonRoadGeographicMapCellPosition = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
         my $geographicMapCellPositionFactory = $self->{raceTrackGeographicMap}->getGeographicMapCellPositionFactory();
         $self->{surroundingCellPositions}->[0] = $geographicMapCellPositionFactory->getAt($column, $row - 1);
         $self->{surroundingCellPositions}->[1] = $geographicMapCellPositionFactory->getAt($column, $row + 1);
@@ -61,7 +62,7 @@ sub getFirstNonRoadAdjacentCellPosition {
         for (my $index = scalar(@{$self->{surroundingCellPositions}}); --$index >= 0; ) {
             $geographicMapCellPosition = $self->{surroundingCellPositions}->[$index];
             $raceTrackGeographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($geographicMapCellPosition);
-            if (!$raceTrackGeographicMapCellTypeFactory->isPath($raceTrackGeographicMapCellType)) {
+            if (!($raceTrackGeographicMapCellTypeFactory->isPath($raceTrackGeographicMapCellType))) {
                 $nonRoadGeographicMapCellPosition = $geographicMapCellPosition;
                 last;
             }
@@ -73,7 +74,8 @@ sub getFirstNonRoadAdjacentCellPosition {
 # throws Exception
 sub update {
     my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
-        $self->{hashtable}->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $allBinaryGameLayerManager);
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::update');
+        $self->{hashtable}->put(($org::allbinary::game::layer::AllBinaryGameLayerManager::ID // java::lang::Object::jstatic('org::allbinary::game::layer::AllBinaryGameLayerManager', 'ID')), $allBinaryGameLayerManager);
         $self->SUPER::update($allBinaryGameLayerManager, $geographicMapInterface);
 }
 
@@ -81,13 +83,14 @@ sub update {
 # throws Exception
 sub drop {
     my ($self, $allBinaryLayerManager, $index) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::drop');
         my $geographicMapCellPosition = $self->{list}->get($index);
         my $randomGeographicMapCellPosition = $self->getFirstNonRoadAdjacentCellPosition($geographicMapCellPosition->getColumn(), $geographicMapCellPosition->getRow());
         if (!defined($randomGeographicMapCellPosition)) {
             return;
         }
         my $dropCellPositionHistory = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance();
-        if (!$dropCellPositionHistory->isCellPositionWithDrop($geographicMapCellPosition)) {
+        if (!($dropCellPositionHistory->isCellPositionWithDrop($geographicMapCellPosition))) {
             my $direction = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToAdjacentCellPosition($randomGeographicMapCellPosition, $geographicMapCellPosition);
             my $objectCanBeNull = $self->{hashtable}->get($self->{groupCommonFactory}->{ID});
             if (defined($objectCanBeNull)) {

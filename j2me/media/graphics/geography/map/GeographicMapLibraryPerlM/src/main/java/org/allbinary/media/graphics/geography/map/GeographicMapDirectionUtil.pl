@@ -59,7 +59,8 @@ sub getDirectionFromCellPositionToAdjacentCellPosition {
             return $directionFactory->{UP};
         } elsif ($fromRow + 1 == $goRow) {
             return $directionFactory->{DOWN};
-        } elsif ($fromGeographicMapCellPosition == $toGeographicMapCellPosition) {
+        } elsif (java::lang::Object::jsame($fromGeographicMapCellPosition, $toGeographicMapCellPosition)
+            ) {
             return $directionFactory->{NO_DIRECTION};
         } elsif ($fromRow == $goRow && $fromColumn == $goColumn) {
             die ($self->{MESSAGE});
@@ -100,7 +101,8 @@ sub getEightDirectionFromCellPositionToAdjacentCellPosition {
             } elsif ($fromColumn + 1 == $goColumn) {
                 return $directionFactory->{DOWN_RIGHT};
             }
-        } elsif ($fromGeographicMapCellPosition == $toGeographicMapCellPosition) {
+        } elsif (java::lang::Object::jsame($fromGeographicMapCellPosition, $toGeographicMapCellPosition)
+            ) {
             return $directionFactory->{NO_DIRECTION};
         } elsif ($fromRow == $goRow && $fromColumn == $goColumn) {
             die ($self->{MESSAGE});
@@ -127,9 +129,9 @@ sub getDirectionFromCellPositionToCellPosition {
             return $directionFactory->{DOWN};
         }
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $string = $stringMaker->append('org::allbinary::graphics::CellPosition'->toStringCellPosition($fromGeographicMapCellPosition))->append(" == ")->append('org::allbinary::graphics::CellPosition'->toStringCellPosition($toGeographicMapCellPosition))->toString();
-        $stringMaker->delete(0, $stringMaker->length());
-        die ($stringMaker->append("Error: ")->append($string)->toString());
+        my $string = java::lang::Object::jstring($stringMaker->append('org::allbinary::graphics::CellPosition'->toStringCellPosition($fromGeographicMapCellPosition))->append(" == ")->append('org::allbinary::graphics::CellPosition'->toStringCellPosition($toGeographicMapCellPosition)));
+        $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+        die (java::lang::Object::jstring($stringMaker->append("Error: ")->append($string)));
 }
 
 
@@ -141,7 +143,8 @@ sub getEightDirectionFromCellPositionToCellPosition {
         my $goColumn = $toGeographicMapCellPosition->getColumn();
         my $goRow = $toGeographicMapCellPosition->getRow();
         my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
-        if ($fromGeographicMapCellPosition == $toGeographicMapCellPosition) {
+        if (java::lang::Object::jsame($fromGeographicMapCellPosition, $toGeographicMapCellPosition)
+            ) {
             return $directionFactory->{NO_DIRECTION};
         } elsif ($fromRow == $goRow) {
             if ($fromColumn > $goColumn) {
@@ -171,7 +174,7 @@ sub getEightDirectionFromCellPositionToCellPosition {
         $stringBuffer->append('org::allbinary::graphics::CellPosition'->toStringCellPosition($fromGeographicMapCellPosition));
         $stringBuffer->append($self->{EQUAL});
         $stringBuffer->append('org::allbinary::graphics::CellPosition'->toStringCellPosition($toGeographicMapCellPosition));
-        die ($stringBuffer->toString());
+        die (java::lang::Object::jstring($stringBuffer));
 }
 
 use java::lang::Object ();

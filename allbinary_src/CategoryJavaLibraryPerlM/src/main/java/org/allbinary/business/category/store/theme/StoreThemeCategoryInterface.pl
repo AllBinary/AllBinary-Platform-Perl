@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::business::category::CategoryInterface','o
 
 sub addTheme {
     my ($self, $themeValidation) = @_;
+    return $self->SUPER::addTheme(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::visual::theme::ThemeValidation'))) && __PACKAGE__->can('SUPER::addTheme');
     die "abstract method addTheme";
 }
 
 
 sub getThemes {
     my ($self) = @_;
+    return $self->SUPER::getThemes(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getThemes');
     die "abstract method getThemes";
 }
 

@@ -70,8 +70,8 @@ sub getInstance_j3 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j3(@arguments) if scalar(@arguments) == 3;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
@@ -91,7 +91,7 @@ sub getInstanceStartFrame {
                 $pointsBasicArrayList->add($pointBasicArrayList);
                 $frameIndex++;
             }
-            if (!$startFrame) {
+            if (!($startFrame)) {
                 $pointsBasicArrayList->removeAt(0);
             }
             return $pointsBasicArrayList;
@@ -117,7 +117,8 @@ sub createListFromPoints {
                 }
             }
             $sectionBasicArrayList = 'org::allbinary::graphics::pipeline::RandomTranslation'->getInstance($sectionBasicArrayList, $howMuch);
-            if ($type == $self->{ROTATION}) {
+            if (java::lang::Object::jsame($type, $self->{ROTATION})
+            ) {
                 $sectionBasicArrayList = $self->{randomRotationFactory}->getInstanceList($sectionBasicArrayList, $howMuch);
             }
             my $size = $sectionBasicArrayList->size();

@@ -49,7 +49,7 @@ sub getName {
 
 sub setComponentName {
     my ($self, $name) = @_;
-        $self->{hashMap}->put($org::allbinary::business::DynamicObjectData::NAME, $name);
+        $self->{hashMap}->put(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $name);
 }
 
 

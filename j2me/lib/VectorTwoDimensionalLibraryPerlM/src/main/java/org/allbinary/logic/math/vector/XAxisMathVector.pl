@@ -32,6 +32,7 @@ sub new {
 
 sub calculate {
     my ($self) = @_;
+    return $self->SUPER::calculate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::calculate');
         my $result = java::lang::Object::jstatic('org::allbinary::logic::math::vector::XAxisMathVector', 'YAxisMathVectorUtil')->calculate($self->getMagnitude()->getUnscaled(), $self->getDirection());
         $self->{resultBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new($result);
 }

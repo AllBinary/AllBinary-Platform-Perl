@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(2147483647);
     $self->{VIBRATING} = "Vibrating";
     $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{width} = 0 unless exists $self->{width};
 }
 
@@ -41,6 +41,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{width} = $font->stringWidth($self->{VIBRATING});
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -49,12 +50,14 @@ sub updateMeasurement {
 
 sub vibrate {
     my ($self, $duration, $type, $volume) = @_;
+    return $self->SUPER::vibrate(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::vibrate');
         $self->{timeDelayHelper}->{delay} = $duration;
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         if ($self->{timeDelayHelper}->isTimeTNT()) {
             $self->{timeDelayHelper}->{delay} = 2147483647;
             $self->{myFontProcessor}->process($graphics);

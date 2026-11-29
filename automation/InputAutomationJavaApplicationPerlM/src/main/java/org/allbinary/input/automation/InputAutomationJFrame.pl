@@ -72,12 +72,14 @@ sub new {
 
 sub helpSetAdded {
     my ($self, $helpSetEvent) = @_;
+    return $self->SUPER::helpSetAdded(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::helpSetAdded');
         $self->{helpSet}->add($helpSetEvent->getHelpSet());
 }
 
 
 sub helpSetRemoved {
     my ($self, $helpSetEvent) = @_;
+    return $self->SUPER::helpSetRemoved(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::helpSetRemoved');
         $self->{helpSet}->remove($helpSetEvent->getHelpSet());
 }
 
@@ -85,6 +87,7 @@ sub helpSetRemoved {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $inputAutomationConfigurationFactory = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'->getInstance();
         $inputAutomationConfigurationFactory->init('org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory'->getInstance());
         my $inputAutomationModuleConfigurationList = $inputAutomationConfigurationFactory->{inputAutomationConfiguration}->getInputAutomationModuleConfigurationList();
@@ -101,6 +104,7 @@ sub init {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{noModuleSelectedJDialog} = 'javax::swing::JDialog'->new();
         $self->{noModuleSelectedJLabel} = 'javax::swing::JLabel'->new();
         $self->{gameRobotJTabbedPane} = 'javax::swing::JTabbedPane'->new();
@@ -124,204 +128,205 @@ sub initComponents {
         $self->{noModuleSelectedJLabel}->setText("Please Select A Module");
         my $noModuleSelectedJDialogLayout = 'javax::swing::GroupLayout'->new($self->{noModuleSelectedJDialog}->getContentPane());
         $self->{noModuleSelectedJDialog}->getContentPane()->setLayout($noModuleSelectedJDialogLayout);
-        $noModuleSelectedJDialogLayout->setHorizontalGroup($noModuleSelectedJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($noModuleSelectedJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{noModuleSelectedJLabel})->addContainerGap($javax::swing::GroupLayout::DEFAULT_SIZE, 32767)));
-        $noModuleSelectedJDialogLayout->setVerticalGroup($noModuleSelectedJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{noModuleSelectedJLabel}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 48, 32767));
-        $self->setDefaultCloseOperation($javax::swing::WindowConstants::EXIT_ON_CLOSE);
+        $noModuleSelectedJDialogLayout->setHorizontalGroup($noModuleSelectedJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($noModuleSelectedJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{noModuleSelectedJLabel})->addContainerGap(($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)));
+        $noModuleSelectedJDialogLayout->setVerticalGroup($noModuleSelectedJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{noModuleSelectedJLabel}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 48, 32767));
+        $self->setDefaultCloseOperation(($javax::swing::WindowConstants::EXIT_ON_CLOSE // java::lang::Object::jstatic('javax::swing::WindowConstants', 'EXIT_ON_CLOSE')));
         $self->setMinimumSize('java::awt::Dimension'->new(325, 215));
         $self->setResizable(0);
         $self->addWindowFocusListener(do {
-            package java::awt::event::WindowFocusListener::AnonymousN69680 { our @ISA = ('java::awt::event::WindowFocusListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680 { our @ISA = ('java::awt::event::WindowFocusListener', 'java::lang::Object');
             
 
             sub windowGainedFocus {
                 my ($self, $evt) = @_;
-                $self->formWindowGainedFocus($evt);
+                $self->{jouter}->formWindowGainedFocus($evt);
             }
             
 
             sub windowLostFocus {
                 my ($self, $evt) = @_;
-                $self->formWindowLostFocus($evt);
+                $self->{jouter}->formWindowLostFocus($evt);
             }
             }
-            'java::awt::event::WindowFocusListener::AnonymousN69680'->can('new') ? 'java::awt::event::WindowFocusListener::AnonymousN69680'->new() : bless({}, 'java::awt::event::WindowFocusListener::AnonymousN69680')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->addFocusListener(do {
-            package java::awt::event::FocusAdapter::AnonymousN69846 { our @ISA = ('java::awt::event::FocusAdapter', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69846 { our @ISA = ('java::awt::event::FocusAdapter', 'java::lang::Object');
             
 
             sub focusGained {
                 my ($self, $evt) = @_;
-                $self->formFocusGained($evt);
+                $self->{jouter}->formFocusGained($evt);
             }
             
 
             sub focusLost {
                 my ($self, $evt) = @_;
-                $self->formFocusLost($evt);
+                $self->{jouter}->formFocusLost($evt);
             }
             }
-            'java::awt::event::FocusAdapter::AnonymousN69846'->can('new') ? 'java::awt::event::FocusAdapter::AnonymousN69846'->new() : bless({}, 'java::awt::event::FocusAdapter::AnonymousN69846')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69846'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69846'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69846'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{gameRobotJTabbedPane}->setMinimumSize('java::awt::Dimension'->new(320, 200));
         $self->{inputAutomationModuleJList}->setMinimumSize('java::awt::Dimension'->new(200, 0));
         $self->{inputAutomationModuleJList}->addListSelectionListener(do {
-            package javax::swing::event::ListSelectionListener::AnonymousN70121 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN70121 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
             
 
             sub valueChanged {
                 my ($self, $evt) = @_;
-                $self->inputAutomationModuleJListValueChanged($evt);
+                $self->{jouter}->inputAutomationModuleJListValueChanged($evt);
             }
             }
-            'javax::swing::event::ListSelectionListener::AnonymousN70121'->can('new') ? 'javax::swing::event::ListSelectionListener::AnonymousN70121'->new() : bless({}, 'javax::swing::event::ListSelectionListener::AnonymousN70121')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN70121'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN70121'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN70121'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jScrollPane1}->setViewportView($self->{inputAutomationModuleJList});
         my $inputAutomationModuleJPanelLayout = 'javax::swing::GroupLayout'->new($self->{inputAutomationModuleJPanel});
         $self->{inputAutomationModuleJPanel}->setLayout($inputAutomationModuleJPanelLayout);
-        $inputAutomationModuleJPanelLayout->setHorizontalGroup($inputAutomationModuleJPanelLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($inputAutomationModuleJPanelLayout->createSequentialGroup()->addComponent($self->{jScrollPane1}, $javax::swing::GroupLayout::PREFERRED_SIZE, 199, $javax::swing::GroupLayout::PREFERRED_SIZE)->addContainerGap(367, 32767)));
-        $inputAutomationModuleJPanelLayout->setVerticalGroup($inputAutomationModuleJPanelLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($inputAutomationModuleJPanelLayout->createSequentialGroup()->addComponent($self->{jScrollPane1}, $javax::swing::GroupLayout::PREFERRED_SIZE, 330, $javax::swing::GroupLayout::PREFERRED_SIZE)->addContainerGap($javax::swing::GroupLayout::DEFAULT_SIZE, 32767)));
+        $inputAutomationModuleJPanelLayout->setHorizontalGroup($inputAutomationModuleJPanelLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($inputAutomationModuleJPanelLayout->createSequentialGroup()->addComponent($self->{jScrollPane1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 199, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addContainerGap(367, 32767)));
+        $inputAutomationModuleJPanelLayout->setVerticalGroup($inputAutomationModuleJPanelLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($inputAutomationModuleJPanelLayout->createSequentialGroup()->addComponent($self->{jScrollPane1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 330, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addContainerGap(($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)));
         $self->{gameRobotJTabbedPane}->addTab("Modules", $self->{inputAutomationModuleJPanel});
         my $automationModuleConfigurationJPanelLayout = 'javax::swing::GroupLayout'->new($self->{automationModuleConfigurationJPanel});
         $self->{automationModuleConfigurationJPanel}->setLayout($automationModuleConfigurationJPanelLayout);
-        $automationModuleConfigurationJPanelLayout->setHorizontalGroup($automationModuleConfigurationJPanelLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGap(0, 566, 32767));
-        $automationModuleConfigurationJPanelLayout->setVerticalGroup($automationModuleConfigurationJPanelLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGap(0, 334, 32767));
+        $automationModuleConfigurationJPanelLayout->setHorizontalGroup($automationModuleConfigurationJPanelLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 566, 32767));
+        $automationModuleConfigurationJPanelLayout->setVerticalGroup($automationModuleConfigurationJPanelLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 334, 32767));
         $self->{gameRobotJTabbedPane}->addTab("Configuration", $self->{automationModuleConfigurationJPanel});
         $self->{processingJMenu}->setText("Processing");
         $self->{processingJMenu}->setToolTipText("Set module processing state");
         $self->{startJMenuItem}->setText($self->{commonStrings}->{START});
         $self->{startJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71194 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71194 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->startJMenuItemActionPerformed($evt);
+                $self->{jouter}->startJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71194'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71194'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71194')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71194'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71194'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71194'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{startJMenuItem});
         $self->{stopJMenuItem}->setText("Stop");
         $self->{stopJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71370 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71370 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->stopJMenuItemActionPerformed($evt);
+                $self->{jouter}->stopJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71370'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71370'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71370')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71370'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71370'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71370'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{stopJMenuItem});
         $self->{mainJMenuBar}->add($self->{processingJMenu});
         $self->{optionsJMenu}->setText("Options");
         $self->{optionsJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71583 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71583 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->optionsJMenuActionPerformed($evt);
+                $self->{jouter}->optionsJMenuActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71583'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71583'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71583')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71583'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71583'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71583'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{stopOnFocusJCheckBoxMenuItem}->setSelected(1);
         $self->{stopOnFocusJCheckBoxMenuItem}->setEnabled(0);
         $self->{stopOnFocusJCheckBoxMenuItem}->setLabel("Stop Module On Focus");
         $self->{stopOnFocusJCheckBoxMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71782 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71782 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->stopOnFocusJCheckBoxMenuItemActionPerformed($evt);
+                $self->{jouter}->stopOnFocusJCheckBoxMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71782'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71782'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71782')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71782'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71782'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71782'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{optionsJMenu}->add($self->{stopOnFocusJCheckBoxMenuItem});
         $self->{mainJMenuBar}->add($self->{optionsJMenu});
         $self->{toolsJMenu}->setText("Help");
         $self->{helpJMenuItem}->setText("Help");
         $self->{helpJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72025 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72025 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->helpJMenuItemActionPerformed($evt);
+                $self->{jouter}->helpJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72025'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72025'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72025')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72025'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72025'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72025'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{toolsJMenu}->add($self->{helpJMenuItem});
         $self->{updatesJMenuItem}->setText("Updates");
         $self->{updatesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72201 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72201 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->updatesJMenuItemActionPerformed($evt);
+                $self->{jouter}->updatesJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72201'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72201'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72201')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72201'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72201'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72201'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{toolsJMenu}->add($self->{updatesJMenuItem});
         $self->{subscriptionJMenuItem}->setText("Subscription");
         $self->{subscriptionJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72377 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72377 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->subscriptionJMenuItemActionPerformed($evt);
+                $self->{jouter}->subscriptionJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72377'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72377'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72377')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72377'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72377'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72377'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{toolsJMenu}->add($self->{subscriptionJMenuItem});
         $self->{modulesJMenuItem}->setText("Module Manager");
         $self->{modulesJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72553 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72553 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->modulesJMenuItemActionPerformed($evt);
+                $self->{jouter}->modulesJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72553'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72553'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72553')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72553'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72553'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72553'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{toolsJMenu}->add($self->{modulesJMenuItem});
         $self->{aboutJMenuItem}->setText("About");
         $self->{aboutJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72729 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72729 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->aboutJMenuItemActionPerformed($evt);
+                $self->{jouter}->aboutJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72729'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72729'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72729')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72729'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72729'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72729'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{toolsJMenu}->add($self->{aboutJMenuItem});
         $self->{mainJMenuBar}->add($self->{toolsJMenu});
         $self->setJMenuBar($self->{mainJMenuBar});
         my $layout = 'javax::swing::GroupLayout'->new($self->getContentPane());
         $self->getContentPane()->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{gameRobotJTabbedPane}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 571, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{gameRobotJTabbedPane}, $javax::swing::GroupLayout::Alignment->{TRAILING}, $javax::swing::GroupLayout::DEFAULT_SIZE, 359, 32767));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{gameRobotJTabbedPane}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 571, 32767));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{gameRobotJTabbedPane}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 359, 32767));
         $self->pack();
 }
 
 
 sub subscriptionJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::subscriptionJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::subscriptionJMenuItemActionPerformed');
         try {
             'java::awt::Desktop'->getDesktop()->browse($self->{uri});
         } catch ($e) {
@@ -332,6 +337,7 @@ sub subscriptionJMenuItemActionPerformed {
 
 sub updatesJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::updatesJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updatesJMenuItemActionPerformed');
         try {
             'java::awt::Desktop'->getDesktop()->browse($self->{uri});
         } catch ($e) {
@@ -342,6 +348,7 @@ sub updatesJMenuItemActionPerformed {
 
 sub aboutJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::aboutJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::aboutJMenuItemActionPerformed');
         my $textJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new("Copyright (c) 2002-2007 AllBinary");
         $textJDialog->setVisible(1);
         $textJDialog->setLocationRelativeTo($self);
@@ -350,6 +357,7 @@ sub aboutJMenuItemActionPerformed {
 
 sub modulesJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::modulesJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::modulesJMenuItemActionPerformed');
         try {
             'org::allbinary::input::automation::osgi::DesktopBundle'->new()->start();
         } catch ($e) {
@@ -360,28 +368,33 @@ sub modulesJMenuItemActionPerformed {
 
 sub helpJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::helpJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::helpJMenuItemActionPerformed');
         'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->show($self->{helpSet});
 }
 
 
 sub stopOnFocusJCheckBoxMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::stopOnFocusJCheckBoxMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::stopOnFocusJCheckBoxMenuItemActionPerformed');
 }
 
 
 sub optionsJMenuActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::optionsJMenuActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::optionsJMenuActionPerformed');
 }
 
 
 sub formWindowLostFocus {
     my ($self, $evt) = @_;
+    return $self->SUPER::formWindowLostFocus(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::formWindowLostFocus');
         $self->{logUtil}->putF("Nothing", $self, "focusLost");
 }
 
 
 sub formWindowGainedFocus {
     my ($self, $evt) = @_;
+    return $self->SUPER::formWindowGainedFocus(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::formWindowGainedFocus');
         if ($self->{stopOnFocusJCheckBoxMenuItem}->isSelected()) {
             $self->{logUtil}->putF("Stopping", $self, "focusGained");
             if (defined($self->{runnableInterface})) {
@@ -393,24 +406,27 @@ sub formWindowGainedFocus {
 
 sub formFocusLost {
     my ($self, $evt) = @_;
+    return $self->SUPER::formFocusLost(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::formFocusLost');
 }
 
 
 sub formFocusGained {
     my ($self, $evt) = @_;
+    return $self->SUPER::formFocusGained(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::formFocusGained');
 }
 
 
 sub inputAutomationModuleJListValueChanged {
     my ($self, $evt) = @_;
+    return $self->SUPER::inputAutomationModuleJListValueChanged(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::inputAutomationModuleJListValueChanged');
         try {
             my $gameAutomationRobotModuleNameString = $self->{inputAutomationModuleJList}->getSelectedValue();
             if (defined($gameAutomationRobotModuleNameString)) {
                 $self->{inputAutomationModuleInterface} = $self->{inputAutomationModuleFactory}->getInstance($gameAutomationRobotModuleNameString);
                 $self->getAutomationModuleConfigurationJPanel()->removeAll();
                 my $layout = $self->getAutomationModuleConfigurationJPanel()->getLayout();
-                $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGap(0, 395, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE));
-                $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGap(0, 256, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE));
+                $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 395, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))));
+                $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 256, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))));
                 $self->{gameRobotJTabbedPane}->setEnabledAt(1, 1);
                 $self->{logUtil}->putF("Setting Module: " . $gameAutomationRobotModuleNameString . " and Configuration JPanel", $self, "gameAutomationRobotModuleJListValueChanged");
             } else {
@@ -425,6 +441,7 @@ sub inputAutomationModuleJListValueChanged {
 
 sub stopJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::stopJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::stopJMenuItemActionPerformed');
         if (defined($self->{runnableInterface})) {
             $self->{runnableInterface}->setRunning(0);
         } else {
@@ -436,13 +453,14 @@ sub stopJMenuItemActionPerformed {
 
 sub startJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::startJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::startJMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "startJMenuItemActionPerformed");
             if (defined($self->{inputAutomationModuleInterface})) {
                 $self->{runnableInterface} = $self->{inputAutomationModuleInterface}->getInstance();
                 if (defined($self->{runnableInterface})) {
                     $self->{thread} = 'java::lang::Thread'->new($self->{runnableInterface});
-                    $self->{thread}->setPriority($java::lang::Thread::MIN_PRIORITY + 1);
+                    $self->{thread}->setPriority(($java::lang::Thread::MIN_PRIORITY // java::lang::Object::jstatic('java::lang::Thread', 'MIN_PRIORITY')) + 1);
                     $self->{thread}->start();
                 } else {
                     $self->{logUtil}->putF("Runnnable was null", $self, "startJMenuItemActionPerformed");
@@ -480,7 +498,7 @@ sub create {
         'org::allbinary::globals::URLGLOBALS'->init($appUrlGlobals);
         'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->setLoader(ref($appUrlGlobals)->getClassLoader());
         'java::awt::EventQueue'->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN76836 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
             sub run {
@@ -491,9 +509,9 @@ sub create {
                     $logUtil->putF("Running", $self, $commonStrings->{RUN});
                     $INPUTAUTOMATION_JFRAME = 'org::allbinary::input::automation::InputAutomationJFrame'->new();
                     'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->addListener('org::allbinary::input::automation::InputAutomationJFrame'->getInstance());
-                    if (defined($inputAutomationBundleActivatorListenerInterface)) {
-                        $inputAutomationBundleActivatorListenerInterface->registerAsService();
-                        $inputAutomationBundleActivatorListenerInterface->useServices();
+                    if (defined($self->{jcaptures}->{inputAutomationBundleActivatorListenerInterface})) {
+                        $self->{jcaptures}->{inputAutomationBundleActivatorListenerInterface}->registerAsService();
+                        $self->{jcaptures}->{inputAutomationBundleActivatorListenerInterface}->useServices();
                     }
                     $INPUTAUTOMATION_JFRAME->setVisible(1);
                 } catch ($e) {
@@ -501,7 +519,7 @@ sub create {
                 }
             }
             }
-            'org::allbinary::thread::ARunnable::AnonymousN76836'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN76836'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN76836')
+            my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836'); $anonymous->{jcaptures}->{inputAutomationBundleActivatorListenerInterface} = $inputAutomationBundleActivatorListenerInterface; $anonymous
         });
 }
 
@@ -515,12 +533,14 @@ sub main {
 
 sub getAutomationModuleConfigurationJPanel {
     my ($self) = @_;
+    return $self->SUPER::getAutomationModuleConfigurationJPanel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAutomationModuleConfigurationJPanel');
         return $self->{automationModuleConfigurationJPanel};
 }
 
 
 sub setAutomationModuleConfigurationJPanel {
     my ($self, $automationModuleConfigurationJPanel) = @_;
+    return $self->SUPER::setAutomationModuleConfigurationJPanel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAutomationModuleConfigurationJPanel');
         $self->{automationModuleConfigurationJPanel} = $automationModuleConfigurationJPanel;
 }
 
@@ -560,14 +580,15 @@ sub onAdd_j1_2 {
 
 sub onAdd {
     my ($invocant, @arguments) = @_;
-    return $invocant->onAdd_j1(@arguments) if scalar(@arguments) == 1;
+    return onAdd_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::onAdd(@arguments) if __PACKAGE__->can('SUPER::onAdd');
     die "No method onAdd takes " . scalar(@arguments) . " arguments";
 }
 
 sub onAdd_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->onAdd_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->onAdd_j1_2(@arguments);
+    return onAdd_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent'));
+    return onAdd_j1_2($invocant, @arguments);
 }
 
 
@@ -593,14 +614,15 @@ sub onRemove_j1_2 {
 
 sub onRemove {
     my ($invocant, @arguments) = @_;
-    return $invocant->onRemove_j1(@arguments) if scalar(@arguments) == 1;
+    return onRemove_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::onRemove(@arguments) if __PACKAGE__->can('SUPER::onRemove');
     die "No method onRemove takes " . scalar(@arguments) . " arguments";
 }
 
 sub onRemove_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->onRemove_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->onRemove_j1_2(@arguments);
+    return onRemove_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent'));
+    return onRemove_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

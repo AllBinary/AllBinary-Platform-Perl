@@ -91,12 +91,12 @@ sub _new1_1 {
             my $key = $keyArray->[$index];
             my $values = $map->get($key);
             $hashMap->put(("" . $key), ("" . $values->[0]));
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("key: ");
             $stringBuffer->append($key);
             $stringBuffer->append(" Value: ");
             $stringBuffer->append($values->[0]);
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "getFormData()");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getFormData()");
         }
         $self->getFormData($hashMap);
     return $self;
@@ -163,7 +163,7 @@ sub isJdbcDriverValid {
             do { my $jclass = ($jdbcDriverClassPathString) =~ s/\./::/gr; eval "require $jclass; 1" or die "ClassNotFoundException: $jclass\n"; $jclass }->newInstance();
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{IS_VALID}, $e);
             }
@@ -175,65 +175,65 @@ sub isJdbcDriverValid {
 sub isValid {
     my ($self) = @_;
         my $isValid = 1;
-        if (!$self->isJdbcDriverValid($self->{userJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{userJdbcDriver}))) {
             $isValid = 0;
         }
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{userName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{userName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{userUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{userUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{userPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{userPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$self->isJdbcDriverValid($self->{historyJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{historyJdbcDriver}))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{historyName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{historyName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{historyUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{historyUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{historyPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{historyPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$self->isJdbcDriverValid($self->{logJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{logJdbcDriver}))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{logName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{logName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{logUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{logUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{logPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{logPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$self->isJdbcDriverValid($self->{inventoryJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{inventoryJdbcDriver}))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{inventoryName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{inventoryName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{inventoryUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{inventoryUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{inventoryPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{inventoryPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$self->isJdbcDriverValid($self->{staticPagesJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{staticPagesJdbcDriver}))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{staticPagesName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{staticPagesName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{staticPagesUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{staticPagesUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{staticPagesPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{staticPagesPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $isValid = 0;
         }
         return $isValid;
@@ -246,7 +246,7 @@ sub getJdbcDriverValidationInfo {
         $stringBuffer->append("The JDBC driver (");
         $stringBuffer->append($jdbcDriver);
         $stringBuffer->append(") you have provided is not valid.<br/>");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -262,7 +262,7 @@ sub getJdbcDriverSolutionInfo {
         $stringBuffer->append("Solution: Get a JDBC driver. <br/>");
         $stringBuffer->append("3. The JDBC driver you specified is not valid.<br/>");
         $stringBuffer->append("Solution: Use a valid JDBC driver.<p/>");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -270,76 +270,76 @@ sub getInvalidInfo {
     my ($self) = @_;
         my $isJdbcDriversValid = 1;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (!$self->isJdbcDriverValid($self->{userJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{userJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->{userJdbcDriver}));
         }
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{userName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{userName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $stringBuffer->append("User db name should be < " . $org::allbinary::business::installer::Initializer::MAXDB . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidRequired($self->{userUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{userUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("User db username should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{userPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{userPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("User DB password should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MINPASSWORD . " characters in length.<br />");
         }
-        if (!$self->isJdbcDriverValid($self->{historyJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{historyJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->{historyJdbcDriver}));
         }
-        if (!$stringValidationUtil->isValidRequired($self->{historyName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{historyName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $stringBuffer->append("History db should be < " . $org::allbinary::business::installer::Initializer::MAXDB . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidRequired($self->{historyUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{historyUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("History db username should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{historyPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{historyPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("History db password should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MINPASSWORD . " characters in length.<br />");
         }
-        if (!$self->isJdbcDriverValid($self->{logJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{logJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->{logJdbcDriver}));
         }
-        if (!$stringValidationUtil->isValidRequired($self->{logName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{logName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $stringBuffer->append("Log db should be < " . $org::allbinary::business::installer::Initializer::MAXDB . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidRequired($self->{logUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{logUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("Log db username should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{logPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{logPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("Log db password should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MINPASSWORD . " characters in length.<br />");
         }
-        if (!$self->isJdbcDriverValid($self->{inventoryJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{inventoryJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->{inventoryJdbcDriver}));
         }
-        if (!$stringValidationUtil->isValidRequired($self->{inventoryName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{inventoryName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $stringBuffer->append("Inventory db should be < " . $org::allbinary::business::installer::Initializer::MAXDB . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidRequired($self->{inventoryUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{inventoryUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("Inventory db username should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{inventoryPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{inventoryPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("Inventory DB password should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MINPASSWORD . " characters in length.<br />");
         }
-        if (!$self->isJdbcDriverValid($self->{staticPagesJdbcDriver})) {
+        if (!($self->isJdbcDriverValid($self->{staticPagesJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->{staticPagesJdbcDriver}));
         }
-        if (!$stringValidationUtil->isValidRequired($self->{staticPagesName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB)) {
+        if (!($stringValidationUtil->isValidRequired($self->{staticPagesName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAXDB))) {
             $stringBuffer->append("Static Pages db should be < " . $org::allbinary::business::installer::Initializer::MAXDB . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidRequired($self->{staticPagesUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidRequired($self->{staticPagesUserName}, $org::allbinary::business::installer::Initializer::MIN, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("Static Pages db username should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MIN . " characters in length.<br />");
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{staticPagesPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX)) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{staticPagesPassword}, $org::allbinary::business::installer::Initializer::MINPASSWORD, $org::allbinary::business::installer::Initializer::MAX))) {
             $stringBuffer->append("Static Pages DB password should be < " . $org::allbinary::business::installer::Initializer::MAX . " and > " . $org::allbinary::business::installer::Initializer::MINPASSWORD . " characters in length.<br />");
         }
-        if (!$isJdbcDriversValid) {
+        if (!($isJdbcDriversValid)) {
             $stringBuffer->append($self->getJdbcDriverSolutionInfo());
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

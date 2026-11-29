@@ -52,23 +52,23 @@ sub set_j0 {
     my ($self) = @_;
         try {
             my $initInfoEntity = 'org::allbinary::business::init::InitInfoEntity'->new();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->put("created entity", "InitInfo", "set()");
             }
-            if (!$initInfoEntity->is()) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+            if (!($initInfoEntity->is())) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
                     'org::allbinary::logic::communication::log::PreLogUtil'->put("adding", "InitInfo", "set()");
                 }
                 $initInfoEntity->add();
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADER})) {
                     'org::allbinary::logic::communication::log::PreLogUtil'->put("update", "InitInfo", "set()");
                 }
                 $initInfoEntity->update();
             }
             $self->{hasRead} = 0;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "set()", $e);
             }
         }
@@ -82,7 +82,7 @@ sub set_j1 {
             $self->{mainPath} = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get($self->{MAINPATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
             $self->{testHtmlPath} = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get($self->{TESTHTMLPATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "set()", $e);
             }
         }
@@ -90,8 +90,8 @@ sub set_j1 {
 
 sub set {
     my ($invocant, @arguments) = @_;
-    return $invocant->set_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->set_j1(@arguments) if scalar(@arguments) == 1;
+    return set_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return set_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method set takes " . scalar(@arguments) . " arguments";
 }
 
@@ -105,7 +105,7 @@ sub get {
             my $initInfoEntity = 'org::allbinary::business::init::InitInfoEntity'->new();
             $initInfoEntity->get();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "set()", $e);
             }
             return;
@@ -122,12 +122,12 @@ sub setHasRead {
 sub updateIfNeeded {
     my ($self) = @_;
         try {
-            if (!$self->{hasRead}) {
+            if (!($self->{hasRead})) {
                 $self->{hasRead} = 1;
                 $self->get();
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "updateIfNeeded()", $e);
             }
             return;
@@ -141,7 +141,7 @@ sub isTesting {
             $self->updateIfNeeded();
             return 'org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{testing});
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->putOE("error", "InitInfo", "updateIfNeeded()", $e);
             }
             return 0;
@@ -160,7 +160,7 @@ sub getTestHtmlPath {
     my ($self) = @_;
         $self->updateIfNeeded();
         if (defined($self->{testHtmlPath})) {
-            return $self->{testHtmlPath}->toString();
+            return java::lang::Object::jstring($self->{testHtmlPath});
         } else {
             return undef;
         }
@@ -171,7 +171,7 @@ sub getMainPath {
     my ($self) = @_;
         $self->updateIfNeeded();
         if (defined($self->{mainPath})) {
-            return $self->{mainPath}->toString();
+            return java::lang::Object::jstring($self->{mainPath});
         } else {
             return undef;
         }

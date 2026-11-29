@@ -50,13 +50,13 @@ sub getImage {
         if ($verticle) {
             my $tx = 'java::awt::geom::AffineTransform'->getScaleInstance(1, -1);
             $tx->translate(0, -$bufferedImage->getHeight(undef));
-            my $op = 'java::awt::image::AffineTransformOp'->new($tx, $java::awt::image::AffineTransformOp::TYPE_NEAREST_NEIGHBOR);
+            my $op = 'java::awt::image::AffineTransformOp'->new($tx, ($java::awt::image::AffineTransformOp::TYPE_NEAREST_NEIGHBOR // java::lang::Object::jstatic('java::awt::image::AffineTransformOp', 'TYPE_NEAREST_NEIGHBOR')));
             $bufferedImage = $op->filter($bufferedImage, undef);
         }
         if ($horizontal) {
             my $tx = 'java::awt::geom::AffineTransform'->getScaleInstance(-1, 1);
             $tx->translate(-$bufferedImage->getWidth(undef), 0);
-            my $op = 'java::awt::image::AffineTransformOp'->new($tx, $java::awt::image::AffineTransformOp::TYPE_NEAREST_NEIGHBOR);
+            my $op = 'java::awt::image::AffineTransformOp'->new($tx, ($java::awt::image::AffineTransformOp::TYPE_NEAREST_NEIGHBOR // java::lang::Object::jstatic('java::awt::image::AffineTransformOp', 'TYPE_NEAREST_NEIGHBOR')));
             $bufferedImage = $op->filter($bufferedImage, undef);
         }
         $g->drawImage($bufferedImage, 0, 0, $bufferedImage->getWidth(undef), $bufferedImage->getHeight(undef), undef);

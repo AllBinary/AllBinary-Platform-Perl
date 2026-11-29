@@ -42,6 +42,7 @@ sub getInstance {
 
 sub repaint {
     my ($self, $canvas) = @_;
+    return $self->SUPER::repaint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::repaint');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
         if ($features->isFeature($openGLFeatureFactory->{OPENGL})) {
@@ -55,6 +56,7 @@ sub repaint {
 
 sub onChangeRepaint {
     my ($self, $canvas) = @_;
+    return $self->SUPER::onChangeRepaint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onChangeRepaint');
 }
 
 use java::lang::Object ();

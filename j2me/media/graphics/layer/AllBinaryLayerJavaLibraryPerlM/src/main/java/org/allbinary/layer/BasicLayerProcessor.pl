@@ -38,7 +38,7 @@ sub new {
 
 sub add {
     my ($self, $layerInterface) = @_;
-        if (!$self->{list}->contains($layerInterface)) {
+        if (!($self->{list}->contains($layerInterface))) {
             $self->{list}->add($layerInterface);
         }
 }

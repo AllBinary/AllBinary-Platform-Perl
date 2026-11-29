@@ -43,38 +43,44 @@ sub new {
 
 sub submit {
     my ($self) = @_;
+    return $self->SUPER::submit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::submit');
 }
 
 
 sub onEventRaw {
     my ($self, $keyCode, $deviceId, $repeated) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->appendint($keyCode)->toString(), $self, "onEvent");
+    return $self->SUPER::onEventRaw(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::onEventRaw');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->appendint($keyCode)), $self, "onEvent");
         $self->keyPressedByDevice($keyCode, $deviceId);
 }
 
 
 sub keyPressed {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
         $self->keyPressedByDevice($keyCode, 0);
 }
 
 
 sub keyReleased {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyReleased');
         $self->keyReleasedByDevice($keyCode, 0);
 }
 
 
 sub keyRepeated {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyRepeated(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRepeated');
         $self->keyRepeatedByDevice($keyCode, 0);
 }
 
 
 sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->appendint($keyCode)->toString(), $self, $self->{gameInputStrings}->{KEY_PRESSED});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->appendint($keyCode)), $self, $self->{gameInputStrings}->{KEY_PRESSED});
             my $platformKeyFactory = 'org::allbinary::game::input::PlatformKeyFactory'->getInstance();
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             if ($platformKeyFactory->isSubmission($input)) {
@@ -90,15 +96,17 @@ sub keyPressedByDevice {
 
 sub keyReleasedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyReleasedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyReleasedByDevice');
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $graphics->setColor($self->{backgroundColor});
         $graphics->fillRect(0, 0, $self->{displayInfo}->getLastWidth(), $self->{displayInfo}->getLastHeight());
         $graphics->setColor($self->{foregroundColor});
-        if (!'org::allbinary::J2MEUtil'->isJ2ME()) {
+        if (!('org::allbinary::J2MEUtil'->isJ2ME())) {
             $graphics->drawString($self->getTitle(), 8, 1, 0);
         }
         $self->paintXY($graphics, 8, $graphics->getFont()->getHeight() + 2);
@@ -108,12 +116,14 @@ sub paint {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{textFieldItem}->paintXY($graphics, $x, $y);
 }
 
 
 sub getTextFieldItem {
     my ($self) = @_;
+    return $self->SUPER::getTextFieldItem(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTextFieldItem');
         return $self->{textFieldItem};
 }
 

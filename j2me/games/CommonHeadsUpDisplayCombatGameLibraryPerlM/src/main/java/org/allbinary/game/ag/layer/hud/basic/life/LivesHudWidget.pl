@@ -45,6 +45,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $maxLives = int($self->getLifeInterface()->getMaxlives());
         for (my $index = 0; $index < $maxLives; $index++) {
@@ -55,6 +56,7 @@ sub updateMeasurement {
 
 sub onDisplayChangeEvent {
     my ($self, $displayChangeEvent) = @_;
+    return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
         $self->SUPER::onDisplayChangeEvent($displayChangeEvent);
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
@@ -62,6 +64,7 @@ sub onDisplayChangeEvent {
 
 sub setX {
     my ($self, $x) = @_;
+    return $self->SUPER::setX(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setX');
         $self->SUPER::setX($x);
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
@@ -69,6 +72,7 @@ sub setX {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         for (my $index = int($self->getLifeInterface()->get()); --$index >= 0; ) {
             $self->{animationInterface}->paintXY($graphics, $self->{xArray}->[$index], $self->getY());
@@ -78,11 +82,13 @@ sub paint {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 
 sub getLifeInterface {
     my ($self) = @_;
+    return $self->SUPER::getLifeInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLifeInterface');
         return $self->{lifeInterface};
 }
 

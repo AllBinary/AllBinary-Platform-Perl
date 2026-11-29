@@ -38,7 +38,8 @@ sub new {
 
 sub addListener {
     my ($self, $playerGameInput) = @_;
-        if (!$self->{list}->contains($playerGameInput)) {
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::PlayerGameInput'))) && __PACKAGE__->can('SUPER::addListener');
+        if (!($self->{list}->contains($playerGameInput))) {
             $self->{list}->add($playerGameInput);
         }
 }
@@ -46,6 +47,7 @@ sub addListener {
 
 sub removeAllListeners {
     my ($self) = @_;
+    return $self->SUPER::removeAllListeners(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllListeners');
         $self->{list}->clear();
         $self->SUPER::removeAllListeners();
 }
@@ -53,6 +55,7 @@ sub removeAllListeners {
 
 sub removeListenerSingleThreaded {
     my ($self, $eventListenerInterface) = @_;
+    return $self->SUPER::removeListenerSingleThreaded(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::removeListenerSingleThreaded');
         $self->{list}->remove($eventListenerInterface);
         $self->SUPER::removeListenerSingleThreaded($eventListenerInterface);
 }
@@ -60,6 +63,7 @@ sub removeListenerSingleThreaded {
 
 sub removeListener {
     my ($self, $eventListenerInterface) = @_;
+    return $self->SUPER::removeListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::removeListener');
         $self->{list}->remove($eventListenerInterface);
         $self->SUPER::removeListener($eventListenerInterface);
 }
@@ -68,6 +72,7 @@ sub removeListener {
 # throws Exception
 sub fireEventI {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::fireEventI(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fireEventI');
         for (my $index = $self->{list}->size(); --$index >= 0; ) {
             try {
                 my $playerGameInput = $self->{list}->{objectArray}->[$index];
@@ -93,6 +98,7 @@ sub fireEventI {
 # throws Exception
 sub fireEventForGameKeyEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::fireEventForGameKeyEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fireEventForGameKeyEvent');
         my $size = $self->{list}->size();
         for (my $index = $size; --$index >= 0; ) {
             try {
@@ -119,6 +125,7 @@ sub fireEventForGameKeyEvent {
 # throws Exception
 sub processI {
     my ($self, $eventObject, $eventListenerInterface) = @_;
+    return $self->SUPER::processI(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::processI');
         my $downKeyEventListenerInterface = $eventListenerInterface;
         $downKeyEventListenerInterface->onDownKey($eventObject);
 }
@@ -127,6 +134,7 @@ sub processI {
 # throws Exception
 sub processEvent {
     my ($self, $eventObject, $eventListenerInterface) = @_;
+    return $self->SUPER::processEvent(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::processEvent');
         my $downKeyEventListenerInterface = $eventListenerInterface;
         $downKeyEventListenerInterface->onDownKeyEvent($eventObject);
 }
@@ -134,8 +142,9 @@ sub processEvent {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append($org::allbinary::game::input::event::DownKeyEventHandlerBase::TOTAL_LISTENERS);
         $stringBuffer->appendint($self->{list}->size());
         my $eventListenerInterface = undef;
@@ -143,12 +152,12 @@ sub toString {
             try {
                 $eventListenerInterface = $self->{list}->get($index);
                 $stringBuffer->append($org::allbinary::game::input::event::DownKeyEventHandlerBase::LISTENER_LABEL);
-                $stringBuffer->append($eventListenerInterface->toString());
+                $stringBuffer->append(java::lang::Object::jstring($eventListenerInterface));
             } catch ($e) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{TOSTRING}, $e);
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

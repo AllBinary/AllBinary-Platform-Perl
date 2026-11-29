@@ -31,7 +31,9 @@ sub new {
 
 sub isCollidable {
     my ($self, $layerInterface) = @_;
-        if ($self->{sourceLayerInterface} != $layerInterface) {
+    return $self->SUPER::isCollidable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer'))) && __PACKAGE__->can('SUPER::isCollidable');
+        if (!java::lang::Object::jsame($self->{sourceLayerInterface}, $layerInterface)
+            ) {
             return 1;
         }
         return 0;

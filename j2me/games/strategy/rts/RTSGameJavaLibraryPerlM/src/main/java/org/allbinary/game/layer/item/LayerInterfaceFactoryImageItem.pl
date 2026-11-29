@@ -40,12 +40,14 @@ sub new {
 
 sub getLayerInterfaceFactoryInterface {
     my ($self) = @_;
+    return $self->SUPER::getLayerInterfaceFactoryInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerInterfaceFactoryInterface');
         return $self->{layerInterfaceFactoryInterface};
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->SUPER::paintXY($graphics, $x, $y);
         for (my $index = scalar(@{$self->{animationArray}}); --$index >= 0; ) {
             $self->{animationArray}->[$index]->paintXY($graphics, $x, $y);

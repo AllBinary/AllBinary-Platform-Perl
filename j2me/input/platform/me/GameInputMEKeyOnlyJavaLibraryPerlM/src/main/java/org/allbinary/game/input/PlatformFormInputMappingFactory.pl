@@ -37,7 +37,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::PlatformFormInputMappingFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformFormInputMappingFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::PlatformFormInputMappingFactory::instance = 'org::allbinary::game::input::PlatformFormInputMappingFactory'->new();
         }
         return $org::allbinary::game::input::PlatformFormInputMappingFactory::instance;
@@ -47,7 +48,8 @@ sub getInstance {
 sub getOrCreate {
     my ($self) = @_;
         try {
-            if ($self->{inputToGameKeyMapping} == 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->getNullInstance()) {
+            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->getNullInstance())
+            ) {
                 my $inputToGameKeyMapping = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->new();
                 my $gameKeyFactory = 'org::allbinary::game::input::GameKeyFactory'->getInstance();
                 $inputToGameKeyMapping->add($gameKeyFactory->{UP}, $gameKeyFactory->{UP});

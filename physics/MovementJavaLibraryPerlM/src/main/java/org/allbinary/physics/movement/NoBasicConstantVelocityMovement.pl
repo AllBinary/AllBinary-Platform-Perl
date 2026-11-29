@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::physics::movement::BasicConstantVelocityM
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL, 'org::allbinary::game::physics::velocity::BasicVelocityProperties'->new());
+    my $self = $class->SUPER::new(($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL // java::lang::Object::jstatic('org::allbinary::logic::math::BasicDecimal', 'ZERO_BIGDECIMAL')), 'org::allbinary::game::physics::velocity::BasicVelocityProperties'->new());
         # super(...) made $self above
     return $self;
 }
@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self, $layer) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
 }
 
 use java::lang::Object ();

@@ -39,7 +39,7 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        return $self->{basicUserRole}->toString();
+        return java::lang::Object::jstring($self->{basicUserRole});
 }
 
 

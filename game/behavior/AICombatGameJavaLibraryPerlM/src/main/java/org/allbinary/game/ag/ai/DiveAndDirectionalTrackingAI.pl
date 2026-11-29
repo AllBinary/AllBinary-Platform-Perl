@@ -29,12 +29,12 @@ sub _init_fields {
     $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
     $self->{directionalInterface} = undef unless exists $self->{directionalInterface};
     $self->{velocityInterface} = undef unless exists $self->{velocityInterface};
-    $self->{directionToKeyMap} = [$javax::microedition::lcdui::Canvas::LEFT, $javax::microedition::lcdui::Canvas::DOWN, $javax::microedition::lcdui::Canvas::UP, $javax::microedition::lcdui::Canvas::RIGHT];
+    $self->{directionToKeyMap} = [($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')), ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN')), ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')), ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))];
     $self->{initialDropped} = 0 unless exists $self->{initialDropped};
     $self->{diveP} = 0 unless exists $self->{diveP};
     $self->{directionOfTarget} = 'org::allbinary::direction::Direction'->getInstance(0);
     $self->{MIN_DISTANCE} = 40;
-    $self->{lastTrackingLayerInterface} = $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+    $self->{lastTrackingLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
     $self->{artificialIntelligenceInterface} = undef unless exists $self->{artificialIntelligenceInterface};
     $self->{aiVistor} = undef unless exists $self->{aiVistor};
     $self->{lastDirection} = 'org::allbinary::direction::DirectionFactory'->getInstance()->{NO_DIRECTION};
@@ -61,11 +61,12 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         if ($self->isBeyondTarget()) {
             $self->init();
             $self->{velocityInterface}->zero();
         }
-        if (!$self->{diveP}) {
+        if (!($self->{diveP})) {
             $self->target($allBinaryLayerManager);
         } else {
             $self->dive();
@@ -77,6 +78,7 @@ sub processAI {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{diveP} = 0;
         $self->{directionOfTarget} = 'org::allbinary::direction::DirectionFactory'->getInstance()->{NOT_BORDERED_WITH};
         'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->addListenerInterface($self);
@@ -86,6 +88,7 @@ sub init {
 # throws Exception
 sub target {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::target(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::target');
         if ($self->{list}->size() == 0) {
             return;
         }
@@ -95,7 +98,8 @@ sub target {
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $groupArray = $layerInterface->getGroupInterface();
         my $ownerGroupArray = $ownerLayerInterface->getGroupInterface();
-        if ($groupArray == $ownerGroupArray) {
+        if (java::lang::Object::jsame($groupArray, $ownerGroupArray)
+            ) {
             return;
         }
         my $x = $self->{lastTrackingLayerInterface}->getXP();
@@ -116,13 +120,18 @@ sub target {
                 $self->{directionOfTarget} = $directionFactory->{RIGHT};
             }
         }
-        if (!$self->{initialDropped} && $self->{directionOfTarget} != $directionFactory->{NOT_BORDERED_WITH}) {
+        if (!($self->{initialDropped}) && !java::lang::Object::jsame($self->{directionOfTarget}, $directionFactory->{NOT_BORDERED_WITH})
+            ) {
             $self->drop();
         }
         if ($self->{initialDropped}) {
-            if ($self->{directionOfTarget} == $directionFactory->{UP} || $self->{directionOfTarget} == $directionFactory->{DOWN}) {
+            if (java::lang::Object::jsame($self->{directionOfTarget}, $directionFactory->{UP})
+             || java::lang::Object::jsame($self->{directionOfTarget}, $directionFactory->{DOWN})
+            ) {
                 $self->verticalTargeting($x);
-            } elsif ($self->{directionOfTarget} == $directionFactory->{LEFT} || $self->{directionOfTarget} == $directionFactory->{RIGHT}) {
+            } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $directionFactory->{LEFT})
+             || java::lang::Object::jsame($self->{directionOfTarget}, $directionFactory->{RIGHT})
+            ) {
                 $self->horizontalTargeting($y);
             } else {
                 $self->{artificialIntelligenceInterface}->processAI($allBinaryLayerManager);
@@ -134,6 +143,7 @@ sub target {
 # throws Exception
 sub verticalTargeting {
     my ($self, $x) = @_;
+    return $self->SUPER::verticalTargeting(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::verticalTargeting');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         if ($ownerLayerInterface->getXP() < $x) {
             $self->moveRight();
@@ -150,6 +160,7 @@ sub verticalTargeting {
 # throws Exception
 sub horizontalTargeting {
     my ($self, $y) = @_;
+    return $self->SUPER::horizontalTargeting(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::horizontalTargeting');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         if ($ownerLayerInterface->getYP() < $y) {
             $self->moveDown();
@@ -165,6 +176,7 @@ sub horizontalTargeting {
 
 sub setDive {
     my ($self) = @_;
+    return $self->SUPER::setDive(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setDive');
         $self->{diveP} = 1;
         $self->{velocityInterface}->zero();
         'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->removeListener($self);
@@ -174,6 +186,7 @@ sub setDive {
 # throws Exception
 sub moveRight {
     my ($self) = @_;
+    return $self->SUPER::moveRight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::moveRight');
         $self->setLastDirection($self->{directionFactory}->{RIGHT});
         $self->{directionalInterface}->setFrameByDirection($self->{lastDirection});
         $self->{aiVistor}->visit($self);
@@ -183,6 +196,7 @@ sub moveRight {
 # throws Exception
 sub moveLeft {
     my ($self) = @_;
+    return $self->SUPER::moveLeft(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::moveLeft');
         $self->setLastDirection($self->{directionFactory}->{LEFT});
         $self->{directionalInterface}->setFrameByDirection($self->{lastDirection});
         $self->{aiVistor}->visit($self);
@@ -192,6 +206,7 @@ sub moveLeft {
 # throws Exception
 sub moveDown {
     my ($self) = @_;
+    return $self->SUPER::moveDown(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::moveDown');
         $self->setLastDirection($self->{directionFactory}->{DOWN});
         $self->{directionalInterface}->setFrameByDirection($self->{lastDirection});
         $self->{aiVistor}->visit($self);
@@ -201,6 +216,7 @@ sub moveDown {
 # throws Exception
 sub moveUp {
     my ($self) = @_;
+    return $self->SUPER::moveUp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::moveUp');
         $self->setLastDirection($self->{directionFactory}->{UP});
         $self->{directionalInterface}->setFrameByDirection($self->{lastDirection});
         $self->{aiVistor}->visit($self);
@@ -210,6 +226,7 @@ sub moveUp {
 # throws Exception
 sub dive {
     my ($self) = @_;
+    return $self->SUPER::dive(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::dive');
         $self->{directionalInterface}->setFrameByDirection($self->{directionOfTarget});
         $self->{aiVistor}->visit($self);
 }
@@ -218,13 +235,15 @@ sub dive {
 # throws Exception
 sub attack {
     my ($self) = @_;
-        $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM1);
+    return $self->SUPER::attack(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::attack');
+        $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
 }
 
 
 # throws Exception
 sub drop {
     my ($self) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
         if ($self->{timeDelayHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
             $self->{initialDropped} = 1;
             $self->{aiVistor}->visit($self);
@@ -234,25 +253,30 @@ sub drop {
 
 sub isBeyondTarget {
     my ($self) = @_;
-        if ($self->{directionOfTarget} == $self->{directionFactory}->{DOWN}) {
+    return $self->SUPER::isBeyondTarget(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isBeyondTarget');
+        if (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{DOWN})
+            ) {
             if ($self->getOwnerLayerInterface()->getYP() > $self->{lastTrackingLayerInterface}->getYP() + $self->{MIN_DISTANCE}) {
                 return 1;
             } else {
                 return 0;
             }
-        } elsif ($self->{directionOfTarget} == $self->{directionFactory}->{UP}) {
+        } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{UP})
+            ) {
             if ($self->getOwnerLayerInterface()->getYP() < $self->{lastTrackingLayerInterface}->getYP() + $self->{MIN_DISTANCE}) {
                 return 1;
             } else {
                 return 0;
             }
-        } elsif ($self->{directionOfTarget} == $self->{directionFactory}->{RIGHT}) {
+        } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{RIGHT})
+            ) {
             if ($self->getOwnerLayerInterface()->getXP() > $self->{lastTrackingLayerInterface}->getXP() + $self->{MIN_DISTANCE}) {
                 return 1;
             } else {
                 return 0;
             }
-        } elsif ($self->{directionOfTarget} == $self->{directionFactory}->{LEFT}) {
+        } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{LEFT})
+            ) {
             if ($self->getOwnerLayerInterface()->getXP() < $self->{lastTrackingLayerInterface}->getXP() + $self->{MIN_DISTANCE}) {
                 return 1;
             } else {
@@ -266,19 +290,23 @@ sub isBeyondTarget {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onMovement {
     my ($self, $trackingEvent) = @_;
+    return $self->SUPER::onMovement(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::tracking::TrackingEvent'))) && __PACKAGE__->can('SUPER::onMovement');
         $self->{list}->add($trackingEvent);
 }
 
 
 sub onDestroyed {
     my ($self, $destroyedEvent) = @_;
-        if ($self->getOwnerLayerInterface() == $destroyedEvent->getLayerInterface()) {
+    return $self->SUPER::onDestroyed(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::combat::destroy::event::DestroyedEvent'))) && __PACKAGE__->can('SUPER::onDestroyed');
+        if (java::lang::Object::jsame($self->getOwnerLayerInterface(), $destroyedEvent->getLayerInterface())
+            ) {
             'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->removeListener($self);
             'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance()->removeListener($self);
         }
@@ -287,6 +315,7 @@ sub onDestroyed {
 
 sub setLastDirection {
     my ($self, $lastDirection) = @_;
+    return $self->SUPER::setLastDirection(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::direction::Direction'))) && __PACKAGE__->can('SUPER::setLastDirection');
         $self->{lastDirection} = $lastDirection;
         my $value = $self->getLastDirection()->getValue();
         if ($value < 4) {
@@ -297,14 +326,19 @@ sub setLastDirection {
 
 sub setLastKey {
     my ($self, $lastKey) = @_;
+    return $self->SUPER::setLastKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLastKey');
         $self->SUPER::setLastKey($lastKey);
-        if ($self->getLastKey() == $javax::microedition::lcdui::Canvas::LEFT) {
+        if (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')))
+            ) {
             $self->{lastDirection} = 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT};
-        } elsif ($self->getLastKey() == $javax::microedition::lcdui::Canvas::DOWN) {
+        } elsif (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN')))
+            ) {
             $self->{lastDirection} = 'org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN};
-        } elsif ($self->getLastKey() == $javax::microedition::lcdui::Canvas::UP) {
+        } elsif (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')))
+            ) {
             $self->{lastDirection} = 'org::allbinary::direction::DirectionFactory'->getInstance()->{UP};
-        } elsif ($self->getLastKey() == $javax::microedition::lcdui::Canvas::RIGHT) {
+        } elsif (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')))
+            ) {
             $self->{lastDirection} = 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT};
         }
 }
@@ -312,17 +346,19 @@ sub setLastKey {
 
 sub getLastDirection {
     my ($self) = @_;
+    return $self->SUPER::getLastDirection(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastDirection');
         return $self->{lastDirection};
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append(" LastDirection: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getLastDirection()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

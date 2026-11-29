@@ -43,6 +43,7 @@ sub new {
 
 sub fillRect {
     my ($self, $graphics) = @_;
+    return $self->SUPER::fillRect(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillRect');
         $graphics->setColor($self->{backgroundColor});
         $graphics->fillRect($self->{x}, $self->{y}, $self->{rectangle}->getWidth(), $self->{rectangle}->getHeight());
 }
@@ -51,13 +52,17 @@ sub fillRect {
 # throws Exception
 sub init {
     my ($self, $rectangle, $formType) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::init($rectangle, $formType);
         my $formTypeFactory = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance();
-        if ($formType == $formTypeFactory->{HORIZONTAL_FORM}) {
+        if (java::lang::Object::jsame($formType, $formTypeFactory->{HORIZONTAL_FORM})
+            ) {
             $self->{multipleScrollSelectionHorizontalFormTypeItemIndexPaintable} = 'org::allbinary::graphics::form::MultipleScrollSelectionFormHorizontalPaintable'->new($self);
-        } elsif ($formType == $formTypeFactory->{VERTICAL_CENTER_FORM}) {
+        } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{VERTICAL_CENTER_FORM})
+            ) {
             $self->{multipleScrollSelectionHorizontalFormTypeItemIndexPaintable} = 'org::allbinary::graphics::form::MultipleScrollSelectionFormVerticalPaintable'->new($self);
-        } elsif ($formType == $formTypeFactory->{NULL_FORM_TYPE}) {
+        } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{NULL_FORM_TYPE})
+            ) {
         } else {
             die ($formTypeFactory->{UNK});
         }
@@ -66,6 +71,7 @@ sub init {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -75,30 +81,34 @@ sub updateMeasurement {
 # throws Exception
 sub paintHorizontal {
     my ($self, $graphics, $index, $item, $dx, $dy) = @_;
+    return $self->SUPER::paintHorizontal(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintHorizontal');
         my $dx2 = $self->paintItem($graphics, $index, $item, $dx, $dy) + $self->{border};
         $self->{paintable}->paint($graphics, $index, $dx, $dy);
         $dx = $dx2;
-        return $dx;
+        return unpack('l', pack('L', ($dx) & 0xffffffff));
 }
 
 
 # throws Exception
 sub paintVertical {
     my ($self, $graphics, $index, $item, $dx, $dy) = @_;
+    return $self->SUPER::paintVertical(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintVertical');
         $self->paintItem($graphics, $index, $item, $dx, $dy);
         $self->{paintable}->paint($graphics, $index, $dx, $dy);
-        return $dx;
+        return unpack('l', pack('L', ($dx) & 0xffffffff));
 }
 
 
 sub getStartIndex {
     my ($self) = @_;
-        return $self->getSelectedIndex();
+    return $self->SUPER::getStartIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartIndex');
+        return unpack('l', pack('L', ($self->getSelectedIndex()) & 0xffffffff));
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         try {
             $self->{myFontProcessor}->process($graphics);
             my $start = $self->getStartIndex();
@@ -114,7 +124,7 @@ sub paint {
                     if ($self->{logged}) {
                     } else {
                         $self->{logged} = 1;
-                        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("painting beyond maxx: ")->appendint(int($self->{rectangle}->getMaxX()))->toString(), $self, $self->{canvasStrings}->{PAINT});
+                        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("painting beyond maxx: ")->appendint(int($self->{rectangle}->getMaxX()))), $self, $self->{canvasStrings}->{PAINT});
                     }
                 }
                 $dx = $self->{multipleScrollSelectionHorizontalFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $dx, $dy);

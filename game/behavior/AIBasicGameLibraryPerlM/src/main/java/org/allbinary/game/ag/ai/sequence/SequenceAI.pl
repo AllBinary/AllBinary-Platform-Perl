@@ -39,15 +39,18 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         $self->getArtificialIntelligenceInterface()->[$self->{index}]->processAI($allBinaryLayerManager);
 }
 
 
 sub next {
     my ($self) = @_;
+    return $self->SUPER::next(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::next');
         $self->{index}++;
         my $artificialIntelligenceInterface = $self->getSelectedArtificialIntelligenceInterface();
-        if ($artificialIntelligenceInterface->getId() == $org::allbinary::ai::ArtificialIntelligence::AI_ID) {
+        if (java::lang::Object::jsame($artificialIntelligenceInterface->getId(), ($org::allbinary::ai::ArtificialIntelligence::AI_ID // java::lang::Object::jstatic('org::allbinary::ai::ArtificialIntelligence', 'AI_ID')))
+            ) {
             my $artificialIntelligenceTransitionInterface = $artificialIntelligenceInterface;
             $artificialIntelligenceTransitionInterface->transition();
         }
@@ -56,35 +59,40 @@ sub next {
 
 sub getIndex {
     my ($self) = @_;
-        return $self->{index};
+    return $self->SUPER::getIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getIndex');
+        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
 }
 
 
 sub setIndex {
     my ($self, $index) = @_;
+    return $self->SUPER::setIndex(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setIndex');
         $self->{index} = $index;
 }
 
 
 sub getSelectedArtificialIntelligenceInterface {
     my ($self) = @_;
+    return $self->SUPER::getSelectedArtificialIntelligenceInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedArtificialIntelligenceInterface');
         return $self->getArtificialIntelligenceInterface()->[$self->{index}];
 }
 
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $org::allbinary::game::ag::ai::sequence::SequenceAI::SEQUENCE_AI;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append(" Selected AI: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getSelectedArtificialIntelligenceInterface()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

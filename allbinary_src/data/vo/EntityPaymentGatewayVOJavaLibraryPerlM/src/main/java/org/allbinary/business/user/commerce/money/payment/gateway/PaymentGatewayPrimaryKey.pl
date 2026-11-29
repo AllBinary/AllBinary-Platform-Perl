@@ -72,7 +72,7 @@ sub toString {
         $stringBuffer->append((('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGateway') =~ s/::/./gr));
         $stringBuffer->append("=");
         $stringBuffer->append($self->getName());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

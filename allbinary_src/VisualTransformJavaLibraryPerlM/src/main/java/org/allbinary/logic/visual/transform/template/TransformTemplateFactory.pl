@@ -50,7 +50,7 @@ sub getInstance_j4 {
             return 'org::allbinary::logic::visual::transform::info::TransformInfoObjectFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface);
         } catch ($e) {
             my $error = "Failed To Get Instance";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
                 $self->{logUtil}->put($error . $templateName . "->TemplateFactory", $self, "getInstance(viewName, HashMap, PageContext)", $e);
             }
             die $e;
@@ -59,8 +59,8 @@ sub getInstance_j4 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j4(@arguments) if scalar(@arguments) == 4;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

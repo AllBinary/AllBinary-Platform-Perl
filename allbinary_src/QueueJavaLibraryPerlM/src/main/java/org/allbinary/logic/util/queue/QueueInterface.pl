@@ -43,8 +43,8 @@ sub remove_j0 {
 
 sub remove {
     my ($invocant, @arguments) = @_;
-    return $invocant->remove_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->remove_j0(@arguments) if scalar(@arguments) == 0;
+    return remove_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return remove_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method remove takes " . scalar(@arguments) . " arguments";
 }
 

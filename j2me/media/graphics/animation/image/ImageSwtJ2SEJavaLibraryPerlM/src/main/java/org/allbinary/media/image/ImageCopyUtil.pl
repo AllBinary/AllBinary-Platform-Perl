@@ -67,13 +67,13 @@ sub createImageForRotation {
 # throws Exception
 sub createImage {
     my ($self, $originalImage) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $originalImage;
         }
         my $originalImage2 = $originalImage;
         if ($self->{features}->isFeature($self->{openGLFeatureFactory}->{OPENGL})) {
-            if ($originalImage->getType() >= $org::allbinary::image::opengles::OpenGLESImage::TYPE) {
+            if ($originalImage->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
                 my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($originalImage);
                 $originalImage2 = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getBitmapImage($openGLESImage);
             }
@@ -95,7 +95,7 @@ sub createImage {
 sub createImageWH {
     my ($self, $originalImage, $width, $height, $mutable) = @_;
         my $originalImage2 = $originalImage;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $originalImage;
         }
@@ -103,7 +103,7 @@ sub createImageWH {
             if ('org::allbinary::media::image::SwtOpenGLESImageBridge'->isCustomScaling($self->{openGLESImageExclusionUtil}, $originalImage)) {
                 return $self->createImage2($originalImage, $width, $height, $mutable);
             }
-            if ($originalImage->getType() >= $org::allbinary::image::opengles::OpenGLESImage::TYPE) {
+            if ($originalImage->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
                 my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($originalImage);
                 $originalImage2 = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getBitmapImage($openGLESImage);
             }
@@ -142,14 +142,14 @@ sub createImageWH {
 sub createImage2 {
     my ($self, $originalImage, $width, $height, $mutable) = @_;
         my $originalImage2 = $originalImage;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $originalImage;
         }
         my $image = undef;
         if ($self->{features}->isFeature($self->{openGLFeatureFactory}->{OPENGL})) {
             my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-            if ($originalImage->getType() >= $org::allbinary::image::opengles::OpenGLESImage::TYPE) {
+            if ($originalImage->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
                 my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($originalImage);
                 my $openGLESImageProperties = $openGLESImage->{openGLESImageProperties};
                 my $openGLWidth = $openGLESImage->{openGLBitmap}->getWidth();
@@ -225,7 +225,7 @@ sub createImage2 {
 # throws Exception
 sub createImageScale {
     my ($self, $originalImage, $canvasScale, $resize) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $originalImage;
         }
@@ -295,7 +295,7 @@ use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
 use org::allbinary::image::opengles::OpenGLESImageProperties ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::string::CommonStrings ();
-# use org::eclipse::swt::graphics::ImageData ();
+BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
 use org::microemu::app::ui::swt::SwtDeviceComponent ();
 use org::microemu::device::swt::PostLoadSwtImmutableImageProcessor ();
 use org::microemu::device::swt::PostLoadSwtMutableImageProcessor ();

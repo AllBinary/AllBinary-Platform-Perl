@@ -32,7 +32,7 @@ sub printPath {
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->get($index);
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("pathList.add(cellPositionFactory.getInstance")->append($anyType->toString())->append(");")->toString(), $self, "printPath");
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("pathList.add(cellPositionFactory.getInstance")->append(java::lang::Object::jstring($anyType))->append(");")), $self, "printPath");
         }
 }
 
@@ -41,7 +41,7 @@ sub printPaths {
     my ($self, $list) = @_;
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
-            print('org::allbinary::logic::string::StringMaker'->new()->append(" Path ")->appendint($index)->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->toString(), "\n");
+            print(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(" Path ")->appendint($index)->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})), "\n");
             $self->printPath($list->get($index));
         }
 }

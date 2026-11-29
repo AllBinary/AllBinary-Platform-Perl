@@ -30,7 +30,7 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return $org::allbinary::game::init::BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION;
+        return ($org::allbinary::game::init::BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION // java::lang::Object::jstatic('org::allbinary::game::init::BaseGameInitialization', 'NULL_BASE_GAME_INITIALIZATION'));
 }
 
 use java::lang::Object ();

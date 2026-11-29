@@ -17,7 +17,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $movement, $animationInterface, $rectangle, $viewPosition, $timeDelay) = @_;
-    my $self = $class->SUPER::new($name, $org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO, -1, $movement, $animationInterface, 'org::allbinary::game::layer::weapon::SimpleWeaponLayer'->createDestroyed(), $rectangle, $viewPosition);
+    my $self = $class->SUPER::new($name, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), -1, $movement, $animationInterface, 'org::allbinary::game::layer::weapon::SimpleWeaponLayer'->createDestroyed(), $rectangle, $viewPosition);
     _init_fields($self);
         # super(...) made $self above
         $self->{timeDelayHelper}->{delay} = $timeDelay;
@@ -28,6 +28,7 @@ sub new {
 # throws Exception
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
             $self->getCollidableInferface()->collide($self, $self);
             $self->{totalDamage} = $self->getInitDamage() + 1;

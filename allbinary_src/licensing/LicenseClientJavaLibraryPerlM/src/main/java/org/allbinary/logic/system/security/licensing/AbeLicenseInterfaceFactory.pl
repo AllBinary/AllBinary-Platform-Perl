@@ -80,7 +80,8 @@ sub isTimeToGetKey {
     my ($self) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
         my $currentTime = $calendar->getTimeInMillis();
-        if (!defined($self->{abeLicenseInterface}) || $self->{abeLicenseInterface} == 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance() || !$self->{abeLicenseInterface}->hasKey() || $self->isCheck() || $currentTime - $self->{checkPeriod} > $self->{time}) {
+        if (!defined($self->{abeLicenseInterface}) || java::lang::Object::jsame($self->{abeLicenseInterface}, 'org::allbinary::logic::system::security::licensing::AbeNoLicense'->getInstance())
+             || !($self->{abeLicenseInterface}->hasKey()) || $self->isCheck() || $currentTime - $self->{checkPeriod} > $self->{time}) {
             $self->{abeLicenseInterface} = undef;
             $self->{time} = $currentTime;
             return 1;

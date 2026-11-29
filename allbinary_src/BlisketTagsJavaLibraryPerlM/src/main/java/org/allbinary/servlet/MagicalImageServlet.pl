@@ -37,6 +37,7 @@ sub new {
 # throws ServletException, IOException
 sub processRequest {
     my ($self, $request, $response) = @_;
+    return $self->SUPER::processRequest(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::processRequest');
         my $inputStream = undef;
         try {
             'org::allbinary::servlet::BlisketServletUtil'->getInstance()->init($request);
@@ -48,13 +49,13 @@ sub processRequest {
             $response->setContentType("image/jpeg;charset=utf-8");
             $response->getOutputStream()->write($byteArray);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processRequest()", $e);
             }
         } finally {
             'org::allbinary::logic::io::StreamUtil'->getInstance()->close($response->getOutputStream());
-            if (!'org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream)) {
-                $response->sendError($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND);
+            if (!('org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream))) {
+                $response->sendError(($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_NOT_FOUND')));
             }
         }
 }
@@ -63,6 +64,7 @@ sub processRequest {
 # throws ServletException, IOException
 sub doGet {
     my ($self, $request, $response) = @_;
+    return $self->SUPER::doGet(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::doGet');
         $self->processRequest($request, $response);
 }
 
@@ -70,19 +72,21 @@ sub doGet {
 # throws ServletException, IOException
 sub doPost {
     my ($self, $request, $response) = @_;
+    return $self->SUPER::doPost(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::doPost');
         $self->processRequest($request, $response);
 }
 
 
 sub getServletInfo {
     my ($self) = @_;
+    return $self->SUPER::getServletInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getServletInfo');
         return "Serves Up Image From Local or Cloud";
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayOutputStream ();
+use java::io::ByteArrayOutputStream ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use javax::servlet::ServletException ();
 # use javax::servlet::http::HttpServlet ();
 # use javax::servlet::http::HttpServletRequest ();

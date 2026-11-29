@@ -39,7 +39,7 @@ sub process {
     my ($class, $imageActionScriptOutputInterface, $frame) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF("Start - Processing at: " . $imageActionScriptOutputInterface->toString(), "ImageActionScriptOutputProcessor", $commonStrings->{PROCESS});
+        $logUtil->putF("Start - Processing at: " . java::lang::Object::jstring($imageActionScriptOutputInterface), "ImageActionScriptOutputProcessor", $commonStrings->{PROCESS});
         my $imageTypes = $imageActionScriptOutputInterface->getImageTypes();
         my $vector = $imageTypes->getVector();
         my $size = $vector->size();

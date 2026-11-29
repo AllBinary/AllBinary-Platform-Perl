@@ -37,16 +37,17 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $geographicMapInterface) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
         my $geographicMapCellPositionFactoryCanBeNull = $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->get($allBinaryTiledLayer->getDataId());
         if (!defined($geographicMapCellPositionFactoryCanBeNull)) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))->toString(), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
             $geographicMapCellPositionFactoryCanBeNull = 'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'->new($geographicMapInterface);
             $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->put($allBinaryTiledLayer->getDataId(), $geographicMapCellPositionFactoryCanBeNull);
             return $geographicMapCellPositionFactoryCanBeNull;
         } else {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))->toString(), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
             return $geographicMapCellPositionFactoryCanBeNull;
         }
 }

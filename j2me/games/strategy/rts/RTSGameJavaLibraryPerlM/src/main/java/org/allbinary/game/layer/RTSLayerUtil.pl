@@ -94,7 +94,7 @@ sub getWeaponPropertiesCost {
     my ($self, $weaponProperties) = @_;
         my $cost = ($weaponProperties->getDamage() + $weaponProperties->getRange() + (POSIX::floor((($self->{MAX_RELOAD_TIME} / $weaponProperties->getReloadTime())) / (2 ** (1)))));
         $cost = $self->getCostExponential($cost);
-        return $cost;
+        return unpack('l', pack('L', ($cost) & 0xffffffff));
 }
 
 
@@ -110,7 +110,7 @@ sub getCost {
             $weaponProperties = $partInterface->getWeaponProperties();
             $total += $self->getWeaponPropertiesCost($weaponProperties);
         }
-        return $total;
+        return unpack('l', pack('L', ($total) & 0xffffffff));
 }
 
 
@@ -131,8 +131,8 @@ sub getDowngradeCost {
             $downgradeCost += ($currentWeaponCost - $downgradeWeaponCost);
         }
         $downgradeCost = int($downgradeCost * 9 / 10);
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Total Cost: ")->appendint($downgradeCost)->toString(), $self, "getDowngradeCost");
-        return $downgradeCost;
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Total Cost: ")->appendint($downgradeCost)), $self, "getDowngradeCost");
+        return unpack('l', pack('L', ($downgradeCost) & 0xffffffff));
 }
 
 
@@ -152,8 +152,8 @@ sub getUpgradeCost {
             $currentWeaponCost = $self->getWeaponPropertiesCost($weaponProperties);
             $upgradeCost += ($upgradedWeaponCost - $currentWeaponCost);
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Total Cost: ")->appendint($upgradeCost)->toString(), $self, "getUpgradeCost");
-        return $upgradeCost;
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Total Cost: ")->appendint($upgradeCost)), $self, "getUpgradeCost");
+        return unpack('l', pack('L', ($upgradeCost) & 0xffffffff));
 }
 
 
@@ -172,9 +172,9 @@ sub destroyAndClear {
 sub createFakeRTSLayerHashtable {
     my ($self, $baseRaceTrackGeographicMap) = @_;
         my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        my $layerManager = 'org::allbinary::game::layer::FakeLayerManager'->new($org::allbinary::game::GameInfo::NONE);
+        my $layerManager = 'org::allbinary::game::layer::FakeLayerManager'->new(($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')));
         $layerManager->setGeographicMapInterface([$baseRaceTrackGeographicMap]);
-        $hashtable->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $layerManager);
+        $hashtable->put(($org::allbinary::game::layer::AllBinaryGameLayerManager::ID // java::lang::Object::jstatic('org::allbinary::game::layer::AllBinaryGameLayerManager', 'ID')), $layerManager);
         $hashtable->put('org::allbinary::direction::DirectionFactory'->getInstance()->{NAME}, 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT});
         $hashtable->put($self->{groupCommonFactory}->{ID}, 'org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY});
         return $hashtable;

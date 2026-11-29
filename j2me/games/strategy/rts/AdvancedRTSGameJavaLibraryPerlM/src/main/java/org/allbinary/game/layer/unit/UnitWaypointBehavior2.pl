@@ -35,8 +35,8 @@ sub _init_fields {
     $self->{waypointPathRunnable} = undef unless exists $self->{waypointPathRunnable};
     $self->{sensorRange} = 0;
     $self->{closeRange} = 0;
-    $self->{nextUnvisitedPathGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{afterNextUnvisitedPathGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    $self->{nextUnvisitedPathGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+    $self->{afterNextUnvisitedPathGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
     $self->{waitingOnTargetPath} = 0 unless exists $self->{waitingOnTargetPath};
     $self->{waitingOnWaypointPath} = 0 unless exists $self->{waitingOnWaypointPath};
     $self->{targetWithoutCachedPathLayerInterface} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
@@ -59,6 +59,7 @@ sub new {
 
 sub initRange {
     my ($self, $weaponRange) = @_;
+    return $self->SUPER::initRange(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initRange');
         $self->SUPER::initRange($weaponRange);
         $self->{closeRange} = $weaponRange;
         $self->{sensorRange} = $weaponRange * 4;
@@ -68,12 +69,14 @@ sub initRange {
 
 sub getNextUnvisitedPathGeographicMapCellPosition {
     my ($self) = @_;
+    return $self->SUPER::getNextUnvisitedPathGeographicMapCellPosition(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNextUnvisitedPathGeographicMapCellPosition');
         return $self->{nextUnvisitedPathGeographicMapCellPosition};
 }
 
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         if ($self->{waypointPathRunnable}->isRunning()) {
             return 1;
         } else {
@@ -85,8 +88,10 @@ sub isRunning {
 # throws Exception
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         if ($self->{waypointPathRunnable}->isRunning()) {
-            if ($self->{waypointPathsListP} != $org::allbinary::game::layer::unit::UnitWaypointBehavior2::runningWaypointPathList) {
+            if (!java::lang::Object::jsame($self->{waypointPathsListP}, $org::allbinary::game::layer::unit::UnitWaypointBehavior2::runningWaypointPathList)
+            ) {
                 $self->{waypointPathRunnable}->setRunning(0);
                 if ($self->{waitingOnTargetPath}) {
                     $self->setTargetPath();
@@ -100,17 +105,17 @@ sub processTick {
             }
         }
         $self->processTargetList();
-        if (!$self->{waypointPathRunnable}->isRunning()) {
+        if (!($self->{waypointPathRunnable}->isRunning())) {
             $self->processWaypoint();
         } else {
             return;
         }
-        if (!$self->{waypointPathRunnable}->isRunning()) {
+        if (!($self->{waypointPathRunnable}->isRunning())) {
             $self->processTargeting();
         } else {
             return;
         }
-        if (!$self->{waypointPathRunnable}->isRunning()) {
+        if (!($self->{waypointPathRunnable}->isRunning())) {
             $self->teleportIfNoProgress();
         } else {
             return;
@@ -121,8 +126,10 @@ sub processTick {
 # throws Exception
 sub onEnemyMovement {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::onEnemyMovement(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::onEnemyMovement');
         my $anotherTargetDistance = $self->{layerDistanceUtil}->getDistance($self->{associatedAdvancedRTSGameLayer}, $layerInterface);
-        if ($layerInterface == $self->{currentTargetLayerInterfaceP}) {
+        if (java::lang::Object::jsame($layerInterface, $self->{currentTargetLayerInterfaceP})
+            ) {
             $self->setCurrentTargetDistance($anotherTargetDistance);
         } else {
             $self->processPossibleTarget($layerInterface, $anotherTargetDistance);
@@ -133,8 +140,10 @@ sub onEnemyMovement {
 # throws Exception
 sub processPossibleTarget {
     my ($self, $layerInterface, $anotherTargetDistance) = @_;
+    return $self->SUPER::processPossibleTarget(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::processPossibleTarget');
         my $isShorterThanCurrentTargetDistance = $self->getCurrentTargetDistance() > $anotherTargetDistance;
-        my $isCurrentTargetDestroyed = $self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance() && $self->{currentTargetLayerInterfaceP}->isDestroyed();
+        my $isCurrentTargetDestroyed = !java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+             && $self->{currentTargetLayerInterfaceP}->isDestroyed();
         $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->processPossibleTarget($self->{associatedAdvancedRTSGameLayer}, $self, $layerInterface, $anotherTargetDistance, $isShorterThanCurrentTargetDistance, $isCurrentTargetDestroyed);
         if ($self->isWaypointListEmptyOrOnlyTargets() && $self->isInSensorRange($layerInterface, $anotherTargetDistance) && ($isShorterThanCurrentTargetDistance || $isCurrentTargetDestroyed)) {
             $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->processSetTarget($self->{associatedAdvancedRTSGameLayer}, $self, $layerInterface, $anotherTargetDistance);
@@ -149,8 +158,10 @@ sub processPossibleTarget {
 # throws Exception
 sub teleportIfNoProgress {
     my ($self) = @_;
+    return $self->SUPER::teleportIfNoProgress(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::teleportIfNoProgress');
         if ($self->isTrackingWaypoint() || $self->{associatedAdvancedRTSGameLayer}->getParentLayer()->isDestroyed()) {
-            if ($self->{progressTimeDelayHelper}->isTimeTNT() && $self->{nextUnvisitedPathGeographicMapCellPosition} != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+            if ($self->{progressTimeDelayHelper}->isTimeTNT() && !java::lang::Object::jsame($self->{nextUnvisitedPathGeographicMapCellPosition}, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+            ) {
                 $self->{associatedAdvancedRTSGameLayer}->teleportTo($self->{nextUnvisitedPathGeographicMapCellPosition});
             }
             if ($self->getCompleteTimeDelayHelper()->isTimeTNT()) {
@@ -164,6 +175,7 @@ sub teleportIfNoProgress {
 # throws Exception
 sub setTarget {
     my ($self, $layerInterface, $anotherTargetDistance) = @_;
+    return $self->SUPER::setTarget(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::setTarget');
         $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->setTarget($self->{associatedAdvancedRTSGameLayer}, $self, $layerInterface, $anotherTargetDistance);
         $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{TARGET}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREEN});
         $self->{associatedAdvancedRTSGameLayer}->setLoad(0);
@@ -171,7 +183,7 @@ sub setTarget {
         $self->setCurrentTargetLayerInterface($layerInterface);
         $self->setTrackingWaypoint(0);
         $self->{targetList}->clear();
-        if (!$self->isCloseRange($layerInterface, $anotherTargetDistance) && $self->canInsertWaypoint(0, $self->{currentTargetLayerInterfaceP})) {
+        if (!($self->isCloseRange($layerInterface, $anotherTargetDistance)) && $self->canInsertWaypoint(0, $self->{currentTargetLayerInterfaceP})) {
             my $geographicMapCellPosition = $self->{associatedAdvancedRTSGameLayer}->getCurrentGeographicMapCellPosition();
             my $pathFindingLayerInterface = ($self->{currentTargetLayerInterfaceP});
             my $waypoint = $pathFindingLayerInterface->getWaypointBehavior()->getWaypoint();
@@ -189,14 +201,17 @@ sub setTarget {
 # throws Exception
 sub setTargetPath {
     my ($self) = @_;
-        if ($self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+    return $self->SUPER::setTargetPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setTargetPath');
+        if (!java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             if ($self->{currentTargetLayerInterfaceP}->isDestroyed()) {
                 $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->setTargetPath($self->{associatedAdvancedRTSGameLayer});
                 $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{KILL}, $self->{basicColorFactory}->{ORANGE});
                 $self->clearTarget();
                 return;
             }
-            if ($self->{currentTargetLayerInterfaceP} == $self->{waypointPathRunnable}->getTargetLayer()) {
+            if (java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, $self->{waypointPathRunnable}->getTargetLayer())
+            ) {
                 $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->setTargetPathIgnoreNewPath($self->{associatedAdvancedRTSGameLayer}, $self);
                 $self->insertWaypoint(0, $self->{currentTargetLayerInterfaceP});
                 $self->setRandomGeographicMapCellHistory($self->{waypointPathsListP});
@@ -208,8 +223,9 @@ sub setTargetPath {
 # throws Exception
 sub setGeographicMapCellHistoryPath {
     my ($self, $geographicMapCellPositionBasicArrayList) = @_;
-        $self->setCurrentPathGeographicMapCellPosition($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION);
-        $self->{nextUnvisitedPathGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    return $self->SUPER::setGeographicMapCellHistoryPath(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::setGeographicMapCellHistoryPath');
+        $self->setCurrentPathGeographicMapCellPosition(($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')));
+        $self->{nextUnvisitedPathGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
         $self->SUPER::setGeographicMapCellHistoryPath($geographicMapCellPositionBasicArrayList);
 }
 
@@ -217,6 +233,7 @@ sub setGeographicMapCellHistoryPath {
 # throws Exception
 sub processWaypoint {
     my ($self) = @_;
+    return $self->SUPER::processWaypoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processWaypoint');
         my $size = $self->{targetList}->size();
         if ($size > 0) {
             my $targetLayer = $self->{targetList}->get(0);
@@ -231,7 +248,8 @@ sub processWaypoint {
                     if ($self->visitIfAtMidPoint($geographicMapCellPosition)) {
                         $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->processWaypointTrackedVisit($self->{associatedAdvancedRTSGameLayer}, $geographicMapCellPosition);
                     }
-                    if ($self->{currentGeographicMapCellHistoryP}->isAllVisited2() && $self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+                    if ($self->{currentGeographicMapCellHistoryP}->isAllVisited2() && !java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
                         my $oldWaypointLayer = $self->{currentTargetLayerInterfaceP};
                         $oldWaypointLayer->getWaypointBehavior()->getWaypoint()->visit($self->{associatedAdvancedRTSGameLayer});
                         $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{ALL_VISITED_SHORT}, $self->{basicColorFactory}->{GREEN});
@@ -256,6 +274,7 @@ sub processWaypoint {
 # throws Exception
 sub wander {
     my ($self) = @_;
+    return $self->SUPER::wander(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::wander');
         if ($self->{currentGeographicMapCellHistoryP}->isAllVisited2()) {
             $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->wander($self->{associatedAdvancedRTSGameLayer});
             $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{WANDERING}, $self->{basicColorFactory}->{RED});
@@ -271,12 +290,16 @@ sub wander {
 
 sub visitIfAtMidPoint {
     my ($self, $geographicMapCellPosition) = @_;
+    return $self->SUPER::visitIfAtMidPoint(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::visitIfAtMidPoint');
         my $unitLayer = $self->{associatedAdvancedRTSGameLayer};
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && $self->{nextUnvisitedPathGeographicMapCellPosition} == $geographicMapCellPosition) {
+        if (!java::lang::Object::jsame($geographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+             && java::lang::Object::jsame($self->{nextUnvisitedPathGeographicMapCellPosition}, $geographicMapCellPosition)
+            ) {
             my $point = $geographicMapCellPosition->getMidPoint();
             my $afterNextPoint = $self->{afterNextUnvisitedPathGeographicMapCellPosition}->getMidPoint();
             my $beyondMidPoint = 1;
-            if ($geographicMapCellPosition->getColumn() == $self->{afterNextUnvisitedPathGeographicMapCellPosition}->getColumn()) {
+            if (java::lang::Object::jsame($geographicMapCellPosition->getColumn(), $self->{afterNextUnvisitedPathGeographicMapCellPosition}->getColumn())
+            ) {
             } elsif ($point->getX() < $afterNextPoint->getX()) {
                 if ($unitLayer->getXP() + $unitLayer->getHalfWidth() < $point->getX()) {
                     $beyondMidPoint = 0;
@@ -286,7 +309,8 @@ sub visitIfAtMidPoint {
                     $beyondMidPoint = 0;
                 }
             }
-            if ($geographicMapCellPosition->getRow() == $self->{afterNextUnvisitedPathGeographicMapCellPosition}->getRow()) {
+            if (java::lang::Object::jsame($geographicMapCellPosition->getRow(), $self->{afterNextUnvisitedPathGeographicMapCellPosition}->getRow())
+            ) {
             } elsif ($point->getY() < $afterNextPoint->getY()) {
                 if ($unitLayer->getYP() + $unitLayer->getHalfHeight() < $point->getY()) {
                     $beyondMidPoint = 0;
@@ -307,6 +331,7 @@ sub visitIfAtMidPoint {
 # throws Exception
 sub processTargetList {
     my ($self) = @_;
+    return $self->SUPER::processTargetList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processTargetList');
         $self->{targetWithoutCachedPathLayerInterface} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
         for (my $index = $self->getPossibleTargetList()->size() - 1; $index >= 0; $index--) {
             my $layerInterface = $self->getPossibleTargetList()->get($index);
@@ -316,7 +341,8 @@ sub processTargetList {
                 $self->onEnemyMovement($layerInterface);
             }
         }
-        if ($self->{targetWithoutCachedPathLayerInterface} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if (!java::lang::Object::jsame($self->{targetWithoutCachedPathLayerInterface}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             $self->{waitingOnTargetPath} = 1;
             $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{THINKING_ABOUT_TARGET}, $self->{basicColorFactory}->{GREEN});
             $self->runWaypointPathTask($self->{currentTargetLayerInterfaceP});
@@ -328,7 +354,9 @@ sub processTargetList {
 # throws Exception
 sub processTargeting {
     my ($self) = @_;
-        if ($self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance() && ($self->isInSensorRange($self->{currentTargetLayerInterfaceP}, $self->getCurrentTargetDistance()) || $self->isTrackingWaypoint())) {
+    return $self->SUPER::processTargeting(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processTargeting');
+        if (!java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+             && ($self->isInSensorRange($self->{currentTargetLayerInterfaceP}, $self->getCurrentTargetDistance()) || $self->isTrackingWaypoint())) {
             if ($self->{currentTargetLayerInterfaceP}->isDestroyed()) {
                 $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->targetDestroyed($self->{associatedAdvancedRTSGameLayer});
                 $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{KILL}, $self->{basicColorFactory}->{ORANGE});
@@ -364,11 +392,13 @@ sub processTargeting {
 
 sub updateCurrentPathGeographicMapCellPosition {
     my ($self) = @_;
+    return $self->SUPER::updateCurrentPathGeographicMapCellPosition(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateCurrentPathGeographicMapCellPosition');
         $self->setLastPathGeographicMapCellPosition($self->getCurrentPathGeographicMapCellPosition());
         $self->setCurrentPathGeographicMapCellPosition($self->{nextUnvisitedPathGeographicMapCellPosition});
         $self->{nextUnvisitedPathGeographicMapCellPosition} = $self->{currentGeographicMapCellHistoryP}->getFirstUnvisited();
         $self->{afterNextUnvisitedPathGeographicMapCellPosition} = $self->{currentGeographicMapCellHistoryP}->getAfterIfNotLast($self->{nextUnvisitedPathGeographicMapCellPosition});
-        if ($self->getCurrentPathGeographicMapCellPosition() != $self->{nextUnvisitedPathGeographicMapCellPosition}) {
+        if (!java::lang::Object::jsame($self->getCurrentPathGeographicMapCellPosition(), $self->{nextUnvisitedPathGeographicMapCellPosition})
+            ) {
             $self->{progressTimeDelayHelper}->setStartTimeTNT();
         }
 }
@@ -377,6 +407,7 @@ sub updateCurrentPathGeographicMapCellPosition {
 # throws Exception
 sub setWaypointPath {
     my ($self, $waypointLayer) = @_;
+    return $self->SUPER::setWaypointPath(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::setWaypointPath');
         if ($self->{waypointPathsListP}->size() != 0) {
             $self->setCurrentTargetLayerInterface($waypointLayer);
             my $MAX = 2147483647;
@@ -393,6 +424,7 @@ sub setWaypointPath {
 # throws Exception
 sub runWaypointPathTask {
     my ($self, $waypointLayer) = @_;
+    return $self->SUPER::runWaypointPathTask(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::runWaypointPathTask');
         $self->setWaypointPathsList($org::allbinary::game::layer::unit::UnitWaypointBehavior2::runningWaypointPathList);
         if ($self->{waypointPathRunnable}->isRunning()) {
             die ("Should never be running here");
@@ -407,10 +439,12 @@ sub runWaypointPathTask {
 # throws Exception
 sub removeWaypoint {
     my ($self, $waypointLayer, $reason) = @_;
+    return $self->SUPER::removeWaypoint(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::removeWaypoint');
         $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->removeWaypoint($self->{associatedAdvancedRTSGameLayer}, $self, $waypointLayer, $reason);
         $self->{targetList}->remove($waypointLayer);
         $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->removeWaypointList($self->{associatedAdvancedRTSGameLayer}, $self, $self->{targetList});
-        if ($self->{currentTargetLayerInterfaceP} == $waypointLayer) {
+        if (java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, $waypointLayer)
+            ) {
             $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->removeWaypointClear($self->{associatedAdvancedRTSGameLayer});
             $self->clearTarget();
         }
@@ -420,6 +454,7 @@ sub removeWaypoint {
 # throws Exception
 sub clearTarget {
     my ($self) = @_;
+    return $self->SUPER::clearTarget(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clearTarget');
         $self->{associatedAdvancedRTSGameLayer}->{waypoint2LogHelperP}->clearTarget($self->{associatedAdvancedRTSGameLayer});
         $self->setCurrentTargetLayerInterface('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
         $self->setTrackingWaypoint(0);
@@ -431,6 +466,7 @@ sub clearTarget {
 
 sub isWaypointListEmptyOrOnlyTargets {
     my ($self) = @_;
+    return $self->SUPER::isWaypointListEmptyOrOnlyTargets(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isWaypointListEmptyOrOnlyTargets');
         my $list = $self->{targetList};
         if ($list->size() == 0) {
             return 1;
@@ -447,20 +483,24 @@ sub isWaypointListEmptyOrOnlyTargets {
 
 sub isCloseRange {
     my ($self, $layerInterface, $targetDistance) = @_;
+    return $self->SUPER::isCloseRange(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::isCloseRange');
         return $targetDistance < $self->{closeRange} + $layerInterface->getHalfHeight();
 }
 
 
 sub isInSensorRange {
     my ($self, $layerInterface, $targetDistance) = @_;
+    return $self->SUPER::isInSensorRange(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))) && __PACKAGE__->can('SUPER::isInSensorRange');
         return $targetDistance < $self->{sensorRange} + $layerInterface->getHalfHeight();
 }
 
 
 sub getCurrentTargetingStateString {
     my ($self) = @_;
+    return $self->SUPER::getCurrentTargetingStateString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentTargetingStateString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if ($self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if (!java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             $stringBuffer->append($org::allbinary::game::layer::unit::UnitWaypointBehavior2::TARGET_LAYER);
             $stringBuffer->append($self->{commonSeps}->{SPACE});
             $stringBuffer->append($self->{currentTargetLayerInterfaceP}->getName());
@@ -469,13 +509,14 @@ sub getCurrentTargetingStateString {
             $stringBuffer->append($self->{commonSeps}->{SPACE});
             $stringBuffer->appendint(int($self->getCurrentTargetDistance()));
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 # throws Exception
 sub addWaypointFromUser {
     my ($self, $advancedRTSGameLayer) = @_;
+    return $self->SUPER::addWaypointFromUser(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::addWaypointFromUser');
         if ($advancedRTSGameLayer->isDestroyed()) {
             die ("Trying to add a dead: " . $advancedRTSGameLayer);
         }
@@ -489,11 +530,12 @@ sub addWaypointFromUser {
 # throws Exception
 sub addBuildingChase {
     my ($self, $allbinaryLayer, $cellPosition) = @_;
-        if (!$self->{buildingSteeringVisitor}->getList()->contains($allbinaryLayer)) {
+    return $self->SUPER::addBuildingChase(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::addBuildingChase');
+        if (!($self->{buildingSteeringVisitor}->getList()->contains($allbinaryLayer))) {
             $self->{buildingSteeringVisitor}->getList()->add($allbinaryLayer);
             $self->{buildingSteeringVisitor}->getPositionList()->add($cellPosition);
         }
-        if (!$self->getSteeringVisitorList()->contains($self->{buildingSteeringVisitor})) {
+        if (!($self->getSteeringVisitorList()->contains($self->{buildingSteeringVisitor}))) {
             $self->getSteeringVisitorList()->add($self->{buildingSteeringVisitor});
         }
 }
@@ -502,6 +544,7 @@ sub addBuildingChase {
 # throws Exception
 sub buildingChase {
     my ($self, $allbinaryLayer, $cellPosition) = @_;
+    return $self->SUPER::buildingChase(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::buildingChase');
         return $self->{associatedAdvancedRTSGameLayer}->buildingChase($allbinaryLayer, $cellPosition);
 }
 {
@@ -529,6 +572,7 @@ sub buildingChase {
 
     sub visit {
         my ($self, $anyType) = @_;
+        return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             try {
                 if ($self->getList()->size() > 0) {
@@ -553,6 +597,7 @@ sub buildingChase {
 
     sub getPositionList {
         my ($self) = @_;
+        return $self->SUPER::getPositionList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPositionList');
             return $self->{positionList};
     }
     }

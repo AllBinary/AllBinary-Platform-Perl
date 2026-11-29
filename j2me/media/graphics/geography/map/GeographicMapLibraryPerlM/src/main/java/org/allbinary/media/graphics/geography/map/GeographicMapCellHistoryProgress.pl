@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::Geograph
 sub _init_fields {
     my ($self) = @_;
     $self->{totalVisitedArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
-    $self->{geographicMapCellHistoryArray} = $org::allbinary::media::graphics::geography::map::GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
+    $self->{geographicMapCellHistoryArray} = ($org::allbinary::media::graphics::geography::map::GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'));
 }
 
 
@@ -39,12 +39,14 @@ sub new {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{totalVisitedArray} = [(0) x (scalar(@{$self->{geographicMapCellHistoryArray}}))];
 }
 
 
 sub isAnyProgress {
     my ($self) = @_;
+    return $self->SUPER::isAnyProgress(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAnyProgress');
         my $isProgressing = 0;
         my $size = scalar(@{$self->{geographicMapCellHistoryArray}});
         my $currentTotalVisited = 0;

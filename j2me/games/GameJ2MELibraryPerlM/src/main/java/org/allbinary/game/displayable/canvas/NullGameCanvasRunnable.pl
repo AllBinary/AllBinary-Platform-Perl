@@ -113,7 +113,7 @@ sub setLoadStateHashtable {
 
 sub getType {
     my ($self) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 

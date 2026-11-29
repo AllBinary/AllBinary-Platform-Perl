@@ -38,6 +38,7 @@ sub new {
 
 sub getGeologicalResource {
     my ($self) = @_;
+    return $self->SUPER::getGeologicalResource(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGeologicalResource');
         return $self->{geologicalResource};
 }
 

@@ -44,16 +44,16 @@ sub saveFiles {
         if (!defined($self->{fileName})) {
             die ("Image File Name Was Null");
         }
-        if (!$self->{directory}->create($self->{imageFileAbPath})) {
+        if (!($self->{directory}->create($self->{imageFileAbPath}))) {
             die ("Unable to save file to non creatable directory");
         }
-        my $originalImageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($self->{imageFileAbPath}->toString() . $self->{fileName});
+        my $originalImageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($self->{imageFileAbPath}) . $self->{fileName});
         $originalImageFile->createNewFile();
         'org::allbinary::logic::io::file::FileUtil'->getInstance()->write('java::io::ByteArrayInputStream'->new($fileItem->get()), $originalImageFile);
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
+use java::io::ByteArrayInputStream ();
 use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::io::file::FileUtil ();
 use org::allbinary::logic::io::file::directory::Directory ();

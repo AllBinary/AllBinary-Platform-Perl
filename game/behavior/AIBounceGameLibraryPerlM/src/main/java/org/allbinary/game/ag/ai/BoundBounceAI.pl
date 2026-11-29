@@ -41,6 +41,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $rectange = $self->{layerBounds}->getRectangleP();
         $graphics->drawRect($rectange->getPoint()->getX(), $rectange->getPoint()->getY(), $rectange->getWidth(), $rectange->getHeight());
 }
@@ -49,6 +50,7 @@ sub paint {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         $self->{layerBounds}->visit($self->{boundsVisitorInterface});
 }
 

@@ -57,7 +57,7 @@ sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
         my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
-            $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)))->toString());
+            $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)))));
         }
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         print($self->{LOG_SUCCESS});
@@ -79,7 +79,7 @@ sub put {
         if (defined(ref($anyType))) {
             my $hashCodeValue = 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType);
             my $hexString = sprintf("%x", $hashCodeValue);
-            $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append($hexString)->toString());
+            $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append($hexString)));
         }
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
         print($self->{LOG_SUCCESS});

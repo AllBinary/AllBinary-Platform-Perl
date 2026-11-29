@@ -44,25 +44,30 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         $self->update();
         my $direction = $self->setFiringDirectionForTargetIfInRange();
         my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
-        if ($direction == $directionFactory->{LEFT}) {
-            if ($self->{lastKeyDirection} != $self->{keyDirection} || !$self->{isFollowLimitedByTerrain}) {
-                $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::LEFT);
+        if (java::lang::Object::jsame($direction, $directionFactory->{LEFT})
+            ) {
+            if (!java::lang::Object::jsame($self->{lastKeyDirection}, $self->{keyDirection})
+             || !($self->{isFollowLimitedByTerrain})) {
+                $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')));
             }
-            $self->{keyDirection} = $javax::microedition::lcdui::Canvas::LEFT;
+            $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
             $self->{lastKeyDirection} = $self->{keyDirection};
             $self->{xTotalDistance} = 0;
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM1);
-        } elsif ($direction == $directionFactory->{RIGHT}) {
-            if ($self->{lastKeyDirection} != $self->{keyDirection} || !$self->{isFollowLimitedByTerrain}) {
-                $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::RIGHT);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
+        } elsif (java::lang::Object::jsame($direction, $directionFactory->{RIGHT})
+            ) {
+            if (!java::lang::Object::jsame($self->{lastKeyDirection}, $self->{keyDirection})
+             || !($self->{isFollowLimitedByTerrain})) {
+                $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')));
             }
-            $self->{keyDirection} = $javax::microedition::lcdui::Canvas::RIGHT;
+            $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
             $self->{lastKeyDirection} = $self->{keyDirection};
             $self->{xTotalDistance} = 0;
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM1);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
         } else {
             $self->SUPER::processKeyAI($self->{keyDirection});
         }
@@ -71,6 +76,7 @@ sub processAI {
 
 sub setFiringDirectionForTargetIfInRange {
     my ($self) = @_;
+    return $self->SUPER::setFiringDirectionForTargetIfInRange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setFiringDirectionForTargetIfInRange');
         my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $direction = $directionFactory->{NOT_BORDERED_WITH};
@@ -90,9 +96,11 @@ sub setFiringDirectionForTargetIfInRange {
             if ($absYDistance <= 100) {
                 if ($absXDistance < int($self->getFiringDistance() / 2)) {
                     $directionCompositeInterface = $self->getOwnerLayerInterface();
-                    if ($xDistance < 0 && $directionCompositeInterface->getDirection() == $directionFactory->{RIGHT}) {
+                    if ($xDistance < 0 && java::lang::Object::jsame($directionCompositeInterface->getDirection(), $directionFactory->{RIGHT})
+            ) {
                         $direction = $directionFactory->{RIGHT};
-                    } elsif ($xDistance > 0 && $directionCompositeInterface->getDirection() == $directionFactory->{LEFT}) {
+                    } elsif ($xDistance > 0 && java::lang::Object::jsame($directionCompositeInterface->getDirection(), $directionFactory->{LEFT})
+            ) {
                         $direction = $directionFactory->{LEFT};
                     }
                 }
@@ -104,17 +112,20 @@ sub setFiringDirectionForTargetIfInRange {
 
 sub disable {
     my ($self) = @_;
+    return $self->SUPER::disable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::disable');
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onMovement {
     my ($self, $trackingEvent) = @_;
+    return $self->SUPER::onMovement(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::tracking::TrackingEvent'))) && __PACKAGE__->can('SUPER::onMovement');
         $self->{trackingList}->clear();
         $self->{trackingList}->add($trackingEvent);
 }
@@ -122,12 +133,14 @@ sub onMovement {
 
 sub getFiringDistance {
     my ($self) = @_;
-        return $self->{firingDistance};
+    return $self->SUPER::getFiringDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFiringDistance');
+        return unpack('l', pack('L', ($self->{firingDistance}) & 0xffffffff));
 }
 
 
 sub setFiringDistance {
     my ($self, $firingDistance) = @_;
+    return $self->SUPER::setFiringDistance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFiringDistance');
         $self->{firingDistance} = $firingDistance;
 }
 

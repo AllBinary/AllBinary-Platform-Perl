@@ -49,12 +49,14 @@ sub new {
 
 sub getCurrentLocation {
     my ($self) = @_;
+    return $self->SUPER::getCurrentLocation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentLocation');
         return $self->{currentLocation};
 }
 
 
 sub getCurrentHomeLocation {
     my ($self) = @_;
+    return $self->SUPER::getCurrentHomeLocation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentHomeLocation');
         return $self->{currentHomeLocation};
 }
 

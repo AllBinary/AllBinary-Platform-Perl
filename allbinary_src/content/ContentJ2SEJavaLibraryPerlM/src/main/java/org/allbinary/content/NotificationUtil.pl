@@ -49,7 +49,7 @@ sub notify {
         my $notification = 'org::allbinary::content::Notification'->new(int($integer), $message, int(Time::HiRes::time() * 1000));
         my $pendingIntent = java::lang::Object::jstatic('org::allbinary::content::NotificationUtil', 'PendingIntent')->getActivity($context, 0, $intent, 0);
         $notification->setLatestEventInfo($context, $command->getLabel(), $message, $pendingIntent);
-        $self->{notificationManager}->notify('org::allbinary::TsUtil'->getInstance()->hashCode($command), $notification);
+        java::lang::Object::notify($self->{notificationManager}, 'org::allbinary::TsUtil'->getInstance()->hashCode($command), $notification);
 }
 
 use java::lang::Object ();

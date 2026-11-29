@@ -32,11 +32,11 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $profileActionScriptConditionInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME, $node->getChildNodes()))) {
+        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
             $profileActionScriptConditionInterface = 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME, $node->getChildNodes()))) {
+        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
             $profileActionScriptConditionInterface = 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME, $node->getChildNodes()))) {
+        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
             $profileActionScriptConditionInterface = 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'->new($node);
         }
         return $profileActionScriptConditionInterface;

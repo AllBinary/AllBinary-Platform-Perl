@@ -118,7 +118,7 @@ sub released {
             $self->{signed}->onMotionGestureCompleted($self->{motionGestureCollection});
             $self->{motionGestureCollection}->clear();
         } catch ($e) {
-            $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($ev->getMotionGesture()))->toString(), $self, "release", $e);
+            $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($ev->getMotionGesture()))), $self, "release", $e);
         }
 }
 
@@ -129,12 +129,15 @@ sub onMotionGestureEvent {
             return;
         }
         my $motionGestureInput = $ev->getMotionGesture();
-        if ($motionGestureInput == 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{PRESSED}) {
+        if (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{PRESSED})
+            ) {
             $self->onPressedMotionGestureEvent($ev);
-        } elsif ($motionGestureInput == 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{RELEASED}) {
+        } elsif (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{RELEASED})
+            ) {
             $self->released($ev);
         } else {
-            if ($self->{currentMotionGesture} != $motionGestureInput) {
+            if (!java::lang::Object::jsame($self->{currentMotionGesture}, $motionGestureInput)
+            ) {
                 $self->{currentMotionGesture} = $motionGestureInput;
                 $self->{motionGestureCollection}->add($ev->getMotionGesture());
             }

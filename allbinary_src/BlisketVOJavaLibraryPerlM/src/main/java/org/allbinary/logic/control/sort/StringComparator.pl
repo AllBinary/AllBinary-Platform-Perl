@@ -32,7 +32,7 @@ sub compare {
     my ($self, $anyType, $object2) = @_;
         my $string = $anyType;
         my $string2 = $object2;
-        return ($string cmp $string2);
+        return unpack('l', pack('L', (($string cmp $string2)) & 0xffffffff));
 }
 
 use java::lang::Object ();

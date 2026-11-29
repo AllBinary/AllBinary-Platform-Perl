@@ -62,11 +62,11 @@ sub insert_j1_1 {
             $values->add($categoryVector->get(0));
             $values->add($categoryVector->get(1));
             $self->SUPER::insert($values);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::category::CategoryEntity', 'INSERT'));
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::category::CategoryEntity', 'INSERT'), $e);
             }
         }
@@ -75,13 +75,14 @@ sub insert_j1_1 {
 
 sub delete {
     my ($self, $value) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         try {
             $self->SUPER::deleteWhere('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $value);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
             }
         }
@@ -90,6 +91,7 @@ sub delete {
 
 sub createTableStatement {
     my ($self) = @_;
+    return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
         $stringBuffer->append($self->{tableName});
@@ -101,24 +103,27 @@ sub createTableStatement {
         $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
         $stringBuffer->append('org::allbinary::business::category::CategoryData'->getInstance()->{NAME});
         $stringBuffer->append($self->{sqlStrings}->{END});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub createTable {
     my ($self) = @_;
+    return $self->SUPER::createTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTable');
         return $self->SUPER::createTable($self->createTableStatement());
 }
 
 
 sub update {
     my ($self, $updatedValues) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::updateWhere('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $updatedValues->get('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}), $updatedValues);
 }
 
 
 sub dropTable {
     my ($self) = @_;
+    return $self->SUPER::dropTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::dropTable');
         return $self->SUPER::dropTable();
 }
 
@@ -130,14 +135,15 @@ sub insert_j1_2 {
 
 sub insert {
     my ($invocant, @arguments) = @_;
-    return $invocant->insert_j1(@arguments) if scalar(@arguments) == 1;
+    return insert_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::insert(@arguments) if __PACKAGE__->can('SUPER::insert');
     die "No method insert takes " . scalar(@arguments) . " arguments";
 }
 
 sub insert_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->insert_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->insert_j1_2(@arguments);
+    return insert_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::category::Category'));
+    return insert_j1_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

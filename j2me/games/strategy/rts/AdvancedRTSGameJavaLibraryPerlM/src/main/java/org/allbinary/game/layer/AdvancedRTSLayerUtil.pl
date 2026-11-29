@@ -36,7 +36,7 @@ sub getInstance {
 sub createFakeRTSLayerHashtable {
     my ($self, $baseRaceTrackGeographicMap) = @_;
         my $hashtable = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->createFakeRTSLayerHashtable($baseRaceTrackGeographicMap);
-        $hashtable->put($org::allbinary::game::layer::waypoint::WorkWaypoint::ID, 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(50));
+        $hashtable->put(($org::allbinary::game::layer::waypoint::WorkWaypoint::ID // java::lang::Object::jstatic('org::allbinary::game::layer::waypoint::WorkWaypoint', 'ID')), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(50));
         return $hashtable;
 }
 

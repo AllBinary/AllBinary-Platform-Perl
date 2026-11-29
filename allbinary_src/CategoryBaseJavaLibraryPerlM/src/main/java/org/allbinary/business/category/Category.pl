@@ -46,7 +46,7 @@ sub _new1 {
     my ($class, $categoryPropertiesFactoryInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, "Category(CategoryPropertiesFactoryInterface)");
         }
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
@@ -101,7 +101,7 @@ sub getRootFilePath {
 # throws Exception
 sub getFilePath {
     my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getRootFilePath()->toString() . $self->getProperties()->getPath($self->getHierarchy())->toString(), $self->getProperties()->getFileName());
+        return 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($self->getRootFilePath()) . java::lang::Object::jstring($self->getProperties()->getPath($self->getHierarchy())), $self->getProperties()->getFileName());
 }
 
 
@@ -130,7 +130,7 @@ sub addChildProperty {
 sub addChild {
     my ($self, $categoryInterface) = @_;
         $self->removeDuplicateChild($categoryInterface);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF("adding", $self, "addChild");
         }
         my $childCategoryHierarchyInterface = $categoryInterface->getHierarchy();
@@ -154,7 +154,8 @@ sub removeChild {
         my $bool_return = 0;
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
-            if ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
+            if (java::lang::Object::jsame($self->{CATEGORY}, $self->{typeVector}->get($index))
+            ) {
                 my $anyType = $self->{childCategoryVector}->get($index);
                 my $currentCategoryInterface = $anyType;
                 if ($currentCategoryInterface->getProperties()->getValue()->compareTo($categoryInterface->getProperties()->getValue()) == 0) {
@@ -187,14 +188,16 @@ sub removeDuplicateChild {
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $self->{childCategoryVector}->get($index);
-            if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
+            if (java::lang::Object::jsame($self->{PROPERTIES}, $self->{typeVector}->get($index))
+            ) {
                 my $categoryPropertiesInterface = $anyType;
                 if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
                     $removalVector->add($categoryPropertiesInterface);
                     $bool_return = 1;
                     last;
                 }
-            } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
+            } elsif (java::lang::Object::jsame($self->{CATEGORY}, $self->{typeVector}->get($index))
+            ) {
                 my $existingCategoryInterface = $anyType;
                 my $categoryPropertiesInterface = $existingCategoryInterface->getProperties();
                 if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
@@ -250,20 +253,22 @@ sub setHierarchy {
 # throws Exception
 sub isValid {
     my ($self) = @_;
-        if (!$self->{categoryPropertiesInterface}->isValid()) {
+        if (!($self->{categoryPropertiesInterface}->isValid())) {
             return 0;
         }
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $self->{childCategoryVector}->get($index);
-            if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
+            if (java::lang::Object::jsame($self->{PROPERTIES}, $self->{typeVector}->get($index))
+            ) {
                 my $categoryPropertiesInterface = $anyType;
-                if (!$categoryPropertiesInterface->isValid()) {
+                if (!($categoryPropertiesInterface->isValid())) {
                     return 0;
                 }
-            } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
+            } elsif (java::lang::Object::jsame($self->{CATEGORY}, $self->{typeVector}->get($index))
+            ) {
                 my $categoryInterface = $anyType;
-                if (!$categoryInterface->isValid()) {
+                if (!($categoryInterface->isValid())) {
                     return 0;
                 }
             }
@@ -313,15 +318,15 @@ sub toVector {
 # throws Exception
 sub log {
     my ($self) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Category Name: ");
             $stringBuffer->append($self->{categoryPropertiesInterface}->getValue());
             $stringBuffer->append("\nPath = ");
-            $stringBuffer->append($self->getPath()->toString());
+            $stringBuffer->append(java::lang::Object::jstring($self->getPath()));
             $stringBuffer->append("\nFile Path: ");
-            $stringBuffer->append($self->getFilePath()->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "log()");
+            $stringBuffer->append(java::lang::Object::jstring($self->getFilePath()));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "log()");
         }
 }
 

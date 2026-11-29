@@ -52,9 +52,9 @@ sub onGameInitialized {
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         try {
             $self->{logUtil}->putF($commonStrings->{START}, $self, $ON_GAME_INITIALIZED);
-            while (!$self->{swtJOGLProcessor}->isHolderCreated()) {
+            while (!($self->{swtJOGLProcessor}->isHolderCreated())) {
                 $self->{logUtil}->putF($commonStrings->{UPDATE}, $self, $ON_GAME_INITIALIZED);
-                Time::HiRes::sleep((20) / 1000);
+                'java::lang::Thread'->sleep(20);
             }
             'org::allbinary::game::resource::FeatureResourceInitializationUtil'->getInstance()->init($gameInitializedEvent->getLevel());
             if ($self->{firstTime}) {

@@ -24,7 +24,7 @@ tie our $NULL_ANDROID_MEDIA_PLAYER_WRAPPER, 'java::lang::LazyStatic', sub { 'org
 sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{mediaPlayer} = $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER;
+    $self->{mediaPlayer} = ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER'));
 }
 
 
@@ -48,7 +48,7 @@ sub new {
                 my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
                 my $mediaPlayer = 'android::media::MediaPlayer'->create($resourceUtil->getContext(), int($resourceUtil->getResourceId($resource)));
                 if (!defined($mediaPlayer)) {
-                    die ('org::allbinary::logic::string::StringMaker'->new()->append("Failed to create media player for: ")->append($resource)->append(" with id: ")->append($resourceUtil->getResourceId($resource)->toString())->toString());
+                    die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Failed to create media player for: ")->append($resource)->append(" with id: ")->append(java::lang::Object::jstring($resourceUtil->getResourceId($resource)))));
                 }
                 $self->setMediaPlayer($mediaPlayer);
                 $self->{mediaPlayer}->setLooping(0);
@@ -63,8 +63,10 @@ sub new {
 
 sub setLoopCount {
     my ($self, $count) = @_;
+    return $self->SUPER::setLoopCount(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLoopCount');
         $self->SUPER::setLoopCount($count);
-        if ($self->{mediaPlayer} != $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER && defined($self->{mediaPlayer})) {
+        if (!java::lang::Object::jsame($self->{mediaPlayer}, ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER')))
+             && defined($self->{mediaPlayer})) {
             if ($count == 0) {
                 $self->{mediaPlayer}->setLooping(0);
             } else {
@@ -75,31 +77,35 @@ sub setLoopCount {
 
 sub addPlayerListener {
     my ($self, $playerListener) = @_;
+    return $self->SUPER::addPlayerListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addPlayerListener');
         $self->SUPER::addPlayerListener($playerListener);
 }
 
 
 sub removePlayerListener {
     my ($self, $playerListener) = @_;
+    return $self->SUPER::removePlayerListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removePlayerListener');
         $self->SUPER::removePlayerListener($playerListener);
 }
 
 
 sub getState {
     my ($self) = @_;
+    return $self->SUPER::getState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getState');
         if ($self->{mediaPlayer}->isPlaying()) {
-            return $javax::microedition::media::Player::STARTED;
+            return unpack('l', pack('L', (($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'))) & 0xffffffff));
         } else {
-            return $javax::microedition::media::Player::PREFETCHED;
+            return unpack('l', pack('L', (($javax::microedition::media::Player::PREFETCHED // java::lang::Object::jstatic('javax::microedition::media::Player', 'PREFETCHED'))) & 0xffffffff));
         }
 }
 
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         try {
             $self->{mediaPlayer}->release();
-            $self->{mediaPlayer} = $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER;
+            $self->{mediaPlayer} = ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER'));
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);
         }
@@ -109,6 +115,7 @@ sub close {
 # throws MediaException
 sub start {
     my ($self) = @_;
+    return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
         try {
             if ($self->{mediaPlayer}->isPlaying()) {
                 $self->{mediaPlayer}->pause();
@@ -125,6 +132,7 @@ sub start {
 # throws MediaException
 sub stop {
     my ($self) = @_;
+    return $self->SUPER::stop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stop');
         try {
             $self->{mediaPlayer}->stop();
             $self->{mediaPlayer}->prepare();
@@ -137,6 +145,7 @@ sub stop {
 
 sub update {
     my ($self, $event) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->{logUtil}->putF("LineEvent: " . $event, $self, $self->{commonStrings}->{UPDATE});
         my $size = $self->{listenersList}->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -148,24 +157,28 @@ sub update {
 
 sub setVolume {
     my ($self, $leftVolume, $rightVolume) = @_;
+    return $self->SUPER::setVolume(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setVolume');
         $self->{mediaPlayer}->setVolume(($leftVolume) / 100.0, ($rightVolume) / 100.0);
 }
 
 
 sub getDuration {
     my ($self) = @_;
+    return $self->SUPER::getDuration(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDuration');
         return int($self->{mediaPlayer}->getDuration());
 }
 
 
 sub setMediaPlayer {
     my ($self, $mediaPlayer) = @_;
+    return $self->SUPER::setMediaPlayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMediaPlayer');
         $self->{mediaPlayer} = $mediaPlayer;
 }
 
 
 sub getMediaPlayer {
     my ($self) = @_;
+    return $self->SUPER::getMediaPlayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMediaPlayer');
         return $self->{mediaPlayer};
 }
 

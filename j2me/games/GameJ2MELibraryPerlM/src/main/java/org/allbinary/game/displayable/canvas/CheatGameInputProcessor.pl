@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::input::PlayerGameInput';
 
-tie our $inputProcessor, 'java::lang::LazyStatic', sub { $org::allbinary::game::layer::special::SpecialGameInputFactory::NO_SPECIAL_GAME_INPUT };
+tie our $inputProcessor, 'java::lang::LazyStatic', sub { ($org::allbinary::game::layer::special::SpecialGameInputFactory::NO_SPECIAL_GAME_INPUT // java::lang::Object::jstatic('org::allbinary::game::layer::special::SpecialGameInputFactory', 'NO_SPECIAL_GAME_INPUT')) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -41,6 +41,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         try {
             my $gameLayerManager = $self->{gameCanvas}->getLayerManager();
             my $list = $self->getGameKeyEventList();
@@ -68,10 +69,10 @@ sub update {
                     $org::allbinary::game::displayable::canvas::CheatGameInputProcessor::inputProcessor->down();
                     last;
                 } elsif ($key == $self->{gameKeyFactory}->{KEY_NUM1}->getId()) {
-                    $org::allbinary::game::displayable::canvas::CheatGameInputProcessor::inputProcessor->special1($gameLayerManager, $org::allbinary::game::input::event::GameKeyEvent::NONE);
+                    $org::allbinary::game::displayable::canvas::CheatGameInputProcessor::inputProcessor->special1($gameLayerManager, ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')));
                     last;
                 } elsif ($key == $self->{gameKeyFactory}->{KEY_NUM3}->getId()) {
-                    $org::allbinary::game::displayable::canvas::CheatGameInputProcessor::inputProcessor->special2($gameLayerManager, $org::allbinary::game::input::event::GameKeyEvent::NONE);
+                    $org::allbinary::game::displayable::canvas::CheatGameInputProcessor::inputProcessor->special2($gameLayerManager, ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')));
                     last;
                 }
             }

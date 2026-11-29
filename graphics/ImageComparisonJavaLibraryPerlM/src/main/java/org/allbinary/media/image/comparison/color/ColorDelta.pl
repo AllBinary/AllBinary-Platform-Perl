@@ -47,20 +47,20 @@ sub getKey_j0 {
 
 sub getKey_j2 {
     my ($class, $rgb1, $rgb2) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append(("" . ($rgb1)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append(("" . ($rgb2)))->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(("" . ($rgb1)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append(("" . ($rgb2))));
 }
 
 sub getKey {
     my ($invocant, @arguments) = @_;
-    return $invocant->getKey_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getKey_j2(@arguments) if scalar(@arguments) == 2;
+    return getKey_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getKey_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getKey takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub getRgb1 {
     my ($self) = @_;
-        return $self->{rgb1};
+        return unpack('l', pack('L', ($self->{rgb1}) & 0xffffffff));
 }
 
 
@@ -72,7 +72,7 @@ sub setRgb1 {
 
 sub getRgb2 {
     my ($self) = @_;
-        return $self->{rgb2};
+        return unpack('l', pack('L', ($self->{rgb2}) & 0xffffffff));
 }
 
 
@@ -84,7 +84,7 @@ sub setRgb2 {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("ColorDelta: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getKey()))->append(" RGB1: ")->appendint($self->getRgb1())->append(" RGB2: ")->appendint($self->getRgb2())->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("ColorDelta: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getKey()))->append(" RGB1: ")->appendint($self->getRgb1())->append(" RGB2: ")->appendint($self->getRgb2()));
 }
 
 use java::lang::Object ();

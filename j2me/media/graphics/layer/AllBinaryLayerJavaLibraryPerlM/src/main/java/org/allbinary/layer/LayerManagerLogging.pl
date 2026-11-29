@@ -53,43 +53,47 @@ sub getInstance {
 # throws Exception
 sub append {
     my ($self, $layerInterface) = @_;
-        $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-        $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{APPEND_})->append($layerInterface->getName())->toString(), $self, $self->{APPEND});
+    return $self->SUPER::append(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::append');
+        $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+        $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{APPEND_})->append($layerInterface->getName())), $self, $self->{APPEND});
 }
 
 
 sub appendAt {
     my ($self, $layerInterface, $index) = @_;
-        $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-        $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{APPEND_})->append($layerInterface->getName())->append($self->{_AT_})->appendint($index)->toString(), $self, $self->{APPEND});
+    return $self->SUPER::appendAt(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::appendAt');
+        $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+        $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{APPEND_})->append($layerInterface->getName())->append($self->{_AT_})->appendint($index)), $self, $self->{APPEND});
 }
 
 
 sub remove {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         if (!defined($layerInterface)) {
-            $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-            $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{ATTEMPT_REMOVE_})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))->toString(), $self, $self->{REMOVE});
+            $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{ATTEMPT_REMOVE_})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))), $self, $self->{REMOVE});
         } else {
-            $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-            $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{ATTEMPT_REMOVE_})->append($layerInterface->getName())->toString(), $self, $self->{REMOVE});
+            $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{ATTEMPT_REMOVE_})->append($layerInterface->getName())), $self, $self->{REMOVE});
         }
 }
 
 
 sub removeResult {
     my ($self, $layerManager, $layerInterface, $result) = @_;
+    return $self->SUPER::removeResult(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::removeResult');
         if (!defined($layerInterface)) {
-            $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-            $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{REMOVE_})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))->toString(), $self, $self->{REMOVE});
+            $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{REMOVE_})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))), $self, $self->{REMOVE});
         } elsif ($result) {
             if ($org::allbinary::layer::LayerManagerLogging::removeFailed) {
-                $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-                $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{REMOVE_})->append($layerInterface->getName())->toString(), $self, $self->{REMOVE});
+                $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{REMOVE_})->append($layerInterface->getName())), $self, $self->{REMOVE});
             }
         } else {
-            $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-            $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{DID_NOT_REMOVE})->append($layerInterface->getName())->toString(), $self, $self->{REMOVE});
+            $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+            $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{DID_NOT_REMOVE})->append($layerInterface->getName())), $self, $self->{REMOVE});
             $org::allbinary::layer::LayerManagerLogging::removeFailed = 1;
         }
 }
@@ -97,7 +101,8 @@ sub removeResult {
 
 sub log {
     my ($self, $layerManager) = @_;
-        $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
+    return $self->SUPER::log(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::log');
+        $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
         my $size = $layerManager->getSize();
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         $self->{stringBuilder}->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($layerManager)))->append($commonSeps->{COLON_SEP});
@@ -107,14 +112,15 @@ sub log {
             $allBinaryLayer = ($layerManager->getLayerAt($index));
             $self->{stringBuilder}->append($allBinaryLayer->getName())->append($commonSeps->{COMMA});
         }
-        $self->{logUtil}->putF($self->{stringBuilder}->toString(), $self, $self->{REMOVE});
+        $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}), $self, $self->{REMOVE});
 }
 
 
 sub clear {
     my ($self) = @_;
-        $self->{stringBuilder}->delete(0, $self->{stringBuilder}->length());
-        $self->{logUtil}->putF($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{CLEAR})->toString(), $self, $self->{CLEAR});
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
+        $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
+        $self->{logUtil}->putF(java::lang::Object::jstring($self->{stringBuilder}->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)))->append($self->{CLEAR})), $self, $self->{CLEAR});
 }
 
 use java::lang::Object ();

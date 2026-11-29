@@ -20,6 +20,7 @@ sub new {
 # throws Exception
 sub getAnimationSize {
     my ($self) = @_;
+    return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
         return 0;
 }
 

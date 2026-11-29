@@ -39,12 +39,14 @@ sub new {
 
 sub setCommand {
     my ($self, $command) = @_;
+    return $self->SUPER::setCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCommand');
         $self->{command} = $command;
 }
 
 
 sub setWebappPath {
     my ($self, $value) = @_;
+    return $self->SUPER::setWebappPath(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWebappPath');
         $self->{webappPath} = $value;
 }
 
@@ -52,6 +54,7 @@ sub setWebappPath {
 # throws LicensingException
 sub setCustomLoaderWebappPath {
     my ($self) = @_;
+    return $self->SUPER::setCustomLoaderWebappPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setCustomLoaderWebappPath');
         try {
             my $anyType = 'admin::taghelpers::CustomLoaderHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -68,20 +71,21 @@ sub setCustomLoaderWebappPath {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{tagStrings}->{DO_START_TAG});
             }
             if (defined($self->{command})) {
                 $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                if (($self->{command} cmp $org::allbinary::globals::GLOBALS2::SET) == 0) {
+                if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::SET // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'SET'))) == 0) {
                     $self->setCustomLoaderWebappPath();
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::CustomLoaderTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::CustomLoaderTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::CustomLoaderTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::CustomLoaderTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

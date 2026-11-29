@@ -77,36 +77,36 @@ sub _new1_2 {
     my ($class, $hashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{id} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID);
+        $self->{id} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'ID')));
         $self->{basicItemId} = $hashMap->get('org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance()->{ID});
         $self->{enabled} = $hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE});
-        $self->{system} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SYSTEM);
-        $self->{platform} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::PLATFORM);
-        $self->{specialName} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SPECIAL_NAME);
-        $self->{version} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VERSION);
-        $self->{changes} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::CHANGES);
-        $self->{licenseFile} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE);
-        $self->{file} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE);
-        my $value = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE);
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($value)) {
+        $self->{system} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SYSTEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SYSTEM')));
+        $self->{platform} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::PLATFORM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'PLATFORM')));
+        $self->{specialName} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SPECIAL_NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SPECIAL_NAME')));
+        $self->{version} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VERSION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VERSION')));
+        $self->{changes} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::CHANGES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'CHANGES')));
+        $self->{licenseFile} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'LICENSE_FILE')));
+        $self->{file} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'FILE')));
+        my $value = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SIZE')));
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($value))) {
             $self->{size} = ("" . ($value));
         } else {
             $self->{size} = 0;
         }
-        my $validTime = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME);
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($validTime)) {
+        my $validTime = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME')));
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($validTime))) {
             $self->{validTime} = ("" . ($validTime));
         } else {
-            my $totalYears = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_YEARS);
-            my $totalMonths = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MONTHS);
-            my $totalDays = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_DAYS);
-            my $totalHours = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_HOURS);
-            my $totalMinutes = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MINUTES);
-            my $totalSeconds = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_SECONDS);
+            my $totalYears = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_YEARS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_YEARS')));
+            my $totalMonths = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MONTHS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_MONTHS')));
+            my $totalDays = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_DAYS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_DAYS')));
+            my $totalHours = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_HOURS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_HOURS')));
+            my $totalMinutes = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MINUTES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_MINUTES')));
+            my $totalSeconds = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_SECONDS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_SECONDS')));
             my $totalTime = 'org::allbinary::time::TimeUtil'->getInstance()->getTotalTime($totalYears, $totalMonths, $totalDays, $totalHours, $totalMinutes, $totalSeconds);
             $self->{validTime} = $totalTime;
         }
-        $self->{retries} = $hashMap->get($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::RETRIES);
+        $self->{retries} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::RETRIES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'RETRIES')));
     return $self;
 }
 
@@ -114,7 +114,7 @@ sub _new1_2 {
 sub toVector {
     my ($self) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = $calendar->getTimeInMillis()->toString();
+        my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
         my $values = 'org::allbinary::util::BasicArrayListD'->new();
         $values->add($self->getId());
         $values->add($self->{basicItemId});
@@ -126,8 +126,8 @@ sub toVector {
         $values->add($self->getPlatform());
         $values->add($self->getLicenseFile());
         $values->add($self->getFile());
-        $values->add($self->getSize()->toString());
-        $values->add($self->getValidTime()->toString());
+        $values->add(java::lang::Object::jstring($self->getSize()));
+        $values->add(java::lang::Object::jstring($self->getValidTime()));
         $values->add($self->getRetries());
         $values->add($time);
         $values->add($time);
@@ -138,21 +138,21 @@ sub toVector {
 sub toHashMap {
     my ($self) = @_;
         my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID, $self->getId());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'ID')), $self->getId());
         $values->put('org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance()->{ID}, $self->{basicItemId});
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enabled});
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SYSTEM, $self->getSystem());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::PLATFORM, $self->getPlatform());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SPECIAL_NAME, $self->getSpecialName());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VERSION, $self->getVersion());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::CHANGES, $self->getChanges());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE, $self->getLicenseFile());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE, $self->getFile());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE, $self->getSize()->toString());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME, $self->getValidTime()->toString());
-        $values->put($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::RETRIES, $self->getRetries());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SYSTEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SYSTEM')), $self->getSystem());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::PLATFORM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'PLATFORM')), $self->getPlatform());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SPECIAL_NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SPECIAL_NAME')), $self->getSpecialName());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VERSION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VERSION')), $self->getVersion());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::CHANGES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'CHANGES')), $self->getChanges());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'LICENSE_FILE')), $self->getLicenseFile());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'FILE')), $self->getFile());
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SIZE')), java::lang::Object::jstring($self->getSize()));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME')), java::lang::Object::jstring($self->getValidTime()));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::RETRIES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'RETRIES')), $self->getRetries());
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }

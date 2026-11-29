@@ -42,8 +42,8 @@ sub toXmlNode {
         my $hashMap = $self->{dataMappingInterface}->toHashMap();
         $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $EMPTY_STRING);
         $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION}, $EMPTY_STRING);
-        $hashMap->put($org::allbinary::business::user::UserData::PASSWORD, $EMPTY_STRING);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::UserData::NAME, $hashMap);
+        $hashMap->put(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD')), $EMPTY_STRING);
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::UserData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'NAME')), $hashMap);
 }
 
 

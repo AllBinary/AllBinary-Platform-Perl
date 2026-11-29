@@ -56,7 +56,8 @@ sub new {
         $self->{foregroundColor} = int($self->{foregroundBasicColor});
         $self->{backgroundColor} = int($self->{backgroundBasicColor});
         $self->initCommands($cmdListener);
-        if ($cmdListener != $javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER) {
+        if (!java::lang::Object::jsame($cmdListener, ($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')))
+            ) {
             try {
                 $self->initMenu();
                 $self->{repaintProcessor}->process();
@@ -70,9 +71,10 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         try {
             my $font = $graphics->getFont();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(int('org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font)))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint(int($font->getHeight()))->toString(), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(int('org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font)))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint(int($font->getHeight()))), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
             $self->{fontHeight} = $font->getHeight();
             my $rectangle = $self->createRectangle($self->{menuForm}->size());
             $self->{menuForm}->init($rectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{VERTICAL_CENTER_FORM});
@@ -86,19 +88,22 @@ sub updateMeasurement {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onDisplayChangeEvent {
     my ($self, $displayChangeEvent) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->toString())->toString(), $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT});
+    return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append(java::lang::Object::jstring('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()))), $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT});
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
 
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->setCommandListener($cmdListener);
@@ -108,9 +113,11 @@ sub initCommands {
 # throws Exception
 sub initMenu {
     my ($self) = @_;
+    return $self->SUPER::initMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMenu');
         my $form = $self->createForm();
         $self->{menuForm} = $form;
-        if ($form != 'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'->getInstance()) {
+        if (!java::lang::Object::jsame($form, 'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'->getInstance())
+            ) {
             $self->setMenuInputProcessor('org::allbinary::game::displayable::canvas::ImmediateCommandFormInputProcessor'->new('org::allbinary::util::BasicArrayListD'->new(), -1, $self, $form));
             $self->{menuPaintable} = 'org::allbinary::graphics::form::FormPaintable'->new($form);
         }
@@ -121,6 +128,7 @@ sub initMenu {
 # throws Exception
 sub createForm {
     my ($self) = @_;
+    return $self->SUPER::createForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createForm');
         my $items = 'org::allbinary::graphics::form::item::CommandTextItemArrayFactory'->new('org::allbinary::graphics::form::item::validation::AllCommandsVisitor'->new())->getInstance($self->getCommandStack(), $self->{backgroundBasicColor}, $self->{foregroundBasicColor});
         my $rectangle = $self->createRectangle(scalar(@{$items}));
         return 'org::allbinary::graphics::form::CommandCurrentSelectionFormFactory'->getInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $items, $rectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{VERTICAL_CENTER_FORM}, 15, 0, $self->{backgroundBasicColor}, $self->{foregroundBasicColor});
@@ -129,6 +137,7 @@ sub createForm {
 
 sub createRectangle {
     my ($self, $size) = @_;
+    return $self->SUPER::createRectangle(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createRectangle');
         my $height = $size * $self->{fontHeight};
         my $startY = ($self->{displayInfo}->getLastHeight() * 2 / 3) - $height;
         my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
@@ -139,6 +148,7 @@ sub createRectangle {
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "open");
         'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->addListenerInterface($self->getMenuInputProcessor());
         'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->addListener($self->getMenuInputProcessor());
@@ -149,6 +159,7 @@ sub open {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CLOSE});
         'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->removeListener($self->getMenuInputProcessor());
         'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeListener($self->getMenuInputProcessor());
@@ -159,49 +170,57 @@ sub close {
 # throws Exception
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{repaintProcessor}->process();
 }
 
 
 sub getSourceId {
     my ($self) = @_;
-        return $org::allbinary::game::displayable::canvas::GameCommandCanvas::id;
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
+        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::GameCommandCanvas::id) & 0xffffffff));
 }
 
 
 sub keyPressed {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
         $self->keyPressedByDevice($keyCode, 0);
 }
 
 
 sub keyReleased {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyReleased');
         $self->keyReleasedByDevice($keyCode, 0);
 }
 
 
 sub keyRepeated {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyRepeated(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRepeated');
         $self->keyRepeatedByDevice($keyCode, 0);
 }
 
 
 sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->appendint($keyCode)->toString(), $self, $self->{gameInputStrings}->{KEY_PRESSED});
+    return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->appendint($keyCode)), $self, $self->{gameInputStrings}->{KEY_PRESSED});
         $self->addGameKeyEvent($keyCode, 0, 0);
 }
 
 
 sub keyReleasedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyReleasedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyReleasedByDevice');
         $self->removeGameKeyEvent($keyCode, $deviceId, 0);
 }
 
 
 sub keyRepeatedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyRepeatedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyRepeatedByDevice');
         if ($self->{isSingleKeyRepeatableProcessing}) {
             $self->addGameKeyEvent($keyCode, $deviceId, 1);
         }
@@ -210,14 +229,16 @@ sub keyRepeatedByDevice {
 
 sub addGameKeyEvent {
     my ($self, $keyCode, $deviceId, $repeated) = @_;
+    return $self->SUPER::addGameKeyEvent(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addGameKeyEvent');
         try {
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($self, $keyCode);
-            if ($gameKey != $self->{gameKeyFactory}->{NONE}) {
+            if (!java::lang::Object::jsame($gameKey, $self->{gameKeyFactory}->{NONE})
+            ) {
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
                 $self->{downGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{downGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)->toString(), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             }
         } catch ($e) {
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
@@ -227,14 +248,16 @@ sub addGameKeyEvent {
 
 sub removeGameKeyEvent {
     my ($self, $keyCode, $deviceId, $repeated) = @_;
+    return $self->SUPER::removeGameKeyEvent(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::removeGameKeyEvent');
         try {
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($self, $keyCode);
-            if ($gameKey != $self->{gameKeyFactory}->{NONE}) {
+            if (!java::lang::Object::jsame($gameKey, $self->{gameKeyFactory}->{NONE})
+            ) {
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
                 $self->{upGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{upGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)->toString(), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
         } catch ($e) {
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
@@ -244,6 +267,7 @@ sub removeGameKeyEvent {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $self->{menuPaintable}->paint($graphics);
         $self->{repaintBehavior}->repaint($self);
@@ -252,12 +276,14 @@ sub paint {
 
 sub setMenuInputProcessor {
     my ($self, $menuInputProcessor) = @_;
+    return $self->SUPER::setMenuInputProcessor(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMenuInputProcessor');
         $self->{menuInputProcessor} = $menuInputProcessor;
 }
 
 
 sub getMenuInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getMenuInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMenuInputProcessor');
         return $self->{menuInputProcessor};
 }
 

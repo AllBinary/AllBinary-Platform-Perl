@@ -44,24 +44,27 @@ sub getInstance {
 # throws Exception
 sub getRelativeRelationshipList {
     my ($self, $resource, $layer) = @_;
+    return $self->SUPER::getRelativeRelationshipList(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getRelativeRelationshipList');
         my $featureReleaseList = $self->getList();
         my $size = $self->getList()->size();
         for (my $index = 0; $index < $size; $index++) {
             my $featureInterface = $featureReleaseList->{objectArray}->[$index];
             if ($featureInterface->isFeature()) {
                 my $list = $featureInterface->getResourceRelativeRelationshipList($resource);
-                if ($list != $self->{basicArrayListUtil}->getImmutableInstance()) {
+                if (!java::lang::Object::jsame($list, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
                     return $self->duplicate($list, $layer);
                 }
             }
         }
-        die ('org::allbinary::logic::string::StringMaker'->new()->append("Not available for current feature selection or Resource: ")->append($resource)->toString());
+        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Not available for current feature selection or Resource: ")->append($resource)));
 }
 
 
 # throws Exception
 sub duplicate {
     my ($self, $list, $layer) = @_;
+    return $self->SUPER::duplicate(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::duplicate');
         my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
         my $newList = 'org::allbinary::util::BasicArrayListD'->new();
         my $size = $list->size();

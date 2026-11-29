@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::game::layer::pickup::PickedUpLayerInterfa
 
 sub getId {
     my ($self) = @_;
+    return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
     die "abstract method getId";
 }
 
 
 sub getTotal {
     my ($self) = @_;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
     die "abstract method getTotal";
 }
 

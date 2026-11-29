@@ -34,7 +34,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
@@ -45,7 +45,7 @@ sub _new1_1 {
     _init_fields($self);
         my $childNodeList = $node->getChildNodes();
         $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfiguration'->new();
-        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME, $childNodeList);
+        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'NAME')), $childNodeList);
         my $emailServerConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'->new($emailConfigurationNode);
         $self->{contextConfigurationInterface}->setEmailServerConfigurationInterface($emailServerConfigurationView->getEmailConfigurationInterface());
     return $self;

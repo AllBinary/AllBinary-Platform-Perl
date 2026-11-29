@@ -44,7 +44,7 @@ sub putOE {
             $className = $actualClassName;
         }
         my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($org::allbinary::logic::communication::log::PreLogUtil::LABEL, $message);
+        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($org::allbinary::logic::communication::log::PreLogUtil::LABEL, $message);
 }
 
 
@@ -57,7 +57,7 @@ sub putS {
 sub putSE {
     my ($class, $specialMessage, $className, $functionName, $exception) = @_;
         my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($className, $message);
+        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($className, $message);
 }
 
 use java::lang::Object ();

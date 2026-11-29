@@ -43,13 +43,15 @@ sub getInstance {
 
 sub start {
     my ($self, $pathFindingLayerInterface) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{START_RUNNABLE})->toString(), $self, $self->{commonStrings}->{RUN});
+    return $self->SUPER::start(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::start');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{START_RUNNABLE})), $self, $self->{commonStrings}->{RUN});
 }
 
 
 sub end {
     my ($self, $pathFindingLayerInterface) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{END_RUNNABLE})->toString(), $self, $self->{commonStrings}->{RUN});
+    return $self->SUPER::end(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::end');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{END_RUNNABLE})), $self, $self->{commonStrings}->{RUN});
 }
 
 use java::lang::Object ();

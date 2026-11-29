@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub createInstance {
     my ($self, $i_column, $i_row, $width, $height) = @_;
+    return $self->SUPER::createInstance(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::createInstance');
         my $hashtable = 'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory'->getHashtable();
         my $cellPositionKey = 'org::allbinary::graphics::CellPosition'->toStringColRow($i_column, $i_row);
         my $cellPositionCanBeNull = $hashtable->get($cellPositionKey);

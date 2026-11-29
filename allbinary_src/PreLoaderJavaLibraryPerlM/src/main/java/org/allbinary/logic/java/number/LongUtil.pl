@@ -31,15 +31,15 @@ sub new {
 sub fillIn {
     my ($class, $end) = @_;
         my $frameStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if ($frameStringBuffer->length() < $org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH) {
+        if (java::lang::Object::jstring_call($frameStringBuffer, 'length') < ($org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH // java::lang::Object::jstatic('org::allbinary::logic::java::number::LongData', 'MAX_LONG_LENGTH'))) {
             my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-            my $size = $org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH - $frameStringBuffer->length();
+            my $size = ($org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH // java::lang::Object::jstatic('org::allbinary::logic::java::number::LongData', 'MAX_LONG_LENGTH')) - java::lang::Object::jstring_call($frameStringBuffer, 'length');
             for (my $index = 0; $index < $size; $index++) {
                 $frameStringBuffer->append($commonPhoneStrings->{ZERO});
             }
         }
         $frameStringBuffer->append($end);
-        return $frameStringBuffer->toString();
+        return java::lang::Object::jstring($frameStringBuffer);
 }
 
 use java::lang::Object ();

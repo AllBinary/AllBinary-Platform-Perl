@@ -40,6 +40,7 @@ sub new {
 
 sub reverse {
     my ($self) = @_;
+    return $self->SUPER::reverse(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reverse');
         $self->SUPER::reverse();
         $self->update();
 }
@@ -47,6 +48,7 @@ sub reverse {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         if ($self->{currentRelativeAngle} == 0) {
             my $rotationAnimationInterface = $self->{rotationAnimationInterface};
             my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();

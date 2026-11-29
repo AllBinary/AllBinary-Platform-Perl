@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $urlGlobalsInterface, 'java::lang::LazyStatic', sub { $org::allbinary::globals::AppUrlGlobals::NULL_APP_URL_GLOBALS };
+tie our $urlGlobalsInterface, 'java::lang::LazyStatic', sub { ($org::allbinary::globals::AppUrlGlobals::NULL_APP_URL_GLOBALS // java::lang::Object::jstatic('org::allbinary::globals::AppUrlGlobals', 'NULL_APP_URL_GLOBALS')) };
 
 sub new {
     my ($class) = @_;

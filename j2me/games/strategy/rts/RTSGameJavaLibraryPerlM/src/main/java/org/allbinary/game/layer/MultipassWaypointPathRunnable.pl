@@ -32,7 +32,7 @@ sub _init_fields {
     $self->{SECOND_RUNNABLE} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::game::layer::SecondRunnable'->new($self) };
     $self->{END_RUNNABLE} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::game::layer::EndRunnable'->new($self) };
     $self->{ALREADY_ENDED_RUNNABLE} = do {
-        package org::allbinary::thread::ARunnable::AnonymousN66915 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+        package org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
         
 
         sub run {
@@ -40,7 +40,7 @@ sub _init_fields {
             die ("RuntimeException");
         }
         }
-        'org::allbinary::thread::ARunnable::AnonymousN66915'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN66915'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN66915')
+        my $anonymous = 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'->can('new') ? 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'->new() : bless({}, 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'); $anonymous->{jouter} = $self; $anonymous
     };
     $self->{currentPassRunnable} = $self->{FIRST_RUNNABLE};
 }
@@ -56,6 +56,7 @@ sub new {
 
 sub setRunning {
     my ($self, $isRunning) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{runningP} = $isRunning;
         if ($self->{runningP}) {
             $self->reset();
@@ -66,6 +67,7 @@ sub setRunning {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         try {
             $self->{currentPassRunnable}->run();
@@ -79,6 +81,7 @@ sub run {
 
 sub reset2 {
     my ($self) = @_;
+    return $self->SUPER::reset2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset2');
         $self->{multipassState}->{step} = 0;
         $self->{multipassState}->{iteration} = 0;
         $self->{multipassState}->{iteration2} = 0;
@@ -88,6 +91,7 @@ sub reset2 {
 
 sub finish {
     my ($self) = @_;
+    return $self->SUPER::finish(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finish');
         $self->reset2();
         $self->{currentPassRunnable} = $self->{ALREADY_ENDED_RUNNABLE};
         $self->{done} = 1;
@@ -96,12 +100,14 @@ sub finish {
 
 sub isDone {
     my ($self) = @_;
+    return $self->SUPER::isDone(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDone');
         return $self->{done};
 }
 
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->reset2();
         $self->{currentPassRunnable} = $self->{FIRST_RUNNABLE};
         $self->{done} = 0;
@@ -110,6 +116,7 @@ sub reset {
 
 sub processFirstRunnable {
     my ($self) = @_;
+    return $self->SUPER::processFirstRunnable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processFirstRunnable');
         try {
             $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->start($self->{pathFindingLayer});
             $self->reset2();
@@ -120,7 +127,8 @@ sub processFirstRunnable {
             $self->{pathFindingInfo} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathFindingInfo($geographicMapCellPosition);
             my $localPathFindingInfo = $self->{pathFindingInfo};
             $self->{list} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsList($geographicMapCellPosition, $localPathFindingInfo, $self->{multipassState});
-            if ($self->{list} != $self->{basicArrayListUtil}->getImmutableInstance()) {
+            if (!java::lang::Object::jsame($self->{list}, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
                 $self->{END_RUNNABLE}->run();
             } else {
                 $self->{currentPassRunnable} = $self->{SECOND_RUNNABLE};
@@ -136,11 +144,13 @@ sub processFirstRunnable {
 
 sub processSecondRunnable {
     my ($self) = @_;
+    return $self->SUPER::processSecondRunnable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processSecondRunnable');
         try {
             my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
             my $localPathFindingInfo = $self->{pathFindingInfo};
             $self->{list} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsList($geographicMapCellPosition, $localPathFindingInfo, $self->{multipassState});
-            if ($self->{list} != $self->{basicArrayListUtil}->getImmutableInstance()) {
+            if (!java::lang::Object::jsame($self->{list}, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
                 $self->{END_RUNNABLE}->run();
             }
         } catch ($e) {
@@ -154,6 +164,7 @@ sub processSecondRunnable {
 
 sub processEndRunnable {
     my ($self) = @_;
+    return $self->SUPER::processEndRunnable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processEndRunnable');
         try {
             my $waypointBehavior = $self->{pathFindingLayer}->getWaypointBehavior();
             $waypointBehavior->setWaypointPathsList($self->{list});
@@ -192,6 +203,7 @@ sub processEndRunnable {
 
     sub run {
         my ($self) = @_;
+        return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
             $self->{multipassWaypointPathRunnable}->processFirstRunnable();
     }
     }
@@ -224,6 +236,7 @@ sub processEndRunnable {
 
     sub run {
         my ($self) = @_;
+        return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
             $self->{multipassWaypointPathRunnable}->processSecondRunnable();
     }
     }
@@ -255,6 +268,7 @@ sub processEndRunnable {
 
     sub run {
         my ($self) = @_;
+        return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
             $self->{multipassWaypointPathRunnable}->processEndRunnable();
     }
     }

@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{speedBasicDecimal} = $org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL;
+        $self->{speedBasicDecimal} = ($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL // java::lang::Object::jstatic('org::allbinary::logic::math::BasicDecimal', 'ZERO_BIGDECIMAL'));
         $self->{basicVelocityProperties} = 'org::allbinary::game::physics::velocity::BasicVelocityProperties'->new();
     return $self;
 }
@@ -40,6 +40,7 @@ sub new {
 
 sub init {
     my ($self, $speedBasicDecimal, $angle, $otherAngle) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::math::BasicDecimal'))) && __PACKAGE__->can('SUPER::init');
         $self->{speedBasicDecimal} = $speedBasicDecimal;
         my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
         $self->{basicVelocityProperties}->setVelocityWithBigDecimal($speedBasicDecimal, $angleFactory->getAt($angle), $angleFactory->getAt($otherAngle));
@@ -48,6 +49,7 @@ sub init {
 
 sub moveOutsideRadius {
     my ($self, $layer, $radius, $angle, $otherAngle) = @_;
+    return $self->SUPER::moveOutsideRadius(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::moveOutsideRadius');
         my $scaleFactorValue = $self->{speedBasicDecimal}->getScaledFactorValue();
         my $xVector = int(($self->{axisMathVectorUtil}->calculateX($radius, $angle) / $scaleFactorValue));
         my $yVector = int(($self->{axisMathVectorUtil}->calculateY($radius, $angle) / $scaleFactorValue));
@@ -59,6 +61,7 @@ sub moveOutsideRadius {
 # throws Exception
 sub process {
     my ($self, $layer) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
         my $x = $self->{basicVelocityProperties}->getVelocityXBasicDecimalP()->getScaled();
         my $y = $self->{basicVelocityProperties}->getVelocityYBasicDecimalP()->getScaled();
         my $z = $self->{basicVelocityProperties}->getVelocityZBasicDecimalP()->getScaled();
@@ -71,6 +74,7 @@ sub process {
 
 sub stop {
     my ($self) = @_;
+    return $self->SUPER::stop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stop');
         $self->{basicVelocityProperties}->zero();
 }
 

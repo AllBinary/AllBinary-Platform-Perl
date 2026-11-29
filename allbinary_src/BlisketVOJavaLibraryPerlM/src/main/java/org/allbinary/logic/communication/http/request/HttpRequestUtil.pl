@@ -41,7 +41,7 @@ sub getLastSeparatorIndex {
         if ($beginIndex < 0) {
             $beginIndex = rindex($requestPath, "\\");
         }
-        return $beginIndex;
+        return unpack('l', pack('L', ($beginIndex) & 0xffffffff));
 }
 
 

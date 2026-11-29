@@ -31,6 +31,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $inputAutomationGenericModuleServiceFactory = 'org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory'->getInstance();
         $self->setInputAutomationModuleInterface($inputAutomationGenericModuleServiceFactory->getInputAutomationModuleInterfaceArray());
         $self->setServiceFactory($inputAutomationGenericModuleServiceFactory);

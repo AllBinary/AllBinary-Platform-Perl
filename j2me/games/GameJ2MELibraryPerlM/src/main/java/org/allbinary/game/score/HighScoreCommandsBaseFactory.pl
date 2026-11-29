@@ -39,7 +39,8 @@ sub new {
 sub isHighScoreCommand {
     my ($self, $command) = @_;
         for (my $index = scalar(@{$self->{HIGH_SCORE_COMMANDS}}) - 1; $index >= 0; $index--) {
-            if ($command == $self->{HIGH_SCORE_COMMANDS}->[$index]) {
+            if (java::lang::Object::jsame($command, $self->{HIGH_SCORE_COMMANDS}->[$index])
+            ) {
                 return 1;
             }
         }
@@ -51,8 +52,9 @@ sub isHighScoreCommand {
 sub getIndex {
     my ($self, $command) = @_;
         for (my $index = scalar(@{$self->{HIGH_SCORE_COMMANDS}}) - 1; $index >= 0; $index--) {
-            if ($command == $self->{HIGH_SCORE_COMMANDS}->[$index]) {
-                return $index;
+            if (java::lang::Object::jsame($command, $self->{HIGH_SCORE_COMMANDS}->[$index])
+            ) {
+                return unpack('l', pack('L', ($index) & 0xffffffff));
             }
         }
         die ("No Such Command");

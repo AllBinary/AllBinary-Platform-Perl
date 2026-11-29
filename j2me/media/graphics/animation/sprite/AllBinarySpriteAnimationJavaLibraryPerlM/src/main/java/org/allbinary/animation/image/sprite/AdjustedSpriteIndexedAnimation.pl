@@ -40,6 +40,7 @@ sub new {
 
 sub paintFrame {
     my ($self, $graphics, $frame, $x, $y) = @_;
+    return $self->SUPER::paintFrame(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintFrame');
         $self->setFrame($frame);
         $self->{sprite}->setPosition($x + $self->{dx}, $y + $self->{dy});
         $self->SUPER::paint($graphics);
@@ -48,6 +49,7 @@ sub paintFrame {
 
 sub paintXY {
     my ($self, $g, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{sprite}->setPosition($x + $self->{dx}, $y + $self->{dy});
         $self->SUPER::paint($g);
 }
@@ -55,6 +57,7 @@ sub paintXY {
 
 sub paint {
     my ($self, $g) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{sprite}->setPosition($self->{dx}, $self->{dy});
         $self->SUPER::paint($g);
 }

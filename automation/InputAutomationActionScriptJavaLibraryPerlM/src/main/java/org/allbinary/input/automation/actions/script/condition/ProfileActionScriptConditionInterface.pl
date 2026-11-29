@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::input::automation::actions::script::Profi
 
 sub addProcessor {
     my ($self, $profileActionProcessorInterface) = @_;
+    return $self->SUPER::addProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface'))) && __PACKAGE__->can('SUPER::addProcessor');
     die "abstract method addProcessor";
 }
 
 
 sub removeProcessor {
     my ($self, $profileActionProcessorInterface) = @_;
+    return $self->SUPER::removeProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface'))) && __PACKAGE__->can('SUPER::removeProcessor');
     die "abstract method removeProcessor";
 }
 
@@ -37,6 +39,7 @@ sub removeProcessor {
 # throws Exception
 sub shouldProcess {
     my ($self, $frame) = @_;
+    return $self->SUPER::shouldProcess(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::shouldProcess');
     die "abstract method shouldProcess";
 }
 

@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::input::form::BuildingRTSFormInput';
 sub _init_fields {
     my ($self) = @_;
     $self->{atLeastOneHouseGameNotificationEvent} = undef unless exists $self->{atLeastOneHouseGameNotificationEvent};
-    $self->{BUILD_BUILDING_RTS_LAYER_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER);
+    $self->{BUILD_BUILDING_RTS_LAYER_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new(($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')));
 }
 
 
@@ -40,6 +40,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
@@ -49,6 +50,7 @@ sub setAllBinaryGameLayerManager {
 
 sub isPositionBlocked {
     my ($self) = @_;
+    return $self->SUPER::isPositionBlocked(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPositionBlocked');
         if ('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->isCellPositionWithDrop($self->getSelectedGeographicCellPosition()) || 'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->isCellPositionWithDrop($self->getSelectedGeographicCellPosition())) {
             return 1;
         } else {
@@ -60,12 +62,13 @@ sub isPositionBlocked {
 # throws Exception
 sub isBuildAttemptValid {
     my ($self, $rtsPlayerLayerInterface, $layerInterface) = @_;
+    return $self->SUPER::isBuildAttemptValid(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::isBuildAttemptValid');
         my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
         my $advancedPlayerOwnedRTSLayers = $advancedRTSPlayerLayerInterface->getAdvancedPlayerOwnedRTSLayers();
         my $totalHouses = $advancedPlayerOwnedRTSLayers->getHouseList()->size();
         if ($totalHouses < 1 && $layerInterface->getName()->indexOf(" House") < 0) {
             $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
+            if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{atLeastOneHouseGameNotificationEvent});
             }
             return 0;
@@ -77,6 +80,7 @@ sub isBuildAttemptValid {
 # throws Exception
 sub add {
     my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::add');
         $self->{BUILD_BUILDING_RTS_LAYER_EVENT}->setRtsLayer($layerInterface);
         'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->fireEvent($self->{BUILD_BUILDING_RTS_LAYER_EVENT});
         if (($rtsPlayerLayerInterface)->isLocalPlayer()) {

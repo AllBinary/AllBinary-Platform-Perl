@@ -31,19 +31,22 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->getRawX();
+    return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
+        return unpack('l', pack('L', ($self->getRawX()) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->getRawY();
+    return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
+        return unpack('l', pack('L', ($self->getRawY()) & 0xffffffff));
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->getRawZ();
+    return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
+        return unpack('l', pack('L', ($self->getRawZ()) & 0xffffffff));
 }
 
 use java::lang::Object ();

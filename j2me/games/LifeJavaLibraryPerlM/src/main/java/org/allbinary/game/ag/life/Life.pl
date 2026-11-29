@@ -73,7 +73,7 @@ sub reset {
 
 sub add {
     my ($self, $lives) = @_;
-        if (!$self->reachedLimit()) {
+        if (!($self->reachedLimit())) {
             if ($self->{lives} + $lives <= $self->getMaxlives()) {
                 $self->{lives} = ((int(($self->{lives} + $lives)) + 32768) % 65536 - 32768);
             } else {
@@ -111,7 +111,7 @@ sub reachedLimit {
 
 sub deaths {
     my ($self, $lives) = @_;
-        if (!$self->reachedLimit()) {
+        if (!($self->reachedLimit())) {
             if ($self->{lives} - $lives >= 0) {
                 $self->{lives} = ((int(($self->{lives} - $lives)) + 32768) % 65536 - 32768);
             } else {

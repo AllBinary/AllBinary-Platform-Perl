@@ -36,18 +36,21 @@ sub new {
 
 sub isTestingMode {
     my ($self) = @_;
+    return $self->SUPER::isTestingMode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isTestingMode');
         return 'org::allbinary::business::init::InitInfo'->getInstance()->isTesting();
 }
 
 
 sub getWebappPath {
     my ($self) = @_;
+    return $self->SUPER::getWebappPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWebappPath');
         return $self->{path};
 }
 
 
 sub setWebappPath {
     my ($self, $path) = @_;
+    return $self->SUPER::setWebappPath(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWebappPath');
         $path = $path;
         $self->{isWebappPathSet} = 1;
 }
@@ -55,6 +58,7 @@ sub setWebappPath {
 
 sub getTestHtmlPath {
     my ($self) = @_;
+    return $self->SUPER::getTestHtmlPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTestHtmlPath');
         return 'org::allbinary::business::init::InitInfo'->getInstance()->getTestHtmlPath();
 }
 
@@ -62,8 +66,9 @@ sub getTestHtmlPath {
 # throws Exception
 sub getMainPath {
     my ($self) = @_;
+    return $self->SUPER::getMainPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMainPath');
         my $mainPath = 'org::allbinary::business::init::InitInfo'->getInstance()->getMainPath();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mainPath)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mainPath))) {
             return $mainPath;
         } elsif ($self->{isWebappPathSet}) {
             return $self->getWebappPath();

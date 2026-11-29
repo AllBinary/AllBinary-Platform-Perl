@@ -36,7 +36,7 @@ sub new {
 
 sub getTotalMoney {
     my ($self) = @_;
-        return $self->{value};
+        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
 }
 
 

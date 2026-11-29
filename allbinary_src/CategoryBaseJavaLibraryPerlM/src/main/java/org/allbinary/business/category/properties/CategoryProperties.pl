@@ -38,7 +38,7 @@ sub new {
 sub _new1 {
     my ($class, @arguments) = @_;
     return _new1_1($class, @arguments) if 1 && !ref($arguments[0]);
-    return _new1_2($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_2($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_3($class, @arguments);
 }
 
@@ -101,19 +101,21 @@ sub getPath {
         my $pathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         my $nextParentCategoryInterface = $categoryHierarchyInterface->getParent();
-        if ($self != $nextParentCategoryInterface->getProperties()) {
+        if (!java::lang::Object::jsame($self, $nextParentCategoryInterface->getProperties())
+            ) {
             my $depthIndex = 0;
             while (defined($nextParentCategoryInterface)) {
                 if ($nextParentCategoryInterface->getProperties()->isRealRoot()) {
                     last;
                 }
                 if ($nextParentCategoryInterface->getProperties()->isRoot()) {
-                    $list->addAt(0, $nextParentCategoryInterface->getPath()->toString());
+                    $list->addAt(0, java::lang::Object::jstring($nextParentCategoryInterface->getPath()));
                 } else {
-                    $pathStringBuffer->delete(0, $pathStringBuffer->length());
-                    $list->addAt(0, $pathStringBuffer->append($abPathData->{SEPARATOR})->append($nextParentCategoryInterface->getProperties()->getValue())->toString());
+                    $pathStringBuffer->delete(0, java::lang::Object::jstring_call($pathStringBuffer, 'length'));
+                    $list->addAt(0, java::lang::Object::jstring($pathStringBuffer->append($abPathData->{SEPARATOR})->append($nextParentCategoryInterface->getProperties()->getValue())));
                 }
-                if ($nextParentCategoryInterface == $nextParentCategoryInterface->getHierarchy()->getParent()) {
+                if (java::lang::Object::jsame($nextParentCategoryInterface, $nextParentCategoryInterface->getHierarchy()->getParent())
+            ) {
                     last;
                 }
                 $nextParentCategoryInterface = $nextParentCategoryInterface->getHierarchy()->getParent();
@@ -123,17 +125,17 @@ sub getPath {
                 }
             }
         }
-        $pathStringBuffer->delete(0, $pathStringBuffer->length());
+        $pathStringBuffer->delete(0, java::lang::Object::jstring_call($pathStringBuffer, 'length'));
         $pathStringBuffer->append($abPathData->{SEPARATOR})->append($self->getValue());
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             $pathStringBuffer->append($list->get($index));
         }
         $pathStringBuffer->append($abPathData->{SEPARATOR});
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF("path = " . $pathStringBuffer->toString(), $self, "getPath");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+            $self->{logUtil}->putF("path = " . java::lang::Object::jstring($pathStringBuffer), $self, "getPath");
         }
-        return 'org::allbinary::logic::io::path::AbPath'->new($pathStringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($pathStringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
 }
 
 
@@ -159,7 +161,7 @@ sub setValue {
 sub isValid {
     my ($self) = @_;
         my $returnBoolean = 0;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{category}, 1, $org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING)) {
+        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{category}, 1, ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')))) {
             $returnBoolean = 1;
         }
         return $returnBoolean;

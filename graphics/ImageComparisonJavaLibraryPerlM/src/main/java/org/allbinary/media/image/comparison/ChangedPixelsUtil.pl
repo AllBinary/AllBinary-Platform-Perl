@@ -52,7 +52,7 @@ sub generateBufferedImageChacheables {
             my $pixelDelta = $vector->get($index);
             if (!defined($pixelDelta->getColorDelta())) {
                 print("ColorDelta");
-                exit(0);
+                'java::lang::System'->exit(0);
             }
             $bufferedImageCacheables->[0]->getBufferedImage()->setRGB($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), $pixelDelta->getColorDelta()->getRgb1());
             $bufferedImageCacheables->[1]->getBufferedImage()->setRGB($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), $pixelDelta->getColorDelta()->getRgb2());

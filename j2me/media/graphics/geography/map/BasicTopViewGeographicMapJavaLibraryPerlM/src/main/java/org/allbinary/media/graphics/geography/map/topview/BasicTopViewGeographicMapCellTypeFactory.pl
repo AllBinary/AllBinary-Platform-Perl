@@ -109,24 +109,28 @@ sub new {
 
 sub getStartType {
     my ($self) = @_;
-        return $self->{maxTileId} - 1;
+    return $self->SUPER::getStartType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartType');
+        return unpack('l', pack('L', ($self->{maxTileId} - 1) & 0xffffffff));
 }
 
 
 sub getEndType {
     my ($self) = @_;
-        return $self->{maxTileId} - 2;
+    return $self->SUPER::getEndType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndType');
+        return unpack('l', pack('L', ($self->{maxTileId} - 2) & 0xffffffff));
 }
 
 
 sub getEmptyType {
     my ($self) = @_;
-        return $self->{FLOOR_CELL_TYPE}->getTypes()->[0];
+    return $self->SUPER::getEmptyType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmptyType');
+        return unpack('l', pack('L', ($self->{FLOOR_CELL_TYPE}->getTypes()->[0]) & 0xffffffff));
 }
 
 
 sub isPath {
     my ($self, $cellType) = @_;
+    return $self->SUPER::isPath(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellType'))) && __PACKAGE__->can('SUPER::isPath');
         if ($self->{FLOOR_CELL_TYPE}->isType($cellType)) {
             return 1;
         }
@@ -136,7 +140,8 @@ sub isPath {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("key: WALL/BLOCK_CELL_TYPE: ")->append($self->{BLOCK_CELL_TYPE}->toString())->append("key: FLOOR_CELL_TYPE: ")->append($self->{FLOOR_CELL_TYPE}->toString())->append("key: OTHER_CELL_TYPE: ")->append($self->{OTHER_CELL_TYPE}->toString())->append("key: OFF_MAP_CELL_TYPE: ")->append($self->{OFF_MAP_CELL_TYPE}->toString())->append("key: DOOR_CELL_TYPE: ")->append($self->{DOOR_CELL_TYPE}->toString())->append("key: STAIRS_DOWN_CELL_TYPE: ")->append($self->{STAIRS_DOWN_CELL_TYPE}->toString())->append("key: STAIRS_UP_CELL_TYPE: ")->append($self->{STAIRS_UP_CELL_TYPE}->toString())->toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("key: WALL/BLOCK_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{BLOCK_CELL_TYPE}))->append("key: FLOOR_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{FLOOR_CELL_TYPE}))->append("key: OTHER_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{OTHER_CELL_TYPE}))->append("key: OFF_MAP_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{OFF_MAP_CELL_TYPE}))->append("key: DOOR_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{DOOR_CELL_TYPE}))->append("key: STAIRS_DOWN_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{STAIRS_DOWN_CELL_TYPE}))->append("key: STAIRS_UP_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{STAIRS_UP_CELL_TYPE})));
 }
 
 use java::lang::Object ();

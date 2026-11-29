@@ -31,7 +31,8 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR = 'org::allbinary::game::layer::pickup::PickupBehavior'->new('org::allbinary::game::layer::CollidableCompositeLayer'->getNullInstance(), 0);
         }
         return $org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR;
@@ -68,12 +69,18 @@ sub doPickupLayer {
             my $pickedUpLayerInterfaceFactoryInterface = $pickupLayerInterface->getPickedUpLayerInterfaceFactoryInterface();
             my $pickedUpLayerType = $pickedUpLayerInterfaceFactoryInterface->getPickedUpLayerType();
             my $pickedUpLayerTypeFactory = 'org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance();
-            if ($pickedUpLayerType == $pickedUpLayerTypeFactory->{BEAM} || $pickedUpLayerType == $pickedUpLayerTypeFactory->{MINE} || $pickedUpLayerType == $pickedUpLayerTypeFactory->{PROJECTILE} || $pickedUpLayerType == $pickedUpLayerTypeFactory->{ENHANCEMENT}) {
+            if (java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{BEAM})
+             || java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{MINE})
+             || java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{PROJECTILE})
+             || java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{ENHANCEMENT})
+            ) {
                 $self->add($pickedUpLayerInterfaceFactoryInterface);
-            } elsif ($pickedUpLayerInterfaceFactoryInterface->getPickedUpLayerType() == $pickedUpLayerTypeFactory->{PART}) {
+            } elsif (java::lang::Object::jsame($pickedUpLayerInterfaceFactoryInterface->getPickedUpLayerType(), $pickedUpLayerTypeFactory->{PART})
+            ) {
                 my $collidableDestroyableDamageableLayer = $self->{ownerLayerInterface};
                 $collidableDestroyableDamageableLayer->addPart($pickedUpLayerInterfaceFactoryInterface);
-            } elsif ($pickedUpLayerType == $pickedUpLayerTypeFactory->{NONE}) {
+            } elsif (java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{NONE})
+            ) {
             } else {
                 my $pickupProcessorInterface = $pickedUpLayerInterfaceFactoryInterface;
                 $self->doPickup($pickupProcessorInterface);
@@ -112,14 +119,15 @@ sub getFirstAvailableCountedLayerInterfaceFactory {
             $nextCountedLayerInterfaceFactory = $collidableDestroyableDamageableLayer->getPartInterfaceArray()->[$index];
             $countedPickedUpLayerInterfaceFactory = $nextCountedLayerInterfaceFactory->getCountedPickedUpLayerInterfaceFactory();
             for (my $index2 = scalar(@{$pickedUpLayerTypeArray}); --$index2 >= 0; ) {
-                if ($countedPickedUpLayerInterfaceFactory->getPickedUpLayerType() == $pickedUpLayerTypeArray->[$index2]) {
+                if (java::lang::Object::jsame($countedPickedUpLayerInterfaceFactory->getPickedUpLayerType(), $pickedUpLayerTypeArray->[$index2])
+            ) {
                     if ($nextCountedLayerInterfaceFactory->getTotal() > 0) {
                         return $nextCountedLayerInterfaceFactory;
                     }
                 }
             }
         }
-        return $org::allbinary::game::part::CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY;
+        return ($org::allbinary::game::part::CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY // java::lang::Object::jstatic('org::allbinary::game::part::CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'));
 }
 
 
@@ -141,13 +149,13 @@ sub getCountedLayerInterfaceFactoryForSlot {
                 }
             }
         }
-        return $org::allbinary::game::part::CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY;
+        return ($org::allbinary::game::part::CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY // java::lang::Object::jstatic('org::allbinary::game::part::CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'));
 }
 
 
 sub getCountedIndex {
     my ($self) = @_;
-        return $self->{countedIndex};
+        return unpack('l', pack('L', ($self->{countedIndex}) & 0xffffffff));
 }
 
 use java::lang::Object ();

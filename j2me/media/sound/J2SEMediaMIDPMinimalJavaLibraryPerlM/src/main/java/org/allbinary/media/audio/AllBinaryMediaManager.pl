@@ -71,7 +71,7 @@ sub shutdown {
 # throws Exception
 sub createPlayer {
     my ($class, $resource) = @_;
-        if ((index($resource, $javax::microedition::media::Manager::TONE_DEVICE_LOCATOR) == 0)) {
+        if ((index($resource, ($javax::microedition::media::Manager::TONE_DEVICE_LOCATOR // java::lang::Object::jstatic('javax::microedition::media::Manager', 'TONE_DEVICE_LOCATOR'))) == 0)) {
             return 'org::allbinary::media::audio::AllBinaryMediaManager'->createPlayerFromInputStream('java::io::ByteArrayInputStream'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY}), 'org::allbinary::audio::AudioContentTypeDataFactory'->getInstance()->{MIME_AUDIO_TONE}->getName());
         } elsif ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{SOUND})) {
             try {
@@ -82,10 +82,10 @@ sub createPlayer {
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
                 $logUtil->put($commonString->{EXCEPTION}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, $CREATE_PLAYER, $e);
-                return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+                return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
             }
         } else {
-            return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+            return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
         }
 }
 
@@ -110,10 +110,10 @@ sub isInitialized {
 }
 
 use java::lang::Object ();
-# use java::io::BufferedInputStream ();
-# use java::io::ByteArrayInputStream ();
+use java::io::BufferedInputStream ();
+use java::io::ByteArrayInputStream ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::media::Manager ();
 use javax::microedition::media::MediaException ();
 use javax::microedition::media::Player ();

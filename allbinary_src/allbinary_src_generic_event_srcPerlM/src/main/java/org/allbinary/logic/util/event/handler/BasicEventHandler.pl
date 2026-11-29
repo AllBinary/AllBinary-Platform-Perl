@@ -56,7 +56,7 @@ sub toString {
             }
             $index++;
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -68,7 +68,7 @@ sub removeAllListeners {
 
 sub addListenerSingleThreaded {
     my ($self, $eventListenerInterface) = @_;
-        if (!$self->{eventListenerInterfaceList}->contains($eventListenerInterface)) {
+        if (!($self->{eventListenerInterfaceList}->contains($eventListenerInterface))) {
             $self->{eventListenerInterfaceList}->add($eventListenerInterface);
         }
 }
@@ -76,7 +76,7 @@ sub addListenerSingleThreaded {
 
 sub addListenerInterface {
     my ($self, $eventListenerInterface) = @_;
-        if (!$self->{eventListenerInterfaceList}->contains($eventListenerInterface)) {
+        if (!($self->{eventListenerInterfaceList}->contains($eventListenerInterface))) {
             $self->{eventListenerInterfaceList}->add($eventListenerInterface);
         }
 }

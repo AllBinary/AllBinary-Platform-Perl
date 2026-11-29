@@ -44,7 +44,8 @@ sub getInstance {
 sub getPersistentInputMappingInstance {
     my ($self) = @_;
         try {
-            if ($self->{inputToGameKeyMapping} == 'org::allbinary::game::input::mapping::PersistentInputMapping'->getNullInstance()) {
+            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, 'org::allbinary::game::input::mapping::PersistentInputMapping'->getNullInstance())
+            ) {
                 $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::NormalJ2MEGameInputMapping'->new();
             }
         } catch ($e) {

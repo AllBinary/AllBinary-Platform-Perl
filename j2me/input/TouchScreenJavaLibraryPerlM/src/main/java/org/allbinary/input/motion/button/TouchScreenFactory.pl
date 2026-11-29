@@ -111,7 +111,7 @@ sub toString {
         $stringBuffer->appendboolean($self->isMultiTouchDistinct());
         $stringBuffer->append(" TouchScreenType: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getTouchScreenType()));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

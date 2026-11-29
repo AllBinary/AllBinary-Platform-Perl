@@ -39,13 +39,13 @@ sub new {
 
 sub getRoadFrictionNominator {
     my ($self) = @_;
-        return $self->{ROAD_FRICTION_NOMINATOR};
+        return unpack('l', pack('L', ($self->{ROAD_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 
 sub getGroundFrictionNominator {
     my ($self) = @_;
-        return $self->{GROUND_FRICTION_NOMINATOR};
+        return unpack('l', pack('L', ($self->{GROUND_FRICTION_NOMINATOR}) & 0xffffffff));
 }
 
 use java::lang::Object ();

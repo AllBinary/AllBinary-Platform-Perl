@@ -48,7 +48,7 @@ sub new {
 
 sub getRotatedImage {
     my ($self, $bufferedImage, $totalAngle) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $bufferedImage;
         }
@@ -58,7 +58,7 @@ sub getRotatedImage {
 
 sub getRotatedImage2 {
     my ($self, $bufferedImage, $newBufferedImage, $gc, $angle) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
+        if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $bufferedImage;
         }
@@ -107,8 +107,8 @@ sub createSpriteImage {
         my $imageData = $firstBufferedImage->getImageData();
         my $bufferedImage = $self->{imageUtil}->create($imageData->{width} * $columns, $imageData->{height} * $rows);
         my $gc = 'org::eclipse::swt::graphics::GC'->new($bufferedImage);
-        $gc->setAntialias($org::eclipse::swt::SWT::ON);
-        $gc->setInterpolation($org::eclipse::swt::SWT::HIGH);
+        $gc->setAntialias(($org::eclipse::swt::SWT::ON // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'ON')));
+        $gc->setInterpolation(($org::eclipse::swt::SWT::HIGH // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'HIGH')));
         my $columnIndex = 0;
         my $rowIndex = 0;
         my $nextBufferedImage = undef;
@@ -132,10 +132,10 @@ use org::allbinary::game::configuration::feature::Features ();
 use org::allbinary::game::configuration::feature::GameFeatureFactory ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::string::CommonStrings ();
-# use org::eclipse::swt::SWT ();
-# use org::eclipse::swt::graphics::GC ();
-# use org::eclipse::swt::graphics::ImageData ();
-# use org::eclipse::swt::graphics::Image ();
+BEGIN { require org::eclipse::swt::SWT if grep { !ref($_) && -f "$_/org/eclipse/swt/SWT.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::GC if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/GC.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::Image if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Image.pm" } @INC; }
 use org::allbinary::media::image::ImageUtil ();
 
 1;

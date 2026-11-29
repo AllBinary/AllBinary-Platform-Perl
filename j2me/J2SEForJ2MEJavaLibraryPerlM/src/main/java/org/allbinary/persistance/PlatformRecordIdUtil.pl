@@ -42,7 +42,7 @@ sub getInstance {
 
 sub getRecordId {
     my ($self, $abeClientInformation, $baseRecordId) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($abeClientInformation->toShortString())->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($self->{PLATFORM_SHORT_NAME})->append($baseRecordId)->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($abeClientInformation->toShortString())->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($self->{PLATFORM_SHORT_NAME})->append($baseRecordId));
 }
 
 use java::lang::Object ();

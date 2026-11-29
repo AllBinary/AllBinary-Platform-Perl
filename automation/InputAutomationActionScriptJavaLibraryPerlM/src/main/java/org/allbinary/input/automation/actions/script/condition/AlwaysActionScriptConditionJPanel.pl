@@ -49,6 +49,7 @@ sub new {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         if ($self->{alwaysActionScriptConditionInterface}->isIsOn()) {
             $self->{alwaysJComboBox}->setSelectedIndex(0);
         } else {
@@ -60,6 +61,7 @@ sub set {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         if ($self->{alwaysJComboBox}->getSelectedIndex() == 0) {
             $self->{alwaysActionScriptConditionInterface}->setIsOn(1);
         } else {
@@ -71,18 +73,21 @@ sub update {
 
 sub getAlwaysActionJDialog {
     my ($self) = @_;
+    return $self->SUPER::getAlwaysActionJDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAlwaysActionJDialog');
         return $self->{alwaysActionJDialog};
 }
 
 
 sub setAlwaysActionJDialog {
     my ($self, $alwaysActionJDialog) = @_;
+    return $self->SUPER::setAlwaysActionJDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlwaysActionJDialog');
         $self->{alwaysActionJDialog} = $alwaysActionJDialog;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{alwaysActionJDialog} = 'javax::swing::JDialog'->new();
         $self->{titleJLabel} = 'javax::swing::JLabel'->new();
         $self->{okJButton} = 'javax::swing::JButton'->new();
@@ -94,45 +99,46 @@ sub initComponents {
         $self->{titleJLabel}->setText("Always Condition Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN66985 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN66985 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
+                $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN66985'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66985'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66985')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN66985'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN66985'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN66985'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel2}->setText("On:");
         $self->{alwaysJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new(["true", "false"]));
         my $alwaysActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{alwaysActionJDialog}->getContentPane());
         $self->{alwaysActionJDialog}->getContentPane()->setLayout($alwaysActionJDialogLayout);
-        $alwaysActionJDialogLayout->setHorizontalGroup($alwaysActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGroup($alwaysActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGap(47, 47, 47)->addGroup($alwaysActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING}, 0)->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $alwaysActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{alwaysJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addComponent($self->{titleJLabel})))->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGap(79, 79, 79)->addComponent($self->{okJButton})))->addContainerGap(45, 32767)));
-        $alwaysActionJDialogLayout->setVerticalGroup($alwaysActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addGap(20, 20, 20)->addGroup($alwaysActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{alwaysJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{jLabel2}))->addGap(15, 15, 15)->addComponent($self->{okJButton})->addContainerGap()));
+        $alwaysActionJDialogLayout->setHorizontalGroup($alwaysActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGroup($alwaysActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGap(47, 47, 47)->addGroup($alwaysActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, 0)->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $alwaysActionJDialogLayout->createSequentialGroup()->addComponent($self->{jLabel2})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{alwaysJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addComponent($self->{titleJLabel})))->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addGap(79, 79, 79)->addComponent($self->{okJButton})))->addContainerGap(45, 32767)));
+        $alwaysActionJDialogLayout->setVerticalGroup($alwaysActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($alwaysActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{titleJLabel})->addGap(20, 20, 20)->addGroup($alwaysActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{alwaysJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{jLabel2}))->addGap(15, 15, 15)->addComponent($self->{okJButton})->addContainerGap()));
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{alwaysActionJButton}->setText("Edit");
         $self->{alwaysActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68280 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN68280 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->alwaysActionJButtonActionPerformed($evt);
+                $self->{jouter}->alwaysActionJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68280'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68280'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68280')
+            my $anonymous = 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN68280'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN68280'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN68280'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Always:");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, 33, 32767)->addComponent($self->{alwaysActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{alwaysActionJButton})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 33, 32767)->addComponent($self->{alwaysActionJButton})));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{alwaysActionJButton})));
 }
 
 
 sub okJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         $self->update();
         $self->getAlwaysActionJDialog()->setVisible(0);
 }
@@ -140,6 +146,7 @@ sub okJButtonActionPerformed {
 
 sub alwaysActionJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::alwaysActionJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::alwaysActionJButtonActionPerformed');
         $self->getAlwaysActionJDialog()->setVisible(1);
 }
 

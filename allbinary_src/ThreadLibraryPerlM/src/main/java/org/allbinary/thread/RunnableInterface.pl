@@ -23,12 +23,14 @@ no warnings 'experimental::try';
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
     die "abstract method isRunning";
 }
 
 
 sub setRunning {
     my ($self, $isRunning) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
     die "abstract method setRunning";
 }
 
@@ -36,6 +38,7 @@ sub setRunning {
 # throws Exception
 sub setThread {
     my ($self, $thread) = @_;
+    return $self->SUPER::setThread(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setThread');
     die "abstract method setThread";
 }
 

@@ -35,13 +35,16 @@ sub new {
 
 sub getList {
     my ($self) = @_;
+    return $self->SUPER::getList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getList');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             my $list = 'org::allbinary::util::BasicArrayListD'->new();
             my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
             my $cellPositionFactory = 'org::allbinary::graphics::CellPositionFactory'->getInstance();
             my $basicTouchButtonCellPositionFactory = 'org::allbinary::input::motion::button::BasicTouchButtonCellPositionFactory'->new();
-            if ($basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_LEFT} != $cellPositionFactory->{NONE} && $basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_RIGHT} != $cellPositionFactory->{NONE}) {
+            if (!java::lang::Object::jsame($basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_LEFT}, $cellPositionFactory->{NONE})
+             && !java::lang::Object::jsame($basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_RIGHT}, $cellPositionFactory->{NONE})
+            ) {
                 my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
                 my $UP = 'org::allbinary::input::motion::button::TouchButton'->createButton('org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{SPECIAL_BUTTON_TWO}, 'org::allbinary::game::input::resource::TouchButtonUpgradeResource'->getInstance(), $commonButtons->{NORMAL_BUTTON}, $basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_LEFT}, $touchButtonLocationHelper->getColumnsRemainderHalf(), $touchButtonLocationHelper->getRowsRemainderHalf());
                 my $DOWN = 'org::allbinary::input::motion::button::TouchButton'->createButton('org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{SPECIAL_BUTTON_ONE}, 'org::allbinary::game::input::resource::TouchButtonDowngradeResource'->getInstance(), $commonButtons->{NORMAL_BUTTON}, $basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_RIGHT}, $touchButtonLocationHelper->getColumnsRemainderHalf(), $touchButtonLocationHelper->getRowsRemainderHalf());

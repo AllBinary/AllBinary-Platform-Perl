@@ -51,7 +51,7 @@ sub getLink {
 
 sub getNumber {
     my ($self) = @_;
-        return $self->{number};
+        return unpack('l', pack('L', ($self->{number}) & 0xffffffff));
 }
 
 

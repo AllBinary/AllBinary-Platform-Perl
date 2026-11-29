@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onGameFeatureChange {
     my ($self, $gameFeatureEvent) = @_;
+    return $self->SUPER::onGameFeatureChange(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onGameFeatureChange');
     die "abstract method onGameFeatureChange";
 }
 

@@ -43,8 +43,8 @@ sub new {
 
 sub _new2 {
     my ($class, @arguments) = @_;
-    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return _new2_2($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
+    return _new2_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::path::AbPath'));
+    return _new2_2($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::visual::transform::info::TransformInfoInterface')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::w3c::dom::Node'));
     return _new2_3($class, @arguments);
 }
 
@@ -69,7 +69,7 @@ sub _new2_1 {
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         $self->{abPath} = $categoryAbPath;
-        $self->{category} = $self->{pathData}->getNameFromPath($categoryAbPath->toString());
+        $self->{category} = $self->{pathData}->getNameFromPath(java::lang::Object::jstring($categoryAbPath));
         if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{category})) {
             $self->{isRealRoot} = 1;
             $self->{category} = 'org::allbinary::business::category::CategoryData'->getInstance()->{ROOTCATEGORY};
@@ -240,8 +240,8 @@ sub validationInfo {
 
 sub log {
     my ($self) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("filePath = ")->append($self->{fileAbPath}->toString())->append("\npath = ")->append($self->{abPath}->toString())->append("\ncategory = ")->append($self->{category})->toString(), $self, "log()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("filePath = ")->append(java::lang::Object::jstring($self->{fileAbPath}))->append("\npath = ")->append(java::lang::Object::jstring($self->{abPath}))->append("\ncategory = ")->append($self->{category})), $self, "log()");
         }
 }
 

@@ -53,33 +53,36 @@ sub write_j3_2 {
 
 sub write {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->write_j3(@arguments) if scalar(@arguments) == 3;
+    return write_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return write_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::write(@arguments) if __PACKAGE__->can('SUPER::write');
     die "No method write takes " . scalar(@arguments) . " arguments";
 }
 
 sub write_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j1_1(@arguments) if 1 && !ref($arguments[0]);
-    return $invocant->write_j1_2(@arguments);
+    return write_j1_1($invocant, @arguments) if 1 && !ref($arguments[0]);
+    return write_j1_2($invocant, @arguments);
 }
 
 sub write_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j3_1(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY') && !ref($arguments[1]) && !ref($arguments[2]);
-    return $invocant->write_j3_2(@arguments);
+    return write_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY') && !ref($arguments[1]) && !ref($arguments[2]);
+    return write_j3_2($invocant, @arguments);
 }
 
 
 # throws IOException
 sub flush {
     my ($self) = @_;
+    return $self->SUPER::flush(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::flush');
 }
 
 
 # throws IOException
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 use java::lang::Object ();

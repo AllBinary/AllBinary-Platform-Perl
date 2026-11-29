@@ -37,13 +37,14 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{fontSize} = $fontSize;
-        $self->{font} = 'javax::microedition::lcdui::Font'->getFont($javax::microedition::lcdui::Font::FACE_SYSTEM, $javax::microedition::lcdui::Font::STYLE_PLAIN, $fontSize);
+        $self->{font} = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), $fontSize);
     return $self;
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         my $existingFont = $graphics->getFont();
         $self->{fontDebugFactory}->setFont($self->{font}, $graphics);
@@ -54,22 +55,25 @@ sub paintXY {
 
 sub setScale {
     my ($self, $scaleX, $scaleY) = @_;
+    return $self->SUPER::setScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setScale');
         if ($scaleX != $scaleY) {
             die ("RuntimeException");
         }
         $self->{hasChanged} = 1;
-        $self->{font} = 'javax::microedition::lcdui::Font'->getFont($javax::microedition::lcdui::Font::FACE_SYSTEM, $javax::microedition::lcdui::Font::STYLE_PLAIN, int(($self->{fontSize} * $scaleX)));
+        $self->{font} = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), int(($self->{fontSize} * $scaleX)));
 }
 
 
 sub setTextWithOnMeasure {
     my ($self, $text, $textChangeListener) = @_;
+    return $self->SUPER::setTextWithOnMeasure(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setTextWithOnMeasure');
         $self->SUPER::setTextWithOnMeasure($text, $textChangeListener);
 }
 
 
 sub setText {
     my ($self, $text) = @_;
+    return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
         if ($self->{lastText} ne $text) {
             $self->{hasChanged} = 1;
             $self->{lastText} = $text;
@@ -80,23 +84,26 @@ sub setText {
 
 sub getText {
     my ($self) = @_;
+    return $self->SUPER::getText(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getText');
         return $self->{lastText};
 }
 
 
 sub getWidth {
     my ($self) = @_;
+    return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
         if ($self->{hasChanged}) {
             $self->{textWidth} = $self->{font}->stringWidth($self->{textArrayP}->[0]);
             $self->{hasChanged} = 0;
         }
-        return $self->{textWidth};
+        return unpack('l', pack('L', ($self->{textWidth}) & 0xffffffff));
 }
 
 
 sub getFontHeight {
     my ($self) = @_;
-        return $self->{font}->getHeight();
+    return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
+        return unpack('l', pack('L', ($self->{font}->getHeight()) & 0xffffffff));
 }
 
 use java::lang::Object ();

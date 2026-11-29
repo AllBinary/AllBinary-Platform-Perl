@@ -61,7 +61,7 @@ sub mouseMoveToTarget_j3 {
     my ($self, $rectangle, $x, $y) = @_;
         my $point = 'org::allbinary::input::automation::PointHelper'->getCenterPoint($rectangle);
         $self->{robot}->mouseMove($point->{x} + $x, $point->{y} + $y);
-        my $message = 'org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint(int($point->{x}))->append(" y: ")->appendint(int($point->{y}))->append(" in the middle of: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($rectangle))->toString();
+        my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint(int($point->{x}))->append(" y: ")->appendint(int($point->{y}))->append(" in the middle of: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($rectangle)));
         $self->{logUtil}->putF($message, $self, "moveMouseToTarget");
 }
 
@@ -75,7 +75,7 @@ sub mouseMove_j1 {
 sub mouseMove_j2_1 {
     my ($self, $x, $y) = @_;
         $self->{robot}->mouseMove($x, $y);
-        my $message = 'org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint($x)->append(" y: ")->appendint($y)->toString();
+        my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint($x)->append(" y: ")->appendint($y));
         $self->{logUtil}->putF($message, $self, "moveMouse");
 }
 
@@ -88,8 +88,8 @@ sub mouseMoveToTarget_j1 {
 
 sub mouseMoveToTarget {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMoveToTarget_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->mouseMoveToTarget_j1(@arguments) if scalar(@arguments) == 1;
+    return mouseMoveToTarget_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return mouseMoveToTarget_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method mouseMoveToTarget takes " . scalar(@arguments) . " arguments";
 }
 
@@ -143,15 +143,15 @@ sub mouseMove_j2_2 {
 
 sub mouseMove {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMove_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->mouseMove_j2(@arguments) if scalar(@arguments) == 2;
+    return mouseMove_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return mouseMove_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method mouseMove takes " . scalar(@arguments) . " arguments";
 }
 
 sub mouseMove_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMove_j2_1(@arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]);
-    return $invocant->mouseMove_j2_2(@arguments);
+    return mouseMove_j2_1($invocant, @arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]);
+    return mouseMove_j2_2($invocant, @arguments);
 }
 
 
@@ -187,7 +187,7 @@ sub setAutoWaitForIdle {
 
 sub toString {
     my ($self) = @_;
-        return $self->{robot}->toString();
+        return java::lang::Object::jstring($self->{robot});
 }
 
 

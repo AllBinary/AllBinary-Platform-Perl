@@ -63,8 +63,9 @@ sub new {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         do {
-            package java::lang::Thread::AnonymousN66637 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN66637 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
@@ -72,41 +73,42 @@ sub process {
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 try {
                     my $spriteSplitterUtil = 'org::allbinary::media::image::SpriteSplitterUtil'->getInstance();
-                    my $spriteType = $self->{spriteTypeJComboBox}->getSelectedItem();
-                    my $totalFrames = ("" . ($self->{totalFramesJComboBox}->getSelectedItem()));
-                    my $totalAnimations = ("" . ($self->{totalAnimationsJComboBox}->getSelectedItem()));
-                    my $widthReduction = ("" . ($self->{widthReductionTextField}->getText()));
-                    my $heightReduction = ("" . ($self->{heightReductionTextField}->getText()));
-                    my $increaseWidth = ("" . ($self->{increaseWidthTextField}->getText()));
-                    my $increaseHeight = ("" . ($self->{increaseHeightTextField}->getText()));
-                    $spriteSplitterUtil->process($self->getImageProcessorInput(), $totalFrames, $totalAnimations, $widthReduction, $heightReduction, $increaseWidth, $increaseHeight, $spriteType, $self);
+                    my $spriteType = $self->{jouter}->{spriteTypeJComboBox}->getSelectedItem();
+                    my $totalFrames = ("" . ($self->{jouter}->{totalFramesJComboBox}->getSelectedItem()));
+                    my $totalAnimations = ("" . ($self->{jouter}->{totalAnimationsJComboBox}->getSelectedItem()));
+                    my $widthReduction = ("" . ($self->{jouter}->{widthReductionTextField}->getText()));
+                    my $heightReduction = ("" . ($self->{jouter}->{heightReductionTextField}->getText()));
+                    my $increaseWidth = ("" . ($self->{jouter}->{increaseWidthTextField}->getText()));
+                    my $increaseHeight = ("" . ($self->{jouter}->{increaseHeightTextField}->getText()));
+                    $spriteSplitterUtil->process($self->{jouter}->getImageProcessorInput(), $totalFrames, $totalAnimations, $widthReduction, $heightReduction, $increaseWidth, $increaseHeight, $spriteType, $self->{jouter});
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN66637'->can('new') ? 'java::lang::Thread::AnonymousN66637'->new() : bless({}, 'java::lang::Thread::AnonymousN66637')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN66637'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN66637'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN66637'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{writeOverOriginalJCheckBox} = 'javax::swing::JCheckBox'->new();
         $self->{widthReductionTextField} = 'javax::swing::JTextField'->new();
         $self->{jLabel5} = 'javax::swing::JLabel'->new();
         $self->{jPanel1} = do {
-            package javax::swing::JPanel::AnonymousN67613 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN67613 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
             
 
             sub paint {
                 my ($self, $graphics) = @_;
-                if (defined($self->{result})) {
-                    $graphics->drawImage($self->{result}, 0, 0, $self->{result}->getWidth(undef), $self->{result}->getHeight(undef), undef);
+                if (defined($self->{jouter}->{result})) {
+                    $graphics->drawImage($self->{jouter}->{result}, 0, 0, $self->{jouter}->{result}->getWidth(undef), $self->{jouter}->{result}->getHeight(undef), undef);
                 }
             }
             }
-            'javax::swing::JPanel::AnonymousN67613'->can('new') ? 'javax::swing::JPanel::AnonymousN67613'->new() : bless({}, 'javax::swing::JPanel::AnonymousN67613')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN67613'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN67613'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN67613'); $anonymous->{jouter} = $self; $anonymous
         };
         $self->{jLabel4} = 'javax::swing::JLabel'->new();
         $self->{jLabel6} = 'javax::swing::JLabel'->new();
@@ -137,125 +139,128 @@ sub initComponents {
         $self->{increaseHeightTextField} = 'javax::swing::JTextField'->new();
         $self->{writeOverOriginalJCheckBox}->setText("Write Over Original");
         $self->{writeOverOriginalJCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69064 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69064 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->writeOverOriginalJCheckBoxActionPerformed($evt);
+                $self->{jouter}->writeOverOriginalJCheckBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69064'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69064'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69064')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69064'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69064'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69064'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{widthReductionTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
         $self->{widthReductionTextField}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69223 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69223 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->widthReductionTextFieldActionPerformed($evt);
+                $self->{jouter}->widthReductionTextFieldActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69223'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69223'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69223')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69223'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69223'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69223'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel5}->setText("Less Width:");
         $self->{jLabel4}->setText("Results:");
         my $jPanel1Layout = 'javax::swing::GroupLayout'->new($self->{jPanel1});
         $self->{jPanel1}->setLayout($jPanel1Layout);
-        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel4})->addGap(0, 0, 32767)));
-        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel4})->addGap(0, 184, 32767)));
+        $jPanel1Layout->setHorizontalGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel4})->addGap(0, 0, 32767)));
+        $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($jPanel1Layout->createSequentialGroup()->addComponent($self->{jLabel4})->addGap(0, 184, 32767)));
         $self->{jLabel6}->setText("Less Height:");
         $self->{heightReductionTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69883 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69883 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->generateJButtonActionPerformed($evt);
+                $self->{jouter}->generateJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69883'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69883'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69883')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69883'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69883'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69883'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Row Total:");
         $self->{totalFramesJComboBox}->setSelectedIndex(1);
         $self->{totalFramesJComboBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70052 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70052 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->totalFramesJComboBoxActionPerformed($evt);
+                $self->{jouter}->totalFramesJComboBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70052'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70052'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70052')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70052'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70052'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70052'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel2}->setText("Column Total :");
         $self->{totalAnimationsJComboBox}->setSelectedIndex(3);
         $self->{totalAnimationsJComboBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70221 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70221 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->totalAnimationsJComboBoxActionPerformed($evt);
+                $self->{jouter}->totalAnimationsJComboBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70221'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70221'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70221')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70221'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70221'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70221'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel3}->setText("Type:");
         $self->{spriteTypeJComboBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70360 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70360 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->spriteTypeJComboBoxActionPerformed($evt);
+                $self->{jouter}->spriteTypeJComboBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70360'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70360'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70360')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70360'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70360'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70360'); $anonymous->{jouter} = $self; $anonymous
         });
         my $jPanel2Layout = 'javax::swing::GroupLayout'->new($self->{jPanel2});
         $self->{jPanel2}->setLayout($jPanel2Layout);
-        $jPanel2Layout->setHorizontalGroup($jPanel2Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($javax::swing::GroupLayout::Alignment->{TRAILING}, $jPanel2Layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{totalFramesJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, 48, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel2})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{totalAnimationsJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, 39, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel3})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{spriteTypeJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, 172, $javax::swing::GroupLayout::PREFERRED_SIZE)->addContainerGap($javax::swing::GroupLayout::DEFAULT_SIZE, 32767)));
-        $jPanel2Layout->setVerticalGroup($jPanel2Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($jPanel2Layout->createSequentialGroup()->addContainerGap($javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addGroup($jPanel2Layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{totalFramesJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{jLabel2})->addComponent($self->{totalAnimationsJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{jLabel3})->addComponent($self->{spriteTypeJComboBox}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))));
+        $jPanel2Layout->setHorizontalGroup($jPanel2Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $jPanel2Layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{totalFramesJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 48, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel2})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{totalAnimationsJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 39, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel3})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{spriteTypeJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 172, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addContainerGap(($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)));
+        $jPanel2Layout->setVerticalGroup($jPanel2Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($jPanel2Layout->createSequentialGroup()->addContainerGap(($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addGroup($jPanel2Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{totalFramesJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{jLabel2})->addComponent($self->{totalAnimationsJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{jLabel3})->addComponent($self->{spriteTypeJComboBox}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))));
         $self->{jLabel7}->setText("More Width:");
         $self->{increaseWidthTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
         $self->{increaseWidthTextField}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71649 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN71649 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->increaseWidthTextFieldActionPerformed($evt);
+                $self->{jouter}->increaseWidthTextFieldActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71649'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71649'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71649')
+            my $anonymous = 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN71649'->can('new') ? 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN71649'->new() : bless({}, 'org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN71649'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel8}->setText("More Height:");
         $self->{increaseHeightTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jPanel2}, $javax::swing::GroupLayout::PREFERRED_SIZE, 415, 32767)->addGap(78, 78, 78))->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{jPanel1}, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{writeOverOriginalJCheckBox})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{generateJButton}))->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel5})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{widthReductionTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 41, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel6})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{heightReductionTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 46, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel7})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{increaseWidthTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 41, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jLabel8})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{increaseHeightTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 46, $javax::swing::GroupLayout::PREFERRED_SIZE)))->addGap(0, 0, 32767)))->addContainerGap()));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jPanel2}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel7})->addComponent($self->{increaseWidthTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 22, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{jLabel8})->addComponent($self->{increaseHeightTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel5})->addComponent($self->{widthReductionTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, 22, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{jLabel6})->addComponent($self->{heightReductionTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{writeOverOriginalJCheckBox})->addComponent($self->{generateJButton}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{jPanel1}, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jPanel2}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 415, 32767)->addGap(78, 78, 78))->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{jPanel1}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addGroup($layout->createSequentialGroup()->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{writeOverOriginalJCheckBox})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{generateJButton}))->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel5})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{widthReductionTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 41, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel6})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{heightReductionTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 46, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel7})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{increaseWidthTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 41, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel8})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{increaseHeightTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 46, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))))->addGap(0, 0, 32767)))->addContainerGap()));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jPanel2}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel7})->addComponent($self->{increaseWidthTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 22, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{jLabel8})->addComponent($self->{increaseHeightTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel5})->addComponent($self->{widthReductionTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 22, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{jLabel6})->addComponent($self->{heightReductionTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{writeOverOriginalJCheckBox})->addComponent($self->{generateJButton}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jPanel1}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)));
 }
 
 
 sub writeOverOriginalJCheckBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::writeOverOriginalJCheckBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::writeOverOriginalJCheckBoxActionPerformed');
 }
 
 
 sub generateJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::generateJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::generateJButtonActionPerformed');
         $self->process();
 }
 
 
 sub spriteTypeJComboBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::spriteTypeJComboBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::spriteTypeJComboBoxActionPerformed');
         my $spriteSplitterUtil = 'org::allbinary::media::image::SpriteSplitterUtil'->getInstance();
         $self->{jLabel1}->setText($spriteSplitterUtil->{ANIMATIONS_LABELS}->[$self->{spriteTypeJComboBox}->getSelectedIndex()]);
         $self->{jLabel2}->setText($spriteSplitterUtil->{ANIMATIONS_LABELS}->[$self->{spriteTypeJComboBox}->getSelectedIndex() + 1]);
@@ -264,32 +269,38 @@ sub spriteTypeJComboBoxActionPerformed {
 
 sub totalAnimationsJComboBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::totalAnimationsJComboBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::totalAnimationsJComboBoxActionPerformed');
 }
 
 
 sub totalFramesJComboBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::totalFramesJComboBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::totalFramesJComboBoxActionPerformed');
 }
 
 
 sub widthReductionTextFieldActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::widthReductionTextFieldActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::widthReductionTextFieldActionPerformed');
 }
 
 
 sub increaseWidthTextFieldActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::increaseWidthTextFieldActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::increaseWidthTextFieldActionPerformed');
 }
 
 
 sub getImageProcessorInput {
     my ($self) = @_;
+    return $self->SUPER::getImageProcessorInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImageProcessorInput');
         return $self->{imageProcessorInput};
 }
 
 
 sub setImageProcessorInput {
     my ($self, $imageProcessorInput) = @_;
+    return $self->SUPER::setImageProcessorInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageProcessorInput'))) && __PACKAGE__->can('SUPER::setImageProcessorInput');
         $self->{imageProcessorInput} = $imageProcessorInput;
 }
 
@@ -297,18 +308,19 @@ sub setImageProcessorInput {
 # throws IOException
 sub visit {
     my ($self, $generatedBufferedImage, $name, $index) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::visit');
         $self->{logUtil}->putF($self->{commonStrings}->{VISIT}, $self, $self->{commonStrings}->{VISIT});
         $self->{result} = $generatedBufferedImage;
         $self->getParent()->repaint();
         my $file = $self->{imageProcessorInput}->getFiles()->[$index];
-        if (!$self->{writeOverOriginalJCheckBox}->isSelected()) {
+        if (!($self->{writeOverOriginalJCheckBox}->isSelected())) {
             my $filePath = $file->getAbsolutePath();
             my $extensionIndex = index($filePath, $self->{imageStrings}->{PNG_EXTENSION});
-            $filePath = 'org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append($self->{commonSeps}->{UNDERSCORE})->append($name)->append($self->{imageStrings}->{PNG_EXTENSION})->toString();
+            $filePath = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append($self->{commonSeps}->{UNDERSCORE})->append($name)->append($self->{imageStrings}->{PNG_EXTENSION}));
             $file = 'java::io::File'->new($filePath);
         }
         my $isWritten = 'javax::imageio::ImageIO'->write($self->{result}, $self->{imageStrings}->{PNG}, $file);
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("File: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($file))->append(" Wrote: ")->appendboolean($isWritten)->toString(), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("File: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($file))->append(" Wrote: ")->appendboolean($isWritten)), $self, $self->{commonStrings}->{RUN});
 }
 
 use java::lang::Object ();

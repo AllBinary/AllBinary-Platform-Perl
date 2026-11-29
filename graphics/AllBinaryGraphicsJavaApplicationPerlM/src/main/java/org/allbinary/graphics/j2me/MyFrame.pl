@@ -103,6 +103,7 @@ sub new {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jToolBar1} = 'javax::swing::JToolBar'->new();
         $self->{jButton2} = 'javax::swing::JButton'->new();
         $self->{saveJButton} = 'javax::swing::JButton'->new();
@@ -151,66 +152,66 @@ sub initComponents {
         $self->{autoShrinkJMenuItem} = 'javax::swing::JMenuItem'->new();
         $self->{jMenu1} = 'javax::swing::JMenu'->new();
         $self->addWindowListener(do {
-            package java::awt::event::WindowAdapter::AnonymousN69289 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69289 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
             
 
             sub windowClosing {
                 my ($self, $evt) = @_;
-                $self->exitForm($evt);
+                $self->{jouter}->exitForm($evt);
             }
             }
-            'java::awt::event::WindowAdapter::AnonymousN69289'->can('new') ? 'java::awt::event::WindowAdapter::AnonymousN69289'->new() : bless({}, 'java::awt::event::WindowAdapter::AnonymousN69289')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69289'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69289'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69289'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jButton2}->setText("New");
         $self->{jButton2}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69428 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69428 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jButton2ActionPerformed($evt);
+                $self->{jouter}->jButton2ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69428'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69428'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69428')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69428'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69428'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69428'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jToolBar1}->add($self->{jButton2});
         $self->{saveJButton}->setText("Save");
         $self->{saveJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69604 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69604 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->saveJButtonActionPerformed($evt);
+                $self->{jouter}->saveJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69604'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69604'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69604')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69604'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69604'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69604'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jToolBar1}->add($self->{saveJButton});
         $self->{jButton1}->setText("Export");
         $self->{jButton1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69780 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69780 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jButton1ActionPerformed($evt);
+                $self->{jouter}->jButton1ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69780'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69780'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69780')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69780'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69780'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69780'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jToolBar1}->add($self->{jButton1});
         $self->{openJButton}->setText("Open");
         $self->{openJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN69956 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69956 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->openJButtonActionPerformed($evt);
+                $self->{jouter}->openJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN69956'->can('new') ? 'java::awt::event::ActionListener::AnonymousN69956'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN69956')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69956'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69956'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN69956'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jToolBar1}->add($self->{openJButton});
         $self->{jButton3}->setText("Copy");
@@ -225,186 +226,186 @@ sub initComponents {
         $self->{jToolBar1}->add($self->{animateJButton});
         $self->{playJButton}->setText("Play");
         $self->{playJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70467 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70467 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->playJButtonMousePressed($evt);
+                $self->{jouter}->playJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN70467'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70467'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70467')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70467'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70467'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70467'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jToolBar1}->add($self->{playJButton});
         $self->{stopJjButton}->setText("Stop");
         $self->{stopJjButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN70643 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70643 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->stopJjButtonMousePressed($evt);
+                $self->{jouter}->stopJjButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN70643'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN70643'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN70643')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70643'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70643'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70643'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jToolBar1}->add($self->{stopJjButton});
-        $self->getContentPane()->add($self->{jToolBar1}, $java::awt::BorderLayout::NORTH);
+        $self->getContentPane()->add($self->{jToolBar1}, ($java::awt::BorderLayout::NORTH // java::lang::Object::jstatic('java::awt::BorderLayout', 'NORTH')));
         $self->{jPanel1}->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{mainJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{jTabbedPane}->setMinimumSize('java::awt::Dimension'->new(550, 400));
         $self->{jTabbedPane}->addChangeListener(do {
-            package javax::swing::event::ChangeListener::AnonymousN70986 { our @ISA = ('javax::swing::event::ChangeListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70986 { our @ISA = ('javax::swing::event::ChangeListener', 'java::lang::Object');
             
 
             sub stateChanged {
                 my ($self, $evt) = @_;
-                $self->jTabbedPaneStateChanged($evt);
+                $self->{jouter}->jTabbedPaneStateChanged($evt);
             }
             }
-            'javax::swing::event::ChangeListener::AnonymousN70986'->can('new') ? 'javax::swing::event::ChangeListener::AnonymousN70986'->new() : bless({}, 'javax::swing::event::ChangeListener::AnonymousN70986')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70986'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70986'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN70986'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{mainJPanel}->add($self->{jTabbedPane});
         $self->{jPanel1}->add($self->{mainJPanel});
-        $self->getContentPane()->add($self->{jPanel1}, $java::awt::BorderLayout::CENTER);
+        $self->getContentPane()->add($self->{jPanel1}, ($java::awt::BorderLayout::CENTER // java::lang::Object::jstatic('java::awt::BorderLayout', 'CENTER')));
         $self->{statusJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
         $org::allbinary::graphics::j2me::MyFrame::statusJLabel->setText("Status Bar");
         $self->{statusJPanel}->add($org::allbinary::graphics::j2me::MyFrame::statusJLabel);
-        $self->getContentPane()->add($self->{statusJPanel}, $java::awt::BorderLayout::SOUTH);
+        $self->getContentPane()->add($self->{statusJPanel}, ($java::awt::BorderLayout::SOUTH // java::lang::Object::jstatic('java::awt::BorderLayout', 'SOUTH')));
         $self->{fileJMenu}->setText("File");
         $self->{fileJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71425 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71425 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->fileJMenuActionPerformed($evt);
+                $self->{jouter}->fileJMenuActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71425'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71425'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71425')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71425'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71425'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71425'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{newJMenuItem}->setText("New");
         $self->{newJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71564 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71564 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->newJMenuItemActionPerformed($evt);
+                $self->{jouter}->newJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71564'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71564'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71564')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71564'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71564'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71564'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fileJMenu}->add($self->{newJMenuItem});
         $self->{openJMenuItem}->setText("Open");
         $self->{openJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71740 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71740 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->openJMenuItemActionPerformed($evt);
+                $self->{jouter}->openJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71740'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71740'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71740')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71740'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71740'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71740'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fileJMenu}->add($self->{openJMenuItem});
         $self->{saveJMenuItem}->setText("Save");
         $self->{saveJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN71916 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71916 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->saveJMenuItemMousePressed($evt);
+                $self->{jouter}->saveJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN71916'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN71916'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN71916')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71916'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71916'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN71916'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fileJMenu}->add($self->{saveJMenuItem});
         $self->{saveAsJMenuItem}->setText("SaveAs");
         $self->{fileJMenu}->add($self->{saveAsJMenuItem});
         $self->{exportJMenuItem1}->setText("Export");
         $self->{exportJMenuItem1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72159 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72159 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->exportJMenuItem1ActionPerformed($evt);
+                $self->{jouter}->exportJMenuItem1ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72159'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72159'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72159')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72159'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72159'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72159'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fileJMenu}->add($self->{exportJMenuItem1});
         $self->{exitJMenuItem}->setText("Exit");
         $self->{exitJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN72335 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72335 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->exitJMenuItemActionPerformed($evt);
+                $self->{jouter}->exitJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN72335'->can('new') ? 'java::awt::event::ActionListener::AnonymousN72335'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN72335')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72335'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72335'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72335'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fileJMenu}->add($self->{exitJMenuItem});
         $self->{menuJMenuBar}->add($self->{fileJMenu});
         $self->{viewJMenu}->setText("View");
         $self->{zoomInJMenuItem}->setText("Zoom In");
         $self->{zoomInJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN72578 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72578 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->zoomInJMenuItemMousePressed($evt);
+                $self->{jouter}->zoomInJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN72578'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN72578'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN72578')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72578'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72578'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72578'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{viewJMenu}->add($self->{zoomInJMenuItem});
         $self->{zoomOutJMenuItem}->setText("Zoom Out");
         $self->{zoomOutJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN72754 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72754 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->zoomOutJMenuItemMousePressed($evt);
+                $self->{jouter}->zoomOutJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN72754'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN72754'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN72754')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72754'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72754'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72754'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{viewJMenu}->add($self->{zoomOutJMenuItem});
         $self->{menuJMenuBar}->add($self->{viewJMenu});
         $self->{objectJMenu}->setText("Objects");
         $self->{explodeAllJMenuItem}->setText("Explode All");
         $self->{explodeAllJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN72997 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72997 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->explodeAllJMenuItemMousePressed($evt);
+                $self->{jouter}->explodeAllJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN72997'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN72997'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN72997')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72997'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72997'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN72997'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{objectJMenu}->add($self->{explodeAllJMenuItem});
         $self->{menuJMenuBar}->add($self->{objectJMenu});
         $self->{frameJMenu}->setText("Frame");
         $self->{frameJMenu}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73210 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN73210 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->frameJMenuActionPerformed($evt);
+                $self->{jouter}->frameJMenuActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73210'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73210'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73210')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN73210'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN73210'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN73210'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{previousFrameJMenuItem}->setText("Previous");
         $self->{frameJMenu}->add($self->{previousFrameJMenuItem});
@@ -422,58 +423,58 @@ sub initComponents {
         $self->{generateJMenu}->setText("Generate");
         $self->{centerJMenuItem}->setText("Center");
         $self->{centerJMenuItem}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN73838 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN73838 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->centerJMenuItemActionPerformed($evt);
+                $self->{jouter}->centerJMenuItemActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN73838'->can('new') ? 'java::awt::event::ActionListener::AnonymousN73838'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN73838')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN73838'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN73838'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN73838'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{generateJMenu}->add($self->{centerJMenuItem});
         $self->{autoDamageJMenuItem}->setText("Damage");
         $self->{generateJMenu}->add($self->{autoDamageJMenuItem});
         $self->{autoExplodeJMenuItem}->setText("Explode");
         $self->{autoExplodeJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN74081 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74081 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->autoExplodeJMenuItemMousePressed($evt);
+                $self->{jouter}->autoExplodeJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN74081'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN74081'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN74081')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74081'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74081'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74081'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{generateJMenu}->add($self->{autoExplodeJMenuItem});
         $self->{autoGrowJMenuItem}->setText("Grow");
         $self->{generateJMenu}->add($self->{autoGrowJMenuItem});
         $self->{jMenuItem1}->setText("Mirror");
         $self->{jMenuItem1}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN74324 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74324 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->jMenuItem1ActionPerformed($evt);
+                $self->{jouter}->jMenuItem1ActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN74324'->can('new') ? 'java::awt::event::ActionListener::AnonymousN74324'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN74324')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74324'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74324'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74324'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{generateJMenu}->add($self->{jMenuItem1});
         $self->{autoRotateGenerationJMenuItem}->setText("Rotate");
         $self->{autoRotateGenerationJMenuItem}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN74500 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74500 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->autoRotateGenerationJMenuItemMousePressed($evt);
+                $self->{jouter}->autoRotateGenerationJMenuItemMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN74500'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN74500'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN74500')
+            my $anonymous = 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74500'->can('new') ? 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74500'->new() : bless({}, 'org::allbinary::graphics::j2me::MyFrame::AnonymousN74500'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{generateJMenu}->add($self->{autoRotateGenerationJMenuItem});
         $self->{autoSheildMenuItem}->setText("Shield");
@@ -490,8 +491,9 @@ sub initComponents {
 
 sub explodeAllJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::explodeAllJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::explodeAllJMenuItemMousePressed');
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::EXPLODE, undef)));
+            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::EXPLODE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'EXPLODE')), undef)));
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "explodeAllJMenuItemMousePressed", $e);
         }
@@ -500,8 +502,9 @@ sub explodeAllJMenuItemMousePressed {
 
 sub autoExplodeJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::autoExplodeJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::autoExplodeJMenuItemMousePressed');
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::AUTOEXPLODE, undef)));
+            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::AUTOEXPLODE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'AUTOEXPLODE')), undef)));
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "autoExplodeJMenuItemMousePressed", $e);
         }
@@ -510,102 +513,119 @@ sub autoExplodeJMenuItemMousePressed {
 
 sub stopJjButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::stopJjButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::stopJjButtonMousePressed');
         $self->getSelectedWorkArea()->stop();
 }
 
 
 sub playJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::playJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::playJButtonMousePressed');
         $self->getSelectedWorkArea()->play();
 }
 
 
 sub autoRotateGenerationJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::autoRotateGenerationJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::autoRotateGenerationJMenuItemMousePressed');
         $self->{rotateJDialog}->setVisible(1);
 }
 
 
 sub zoomOutJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::zoomOutJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::zoomOutJMenuItemMousePressed');
         $self->getSelectedWorkArea()->changeZoom(-1);
 }
 
 
 sub zoomInJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::zoomInJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::zoomInJMenuItemMousePressed');
         $self->getSelectedWorkArea()->changeZoom(1);
 }
 
 
 sub openJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::openJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::openJMenuItemActionPerformed');
         $self->openGraphics();
 }
 
 
 sub exportJMenuItem1ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::exportJMenuItem1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::exportJMenuItem1ActionPerformed');
         $self->export();
 }
 
 
 sub saveJMenuItemMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::saveJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::saveJMenuItemMousePressed');
         $self->save();
 }
 
 
 sub jTabbedPaneStateChanged {
     my ($self, $evt) = @_;
+    return $self->SUPER::jTabbedPaneStateChanged(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jTabbedPaneStateChanged');
         $self->updateSelectedWorkArea();
 }
 
 
 sub frameJMenuActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::frameJMenuActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::frameJMenuActionPerformed');
 }
 
 
 sub exitJMenuItemActionPerformed {
     my ($self, $evt) = @_;
-        exit(0);
+    return $self->SUPER::exitJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::exitJMenuItemActionPerformed');
+        'java::lang::System'->exit(0);
 }
 
 
 sub newJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::newJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::newJMenuItemActionPerformed');
         $self->newGraphics();
 }
 
 
 sub fileJMenuActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::fileJMenuActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fileJMenuActionPerformed');
 }
 
 
 sub exitForm {
     my ($self, $evt) = @_;
-        exit(0);
+    return $self->SUPER::exitForm(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::exitForm');
+        'java::lang::System'->exit(0);
 }
 
 
 sub openJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::openJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::openJButtonActionPerformed');
         $self->openGraphics();
 }
 
 
 sub jButton2ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jButton2ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButton2ActionPerformed');
         $self->newGraphics();
 }
 
 
 sub centerJMenuItemActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::centerJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::centerJMenuItemActionPerformed');
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::CENTER, undef)));
+            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::CENTER // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'CENTER')), undef)));
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "centerJMenuItemActionPerformed", $e);
         }
@@ -614,18 +634,21 @@ sub centerJMenuItemActionPerformed {
 
 sub saveJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::saveJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::saveJButtonActionPerformed');
         $self->save();
 }
 
 
 sub jButton1ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jButton1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButton1ActionPerformed');
         $self->export();
 }
 
 
 sub jMenuItem1ActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::jMenuItem1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jMenuItem1ActionPerformed');
         try {
             $self->getSelectedWorkArea()->autoMirror();
         } catch ($e) {
@@ -636,6 +659,7 @@ sub jMenuItem1ActionPerformed {
 
 sub onFiles {
     my ($self, $files) = @_;
+    return $self->SUPER::onFiles(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onFiles');
         try {
             $self->{logUtil}->putF("Reading: " . $files, $self, "onFiles");
             for (my $index = 0; $index < scalar(@{$files}); $index++) {
@@ -653,12 +677,13 @@ sub onFiles {
 
 sub newGraphics {
     my ($self) = @_;
+    return $self->SUPER::newGraphics(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::newGraphics');
         try {
             my $newName = "graphic" . $org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas;
             my $dim = $self->getSize();
             my $newDialog = 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'->new($self, 0, $dim, $newName);
         } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
+            if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "newJMenuItemActionPerformed", $e);
             }
         }
@@ -667,11 +692,12 @@ sub newGraphics {
 
 sub openGraphics {
     my ($self) = @_;
+    return $self->SUPER::openGraphics(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::openGraphics');
         try {
             $self->{logUtil}->putF("Starting", $self, "openImageJMenuItemActionPerformed");
             $self->{fileJDialog}->setVisible(1);
         } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
+            if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "open", $e);
             }
         }
@@ -680,14 +706,15 @@ sub openGraphics {
 
 sub export {
     my ($self) = @_;
+    return $self->SUPER::export(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::export');
         try {
             my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-            my $file = 'java::io::File'->new($SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{JAVAEXTENSION});
+            my $file = 'java::io::File'->new($org::allbinary::graphics::j2me::MyFrame::SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{JAVAEXTENSION});
             my $document = $workAreaJPanel->toDocument();
             $self->{logUtil}->putF("Export: " . 'org::allbinary::dom::DomHelper'->getInstance()->toString($document), $self, "exportJMenuItem1ActionPerformed");
             $self->{xslHelper}->export($file, $org::allbinary::graphics::j2me::MyFrame::TEMPLATE_EXPORT_PATH . "/" . $self->{JAVA_TEMPLATE}, $document);
         } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
+            if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "export", $e);
             }
         }
@@ -696,11 +723,12 @@ sub export {
 
 sub save {
     my ($self) = @_;
+    return $self->SUPER::save(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::save');
         try {
             my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-            'org::allbinary::dom::DomHelper'->getInstance()->save('java::io::File'->new($SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{SAVEEXTENSION}), $workAreaJPanel->toDocument());
+            'org::allbinary::dom::DomHelper'->getInstance()->save('java::io::File'->new($org::allbinary::graphics::j2me::MyFrame::SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{SAVEEXTENSION}), $workAreaJPanel->toDocument());
         } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::MENUEVENT)) {
+            if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
             }
         }
@@ -710,6 +738,7 @@ sub save {
 # throws Exception
 sub onHashMap {
     my ($self, $hashMap) = @_;
+    return $self->SUPER::onHashMap(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onHashMap');
         my $angleIncrementInteger = $hashMap->get(("" . (0)));
         my $totalRotationInteger = $hashMap->get(("" . (1)));
         $self->getSelectedWorkArea()->autoRotate(int($angleIncrementInteger), int($totalRotationInteger));
@@ -718,12 +747,14 @@ sub onHashMap {
 
 sub getSelectedWorkArea {
     my ($self) = @_;
+    return $self->SUPER::getSelectedWorkArea(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedWorkArea');
         return $self->{jTabbedPane}->getSelectedComponent();
 }
 
 
 sub updateSelectedWorkArea {
     my ($self) = @_;
+    return $self->SUPER::updateSelectedWorkArea(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSelectedWorkArea');
         my $numberOfTabs = $self->{jTabbedPane}->getTabCount();
         for (my $index = 0; $index < $numberOfTabs; $index++) {
             my $workAreaJPanel = $self->{jTabbedPane}->getComponentAt($index);
@@ -739,9 +770,10 @@ sub updateSelectedWorkArea {
 # throws Exception
 sub add {
     my ($self, $newCanvasInterface) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface'))) && __PACKAGE__->can('SUPER::add');
         try {
-            $numberOfWorkAreas++;
-            if ($numberOfWorkAreas == $org::allbinary::graphics::j2me::MyFrame::MAXWORKAREAS) {
+            $org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas++;
+            if ($org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas == $org::allbinary::graphics::j2me::MyFrame::MAXWORKAREAS) {
                 die ("Exception");
             }
             $self->{jTabbedPane}->addTab($newCanvasInterface->getName(), $newCanvasInterface);
@@ -750,7 +782,7 @@ sub add {
             $animationThread->start();
             $self->updateSelectedWorkArea();
         } catch ($e) {
-            if ('org::allbinary::log::LOGGING'->contains($org::allbinary::log::LOGGING::GRAPHICSCREATION)) {
+            if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::GRAPHICSCREATION // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'GRAPHICSCREATION')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "addNewCanvas", $e);
             }
         }
@@ -759,17 +791,20 @@ sub add {
 
 sub keyPressed {
     my ($self, $keyEvent) = @_;
+    return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
         $self->getSelectedWorkArea()->keyPressed($keyEvent);
 }
 
 
 sub keyReleased {
     my ($self, $keyEvent) = @_;
+    return $self->SUPER::keyReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyReleased');
 }
 
 
 sub keyTyped {
     my ($self, $keyEvent) = @_;
+    return $self->SUPER::keyTyped(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyTyped');
 }
 
 

@@ -37,7 +37,7 @@ sub new {
 sub main {
     my ($class, $args) = @_;
         'java::awt::EventQueue'->invokeLater(do {
-            package org::allbinary::thread::ARunnable::AnonymousN65809 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+            package org::allbinary::image::ImageTool::AnonymousN65809 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
             sub run {
@@ -52,7 +52,7 @@ sub main {
                 }
             }
             }
-            'org::allbinary::thread::ARunnable::AnonymousN65809'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN65809'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN65809')
+            my $anonymous = 'org::allbinary::image::ImageTool::AnonymousN65809'->can('new') ? 'org::allbinary::image::ImageTool::AnonymousN65809'->new() : bless({}, 'org::allbinary::image::ImageTool::AnonymousN65809'); $anonymous
         });
 }
 

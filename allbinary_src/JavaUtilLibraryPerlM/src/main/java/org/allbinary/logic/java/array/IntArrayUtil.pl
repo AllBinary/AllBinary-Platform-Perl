@@ -37,7 +37,7 @@ sub toString_j1_1 {
                 $stringBuffer->append(", ");
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -57,7 +57,7 @@ sub toString_j1_2 {
                 $stringBuffer->append(", \n");
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -84,20 +84,20 @@ sub toString_j1_3 {
                 $stringBuffer->append(", \n");
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 sub toString {
     my ($invocant, @arguments) = @_;
-    return $invocant->toString_j1(@arguments) if scalar(@arguments) == 1;
+    return toString_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method toString takes " . scalar(@arguments) . " arguments";
 }
 
 sub toString_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->toString_j1_1(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
-    return $invocant->toString_j1_2(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
-    return $invocant->toString_j1_3(@arguments);
+    return toString_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
+    return toString_j1_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
+    return toString_j1_3($invocant, @arguments);
 }
 
 use java::lang::Object ();

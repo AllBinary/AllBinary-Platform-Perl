@@ -23,6 +23,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onTechEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onTechEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onTechEvent');
     die "abstract method onTechEvent";
 }
 

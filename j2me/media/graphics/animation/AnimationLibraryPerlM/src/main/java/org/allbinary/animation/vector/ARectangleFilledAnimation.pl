@@ -26,11 +26,13 @@ sub new {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
 }
 
 
 sub paintXY {
     my ($self, $graphics, $unusedX, $unusedY) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->SUPER::paintXY($graphics, $self->{x}, $self->{y});
 }
 

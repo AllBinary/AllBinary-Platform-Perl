@@ -69,18 +69,18 @@ sub putFS {
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
         my $className = $self->{LABEL};
-        $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append($self->{commonSeps}->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)))->toString());
+        $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append($self->{commonSeps}->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)))));
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($self->{LABEL}, $message);
+        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($self->{LABEL}, $message);
 }
 
 
 sub putS {
     my ($self, $specialMessage, $string, $functionName, $exception) = @_;
         my $className = $self->{LABEL};
-        $className = ("" . 'org::allbinary::logic::string::StringMaker'->new()->append($string)->append($self->{commonSeps}->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($string)))->toString());
+        $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($string)->append($self->{commonSeps}->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($string)))));
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($self->{LABEL}, $message);
+        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($self->{LABEL}, $message);
 }
 
 use java::lang::Object ();

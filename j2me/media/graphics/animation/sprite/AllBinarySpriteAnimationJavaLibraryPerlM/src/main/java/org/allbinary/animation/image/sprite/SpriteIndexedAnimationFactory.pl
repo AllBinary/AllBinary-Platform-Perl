@@ -63,6 +63,7 @@ sub new {
 
 sub initHWH {
     my ($self) = @_;
+    return $self->SUPER::initHWH(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initHWH');
         $self->{animationFactoryInitializationVisitor}->{dx} = -(POSIX::floor(($self->{animationFactoryInitializationVisitor}->{width}) / (2 ** (2))));
         $self->{animationFactoryInitializationVisitor}->{dy} = -(POSIX::floor(($self->{animationFactoryInitializationVisitor}->{height}) / (2 ** (2))));
         if ('org::allbinary::AndroidUtil'->isAndroid()) {
@@ -74,6 +75,7 @@ sub initHWH {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $sprite = $self->{animationFactorySpriteScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             return 'org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation'->new($sprite, $self->getImage(), $self->{basicColorArray}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
@@ -86,6 +88,7 @@ sub getInstance {
 # throws Exception
 sub getInstanceAnimation {
     my ($self, $animationInterface) = @_;
+    return $self->SUPER::getInstanceAnimation(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::Animation'))) && __PACKAGE__->can('SUPER::getInstanceAnimation');
         return $self->getInstance(0);
 }
 

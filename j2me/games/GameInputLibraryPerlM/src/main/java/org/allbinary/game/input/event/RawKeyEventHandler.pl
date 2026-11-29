@@ -64,7 +64,7 @@ sub addListeners {
 
 sub addListenerSingleThreaded {
     my ($self, $eventListenerInterface) = @_;
-        if (!$self->{eventListenerInterfaceList}->contains($eventListenerInterface)) {
+        if (!($self->{eventListenerInterfaceList}->contains($eventListenerInterface))) {
             $self->{eventListenerInterfaceList}->add($eventListenerInterface);
         }
 }
@@ -72,7 +72,7 @@ sub addListenerSingleThreaded {
 
 sub addListener {
     my ($self, $eventListenerInterface) = @_;
-        if (!$self->{eventListenerInterfaceList}->contains($eventListenerInterface)) {
+        if (!($self->{eventListenerInterfaceList}->contains($eventListenerInterface))) {
             $self->{eventListenerInterfaceList}->add($eventListenerInterface);
         }
 }
@@ -132,14 +132,14 @@ sub toString {
             try {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $stringBuffer->append($org::allbinary::game::input::event::RawKeyEventHandler::LISTENER_LABEL);
-                $stringBuffer->append($eventListenerInterface->toString());
+                $stringBuffer->append(java::lang::Object::jstring($eventListenerInterface));
             } catch ($e) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{TOSTRING}, $e);
             }
             $index++;
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

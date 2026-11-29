@@ -66,16 +66,16 @@ sub search_j2_3 {
 
 sub search {
     my ($invocant, @arguments) = @_;
-    return $invocant->search_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->search_j1(@arguments) if scalar(@arguments) == 1;
+    return search_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return search_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method search takes " . scalar(@arguments) . " arguments";
 }
 
 sub search_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->search_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->search_j2_2(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->search_j2_3(@arguments);
+    return search_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile'));
+    return search_j2_2($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile'));
+    return search_j2_3($invocant, @arguments);
 }
 
 
@@ -89,7 +89,7 @@ sub toString {
             $stringBuffer->append($file->getPath());
             $stringBuffer->append($NEW_LINE);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

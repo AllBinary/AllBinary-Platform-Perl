@@ -45,7 +45,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON = 'org::allbinary::game::configuration::GameConfigurationCentral'->new();
         }
         return $org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON;
@@ -107,7 +108,7 @@ sub setGameControlFidelity {
 
 sub getGameControlFidelity {
     my ($self) = @_;
-        return $self->{gameControlFidelity};
+        return unpack('l', pack('L', ($self->{gameControlFidelity}) & 0xffffffff));
 }
 
 
@@ -167,7 +168,7 @@ sub toString {
         $stringBuffer->append($self->{MAX_LAYERS}->getName());
         $stringBuffer->append($commonStrings->{EQUALS});
         $stringBuffer->appendint(int(int($self->{MAX_LAYERS}->getValue())));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

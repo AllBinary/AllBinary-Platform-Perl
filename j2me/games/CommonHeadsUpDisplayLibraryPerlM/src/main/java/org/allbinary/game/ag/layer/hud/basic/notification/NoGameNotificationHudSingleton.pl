@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::ag::la
 sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{gameNotificationHud} = $org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud::NULL_GAME_NOTIFICATION;
+    $self->{gameNotificationHud} = ($org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud::NULL_GAME_NOTIFICATION // java::lang::Object::jstatic('org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud', 'NULL_GAME_NOTIFICATION'));
 }
 
 

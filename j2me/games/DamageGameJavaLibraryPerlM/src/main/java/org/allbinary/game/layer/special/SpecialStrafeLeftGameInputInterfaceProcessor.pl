@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub processEvent {
     my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
+    return $self->SUPER::processEvent(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::processEvent');
         $self->{specialGameInputInterface}->strafeLeft();
 }
 

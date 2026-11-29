@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $virtualKeyboard, 'java::lang::LazyStatic', sub { $org::allbinary::android::input::VirtualKeyboard::NULL_VIRTUAL_KEYBOARD };
+tie our $virtualKeyboard, 'java::lang::LazyStatic', sub { ($org::allbinary::android::input::VirtualKeyboard::NULL_VIRTUAL_KEYBOARD // java::lang::Object::jstatic('org::allbinary::android::input::VirtualKeyboard', 'NULL_VIRTUAL_KEYBOARD')) };
 
 sub new {
     my ($class) = @_;

@@ -35,9 +35,11 @@ sub getInstance {
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $genericProfileDataWorkerType = $vector->get($index);
-            if ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE) {
+            if (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'SCREEN_CAPTURE')))
+            ) {
                 return 'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'->new();
-            } elsif ($genericProfileDataWorkerType == $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE) {
+            } elsif (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'SAVED_CAPTURE')))
+            ) {
                 return 'org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker'->new($genericProfileDataWorkerType);
             }
         }

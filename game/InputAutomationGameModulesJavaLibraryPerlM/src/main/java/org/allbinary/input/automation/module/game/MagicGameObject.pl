@@ -37,11 +37,12 @@ sub new {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         $stringBuffer->append($self->{MP_LABEL});
-        $stringBuffer->append($self->SUPER::toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

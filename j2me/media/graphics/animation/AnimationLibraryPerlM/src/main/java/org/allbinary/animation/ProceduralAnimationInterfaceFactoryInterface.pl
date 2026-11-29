@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::animation::BasicAnimationInterfaceFactory
 # throws Exception
 sub getInstanceAnimation {
     my ($self, $animationInterface) = @_;
+    return $self->SUPER::getInstanceAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstanceAnimation');
     die "abstract method getInstanceAnimation";
 }
 

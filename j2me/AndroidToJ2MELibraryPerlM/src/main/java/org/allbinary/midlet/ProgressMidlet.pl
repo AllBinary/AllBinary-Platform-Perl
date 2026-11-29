@@ -40,11 +40,13 @@ sub new {
 
 sub preInit {
     my ($self) = @_;
+    return $self->SUPER::preInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::preInit');
 }
 
 
 sub exitProgress {
     my ($self, $isProgress) = @_;
+    return $self->SUPER::exitProgress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::exitProgress');
         my $processor = 'org::allbinary::midlet::MidletExitProcessorFactory'->getInstance()->getExitInstance($self);
         try {
             my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();

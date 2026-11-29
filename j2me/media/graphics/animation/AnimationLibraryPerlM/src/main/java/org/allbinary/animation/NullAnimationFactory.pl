@@ -25,14 +25,14 @@ tie our $NULL_ANIMATION_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary
 sub _init_fields {
     my ($self) = @_;
     $self->{NULL_ANIMATION} = do {
-        package org::allbinary::animation::Animation::AnonymousN65758 { our @ISA = ('org::allbinary::animation::Animation', 'java::lang::Object');
+        package org::allbinary::animation::NullAnimationFactory::AnonymousN65758 { our @ISA = ('org::allbinary::animation::Animation', 'java::lang::Object');
         
 
         sub paintXY {
             my ($self, $graphics, $x, $y) = @_;
         }
         }
-        'org::allbinary::animation::Animation::AnonymousN65758'->can('new') ? 'org::allbinary::animation::Animation::AnonymousN65758'->new() : bless({}, 'org::allbinary::animation::Animation::AnonymousN65758')
+        my $anonymous = 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'->can('new') ? 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'->new() : bless({}, 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'); $anonymous->{jouter} = $self; $anonymous
     };
     $self->{EMPTY_ARRAY} = [(undef) x (0)];
 }

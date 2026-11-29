@@ -32,13 +32,15 @@ sub new {
 # throws Exception
 sub processInput {
     my ($self, $key) = @_;
-        return $self->SUPER::processInput($key);
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInput');
+        return unpack('l', pack('L', ($self->SUPER::processInput($key)) & 0xffffffff));
 }
 
 
 # throws Exception
 sub processMotionInput {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::processMotionInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::processMotionInput');
         $self->SUPER::processMotionInput($motionGestureEvent);
 }
 

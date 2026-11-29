@@ -38,7 +38,8 @@ sub getInstance {
 sub getAnimationFactory {
     my ($self, $basicGameResources, $basicColor) = @_;
         my $animationInterfaceFactoryInterface = undef;
-        if ($basicColor == 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}) {
+        if (java::lang::Object::jsame($basicColor, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED})
+            ) {
             $animationInterfaceFactoryInterface = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get($basicGameResources->{RESOURCE});
         } else {
             $animationInterfaceFactoryInterface = 'org::allbinary::animation::NullRotationAnimationFactory'->getFactoryInstance();

@@ -39,6 +39,7 @@ sub new {
 
 sub onPressGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onPressGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onPressGameKeyEvent');
         $self->add($gameKeyEvent);
         $self->addForRemoval($gameKeyEvent);
 }
@@ -46,12 +47,14 @@ sub onPressGameKeyEvent {
 
 sub onDownGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onDownGameKeyEvent');
         $self->add($gameKeyEvent);
 }
 
 
 sub onDownKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onDownKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onDownKeyEvent');
         $self->add($gameKeyEvent);
         $self->addForRemoval($gameKeyEvent);
 }
@@ -59,30 +62,35 @@ sub onDownKeyEvent {
 
 sub onDownKey {
     my ($self, $gameKeyEvent) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($gameKeyEvent->toString())->toString(), $self, $self->{gameInputStrings}->{ON_DOWN_GAME_KEY});
+    return $self->SUPER::onDownKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDownKey');
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameKeyEvent))), $self, $self->{gameInputStrings}->{ON_DOWN_GAME_KEY});
 }
 
 
 sub onUpGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onUpGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::onUpGameKeyEvent');
         $self->addForRemoval($gameKeyEvent);
 }
 
 
 sub onUpKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::onUpKeyEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onUpKeyEvent');
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub getPlayerInputId {
     my ($self) = @_;
-        return $self->{playerInputId};
+    return $self->SUPER::getPlayerInputId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPlayerInputId');
+        return unpack('l', pack('L', ($self->{playerInputId}) & 0xffffffff));
 }
 
 use java::lang::Object ();

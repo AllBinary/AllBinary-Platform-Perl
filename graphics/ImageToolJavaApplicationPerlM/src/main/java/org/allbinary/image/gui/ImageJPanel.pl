@@ -43,7 +43,8 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
-        if (!$self->{isDrawn}) {
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
+        if (!($self->{isDrawn})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{canvasStrings}->{PAINT});
             $graphics->drawImage($self->{bufferedImage}, 0, 0, $self->{bufferedImage}->getWidth(undef), $self->{bufferedImage}->getHeight(undef), undef);
             $self->{isDrawn} = 1;
@@ -53,10 +54,11 @@ sub paint {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGap(0, 400, 32767));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGap(0, 300, 32767));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 400, 32767));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 300, 32767));
 }
 
 use java::lang::Object ();

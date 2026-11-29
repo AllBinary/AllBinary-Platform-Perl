@@ -55,26 +55,26 @@ sub getInstance_j2 {
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
         $stringBuffer->append("taxes");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), $self->{TAXATIONFILENAME});
+        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), $self->{TAXATIONFILENAME});
         my $transformInfoObjectConfigData = 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance();
         my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new($transformInfoObjectConfigData->{UNCRYPTED_EXTENSION}, $transformInfoObjectConfigData->{ENCRYPTED_EXTENSION})->get($abPath);
         my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-        my $taxNameNodeList = $document->getElementsByTagName($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME);
+        my $taxNameNodeList = $document->getElementsByTagName(($org::allbinary::business::user::commerce::money::tax::components::TaxData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::tax::components::TaxData', 'NAME')));
         for (my $index = 0; $index < $taxNameNodeList->getLength(); $index++) {
             my $node = $taxNameNodeList->item($index);
             my $nodeList = $node->getChildNodes();
             if (defined($nodeList)) {
-                my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::business::DynamicObjectData::NAME, $nodeList);
+                my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $nodeList);
                 if (defined($classNameNode)) {
                     my $className = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($classNameNode);
                     return 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className);
                 } else {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
                         $self->{logUtil}->putF("Class Node Null", $self, $self->{commonStrings}->{GET_INSTANCE});
                     }
                 }
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAX})) {
                     $self->{logUtil}->putF("Tax Name Node Node Children", $self, $self->{commonStrings}->{GET_INSTANCE});
                 }
             }
@@ -84,8 +84,8 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

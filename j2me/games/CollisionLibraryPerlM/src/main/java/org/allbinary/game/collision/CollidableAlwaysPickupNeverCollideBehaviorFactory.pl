@@ -42,6 +42,7 @@ sub getInstance {
 
 sub createBehavior {
     my ($self) = @_;
+    return $self->SUPER::createBehavior(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createBehavior');
         return $self->{instance};
 }
 

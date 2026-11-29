@@ -36,7 +36,7 @@ sub getInstance {
 
 sub paintBitmap {
     my ($self, $bitmap, $originalBitmap, $paint) = @_;
-        $bitmap->eraseColor($android::graphics::Color::TRANSPARENT);
+        $bitmap->eraseColor(($android::graphics::Color::TRANSPARENT // java::lang::Object::jstatic('android::graphics::Color', 'TRANSPARENT')));
         my $canvas = 'android::graphics::Canvas'->new();
         $canvas->setBitmap($bitmap);
         $canvas->drawBitmap($originalBitmap, 0.0, 0.0, $paint);
@@ -46,7 +46,7 @@ sub paintBitmap {
 sub paint {
     my ($self, $image, $originalImage, $paint) = @_;
         my $androidImage = $image;
-        $androidImage->getBitmap()->eraseColor($android::graphics::Color::TRANSPARENT);
+        $androidImage->getBitmap()->eraseColor(($android::graphics::Color::TRANSPARENT // java::lang::Object::jstatic('android::graphics::Color', 'TRANSPARENT')));
         my $canvas = $androidImage->getCanvas();
         my $originalAndroidImage = $originalImage;
         $canvas->drawBitmap($originalAndroidImage->getBitmap(), 0.0, 0.0, $paint);
@@ -56,7 +56,7 @@ sub paint {
 sub rotate {
     my ($self, $image, $originalImage, $matrix, $paint) = @_;
         my $androidImage = $image;
-        $androidImage->getBitmap()->eraseColor($android::graphics::Color::TRANSPARENT);
+        $androidImage->getBitmap()->eraseColor(($android::graphics::Color::TRANSPARENT // java::lang::Object::jstatic('android::graphics::Color', 'TRANSPARENT')));
         my $canvas = $androidImage->getCanvas();
         $canvas->concat($matrix);
         my $originalAndroidImage = $originalImage;

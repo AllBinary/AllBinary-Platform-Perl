@@ -38,12 +38,14 @@ sub new {
 
 sub getWhatChanged {
     my ($self) = @_;
+    return $self->SUPER::getWhatChanged(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWhatChanged');
         return $self->{whatChanged};
 }
 
 
 sub getGameOption {
     my ($self) = @_;
+    return $self->SUPER::getGameOption(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameOption');
         return $self->getSource();
 }
 

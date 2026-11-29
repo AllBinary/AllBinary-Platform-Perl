@@ -12,7 +12,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{androidMediaPlayerWrapper} = $org::allbinary::media::audio::AndroidMediaPlayerWrapper::NULL_ANDROID_MEDIA_PLAYER_WRAPPER;
+    $self->{androidMediaPlayerWrapper} = ($org::allbinary::media::audio::AndroidMediaPlayerWrapper::NULL_ANDROID_MEDIA_PLAYER_WRAPPER // java::lang::Object::jstatic('org::allbinary::media::audio::AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'));
     $self->{mOnBufferingUpdateListener} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::media::audio::AndroidMediaPlayerOnBufferingUpdateListener'->new($self) };
     $self->{mOnPreparedListener} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::media::audio::AndroidMediaPlayerOnPreparedListener'->new($self) };
     $self->{mOnErrorListener} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::media::audio::AndroidMediaPlayerOnErrorListener'->new($self) };
@@ -154,9 +154,10 @@ sub new {
 
     sub onBufferingUpdate {
         my ($self, $mediaPlayer, $i) = @_;
+        return $self->SUPER::onBufferingUpdate(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::onBufferingUpdate');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append("Update buffer: ")->appendint($i)->append("%")->toString(), $self, $self->{ON_BUFFERING_UPDATE});
-            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update($javax::microedition::media::PlayerListener::DEVICE_UNAVAILABLE);
+            $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Update buffer: ")->appendint($i)->append("%")), $self, $self->{ON_BUFFERING_UPDATE});
+            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update(($javax::microedition::media::PlayerListener::DEVICE_UNAVAILABLE // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'DEVICE_UNAVAILABLE')));
     }
     }
 
@@ -188,10 +189,11 @@ sub new {
 
     sub onPrepared {
         my ($self, $mp) = @_;
+        return $self->SUPER::onPrepared(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onPrepared');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $logUtil->putF($commonStrings->{START}, $self, $self->{ON_PREPARE});
-            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update($javax::microedition::media::PlayerListener::DEVICE_AVAILABLE);
+            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update(($javax::microedition::media::PlayerListener::DEVICE_AVAILABLE // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'DEVICE_AVAILABLE')));
     }
     }
 
@@ -223,9 +225,10 @@ sub new {
 
     sub onError {
         my ($self, $mp, $what, $extra) = @_;
+        return $self->SUPER::onError(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::onError');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("What: ")->appendint($what)->append(" Extra: ")->appendint($extra)->toString(), $self, $self->{ON_ERROR});
-            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update($javax::microedition::media::PlayerListener::ERROR);
+            $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("What: ")->appendint($what)->append(" Extra: ")->appendint($extra)), $self, $self->{ON_ERROR});
+            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update(($javax::microedition::media::PlayerListener::ERROR // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'ERROR')));
             return 1;
     }
     }
@@ -258,10 +261,11 @@ sub new {
 
     sub onCompletion {
         my ($self, $mp) = @_;
+        return $self->SUPER::onCompletion(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onCompletion');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $logUtil->putF($commonStrings->{START}, $self, $self->{ON_COMPLETE});
-            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update($javax::microedition::media::PlayerListener::END_OF_MEDIA);
+            $self->{androidMediaPlayerWrapperListener}->{androidMediaPlayerWrapper}->update(($javax::microedition::media::PlayerListener::END_OF_MEDIA // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'END_OF_MEDIA')));
     }
     }
 

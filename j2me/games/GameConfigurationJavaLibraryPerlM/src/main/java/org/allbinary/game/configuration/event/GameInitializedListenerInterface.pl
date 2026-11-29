@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onGameInitialized {
     my ($self, $gameInitializedEvent) = @_;
+    return $self->SUPER::onGameInitialized(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onGameInitialized');
     die "abstract method onGameInitialized";
 }
 

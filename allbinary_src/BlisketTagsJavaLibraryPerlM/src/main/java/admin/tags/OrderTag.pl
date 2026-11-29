@@ -39,12 +39,14 @@ sub new {
 
 sub setCommand {
     my ($self, $command) = @_;
+    return $self->SUPER::setCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCommand');
         $self->{command} = $command;
 }
 
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $value;
 }
 
@@ -52,6 +54,7 @@ sub setStoreName {
 # throws LicensingException
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         try {
             my $anyType = 'admin::taghelpers::OrderHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -67,6 +70,7 @@ sub process {
 # throws LicensingException
 sub setPaymentGateway {
     my ($self) = @_;
+    return $self->SUPER::setPaymentGateway(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setPaymentGateway');
         try {
             my $anyType = 'admin::taghelpers::OrderHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $addressHelperClass = ref($anyType);
@@ -82,22 +86,24 @@ sub setPaymentGateway {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->{command})) {
                 $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
                 $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $org::allbinary::globals::GLOBALS2::PROCESS) == 0) {
+                if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESS // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESS'))) == 0) {
                     $self->process();
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString()) == 0) {
-                    if ($self->setPaymentGateway() == 1) {
-                        return $javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE;
+                } elsif (($self->{command} cmp java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME')))) == 0) {
+                    if (java::lang::Object::jsame($self->setPaymentGateway(), 1)
+            ) {
+                        return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 0xffffffff));
                     }
                 }
             }
-            return $javax::servlet::jsp::tagext::TagSupport::SKIP_BODY;
+            return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::OrderTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::OrderTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

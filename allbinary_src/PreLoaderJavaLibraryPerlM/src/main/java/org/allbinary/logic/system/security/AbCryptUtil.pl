@@ -58,8 +58,8 @@ sub decrypt {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::InputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::InputStream ();
 use org::allbinary::logic::io::StreamUtil ();
 use org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt ();
 use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();

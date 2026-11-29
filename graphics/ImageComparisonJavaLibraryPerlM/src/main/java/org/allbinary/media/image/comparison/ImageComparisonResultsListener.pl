@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::BasicEventListenerInt
 
 sub onImageComparisonResultsEvent {
     my ($self, $imageComparisonResultsEvent) = @_;
+    return $self->SUPER::onImageComparisonResultsEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onImageComparisonResultsEvent');
     die "abstract method onImageComparisonResultsEvent";
 }
 

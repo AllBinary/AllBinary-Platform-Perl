@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
     $self->{remoteMethod} = undef unless exists $self->{remoteMethod};
     $self->{clientInfo} = undef unless exists $self->{clientInfo};
-    $self->{client} = $org::apache::xmlrpc::NullXmlRpcHandler::NULL_XML_RPC_HANDLER;
+    $self->{client} = ($org::apache::xmlrpc::NullXmlRpcHandler::NULL_XML_RPC_HANDLER // java::lang::Object::jstatic('org::apache::xmlrpc::NullXmlRpcHandler', 'NULL_XML_RPC_HANDLER'));
     $self->{server} = undef unless exists $self->{server};
     $self->{start} = 0 unless exists $self->{start};
     $self->{maxServers} = 0 unless exists $self->{maxServers};
@@ -68,7 +68,7 @@ sub new {
         $stringBuffer->appendint($self->getServer());
         $stringBuffer->append($self->{SEP});
         $stringBuffer->append($clientInfo->getLicenseServer($self->getServer()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
 }
 
@@ -89,7 +89,7 @@ sub tryAnother {
         } else {
             $self->setServer(0);
         }
-        if ($self->getServer() != $self->getStart() && !$self->isIsDone()) {
+        if ($self->getServer() != $self->getStart() && !($self->isIsDone())) {
             return $self->get($anyType);
         } else {
             $self->setIsDone(1);
@@ -118,7 +118,7 @@ sub setClient {
 
 sub getServer {
     my ($self) = @_;
-        return $self->{server};
+        return unpack('l', pack('L', ($self->{server}) & 0xffffffff));
 }
 
 
@@ -130,7 +130,7 @@ sub setServer {
 
 sub getStart {
     my ($self) = @_;
-        return $self->{start};
+        return unpack('l', pack('L', ($self->{start}) & 0xffffffff));
 }
 
 
@@ -142,7 +142,7 @@ sub setStart {
 
 sub getMaxServers {
     my ($self) = @_;
-        return $self->{maxServers};
+        return unpack('l', pack('L', ($self->{maxServers}) & 0xffffffff));
 }
 
 

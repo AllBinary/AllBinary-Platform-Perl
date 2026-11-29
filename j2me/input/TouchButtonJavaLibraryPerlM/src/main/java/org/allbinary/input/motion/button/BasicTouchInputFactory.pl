@@ -44,7 +44,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::input::motion::button::BasicTouchInputFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::input::motion::button::BasicTouchInputFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::input::motion::button::BasicTouchInputFactory::instance = 'org::allbinary::input::motion::button::BasicTouchInputFactory'->new();
         }
         return $org::allbinary::input::motion::button::BasicTouchInputFactory::instance;
@@ -75,7 +76,7 @@ sub new {
 
 sub init {
     my ($self, $inputToGameKeyMapping) = @_;
-        if (!$self->{initialized}) {
+        if (!($self->{initialized})) {
             $self->{initialized} = 1;
             $self->{list}->add($self->{UP});
             $self->{list}->add($self->{LEFT});
@@ -103,7 +104,7 @@ sub updateAll {
 
 sub updateAllFromList {
     my ($self, $list, $inputToGameKeyMapping) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->appendint($list->size())->toString(), $self, "updateAll");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->appendint($list->size())), $self, "updateAll");
         my $touchButtonInput = undef;
         for (my $index = $list->size() - 1; $index >= 0; $index--) {
             $touchButtonInput = $list->{objectArray}->[$index];

@@ -59,7 +59,7 @@ sub getNewX {
         } else {
             $newX = $halfWidth + ($halfWidth - $x);
         }
-        return $newX;
+        return unpack('l', pack('L', ($newX) & 0xffffffff));
 }
 
 

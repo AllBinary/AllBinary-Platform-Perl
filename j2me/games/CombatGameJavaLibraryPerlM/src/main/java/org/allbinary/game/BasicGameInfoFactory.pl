@@ -51,7 +51,7 @@ sub isPeaked {
 
 sub howManyLeft {
     my ($self) = @_;
-        return $self->{total} - $self->{currentDestroyIndex};
+        return unpack('l', pack('L', ($self->{total} - $self->{currentDestroyIndex}) & 0xffffffff));
 }
 
 use java::lang::Object ();

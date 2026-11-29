@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::layer::NamedInterface';
 # throws Exception
 sub isDestroyed {
     my ($self) = @_;
+    return $self->SUPER::isDestroyed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDestroyed');
     die "abstract method isDestroyed";
 }
 

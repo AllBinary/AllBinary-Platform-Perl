@@ -29,6 +29,7 @@ sub new {
 
 sub getInstance {
     my ($self, $image, $bitmapFactory, $textureFactory) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 4 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::platform::graphics::PlatformBitmapBaseFactory')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::platform::opengles::PlatformTextureBaseFactory'))) && __PACKAGE__->can('SUPER::getInstance');
         return 'org::allbinary::image::opengles::OpenGLESGL10Image'->new($image, $bitmapFactory, $textureFactory);
 }
 

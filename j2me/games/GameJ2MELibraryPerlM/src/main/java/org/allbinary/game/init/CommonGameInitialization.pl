@@ -38,9 +38,10 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $abeClientInformation, $commandListener, $level) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::init($abeClientInformation, $commandListener, $level);
         my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
-        if (!$self->isGameInitialized() && $level == $resourceLoadingLevelFactory->{LOAD_ALL}->getLevel()) {
+        if (!($self->isGameInitialized()) && $level == $resourceLoadingLevelFactory->{LOAD_ALL}->getLevel()) {
             $self->setGameInitialized(1);
             my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
             'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->init();
@@ -59,6 +60,7 @@ sub init {
 # throws Exception
 sub initGame {
     my ($self) = @_;
+    return $self->SUPER::initGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initGame');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 

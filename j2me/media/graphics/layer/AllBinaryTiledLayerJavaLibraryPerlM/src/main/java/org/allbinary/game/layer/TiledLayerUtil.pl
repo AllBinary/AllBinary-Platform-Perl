@@ -44,7 +44,7 @@ sub keepOnBorderdMapX {
         if ($x < $mapBorderBufferWidth) {
             $newX = $mapBorderBufferWidth;
         }
-        return $newX;
+        return unpack('l', pack('L', ($newX) & 0xffffffff));
 }
 
 
@@ -58,7 +58,7 @@ sub keepOnBorderdMapY {
         if ($y < $mapBorderBufferHeight) {
             $newY = $mapBorderBufferHeight;
         }
-        return $newY;
+        return unpack('l', pack('L', ($newY) & 0xffffffff));
 }
 
 
@@ -72,7 +72,7 @@ sub keepOnMapX {
         if ($x < 0) {
             $newX = 0;
         }
-        return $newX;
+        return unpack('l', pack('L', ($newX) & 0xffffffff));
 }
 
 
@@ -86,7 +86,7 @@ sub keepOnMapY {
         if ($y < 0) {
             $newY = 0;
         }
-        return $newY;
+        return unpack('l', pack('L', ($newY) & 0xffffffff));
 }
 
 use java::lang::Object ();

@@ -77,7 +77,7 @@ sub process {
                         if ($increaseWidth != 0 || $increaseHeight != 0) {
                             $generatedBufferedImageArray->[$index2]->[$index3] = $imageUtil->createBufferedImageAllowTranslate($generatedBufferedImageArray->[$index2]->[$index3], $cellWidth + $increaseWidth, $cellHeight + $increaseHeight, 0, 1);
                         }
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->appendint($index2)->append($self->{commonSeps}->{UNDERSCORE})->appendint($index3)->toString();
+                        $nameEnding = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->appendint($index2)->append($self->{commonSeps}->{UNDERSCORE})->appendint($index3));
                         $visitor->visit($generatedBufferedImageArray->[$index2]->[$index3], $nameEnding, $index);
                     }
                 }
@@ -92,7 +92,7 @@ sub process {
                     my $tempBufferedImageArray = [(undef) x ($columns)];
                     for (my $index3 = 0; $index3 < $columns; $index3++) {
                         $tempBufferedImageArray->[$index3] = $generatedBufferedImageArray->[$index2]->[$index3];
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->appendint($index2)->append($self->{commonSeps}->{UNDERSCORE})->appendint(1)->append($self->{_ROW})->toString();
+                        $nameEnding = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->appendint($index2)->append($self->{commonSeps}->{UNDERSCORE})->appendint(1)->append($self->{_ROW}));
                     }
                     my $generatedBufferedImage = 'org::allbinary::media::image::ImageUnifierUtil'->getInstance()->getImage($tempBufferedImageArray, $imageUnifierProperties);
                     $visitor->visit($generatedBufferedImage, $nameEnding, $index);
@@ -117,7 +117,7 @@ sub process {
                         if ($increaseWidth != 0 || $increaseHeight != 0) {
                             $generatedBufferedImageArray->[$index2]->[$index3] = 'org::allbinary::media::image::ImageUtil'->getInstance()->createBufferedImageAllowTranslate($generatedBufferedImageArray->[$index2]->[$index3], $cellWidth + $increaseWidth, $cellHeight + $increaseHeight, 0, 1);
                         }
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{DIRECTION_NAME}->[$index2])->append($self->{commonSeps}->{UNDERSCORE})->appendint($index3)->toString();
+                        $nameEnding = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{DIRECTION_NAME}->[$index2])->append($self->{commonSeps}->{UNDERSCORE})->appendint($index3));
                         $visitor->visit($generatedBufferedImageArray->[$index2]->[$index3], $nameEnding, $index);
                     }
                 }
@@ -132,7 +132,7 @@ sub process {
                     my $tempBufferedImageArray = [(undef) x ($columns)];
                     for (my $index3 = 0; $index3 < $columns; $index3++) {
                         $tempBufferedImageArray->[$index3] = $generatedBufferedImageArray->[$index2]->[$index3];
-                        $nameEnding = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{DIRECTION_NAME}->[$index2])->append($self->{commonSeps}->{UNDERSCORE})->appendint(1)->append($self->{_ROW})->toString();
+                        $nameEnding = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{DIRECTION_NAME}->[$index2])->append($self->{commonSeps}->{UNDERSCORE})->appendint(1)->append($self->{_ROW}));
                     }
                     my $generatedBufferedImage = 'org::allbinary::media::image::ImageUnifierUtil'->getInstance()->getImage($tempBufferedImageArray, $imageUnifierProperties);
                     $visitor->visit($generatedBufferedImage, $nameEnding, $index);

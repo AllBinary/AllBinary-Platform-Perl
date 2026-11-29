@@ -42,7 +42,7 @@ sub new {
 sub run {
     my ($self) = @_;
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("GameCanvasRunnableInterface")->toString(), $self, $self->{commonStrings}->{RUN});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("GameCanvasRunnableInterface")), $self, $self->{commonStrings}->{RUN});
             $self->{demoGameMidlet}->commandAction('org::allbinary::graphics::displayable::command::MyCommandsFactory'->getInstance()->{SET_DISPLAYABLE}, 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance());
             $self->{demoGameMidlet}->setGameCanvasRunnableInterface($self->{demoGameMidlet}->createDemoGameCanvasRunnableInterface());
             $self->{demoGameMidlet}->demoSetup();

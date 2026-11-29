@@ -49,6 +49,7 @@ sub new {
 
 sub set {
     my ($self, $panel) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         $self->{workAreaPropertiesJPanel}->add($panel);
         $self->repaint();
 }
@@ -56,6 +57,7 @@ sub set {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{workAreaPropertiesJPanel} = 'javax::swing::JPanel'->new();
         $self->{modifierJPanel} = 'javax::swing::JPanel'->new();
         $self->{copyVerticalJButton} = 'javax::swing::JButton'->new();

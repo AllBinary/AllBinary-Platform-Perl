@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFacto
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageArray} = $javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY;
+    $self->{imageArray} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY'));
     $self->{angleIncrement} = undef unless exists $self->{angleIncrement};
 }
 
@@ -59,12 +59,14 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->setImageArray('org::allbinary::media::image::ImageToRotationImageArrayUtil'->getInstance()->generate($self->getImage(), $self->getAngleIncrement(), int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE})));
 }
 
 
 sub initDXY {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::initDXY(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::initDXY');
         $self->{animationFactoryInitializationVisitor}->{dx} = $dx;
         $self->{animationFactoryInitializationVisitor}->{dy} = $dy;
         $self->{animationFactoryInitializationVisitor}->{originalDx} = $dx;
@@ -75,6 +77,7 @@ sub initDXY {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $scaledImageArray = [(undef) x (scalar(@{$self->{imageArray}}))];
         my $size = scalar(@{$scaledImageArray});
         my $image = $self->getImage();
@@ -92,13 +95,15 @@ sub getInstance {
 
 sub setImageArray {
     my ($self, $imageArray) = @_;
+    return $self->SUPER::setImageArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setImageArray');
         $self->{imageArray} = $imageArray;
 }
 
 
 sub getAngleIncrement {
     my ($self) = @_;
-        return $self->{angleIncrement};
+    return $self->SUPER::getAngleIncrement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngleIncrement');
+        return unpack('l', pack('L', ($self->{angleIncrement}) & 0xffffffff));
 }
 
 use java::lang::Object ();

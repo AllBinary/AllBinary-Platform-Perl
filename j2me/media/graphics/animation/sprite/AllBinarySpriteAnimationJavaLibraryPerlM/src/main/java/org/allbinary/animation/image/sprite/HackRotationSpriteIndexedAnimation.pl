@@ -41,12 +41,14 @@ sub new {
 # throws Exception
 sub getAnimationSize {
     my ($self) = @_;
-        return $self->getSize();
+    return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
+        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
 }
 
 
 sub paintFrame {
     my ($self, $g, $frame, $x, $y) = @_;
+    return $self->SUPER::paintFrame(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintFrame');
         $self->setFrame($frame);
         $self->paintXY($g, $x, $y);
 }
@@ -54,6 +56,7 @@ sub paintFrame {
 
 sub paintXY {
     my ($self, $g, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{sprite}->setPosition($x, $y);
         $self->paint($g);
 }
@@ -61,47 +64,55 @@ sub paintXY {
 
 sub paint {
     my ($self, $g) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{sprite}->paint($g);
 }
 
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
         $self->{sprite}->nextFrame();
 }
 
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
         $self->{sprite}->prevFrame();
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return $self->{sprite}->getRawFrameCount();
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
+        return unpack('l', pack('L', ($self->{sprite}->getRawFrameCount()) & 0xffffffff));
 }
 
 
 sub setFrame {
     my ($self, $frame) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->{sprite}->setFrame($frame);
 }
 
 
 sub getFrame {
     my ($self) = @_;
-        return $self->{sprite}->getFrame();
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
+        return unpack('l', pack('L', ($self->{sprite}->getFrame()) & 0xffffffff));
 }
 
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 

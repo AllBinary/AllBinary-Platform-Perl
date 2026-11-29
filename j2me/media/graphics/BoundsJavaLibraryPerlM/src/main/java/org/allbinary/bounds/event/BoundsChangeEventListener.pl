@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onBoundsChangeEvent {
     my ($self, $boundsChangeEvent) = @_;
+    return $self->SUPER::onBoundsChangeEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onBoundsChangeEvent');
     die "abstract method onBoundsChangeEvent";
 }
 

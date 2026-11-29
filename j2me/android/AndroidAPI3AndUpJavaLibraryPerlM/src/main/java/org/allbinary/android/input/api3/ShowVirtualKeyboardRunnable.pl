@@ -39,13 +39,13 @@ sub new {
 sub run {
     my ($self) = @_;
         try {
-            my $inputMethodManager = $self->{activity}->getSystemService($android::content::Context::INPUT_METHOD_SERVICE);
+            my $inputMethodManager = $self->{activity}->getSystemService(($android::content::Context::INPUT_METHOD_SERVICE // java::lang::Object::jstatic('android::content::Context', 'INPUT_METHOD_SERVICE')));
             my $viewCompositeInterface = $self->{activity};
             if (!defined($viewCompositeInterface)) {
                 'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Activity Null", $self);
             }
             my $view = $viewCompositeInterface->getView();
-            $inputMethodManager->toggleSoftInputFromWindow($view->getWindowToken(), $android::view::inputmethod::InputMethodManager::SHOW_FORCED, 0);
+            $inputMethodManager->toggleSoftInputFromWindow($view->getWindowToken(), ($android::view::inputmethod::InputMethodManager::SHOW_FORCED // java::lang::Object::jstatic('android::view::inputmethod::InputMethodManager', 'SHOW_FORCED')), 0);
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);

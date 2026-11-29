@@ -66,7 +66,7 @@ sub getHashSet {
 # throws Exception
 sub savePage {
     my ($self, $file, $data) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
             $self->{logUtil}->putF("Creating File: " . $file, $self, "generateAll()");
         }
         my $newFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($file);
@@ -79,8 +79,8 @@ sub savePage {
             $idOutData->writeBytes($data);
             $idOutData->flush();
             'org::allbinary::logic::io::StreamUtil'->getInstance()->close($idOutData);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
-                $self->{logUtil}->putF("Wrote Total Bytes: " . $newFile->length(), $self, "generateAll()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
+                $self->{logUtil}->putF("Wrote Total Bytes: " . java::lang::Object::jstring_call($newFile, 'length'), $self, "generateAll()");
             }
         } else {
             die ("Could Not Create: " . $file);
@@ -107,22 +107,22 @@ sub create {
             if (!defined($productListingPages->[$index])) {
                 last;
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
                 $self->{logUtil}->putF("Saving Listing: " . $index, $self, "generateAll()");
             }
             my $indexStr = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
             if ($index > 0) {
-                $indexStr = $index->toString();
+                $indexStr = java::lang::Object::jstring($index);
             }
             $keywordFilenameHashMap->put($keywordData, $pageName . $indexStr);
-            $stringBuffer->delete(0, $stringBuffer->length());
-            $stringBuffer->append($staticPath->toString());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+            $stringBuffer->append(java::lang::Object::jstring($staticPath));
             $stringBuffer->append($pageName);
             $stringBuffer->append($indexStr);
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
             $stringBuffer->append('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{DEFAULT});
-            my $file = $stringBuffer->toString();
-            if (!$self->{directory}->create($staticPath)) {
+            my $file = java::lang::Object::jstring($stringBuffer);
+            if (!($self->{directory}->create($staticPath))) {
                 die ("Could Not Create Directory: " . $staticPath);
             }
             $self->savePage($file, $productListingPages->[$index]);
@@ -157,8 +157,8 @@ sub generateAll_j0 {
             $stringBuffer->append($storeFront->getName());
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
             $stringBuffer->append($storeFront->getStaticPath());
-            my $staticPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
+            my $staticPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{STATICPAGEGENERATIONLOGGING})) {
                 $self->{logUtil}->putF("Store Static Pages Path: " . $staticPath, $self, "generateAll()");
             }
             my $keywordHashSet = $self->getHashSet($storeFront);
@@ -166,11 +166,11 @@ sub generateAll_j0 {
             my $size = scalar(@{$keywordArray});
             my $keywordFilenameHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
             if ($size == 0) {
-                $stringBuffer->delete(0, $stringBuffer->length());
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append("Products For ");
                 $stringBuffer->append($storeFront->getName());
                 $stringBuffer->append(" Store Not Found");
-                return $stringBuffer->toString();
+                return java::lang::Object::jstring($stringBuffer);
             }
             my $inventorySearchUtil = 'views::generic::inventory::InventorySearchUtil'->getInstance();
             my $vector = $inventorySearchUtil->getBasicItemIdColumn($self->{searchRequest});
@@ -181,13 +181,13 @@ sub generateAll_j0 {
                 }
             }
             $self->addStaticPageInfoToDatabase($storeFront, $keywordFilenameHashMap);
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("Static Files Generated Successfully For ");
             $stringBuffer->append($storeFront->getName());
             $stringBuffer->append(" it used packages ");
             $stringBuffer->append($storeFront->getPackageLocation());
             $stringBuffer->append($self->{INVENTORY});
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
             die $e;
         }
@@ -200,7 +200,7 @@ sub generateAll_j1 {
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             if (defined($storeName)) {
-                if (($storeName cmp $org::allbinary::globals::GLOBALS2::GENERATEALLSTORES) != 0) {
+                if (($storeName cmp ($org::allbinary::globals::GLOBALS2::GENERATEALLSTORES // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'GENERATEALLSTORES'))) != 0) {
                     $self->{searchRequest}->setStoreFront($self->{storeFronts}->getStoreFrontInterface($storeName));
                     $stringBuffer->append($self->generateAll());
                     $stringBuffer->append("<br />");
@@ -218,7 +218,7 @@ sub generateAll_j1 {
                 return "Generation Failed No Store Specified<br/>";
             }
             $stringBuffer->append("All Static Pages Generated<br/>");
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
             die $e;
         }
@@ -226,8 +226,8 @@ sub generateAll_j1 {
 
 sub generateAll {
     my ($invocant, @arguments) = @_;
-    return $invocant->generateAll_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->generateAll_j1(@arguments) if scalar(@arguments) == 1;
+    return generateAll_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return generateAll_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method generateAll takes " . scalar(@arguments) . " arguments";
 }
 

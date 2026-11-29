@@ -44,18 +44,18 @@ sub new {
             $self->{dimension} = $dimension;
             my $submitButton = 'javax::swing::JButton'->new("Ok");
             $submitButton->addActionListener(do {
-                package java::awt::event::ActionListener::AnonymousN66406 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+                package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
                 
 
                 sub actionPerformed {
                     my ($self, $evt) = @_;
                     try {
-                        $self->disposeNewDialog();
+                        $self->{jouter}->disposeNewDialog();
                     } catch ($e) {
                     }
                 }
                 }
-                'java::awt::event::ActionListener::AnonymousN66406'->can('new') ? 'java::awt::event::ActionListener::AnonymousN66406'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN66406')
+                my $anonymous = 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406'->can('new') ? 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406'->new() : bless({}, 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406'); $anonymous->{jouter} = $self; $anonymous
             });
             $self->setSize(150, 100);
             $self->getContentPane()->setLayout('java::awt::GridLayout'->new(5, 2));
@@ -79,6 +79,7 @@ sub new {
 # throws Exception
 sub disposeNewDialog {
     my ($self) = @_;
+    return $self->SUPER::disposeNewDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::disposeNewDialog');
         try {
             my $canvasWidth = $self->{xSizeJTextField}->getText();
             my $canvasHeight = $self->{ySizeJTextField}->getText();
@@ -98,16 +99,17 @@ sub disposeNewDialog {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->addWindowListener(do {
-            package java::awt::event::WindowAdapter::AnonymousN67645 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN67645 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
             
 
             sub windowClosing {
                 my ($self, $evt) = @_;
-                $self->closeDialog($evt);
+                $self->{jouter}->closeDialog($evt);
             }
             }
-            'java::awt::event::WindowAdapter::AnonymousN67645'->can('new') ? 'java::awt::event::WindowAdapter::AnonymousN67645'->new() : bless({}, 'java::awt::event::WindowAdapter::AnonymousN67645')
+            my $anonymous = 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN67645'->can('new') ? 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN67645'->new() : bless({}, 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN67645'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->pack();
 }
@@ -115,6 +117,7 @@ sub initComponents {
 
 sub closeDialog {
     my ($self, $evt) = @_;
+    return $self->SUPER::closeDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::closeDialog');
         $self->setVisible(0);
         $self->dispose();
 }

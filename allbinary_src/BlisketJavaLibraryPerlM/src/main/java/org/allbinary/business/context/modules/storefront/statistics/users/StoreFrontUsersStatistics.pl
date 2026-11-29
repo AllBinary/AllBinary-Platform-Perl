@@ -72,7 +72,7 @@ sub getNumberOfUsersByRole {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'->getInstance()->{NUMBEROFUSERS}, $self->getNumberOfUsers()->toString());
+        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'->getInstance()->{NUMBEROFUSERS}, java::lang::Object::jstring($self->getNumberOfUsers()));
         my $setOfUserRoles = $self->{totalUsersByRoleHashMap}->keySet();
         my $nextUserRole = undef;
         my $userRoleArray = $setOfUserRoles->toArray();
@@ -80,7 +80,7 @@ sub toHashMap {
         for (my $index = 0; $index < $size; $index++) {
             $nextUserRole = $userRoleArray->[$index];
             my $totalForRole = $self->{totalUsersByRoleHashMap}->get($nextUserRole);
-            $hashMap->put($nextUserRole->toString(), ("" . ($totalForRole)));
+            $hashMap->put(java::lang::Object::jstring($nextUserRole), ("" . ($totalForRole)));
         }
         return $hashMap;
 }

@@ -40,7 +40,7 @@ sub new {
 
 sub getTypeId {
     my ($self) = @_;
-        return $self->{NO_TYPE};
+        return unpack('l', pack('L', ($self->{NO_TYPE}) & 0xffffffff));
 }
 
 

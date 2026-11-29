@@ -34,6 +34,7 @@ sub new {
 # throws Exception
 sub createMotionRectangles {
     my ($self, $imageComparisonInfo) = @_;
+    return $self->SUPER::createMotionRectangles(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::comparison::ImageComparisonResult'))) && __PACKAGE__->can('SUPER::createMotionRectangles');
         my $vector = $imageComparisonInfo->getNonMatchingPixelVector();
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -46,6 +47,7 @@ sub createMotionRectangles {
 # throws Exception
 sub addPixelDeltaToExistingMotionRectangle {
     my ($self, $pixelDelta) = @_;
+    return $self->SUPER::addPixelDeltaToExistingMotionRectangle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::addPixelDeltaToExistingMotionRectangle');
         my $vector = $self->getVector();
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -70,7 +72,8 @@ sub addPixelDeltaToExistingMotionRectangle {
 # throws Exception
 sub addPixelDeltaToAMotionRectangle {
     my ($self, $pixelDelta) = @_;
-        if (!$self->addPixelDeltaToExistingMotionRectangle($pixelDelta)) {
+    return $self->SUPER::addPixelDeltaToAMotionRectangle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::addPixelDeltaToAMotionRectangle');
+        if (!($self->addPixelDeltaToExistingMotionRectangle($pixelDelta))) {
             my $newRectangle = 'java::awt::Rectangle'->new($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), 1, 1);
             my $motionRectangle = 'org::allbinary::media::image::comparison::motion::MotionRectangle'->new($newRectangle);
             $motionRectangle->getPixelDeltaVector()->add($pixelDelta);
@@ -82,6 +85,7 @@ sub addPixelDeltaToAMotionRectangle {
 # throws Exception
 sub shouldPixelDeltaPartOfMotionRectangle {
     my ($self, $motionRectangle, $pixelDelta) = @_;
+    return $self->SUPER::shouldPixelDeltaPartOfMotionRectangle(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::shouldPixelDeltaPartOfMotionRectangle');
         my $isPixelLeftOfTheRectangle = 0;
         if ($motionRectangle->getRectangle()->{y} > $pixelDelta->getPoint()->getY()) {
             die ("PixelAboveTheRectangle");
@@ -89,7 +93,7 @@ sub shouldPixelDeltaPartOfMotionRectangle {
         if ($motionRectangle->getRectangle()->{x} > $pixelDelta->getPoint()->getX()) {
             $isPixelLeftOfTheRectangle = 1;
         }
-        if (!$isPixelLeftOfTheRectangle) {
+        if (!($isPixelLeftOfTheRectangle)) {
             return $self->isPixelDeltaLikelyPartOfMotionRectangle($motionRectangle, $pixelDelta);
         }
         return 0;
@@ -99,6 +103,7 @@ sub shouldPixelDeltaPartOfMotionRectangle {
 # throws Exception
 sub isPixelDeltaLikelyPartOfMotionRectangle {
     my ($self, $motionRectangle, $pixelDelta) = @_;
+    return $self->SUPER::isPixelDeltaLikelyPartOfMotionRectangle(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::isPixelDeltaLikelyPartOfMotionRectangle');
         my $maxX = $motionRectangle->getRectangle()->{x} + $motionRectangle->getRectangle()->{width};
         my $maxY = $motionRectangle->getRectangle()->{y} + $motionRectangle->getRectangle()->{height};
         my $horizontalDistance = $pixelDelta->getPoint()->getX() - $maxX;

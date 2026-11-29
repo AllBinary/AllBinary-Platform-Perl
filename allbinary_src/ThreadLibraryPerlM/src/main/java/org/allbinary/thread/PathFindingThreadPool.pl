@@ -31,7 +31,7 @@ sub getInstance {
 
 sub new {
     my ($class, $poolName, $numThreads, $priority) = @_;
-    my $self = $class->SUPER::new($poolName, $numThreads, $org::allbinary::thread::ThreadPool::NORMAL_PRIORITY);
+    my $self = $class->SUPER::new($poolName, $numThreads, ($org::allbinary::thread::ThreadPool::NORMAL_PRIORITY // java::lang::Object::jstatic('org::allbinary::thread::ThreadPool', 'NORMAL_PRIORITY')));
         # super(...) made $self above
     return $self;
 }
@@ -39,23 +39,27 @@ sub new {
 
 sub runTaskWithPriority {
     my ($self, $task) = @_;
+    return $self->SUPER::runTaskWithPriority(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::runTaskWithPriority');
         $self->SUPER::runTaskWithPriority($task);
 }
 
 
 sub runTask {
     my ($self, $task) = @_;
+    return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::runTask');
         $self->SUPER::runTask($task);
 }
 
 
 sub startTask {
     my ($self, $task) = @_;
+    return $self->SUPER::startTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::startTask');
 }
 
 
 sub completedTask {
     my ($self, $task) = @_;
+    return $self->SUPER::completedTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::completedTask');
 }
 
 use java::lang::Object ();

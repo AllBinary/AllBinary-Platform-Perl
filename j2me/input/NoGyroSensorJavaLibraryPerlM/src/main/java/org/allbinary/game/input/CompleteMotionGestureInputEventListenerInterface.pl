@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onCompleteMotionGestureInputEvent {
     my ($self, $completeMotionGestureInputEvent) = @_;
+    return $self->SUPER::onCompleteMotionGestureInputEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onCompleteMotionGestureInputEvent');
     die "abstract method onCompleteMotionGestureInputEvent";
 }
 

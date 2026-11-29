@@ -55,7 +55,7 @@ sub toString {
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
         $stringBuffer->appendint($self->{height});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

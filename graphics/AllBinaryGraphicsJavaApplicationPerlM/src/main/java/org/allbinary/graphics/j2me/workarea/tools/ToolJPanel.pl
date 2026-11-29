@@ -54,6 +54,7 @@ sub new {
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{lineJButton} = 'javax::swing::JButton'->new();
         $self->{rectJButton} = 'javax::swing::JButton'->new();
         $self->{arcJButton} = 'javax::swing::JButton'->new();
@@ -76,225 +77,225 @@ sub initComponents {
         $self->{lineJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{lineJButton}->setText('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName());
         $self->{lineJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66526 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mouseClicked {
                 my ($self, $evt) = @_;
-                $self->lineJButtonMouseClicked($evt);
+                $self->{jouter}->lineJButtonMouseClicked($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN66526'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66526'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66526')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{lineJButton});
         $self->{rectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{rectJButton}->setText("Rect");
         $self->{rectJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66744 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66744 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mouseClicked {
                 my ($self, $evt) = @_;
-                $self->rectJButtonMouseClicked($evt);
+                $self->{jouter}->rectJButtonMouseClicked($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN66744'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66744'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66744')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66744'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66744'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66744'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{rectJButton});
         $self->{arcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{arcJButton}->setText("Arc");
         $self->{arcJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN66962 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66962 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->arcJButtonMousePressed($evt);
+                $self->{jouter}->arcJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN66962'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN66962'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN66962')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66962'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66962'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66962'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{arcJButton});
         $self->{stringJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{stringJButton}->setText("String");
         $self->{stringJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN67180 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67180 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->stringJButtonMousePressed($evt);
+                $self->{jouter}->stringJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN67180'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN67180'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN67180')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67180'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67180'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67180'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{stringJButton});
         $self->{charJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{charJButton}->setText("Char");
         $self->{charJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN67398 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67398 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->charJButtonMousePressed($evt);
+                $self->{jouter}->charJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN67398'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN67398'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN67398')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67398'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67398'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67398'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{charJButton});
         $self->{roundRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{roundRectJButton}->setText("Round Rect");
         $self->{roundRectJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN67616 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67616 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->roundRectJButtonMousePressed($evt);
+                $self->{jouter}->roundRectJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN67616'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN67616'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN67616')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67616'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67616'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67616'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{roundRectJButton});
         $self->{imageJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{imageJButton}->setText("Image");
         $self->{imageJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN67834 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67834 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->imageJButtonMousePressed($evt);
+                $self->{jouter}->imageJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN67834'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN67834'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN67834')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67834'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67834'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67834'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{imageJButton});
         $self->{fillArcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{fillArcJButton}->setText("Fill Arc");
         $self->{fillArcJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN68052 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68052 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->fillArcJButtonMousePressed($evt);
+                $self->{jouter}->fillArcJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN68052'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN68052'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN68052')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68052'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68052'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68052'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{fillArcJButton});
         $self->{fillRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{fillRectJButton}->setText("Fill Rect");
         $self->{fillRectJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN68270 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68270 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->fillRectJButtonMousePressed($evt);
+                $self->{jouter}->fillRectJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN68270'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN68270'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN68270')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68270'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68270'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68270'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{fillRectJButton});
         $self->{fillRoundRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{fillRoundRectJButton}->setText("Fill Rnd Rect");
         $self->{fillRoundRectJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN68488 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68488 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->fillRoundRectJButtonMousePressed($evt);
+                $self->{jouter}->fillRoundRectJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN68488'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN68488'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN68488')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68488'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68488'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68488'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{fillRoundRectJButton});
         $self->{dottedLineJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedLineJButton}->setText("Dot Line");
         $self->{dottedLineJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN68706 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68706 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->dottedLineJButtonMousePressed($evt);
+                $self->{jouter}->dottedLineJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN68706'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN68706'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN68706')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68706'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68706'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68706'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{dottedLineJButton});
         $self->{dottedRectButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedRectButton}->setText("Dot Rect");
         $self->{dottedRectButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN68924 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68924 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->dottedRectButtonMousePressed($evt);
+                $self->{jouter}->dottedRectButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN68924'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN68924'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN68924')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68924'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68924'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68924'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{dottedRectButton});
         $self->{dottedArcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedArcJButton}->setText("Dot Arc");
         $self->{dottedArcJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN69142 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69142 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->dottedArcJButtonMousePressed($evt);
+                $self->{jouter}->dottedArcJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN69142'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN69142'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN69142')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69142'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69142'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69142'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{dottedArcJButton});
         $self->{dottedFillRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedFillRectJButton}->setText("Dot Fill Rect");
         $self->{dottedFillRectJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN69360 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69360 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->dottedFillRectJButtonMousePressed($evt);
+                $self->{jouter}->dottedFillRectJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN69360'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN69360'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN69360')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69360'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69360'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69360'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{dottedFillRectJButton});
         $self->{dottedFillArcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedFillArcJButton}->setText("Dot Fill Arc");
         $self->{dottedFillArcJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN69578 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69578 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->dottedFillArcJButtonMousePressed($evt);
+                $self->{jouter}->dottedFillArcJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN69578'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN69578'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN69578')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69578'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69578'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69578'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{dottedFillArcJButton});
         $self->{dottedFillRountRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedFillRountRectJButton}->setText("Dot Fill Rnd Rect");
         $self->{dottedFillRountRectJButton}->addMouseListener(do {
-            package java::awt::event::MouseAdapter::AnonymousN69796 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69796 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
 
             sub mousePressed {
                 my ($self, $evt) = @_;
-                $self->dottedFillRountRectJButtonMousePressed($evt);
+                $self->{jouter}->dottedFillRountRectJButtonMousePressed($evt);
             }
             }
-            'java::awt::event::MouseAdapter::AnonymousN69796'->can('new') ? 'java::awt::event::MouseAdapter::AnonymousN69796'->new() : bless({}, 'java::awt::event::MouseAdapter::AnonymousN69796')
+            my $anonymous = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69796'->can('new') ? 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69796'->new() : bless({}, 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69796'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->add($self->{dottedFillRountRectJButton});
         $self->{colorJPanel}->setLayout('java::awt::GridLayout'->new(1, 1));
@@ -305,96 +306,112 @@ sub initComponents {
 
 sub dottedFillRountRectJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::dottedFillRountRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedFillRountRectJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedFillRountRectJButton}->getText());
 }
 
 
 sub dottedFillArcJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::dottedFillArcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedFillArcJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedFillArcJButton}->getText());
 }
 
 
 sub dottedFillRectJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::dottedFillRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedFillRectJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedFillRectJButton}->getText());
 }
 
 
 sub dottedArcJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::dottedArcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedArcJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedArcJButton}->getText());
 }
 
 
 sub dottedRectButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::dottedRectButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedRectButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedRectButton}->getText());
 }
 
 
 sub dottedLineJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::dottedLineJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedLineJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedLineJButton}->getText());
 }
 
 
 sub fillRoundRectJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::fillRoundRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillRoundRectJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{fillRoundRectJButton}->getText());
 }
 
 
 sub fillRectJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::fillRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillRectJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{fillRectJButton}->getText());
 }
 
 
 sub fillArcJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::fillArcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillArcJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{fillArcJButton}->getText());
 }
 
 
 sub imageJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::imageJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::imageJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{imageJButton}->getText());
 }
 
 
 sub roundRectJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::roundRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::roundRectJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{roundRectJButton}->getText());
 }
 
 
 sub charJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::charJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::charJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{charJButton}->getText());
 }
 
 
 sub stringJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::stringJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::stringJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{stringJButton}->getText());
 }
 
 
 sub arcJButtonMousePressed {
     my ($self, $evt) = @_;
+    return $self->SUPER::arcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::arcJButtonMousePressed');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{arcJButton}->getText());
 }
 
 
 sub rectJButtonMouseClicked {
     my ($self, $evt) = @_;
+    return $self->SUPER::rectJButtonMouseClicked(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::rectJButtonMouseClicked');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{rectJButton}->getText());
 }
 
 
 sub lineJButtonMouseClicked {
     my ($self, $evt) = @_;
+    return $self->SUPER::lineJButtonMouseClicked(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::lineJButtonMouseClicked');
         'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{lineJButton}->getText());
 }
 

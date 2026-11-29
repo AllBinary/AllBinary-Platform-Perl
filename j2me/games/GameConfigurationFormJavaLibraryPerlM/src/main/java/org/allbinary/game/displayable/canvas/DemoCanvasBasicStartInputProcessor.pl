@@ -32,15 +32,16 @@ sub new {
 # throws Exception
 sub processInputList {
     my ($self) = @_;
+    return $self->SUPER::processInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processInputList');
         my $list = $self->getGameKeyEventList();
         my $size = $list->size();
         my $gameKeyEvent = undef;
         for (my $index = 0; $index < $size; $index++) {
             $gameKeyEvent = $list->{objectArray}->[$index];
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Start GameKey: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($gameKeyEvent))->toString(), $self, 'org::allbinary::game::input::GameInputStrings'->getInstance()->{PROCESS_INPUT});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Start GameKey: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($gameKeyEvent))), $self, 'org::allbinary::game::input::GameInputStrings'->getInstance()->{PROCESS_INPUT});
         }
-        $self->getCanvas()->getCustomCommandListener()->commandAction('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{START_COMMAND}, $javax::microedition::lcdui::NullCanvas::NULL_CANVAS);
-        return $size;
+        $self->getCanvas()->getCustomCommandListener()->commandAction('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{START_COMMAND}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+        return unpack('l', pack('L', ($size) & 0xffffffff));
 }
 
 use java::lang::Object ();

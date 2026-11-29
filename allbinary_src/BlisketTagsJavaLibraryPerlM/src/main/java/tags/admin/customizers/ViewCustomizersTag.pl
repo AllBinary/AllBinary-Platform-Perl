@@ -31,13 +31,14 @@ sub new {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             $self->setName("Add Validation Customizers View");
             $self->setObjectFile("views.admin.customizers.CustomizersValidationView");
-            return $self->SUPER::doStartTag();
+            return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('tags::admin::customizers::ViewCustomizersTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::admin::customizers::ViewCustomizersTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

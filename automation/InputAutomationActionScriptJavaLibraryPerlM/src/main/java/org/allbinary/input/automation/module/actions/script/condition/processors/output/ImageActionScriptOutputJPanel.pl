@@ -51,6 +51,7 @@ sub new {
 
 sub set {
     my ($self) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::set');
         $self->setImageTypeJlistModel();
         my $imageTypes = $self->{capturedImageActionScriptOutputInterface}->getImageTypes();
         my $vector = $imageTypes->getVector();
@@ -73,6 +74,7 @@ sub set {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $anyType = $self->{itemTypesJList}->getSelectedValues();
         my $imageTypes = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->valueOf($anyType);
         $self->{capturedImageActionScriptOutputInterface}->setImageTypes($imageTypes);
@@ -92,6 +94,7 @@ sub update {
 
 sub setImageTypeJlistModel {
     my ($self) = @_;
+    return $self->SUPER::setImageTypeJlistModel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setImageTypeJlistModel');
         my $defaultListModel = 'javax::swing::DefaultListModel'->new();
         my $vector = 'org::allbinary::input::media::image::InputImageType'->getAllAsVector();
         my $size = $vector->size();
@@ -105,18 +108,21 @@ sub setImageTypeJlistModel {
 
 sub getCapturedImageActionJDialog {
     my ($self) = @_;
+    return $self->SUPER::getCapturedImageActionJDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCapturedImageActionJDialog');
         return $self->{capturedImageActionJDialog};
 }
 
 
 sub setCapturedImageActionJDialog {
     my ($self, $capturedImageActionJDialog) = @_;
+    return $self->SUPER::setCapturedImageActionJDialog(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCapturedImageActionJDialog');
         $self->{capturedImageActionJDialog} = $capturedImageActionJDialog;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{capturedImageActionJDialog} = 'javax::swing::JDialog'->new();
         $self->{titleJLabel} = 'javax::swing::JLabel'->new();
         $self->{okJButton} = 'javax::swing::JButton'->new();
@@ -130,15 +136,15 @@ sub initComponents {
         $self->{titleJLabel}->setText("Image Output Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68305 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68305 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->okJButtonActionPerformed($evt);
+                $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68305'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68305'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68305')
+            my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68305'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68305'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68305'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{saveJCheckBox}->setText("Save To File");
         $self->{saveJCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
@@ -147,23 +153,23 @@ sub initComponents {
         $self->{displayJCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{displayJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{displayJCheckBox}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68710 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->displayJCheckBoxActionPerformed($evt);
+                $self->{jouter}->displayJCheckBoxActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68710'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68710'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68710')
+            my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{itemTypesJList}->setModel(do {
-            package javax::swing::AbstractListModel::AnonymousN68819 { our @ISA = ('javax::swing::AbstractListModel', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819 { our @ISA = ('javax::swing::AbstractListModel', 'java::lang::Object');
             
 
             sub getSize {
                 my ($self) = @_;
-                return scalar(@{$self->{strings}});
+                return unpack('l', pack('L', (scalar(@{$self->{strings}})) & 0xffffffff));
             }
             
 
@@ -176,41 +182,43 @@ sub initComponents {
                 $self->{strings} = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"];
             }
             }
-            my $anonymous = 'javax::swing::AbstractListModel::AnonymousN68819'->can('new') ? 'javax::swing::AbstractListModel::AnonymousN68819'->new() : bless({}, 'javax::swing::AbstractListModel::AnonymousN68819'); $anonymous->_init_anonymous_fields(); $anonymous
+            my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'); $anonymous->{jouter} = $self; $anonymous->_init_anonymous_fields(); $anonymous
         });
         $self->{jScrollPane1}->setViewportView($self->{itemTypesJList});
         my $capturedImageActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{capturedImageActionJDialog}->getContentPane());
         $self->{capturedImageActionJDialog}->getContentPane()->setLayout($capturedImageActionJDialogLayout);
-        $capturedImageActionJDialogLayout->setHorizontalGroup($capturedImageActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGroup($capturedImageActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGap(61, 61, 61)->addComponent($self->{titleJLabel}))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($capturedImageActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($capturedImageActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{displayJCheckBox})->addComponent($self->{saveJCheckBox}, $javax::swing::GroupLayout::Alignment->{TRAILING}))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGap(84, 84, 84)->addComponent($self->{okJButton}))))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{jScrollPane1}, $javax::swing::GroupLayout::DEFAULT_SIZE, 216, 32767)))->addContainerGap()));
-        $capturedImageActionJDialogLayout->setVerticalGroup($capturedImageActionJDialogLayout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(5, 5, 5)->addComponent($self->{jScrollPane1}, $javax::swing::GroupLayout::DEFAULT_SIZE, 105, 32767)->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{saveJCheckBox})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{displayJCheckBox})->addGap(9, 9, 9)->addComponent($self->{okJButton})->addContainerGap()));
+        $capturedImageActionJDialogLayout->setHorizontalGroup($capturedImageActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGroup($capturedImageActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGap(61, 61, 61)->addComponent($self->{titleJLabel}))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addContainerGap()->addGroup($capturedImageActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($capturedImageActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{displayJCheckBox})->addComponent($self->{saveJCheckBox}, ($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addGap(84, 84, 84)->addComponent($self->{okJButton}))))->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{jScrollPane1}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 216, 32767)))->addContainerGap()));
+        $capturedImageActionJDialogLayout->setVerticalGroup($capturedImageActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($capturedImageActionJDialogLayout->createSequentialGroup()->addComponent($self->{titleJLabel})->addGap(5, 5, 5)->addComponent($self->{jScrollPane1}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 105, 32767)->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{saveJCheckBox})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{displayJCheckBox})->addGap(9, 9, 9)->addComponent($self->{okJButton})->addContainerGap()));
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{capturedImageActionJButton}->setText("Edit");
         $self->{capturedImageActionJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN70175 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN70175 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->capturedImageActionJButtonActionPerformed($evt);
+                $self->{jouter}->capturedImageActionJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN70175'->can('new') ? 'java::awt::event::ActionListener::AnonymousN70175'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN70175')
+            my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN70175'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN70175'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN70175'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel1}->setText("Capture Image:");
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED}, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{capturedImageActionJButton})));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{capturedImageActionJButton})));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{jLabel1})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{capturedImageActionJButton})));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{capturedImageActionJButton})));
 }
 
 
 sub displayJCheckBoxActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::displayJCheckBoxActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::displayJCheckBoxActionPerformed');
 }
 
 
 sub okJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         $self->update();
         $self->getCapturedImageActionJDialog()->setVisible(0);
 }
@@ -218,6 +226,7 @@ sub okJButtonActionPerformed {
 
 sub capturedImageActionJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::capturedImageActionJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::capturedImageActionJButtonActionPerformed');
         $self->getCapturedImageActionJDialog()->setVisible(1);
 }
 

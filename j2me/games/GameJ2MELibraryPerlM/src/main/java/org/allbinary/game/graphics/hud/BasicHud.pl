@@ -33,7 +33,7 @@ sub _init_fields {
     $self->{direction} = 0 unless exists $self->{direction};
     $self->{bufferZone} = 0 unless exists $self->{bufferZone};
     $self->{bufferZoneY} = 0 unless exists $self->{bufferZoneY};
-    $self->{hudGraphicsPosition} = $org::allbinary::game::graphics::hud::HudGraphicsPosition::NULL_HUD_GRAPHICS_POSITION;
+    $self->{hudGraphicsPosition} = ($org::allbinary::game::graphics::hud::HudGraphicsPosition::NULL_HUD_GRAPHICS_POSITION // java::lang::Object::jstatic('org::allbinary::game::graphics::hud::HudGraphicsPosition', 'NULL_HUD_GRAPHICS_POSITION'));
     $self->{x} = 0 unless exists $self->{x};
     $self->{y} = 0 unless exists $self->{y};
     $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
@@ -74,13 +74,13 @@ sub updateMeasurement {
 
 sub getLocation {
     my ($self) = @_;
-        return $self->{location};
+        return unpack('l', pack('L', ($self->{location}) & 0xffffffff));
 }
 
 
 sub getDirection {
     my ($self) = @_;
-        return $self->{direction};
+        return unpack('l', pack('L', ($self->{direction}) & 0xffffffff));
 }
 
 
@@ -94,27 +94,27 @@ sub getHudGraphicsPositionWH {
         if ($basicHudFactory->{BOTTOMLEFT} == $self->getLocation()) {
             $x = $self->{bufferZone} + 2;
             $y = $height - $maxHeight - $self->{bufferZone};
-            $anchor = $javax::microedition::lcdui::Graphics::BOTTOM & $javax::microedition::lcdui::Graphics::LEFT;
+            $anchor = ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'LEFT'));
         } elsif ($basicHudFactory->{BOTTOMRIGHT} == $self->getLocation()) {
             $x = $width - $maxWidth;
             $y = $height - $maxHeight - $self->{bufferZone};
-            $anchor = $javax::microedition::lcdui::Graphics::BOTTOM & $javax::microedition::lcdui::Graphics::RIGHT;
+            $anchor = ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'RIGHT'));
         } elsif ($basicHudFactory->{TOPLEFT} == $self->getLocation()) {
             $x = $self->{bufferZone} + 2;
             $y = $self->{bufferZoneY};
-            $anchor = $org::allbinary::graphics::Anchor::TOP_LEFT;
+            $anchor = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
         } elsif ($basicHudFactory->{TOPRIGHT} == $self->getLocation()) {
             $x = $width - $maxWidth;
             $y = $self->{bufferZoneY};
-            $anchor = $javax::microedition::lcdui::Graphics::TOP & $javax::microedition::lcdui::Graphics::RIGHT;
+            $anchor = ($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'RIGHT'));
         } elsif ($basicHudFactory->{TOPCENTER} == $self->getLocation()) {
             $x = (int(($width - $maxWidth) / 2));
             $y = $self->{bufferZoneY};
-            $anchor = $javax::microedition::lcdui::Graphics::TOP & $javax::microedition::lcdui::Graphics::HCENTER;
+            $anchor = ($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::HCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'HCENTER'));
         } elsif ($basicHudFactory->{BOTTOMCENTER} == $self->getLocation()) {
             $x = (int(($width - $maxWidth) / 2));
             $y = $height - $maxHeight - $self->{bufferZone};
-            $anchor = $javax::microedition::lcdui::Graphics::BOTTOM & $javax::microedition::lcdui::Graphics::HCENTER;
+            $anchor = ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::HCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'HCENTER'));
         } elsif ($basicHudFactory->{ABSOLUTE} == $self->getLocation()) {
             $x = $maxHeight;
             $y = $maxWidth;
@@ -144,7 +144,7 @@ sub getPoint {
 
 sub getBufferZone {
     my ($self) = @_;
-        return $self->{bufferZone};
+        return unpack('l', pack('L', ($self->{bufferZone}) & 0xffffffff));
 }
 
 
@@ -179,13 +179,13 @@ sub getHudGraphicsPosition {
 
 sub getColor {
     my ($self) = @_;
-        return $self->{color};
+        return unpack('l', pack('L', ($self->{color}) & 0xffffffff));
 }
 
 
 sub getX {
     my ($self) = @_;
-        return $self->{x};
+        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
 }
 
 
@@ -215,7 +215,7 @@ sub setY {
 
 sub getY {
     my ($self) = @_;
-        return $self->{y};
+        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
 }
 
 

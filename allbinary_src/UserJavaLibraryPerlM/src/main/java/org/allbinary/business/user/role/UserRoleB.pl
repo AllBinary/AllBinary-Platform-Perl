@@ -35,12 +35,12 @@ sub new {
 sub getRole {
     my ($class, $role) = @_;
         'org::allbinary::business::user::role::UserRoleFactory'->getInstance();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($role)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($role))) {
             my $roleVector = 'org::allbinary::business::user::role::UserRoleB'->getAll();
             my $size = $roleVector->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $userRole = $roleVector->get($index);
-                if (($role cmp $userRole->toString()) == 0) {
+                if (($role cmp java::lang::Object::jstring($userRole)) == 0) {
                     return $userRole;
                 }
             }

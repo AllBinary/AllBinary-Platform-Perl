@@ -56,13 +56,13 @@ sub setMax {
 
 sub getMax {
     my ($class) = @_;
-        return $org::allbinary::input::AllBinarySensor::max;
+        return unpack('l', pack('L', ($org::allbinary::input::AllBinarySensor::max) & 0xffffffff));
 }
 
 
 sub getId {
     my ($self) = @_;
-        return 'org::allbinary::input::AllBinarySensor'->getMax();
+        return unpack('l', pack('L', ('org::allbinary::input::AllBinarySensor'->getMax()) & 0xffffffff));
 }
 
 

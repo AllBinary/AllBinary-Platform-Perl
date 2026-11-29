@@ -39,6 +39,7 @@ sub new {
 # throws LicensingException
 sub unlock {
     my ($self, $abeClientInformation) = @_;
+    return $self->SUPER::unlock(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::unlock');
         return $self->{securedNativeLibraryInterface}->unlock('org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($abeClientInformation, $self->{securedNativeLibraryInterface}->getName()));
 }
 

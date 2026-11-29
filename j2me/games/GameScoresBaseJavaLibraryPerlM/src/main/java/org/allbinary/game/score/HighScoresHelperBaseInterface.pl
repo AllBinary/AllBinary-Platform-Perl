@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::game::score::HighScoresResultsListener';
 
 sub setSelectedHighScores {
     my ($self, $selectedHighScores) = @_;
+    return $self->SUPER::setSelectedHighScores(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSelectedHighScores');
     die "abstract method setSelectedHighScores";
 }
 
 
 sub getHighScoresArray {
     my ($self) = @_;
+    return $self->SUPER::getHighScoresArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHighScoresArray');
     die "abstract method getHighScoresArray";
 }
 
 
 sub getSelectedHighScores {
     my ($self) = @_;
+    return $self->SUPER::getSelectedHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedHighScores');
     die "abstract method getSelectedHighScores";
 }
 

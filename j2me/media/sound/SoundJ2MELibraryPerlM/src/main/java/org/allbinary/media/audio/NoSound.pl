@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         # super(...) made $self above
-        $self->setPlayerP($org::allbinary::media::audio::NoPlayer::NO_PLAYER);
+        $self->setPlayerP(($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER')));
     return $self;
 }
 

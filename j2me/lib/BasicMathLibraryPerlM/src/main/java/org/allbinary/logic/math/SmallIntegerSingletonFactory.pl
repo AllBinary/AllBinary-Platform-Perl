@@ -46,11 +46,11 @@ sub getMin {
             if ('org::allbinary::J2MEUtil'->isJ2ME()) {
             } elsif ('org::allbinary::AndroidUtil'->isAndroid()) {
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append("Android InputFactory was initialized before GameMidlet: ")->appendint($self->{MIN})->toString(), $self, "getMin");
+                $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Android InputFactory was initialized before GameMidlet: ")->appendint($self->{MIN})), $self, "getMin");
                 $self->initWithRange(0x291, 6);
             } else {
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ")->appendint($self->{MIN})->toString(), $self, "getMin");
+                $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ")->appendint($self->{MIN})), $self, "getMin");
                 $self->initWithRange(0x2D0, 6);
             }
         }
@@ -58,7 +58,7 @@ sub getMin {
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             $logUtil->put("This means you loaded the InputFactory before determining the platform input size requirements.", $self, "getMin", ("Exception"));
         }
-        return $self->{MIN};
+        return unpack('l', pack('L', ($self->{MIN}) & 0xffffffff));
 }
 
 
@@ -148,7 +148,7 @@ sub getString {
     my ($self, $index) = @_;
         my $i = $index + $self->{NEGATIVE_MAX};
         if (!defined($self->{STRING_ARRAY}->[$i])) {
-            $self->{STRING_ARRAY}->[$i] = $self->{INTEGER_ARRAY}->[$i]->toString();
+            $self->{STRING_ARRAY}->[$i] = java::lang::Object::jstring($self->{INTEGER_ARRAY}->[$i]);
         }
         return $self->{STRING_ARRAY}->[$i];
 }

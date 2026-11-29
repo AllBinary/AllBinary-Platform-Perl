@@ -31,6 +31,7 @@ sub new {
 # throws Exception
 sub initAllBinaryLayerCircularPool {
     my ($self, $allbinaryLayerFactoryInterface, $total) = @_;
+    return $self->SUPER::initAllBinaryLayerCircularPool(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::initAllBinaryLayerCircularPool');
         $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($total);
         $self->{OBJECT_ARRAY} = [(undef) x ($total)];
         for (my $localIndex = 0; $localIndex < $total; $localIndex++) {

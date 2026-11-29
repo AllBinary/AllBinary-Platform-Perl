@@ -43,11 +43,13 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        if ($self->{paths} != $self->{basicArrayListUtil}->{NULL_ARRAY_OF_ARRAY}) {
+        if (!java::lang::Object::jsame($self->{paths}, $self->{basicArrayListUtil}->{NULL_ARRAY_OF_ARRAY})
+            ) {
             die ("RuntimeException");
         }
         $self->{endList} = $self->{ownerLayer}->getEndGeographicMapCellPositionList();
@@ -58,10 +60,12 @@ sub setAllBinaryGameLayerManager {
 
 sub releaseCachedPaths {
     my ($self) = @_;
+    return $self->SUPER::releaseCachedPaths(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::releaseCachedPaths');
         for (my $columnIndex = scalar(@{$self->{paths}}); --$columnIndex >= 0; ) {
             for (my $rowIndex = scalar(@{$self->{paths}}); --$rowIndex >= 0; ) {
                 my $pathsList = $self->{paths}->[$columnIndex]->[$rowIndex];
-                if ($pathsList != $self->{basicArrayListUtil}->getImmutableInstance()) {
+                if (!java::lang::Object::jsame($pathsList, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
                     'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathsCacheFactory'->getInstance()->release($pathsList);
                 }
             }
@@ -72,6 +76,7 @@ sub releaseCachedPaths {
 # throws Exception
 sub getPathsListFromCacheOnly {
     my ($self, $geographicMapCellPosition) = @_;
+    return $self->SUPER::getPathsListFromCacheOnly(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::getPathsListFromCacheOnly');
         return $self->{paths}->[$geographicMapCellPosition->getColumn()]->[$geographicMapCellPosition->getRow()];
 }
 
@@ -79,8 +84,10 @@ sub getPathsListFromCacheOnly {
 # throws Exception
 sub getPathsListRunnable {
     my ($self, $geographicMapCellPosition) = @_;
+    return $self->SUPER::getPathsListRunnable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::getPathsListRunnable');
         my $pathsList = $self->{paths}->[$geographicMapCellPosition->getColumn()]->[$geographicMapCellPosition->getRow()];
-        if ($pathsList == $self->{basicArrayListUtil}->getImmutableInstance()) {
+        if (java::lang::Object::jsame($pathsList, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
             $pathsList = $self->createPaths($geographicMapCellPosition);
             $self->{paths}->[$geographicMapCellPosition->getColumn()]->[$geographicMapCellPosition->getRow()] = $pathsList;
         }
@@ -90,11 +97,14 @@ sub getPathsListRunnable {
 
 sub getEndGeographicMapCellPosition {
     my ($self, $startGeographicMapCellPosition) = @_;
+    return $self->SUPER::getEndGeographicMapCellPosition(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::getEndGeographicMapCellPosition');
         my $endGeographicMapCellPosition = $self->{basicArrayListUtil}->getRandom($self->{endList});
-        if ($startGeographicMapCellPosition == $endGeographicMapCellPosition) {
+        if (java::lang::Object::jsame($startGeographicMapCellPosition, $endGeographicMapCellPosition)
+            ) {
             for (my $index = $self->{endList}->size() - 1; $index >= 0; $index--) {
                 $endGeographicMapCellPosition = $self->{endList}->get($index);
-                if ($startGeographicMapCellPosition != $endGeographicMapCellPosition) {
+                if (!java::lang::Object::jsame($startGeographicMapCellPosition, $endGeographicMapCellPosition)
+            ) {
                     last;
                 }
             }
@@ -106,6 +116,7 @@ sub getEndGeographicMapCellPosition {
 # throws Exception
 sub createPaths {
     my ($self, $startGeographicMapCellPosition) = @_;
+    return $self->SUPER::createPaths(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::createPaths');
         if ($self->{endList}->size() == 0) {
             return $self->{basicArrayListUtil}->getImmutableInstance();
         }
@@ -113,7 +124,8 @@ sub createPaths {
         if (!defined($endGeographicMapCellPosition)) {
             return $self->{basicArrayListUtil}->getImmutableInstance();
         }
-        if ($startGeographicMapCellPosition == $endGeographicMapCellPosition) {
+        if (java::lang::Object::jsame($startGeographicMapCellPosition, $endGeographicMapCellPosition)
+            ) {
             if ($self->{ownerLayer}->shouldHandleStartSameAsEnd()) {
                 return $self->{basicArrayListUtil}->getImmutableInstance();
             } else {
@@ -140,6 +152,7 @@ sub createPaths {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
@@ -147,12 +160,14 @@ sub onEvent {
 # throws Exception
 sub onBuildingEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onBuildingEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayerEvent'))) && __PACKAGE__->can('SUPER::onBuildingEvent');
         $self->clearPaths();
 }
 
 
 sub clearPaths {
     my ($self) = @_;
+    return $self->SUPER::clearPaths(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clearPaths');
         for (my $columnIndex = scalar(@{$self->{paths}}); --$columnIndex >= 0; ) {
             for (my $rowIndex = scalar(@{$self->{paths}}); --$rowIndex >= 0; ) {
                 $self->{paths}->[$columnIndex]->[$rowIndex] = $self->{basicArrayListUtil}->getImmutableInstance();
@@ -163,6 +178,7 @@ sub clearPaths {
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->getConnectedWaypointList()->clear();
         $self->releaseCachedPaths();
 }
@@ -171,7 +187,9 @@ sub reset {
 # throws Exception
 sub visit {
     my ($self, $unitLayer) = @_;
-        if ($unitLayer->getGroupInterface()->[0] != $self->{ownerLayer}->getGroupInterface()->[0]) {
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::visit');
+        if (!java::lang::Object::jsame($unitLayer->getGroupInterface()->[0], $self->{ownerLayer}->getGroupInterface()->[0])
+            ) {
             return;
         }
         my $size = $self->getConnectedWaypointList()->size();

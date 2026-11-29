@@ -74,24 +74,28 @@ sub new {
 
 sub getStartType {
     my ($self) = @_;
-        return $self->{maxTileId} - 1;
+    return $self->SUPER::getStartType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartType');
+        return unpack('l', pack('L', ($self->{maxTileId} - 1) & 0xffffffff));
 }
 
 
 sub getEndType {
     my ($self) = @_;
-        return $self->{maxTileId} - 2;
+    return $self->SUPER::getEndType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndType');
+        return unpack('l', pack('L', ($self->{maxTileId} - 2) & 0xffffffff));
 }
 
 
 sub getEmptyType {
     my ($self) = @_;
+    return $self->SUPER::getEmptyType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmptyType');
         return 0;
 }
 
 
 sub isPath {
     my ($self, $cellType) = @_;
+    return $self->SUPER::isPath(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellType'))) && __PACKAGE__->can('SUPER::isPath');
         if ($cellType->getType() == 0) {
             return 1;
         }

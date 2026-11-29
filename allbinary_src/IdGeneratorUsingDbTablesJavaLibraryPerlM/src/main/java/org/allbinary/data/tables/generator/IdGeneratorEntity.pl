@@ -35,7 +35,7 @@ sub new {
     my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
     _init_fields($self);
         # super(...) made $self above
-        $self->{tableData} = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{VALUE})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{NAME})->append($self->{sqlStrings}->{END})->toString();
+        $self->{tableData} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{VALUE})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{NAME})->append($self->{sqlStrings}->{END}));
         $self->SUPER::setTableName($self->{tableName});
     return $self;
 }
@@ -44,6 +44,7 @@ sub new {
 # throws Exception
 sub get {
     my ($self, $name) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::get');
         my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $keysAndValues->put($self->{NAME}, $name);
         my $hashMap = $self->SUPER::getRow($keysAndValues);
@@ -51,12 +52,13 @@ sub get {
             die ("results do not match");
         }
         my $value = $hashMap->get($self->{VALUE});
-        return int($value);
+        return java::lang::Object::jparse_int($value);
 }
 
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
         try {
             $self->SUPER::insert($values);
             $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::generator::IdGeneratorEntity', 'INSERT'));
@@ -68,6 +70,7 @@ sub insert {
 
 sub delete {
     my ($self, $value) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         try {
             $self->SUPER::deleteWhere($self->{NAME}, $value);
             $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
@@ -93,14 +96,16 @@ sub update_j1 {
 
 sub update {
     my ($invocant, @arguments) = @_;
-    return $invocant->update_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->update_j1(@arguments) if scalar(@arguments) == 1;
+    return update_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return update_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::update(@arguments) if __PACKAGE__->can('SUPER::update');
     die "No method update takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub createTable {
     my ($self) = @_;
+    return $self->SUPER::createTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTable');
         my $returnStr = $self->SUPER::createTable($self->{tableData});
         return $returnStr;
 }
@@ -108,12 +113,14 @@ sub createTable {
 
 sub dropTable {
     my ($self) = @_;
+    return $self->SUPER::dropTable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::dropTable');
         return $self->SUPER::dropTable();
 }
 
 
 sub deleteWhere {
     my ($self, $key, $value) = @_;
+    return $self->SUPER::deleteWhere(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::deleteWhere');
         $self->SUPER::deleteWhere($key, $value);
 }
 

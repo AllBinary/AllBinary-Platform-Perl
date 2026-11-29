@@ -36,7 +36,7 @@ sub getInstance {
 
 sub round {
     my ($self, $value) = @_;
-        return int($value);
+        return unpack('l', pack('L', (int($value)) & 0xffffffff));
 }
 
 

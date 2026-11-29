@@ -31,6 +31,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $graphics->setColor($self->{colorP});
         $graphics->fillRect(-$graphics->getClipX(), -$graphics->getClipY(), $self->{displayInfoSingleton}->getLastWidth() + ($graphics->getClipX() * 2), $self->{displayInfoSingleton}->getLastHeight() + ($graphics->getClipY() * 2));
 }

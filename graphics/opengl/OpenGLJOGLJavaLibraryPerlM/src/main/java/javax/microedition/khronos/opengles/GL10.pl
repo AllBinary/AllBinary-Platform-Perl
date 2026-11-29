@@ -249,102 +249,119 @@ our $GL_ZERO = 0;
 
 sub glActiveTexture {
     my ($self, $texture) = @_;
+    return $self->SUPER::glActiveTexture(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glActiveTexture');
     die "abstract method glActiveTexture";
 }
 
 
 sub glAlphaFunc {
     my ($self, $func, $ref) = @_;
+    return $self->SUPER::glAlphaFunc(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glAlphaFunc');
     die "abstract method glAlphaFunc";
 }
 
 
 sub glBindTexture {
     my ($self, $target, $texture) = @_;
+    return $self->SUPER::glBindTexture(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glBindTexture');
     die "abstract method glBindTexture";
 }
 
 
 sub glBlendFunc {
     my ($self, $sfactor, $dfactor) = @_;
+    return $self->SUPER::glBlendFunc(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glBlendFunc');
     die "abstract method glBlendFunc";
 }
 
 
 sub glClear {
     my ($self, $mask) = @_;
+    return $self->SUPER::glClear(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glClear');
     die "abstract method glClear";
 }
 
 
 sub glClearColor {
     my ($self, $red, $green, $blue, $alpha) = @_;
+    return $self->SUPER::glClearColor(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glClearColor');
     die "abstract method glClearColor";
 }
 
 
 sub glClearDepthf {
     my ($self, $depth) = @_;
+    return $self->SUPER::glClearDepthf(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glClearDepthf');
     die "abstract method glClearDepthf";
 }
 
 
 sub glClearStencil {
     my ($self, $s) = @_;
+    return $self->SUPER::glClearStencil(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glClearStencil');
     die "abstract method glClearStencil";
 }
 
 
 sub glClientActiveTexture {
     my ($self, $texture) = @_;
+    return $self->SUPER::glClientActiveTexture(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glClientActiveTexture');
     die "abstract method glClientActiveTexture";
 }
 
 
 sub glColor4f {
     my ($self, $red, $green, $blue, $alpha) = @_;
+    return $self->SUPER::glColor4f(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glColor4f');
     die "abstract method glColor4f";
 }
 
 
 sub glColorMask {
     my ($self, $red, $green, $blue, $alpha) = @_;
+    return $self->SUPER::glColorMask(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glColorMask');
     die "abstract method glColorMask";
 }
 
 
 sub glColorPointer {
     my ($self, $size, $type, $stride, $pointer) = @_;
+    return $self->SUPER::glColorPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glColorPointer');
     die "abstract method glColorPointer";
 }
 
 
 sub glCompressedTexImage2D {
     my ($self, $target, $level, $internalformat, $width, $height, $border, $imageSize, $data) = @_;
+    return $self->SUPER::glCompressedTexImage2D(@_[1..$#_]) if (@_ != 9) && __PACKAGE__->can('SUPER::glCompressedTexImage2D');
     die "abstract method glCompressedTexImage2D";
 }
 
 
 sub glCompressedTexSubImage2D {
     my ($self, $target, $level, $xoffset, $yoffset, $width, $height, $format, $imageSize, $data) = @_;
+    return $self->SUPER::glCompressedTexSubImage2D(@_[1..$#_]) if (@_ != 10) && __PACKAGE__->can('SUPER::glCompressedTexSubImage2D');
     die "abstract method glCompressedTexSubImage2D";
 }
 
 
 sub glCopyTexImage2D {
     my ($self, $target, $level, $internalformat, $x, $y, $width, $height, $border) = @_;
+    return $self->SUPER::glCopyTexImage2D(@_[1..$#_]) if (@_ != 9) && __PACKAGE__->can('SUPER::glCopyTexImage2D');
     die "abstract method glCopyTexImage2D";
 }
 
 
 sub glCopyTexSubImage2D {
     my ($self, $target, $level, $xoffset, $yoffset, $x, $y, $width, $height) = @_;
+    return $self->SUPER::glCopyTexSubImage2D(@_[1..$#_]) if (@_ != 9) && __PACKAGE__->can('SUPER::glCopyTexSubImage2D');
     die "abstract method glCopyTexSubImage2D";
 }
 
 
 sub glCullFace {
     my ($self, $mode) = @_;
+    return $self->SUPER::glCullFace(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glCullFace');
     die "abstract method glCullFace";
 }
 
@@ -362,80 +379,93 @@ sub glDeleteTextures_j2 {
 
 sub glDeleteTextures {
     my ($invocant, @arguments) = @_;
-    return $invocant->glDeleteTextures_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glDeleteTextures_j2(@arguments) if scalar(@arguments) == 2;
+    return glDeleteTextures_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glDeleteTextures_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glDeleteTextures(@arguments) if __PACKAGE__->can('SUPER::glDeleteTextures');
     die "No method glDeleteTextures takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glDepthFunc {
     my ($self, $func) = @_;
+    return $self->SUPER::glDepthFunc(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glDepthFunc');
     die "abstract method glDepthFunc";
 }
 
 
 sub glDepthMask {
     my ($self, $flag) = @_;
+    return $self->SUPER::glDepthMask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glDepthMask');
     die "abstract method glDepthMask";
 }
 
 
 sub glDepthRangef {
     my ($self, $zNear, $zFar) = @_;
+    return $self->SUPER::glDepthRangef(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glDepthRangef');
     die "abstract method glDepthRangef";
 }
 
 
 sub glDisable {
     my ($self, $cap) = @_;
+    return $self->SUPER::glDisable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glDisable');
     die "abstract method glDisable";
 }
 
 
 sub glDisableClientState {
     my ($self, $array) = @_;
+    return $self->SUPER::glDisableClientState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glDisableClientState');
     die "abstract method glDisableClientState";
 }
 
 
 sub glDrawArrays {
     my ($self, $mode, $first, $count) = @_;
+    return $self->SUPER::glDrawArrays(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glDrawArrays');
     die "abstract method glDrawArrays";
 }
 
 
 sub glDrawElements {
     my ($self, $mode, $count, $type, $indices) = @_;
+    return $self->SUPER::glDrawElements(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glDrawElements');
     die "abstract method glDrawElements";
 }
 
 
 sub glEnable {
     my ($self, $cap) = @_;
+    return $self->SUPER::glEnable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glEnable');
     die "abstract method glEnable";
 }
 
 
 sub glEnableClientState {
     my ($self, $array) = @_;
+    return $self->SUPER::glEnableClientState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glEnableClientState');
     die "abstract method glEnableClientState";
 }
 
 
 sub glFinish {
     my ($self) = @_;
+    return $self->SUPER::glFinish(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glFinish');
     die "abstract method glFinish";
 }
 
 
 sub glFlush {
     my ($self) = @_;
+    return $self->SUPER::glFlush(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glFlush');
     die "abstract method glFlush";
 }
 
 
 sub glFogf {
     my ($self, $pname, $param) = @_;
+    return $self->SUPER::glFogf(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glFogf');
     die "abstract method glFogf";
 }
 
@@ -453,20 +483,23 @@ sub glFogfv_j2 {
 
 sub glFogfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glFogfv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glFogfv_j2(@arguments) if scalar(@arguments) == 2;
+    return glFogfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glFogfv_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glFogfv(@arguments) if __PACKAGE__->can('SUPER::glFogfv');
     die "No method glFogfv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glFrontFace {
     my ($self, $mode) = @_;
+    return $self->SUPER::glFrontFace(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glFrontFace');
     die "abstract method glFrontFace";
 }
 
 
 sub glFrustumf {
     my ($self, $left, $right, $bottom, $top, $zNear, $zFar) = @_;
+    return $self->SUPER::glFrustumf(@_[1..$#_]) if (@_ != 7) && __PACKAGE__->can('SUPER::glFrustumf');
     die "abstract method glFrustumf";
 }
 
@@ -484,14 +517,16 @@ sub glGenTextures_j2 {
 
 sub glGenTextures {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGenTextures_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGenTextures_j2(@arguments) if scalar(@arguments) == 2;
+    return glGenTextures_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGenTextures_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glGenTextures(@arguments) if __PACKAGE__->can('SUPER::glGenTextures');
     die "No method glGenTextures takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glGetError {
     my ($self) = @_;
+    return $self->SUPER::glGetError(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glGetError');
     die "abstract method glGetError";
 }
 
@@ -509,26 +544,30 @@ sub glGetIntegerv_j2 {
 
 sub glGetIntegerv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glGetIntegerv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glGetIntegerv_j2(@arguments) if scalar(@arguments) == 2;
+    return glGetIntegerv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glGetIntegerv_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glGetIntegerv(@arguments) if __PACKAGE__->can('SUPER::glGetIntegerv');
     die "No method glGetIntegerv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glGetString {
     my ($self, $name) = @_;
+    return $self->SUPER::glGetString(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glGetString');
     die "abstract method glGetString";
 }
 
 
 sub glHint {
     my ($self, $target, $mode) = @_;
+    return $self->SUPER::glHint(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glHint');
     die "abstract method glHint";
 }
 
 
 sub glLightModelf {
     my ($self, $pname, $param) = @_;
+    return $self->SUPER::glLightModelf(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glLightModelf');
     die "abstract method glLightModelf";
 }
 
@@ -546,14 +585,16 @@ sub glLightModelfv_j2 {
 
 sub glLightModelfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glLightModelfv_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->glLightModelfv_j2(@arguments) if scalar(@arguments) == 2;
+    return glLightModelfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return glLightModelfv_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::glLightModelfv(@arguments) if __PACKAGE__->can('SUPER::glLightModelfv');
     die "No method glLightModelfv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glLightf {
     my ($self, $light, $pname, $param) = @_;
+    return $self->SUPER::glLightf(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glLightf');
     die "abstract method glLightf";
 }
 
@@ -571,20 +612,23 @@ sub glLightfv_j3 {
 
 sub glLightfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glLightfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glLightfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glLightfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glLightfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glLightfv(@arguments) if __PACKAGE__->can('SUPER::glLightfv');
     die "No method glLightfv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glLineWidth {
     my ($self, $width) = @_;
+    return $self->SUPER::glLineWidth(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glLineWidth');
     die "abstract method glLineWidth";
 }
 
 
 sub glLoadIdentity {
     my ($self) = @_;
+    return $self->SUPER::glLoadIdentity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glLoadIdentity');
     die "abstract method glLoadIdentity";
 }
 
@@ -602,20 +646,23 @@ sub glLoadMatrixf_j1 {
 
 sub glLoadMatrixf {
     my ($invocant, @arguments) = @_;
-    return $invocant->glLoadMatrixf_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glLoadMatrixf_j1(@arguments) if scalar(@arguments) == 1;
+    return glLoadMatrixf_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glLoadMatrixf_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::glLoadMatrixf(@arguments) if __PACKAGE__->can('SUPER::glLoadMatrixf');
     die "No method glLoadMatrixf takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glLogicOp {
     my ($self, $opcode) = @_;
+    return $self->SUPER::glLogicOp(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glLogicOp');
     die "abstract method glLogicOp";
 }
 
 
 sub glMaterialf {
     my ($self, $face, $pname, $param) = @_;
+    return $self->SUPER::glMaterialf(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glMaterialf');
     die "abstract method glMaterialf";
 }
 
@@ -633,14 +680,16 @@ sub glMaterialfv_j3 {
 
 sub glMaterialfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glMaterialfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glMaterialfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glMaterialfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glMaterialfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glMaterialfv(@arguments) if __PACKAGE__->can('SUPER::glMaterialfv');
     die "No method glMaterialfv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glMatrixMode {
     my ($self, $mode) = @_;
+    return $self->SUPER::glMatrixMode(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glMatrixMode');
     die "abstract method glMatrixMode";
 }
 
@@ -658,140 +707,163 @@ sub glMultMatrixf_j1 {
 
 sub glMultMatrixf {
     my ($invocant, @arguments) = @_;
-    return $invocant->glMultMatrixf_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->glMultMatrixf_j1(@arguments) if scalar(@arguments) == 1;
+    return glMultMatrixf_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return glMultMatrixf_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::glMultMatrixf(@arguments) if __PACKAGE__->can('SUPER::glMultMatrixf');
     die "No method glMultMatrixf takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glMultiTexCoord4f {
     my ($self, $target, $s, $t, $r, $q) = @_;
+    return $self->SUPER::glMultiTexCoord4f(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::glMultiTexCoord4f');
     die "abstract method glMultiTexCoord4f";
 }
 
 
 sub glNormal3f {
     my ($self, $nx, $ny, $nz) = @_;
+    return $self->SUPER::glNormal3f(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glNormal3f');
     die "abstract method glNormal3f";
 }
 
 
 sub glNormalPointer {
     my ($self, $type, $stride, $pointer) = @_;
+    return $self->SUPER::glNormalPointer(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glNormalPointer');
     die "abstract method glNormalPointer";
 }
 
 
 sub glOrthof {
     my ($self, $left, $right, $bottom, $top, $zNear, $zFar) = @_;
+    return $self->SUPER::glOrthof(@_[1..$#_]) if (@_ != 7) && __PACKAGE__->can('SUPER::glOrthof');
     die "abstract method glOrthof";
 }
 
 
 sub glPixelStorei {
     my ($self, $pname, $param) = @_;
+    return $self->SUPER::glPixelStorei(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glPixelStorei');
     die "abstract method glPixelStorei";
 }
 
 
 sub glPointSize {
     my ($self, $size) = @_;
+    return $self->SUPER::glPointSize(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glPointSize');
     die "abstract method glPointSize";
 }
 
 
 sub glPolygonOffset {
     my ($self, $factor, $units) = @_;
+    return $self->SUPER::glPolygonOffset(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glPolygonOffset');
     die "abstract method glPolygonOffset";
 }
 
 
 sub glPopMatrix {
     my ($self) = @_;
+    return $self->SUPER::glPopMatrix(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glPopMatrix');
     die "abstract method glPopMatrix";
 }
 
 
 sub glPushMatrix {
     my ($self) = @_;
+    return $self->SUPER::glPushMatrix(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glPushMatrix');
     die "abstract method glPushMatrix";
 }
 
 
 sub glReadPixels {
     my ($self, $x, $y, $width, $height, $format, $type, $pixels) = @_;
+    return $self->SUPER::glReadPixels(@_[1..$#_]) if (@_ != 8) && __PACKAGE__->can('SUPER::glReadPixels');
     die "abstract method glReadPixels";
 }
 
 
 sub glRotatef {
     my ($self, $angle, $x, $y, $z) = @_;
+    return $self->SUPER::glRotatef(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glRotatef');
     die "abstract method glRotatef";
 }
 
 
 sub glRotatex {
     my ($self, $angle, $x, $y, $z) = @_;
+    return $self->SUPER::glRotatex(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glRotatex');
     die "abstract method glRotatex";
 }
 
 
 sub glSampleCoverage {
     my ($self, $value, $invert) = @_;
+    return $self->SUPER::glSampleCoverage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glSampleCoverage');
     die "abstract method glSampleCoverage";
 }
 
 
 sub glScalef {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::glScalef(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glScalef');
     die "abstract method glScalef";
 }
 
 
 sub glScalex {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::glScalex(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glScalex');
     die "abstract method glScalex";
 }
 
 
 sub glScissor {
     my ($self, $x, $y, $width, $height) = @_;
+    return $self->SUPER::glScissor(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glScissor');
     die "abstract method glScissor";
 }
 
 
 sub glShadeModel {
     my ($self, $mode) = @_;
+    return $self->SUPER::glShadeModel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glShadeModel');
     die "abstract method glShadeModel";
 }
 
 
 sub glStencilFunc {
     my ($self, $func, $ref, $mask) = @_;
+    return $self->SUPER::glStencilFunc(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glStencilFunc');
     die "abstract method glStencilFunc";
 }
 
 
 sub glStencilMask {
     my ($self, $mask) = @_;
+    return $self->SUPER::glStencilMask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glStencilMask');
     die "abstract method glStencilMask";
 }
 
 
 sub glStencilOp {
     my ($self, $fail, $zfail, $zpass) = @_;
+    return $self->SUPER::glStencilOp(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glStencilOp');
     die "abstract method glStencilOp";
 }
 
 
 sub glTexCoordPointer {
     my ($self, $size, $type, $stride, $pointer) = @_;
+    return $self->SUPER::glTexCoordPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glTexCoordPointer');
     die "abstract method glTexCoordPointer";
 }
 
 
 sub glTexEnvf {
     my ($self, $target, $pname, $param) = @_;
+    return $self->SUPER::glTexEnvf(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glTexEnvf');
     die "abstract method glTexEnvf";
 }
 
@@ -809,74 +881,86 @@ sub glTexEnvfv_j3 {
 
 sub glTexEnvfv {
     my ($invocant, @arguments) = @_;
-    return $invocant->glTexEnvfv_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->glTexEnvfv_j3(@arguments) if scalar(@arguments) == 3;
+    return glTexEnvfv_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return glTexEnvfv_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return $invocant->SUPER::glTexEnvfv(@arguments) if __PACKAGE__->can('SUPER::glTexEnvfv');
     die "No method glTexEnvfv takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub glTexImage2D {
     my ($self, $target, $level, $internalformat, $width, $height, $border, $format, $type, $pixels) = @_;
+    return $self->SUPER::glTexImage2D(@_[1..$#_]) if (@_ != 10) && __PACKAGE__->can('SUPER::glTexImage2D');
     die "abstract method glTexImage2D";
 }
 
 
 sub glTexParameterf {
     my ($self, $target, $pname, $param) = @_;
+    return $self->SUPER::glTexParameterf(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glTexParameterf');
     die "abstract method glTexParameterf";
 }
 
 
 sub glTexParameteri {
     my ($self, $target, $pname, $param) = @_;
+    return $self->SUPER::glTexParameteri(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glTexParameteri');
     die "abstract method glTexParameteri";
 }
 
 
 sub glTexSubImage2D {
     my ($self, $target, $level, $xoffset, $yoffset, $width, $height, $format, $type, $pixels) = @_;
+    return $self->SUPER::glTexSubImage2D(@_[1..$#_]) if (@_ != 10) && __PACKAGE__->can('SUPER::glTexSubImage2D');
     die "abstract method glTexSubImage2D";
 }
 
 
 sub glTranslatef {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::glTranslatef(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glTranslatef');
     die "abstract method glTranslatef";
 }
 
 
 sub glVertexPointer {
     my ($self, $size, $type, $stride, $pointer) = @_;
+    return $self->SUPER::glVertexPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glVertexPointer');
     die "abstract method glVertexPointer";
 }
 
 
 sub glViewport {
     my ($self, $x, $y, $width, $height) = @_;
+    return $self->SUPER::glViewport(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glViewport');
     die "abstract method glViewport";
 }
 
 
 sub glBegin {
     my ($self, $i) = @_;
+    return $self->SUPER::glBegin(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::glBegin');
     die "abstract method glBegin";
 }
 
 
 sub glEnd {
     my ($self) = @_;
+    return $self->SUPER::glEnd(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::glEnd');
     die "abstract method glEnd";
 }
 
 
 sub glVertex3f {
     my ($self, $f, $f2, $f3) = @_;
+    return $self->SUPER::glVertex3f(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glVertex3f');
     die "abstract method glVertex3f";
 }
 
 
 sub glPolygonMode {
     my ($self, $i, $i1) = @_;
+    return $self->SUPER::glPolygonMode(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::glPolygonMode');
     die "abstract method glPolygonMode";
 }
 

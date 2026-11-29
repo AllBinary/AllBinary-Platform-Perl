@@ -40,6 +40,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->updateAll($graphics, $self->getAllitems());
         $self->SUPER::updateMeasurement($graphics);
 }
@@ -47,6 +48,7 @@ sub updateMeasurement {
 
 sub initAnimations {
     my ($self) = @_;
+    return $self->SUPER::initAnimations(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initAnimations');
         my $nullAnimation = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
         for (my $index = scalar(@{$self->{selectedAnimationArray}}); --$index >= 0; ) {
             $self->{selectedAnimationArray}->[$index] = $nullAnimation;
@@ -59,6 +61,7 @@ sub initAnimations {
 
 sub addAll {
     my ($self, $items) = @_;
+    return $self->SUPER::addAll(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addAll');
         for (my $index = scalar(@{$items}); --$index >= 0; ) {
             $self->addAt($index, $items->[$index]);
         }
@@ -67,6 +70,7 @@ sub addAll {
 
 sub addAt {
     my ($self, $index, $item) = @_;
+    return $self->SUPER::addAt(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::addAt');
         my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
         my $buttonColor = $basicColorFactory->{TRANSPARENT_GREY};
         my $selectedButtonColor = $basicColorFactory->{TRANSPARENT_RED};
@@ -92,6 +96,7 @@ sub addAt {
 
 sub updateAll {
     my ($self, $graphics, $items) = @_;
+    return $self->SUPER::updateAll(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::updateAll');
         for (my $index = scalar(@{$items}); --$index >= 0; ) {
             $items->[$index]->preMeasurement($graphics);
             $self->updateAt($index, $items->[$index]);
@@ -101,6 +106,7 @@ sub updateAll {
 
 sub updateAt {
     my ($self, $index, $item) = @_;
+    return $self->SUPER::updateAt(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::updateAt');
         my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
         my $buttonColor = $basicColorFactory->{TRANSPARENT_GREY};
         my $selectedButtonColor = $basicColorFactory->{TRANSPARENT_RED};
@@ -146,6 +152,7 @@ sub updateAt {
 
 sub getSelectedCommand {
     my ($self) = @_;
+    return $self->SUPER::getSelectedCommand(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedCommand');
         my $index = $self->SUPER::getSelectedIndex();
         my $commandTextItem = $self->get($index);
         return $commandTextItem->getCommand();
@@ -154,20 +161,23 @@ sub getSelectedCommand {
 
 sub append {
     my ($self, $item) = @_;
+    return $self->SUPER::append(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::append');
         my $result = $self->SUPER::append($item);
         $self->addAt($result, $item);
-        return $result;
+        return unpack('l', pack('L', ($result) & 0xffffffff));
 }
 
 
 sub delete {
     my ($self, $itemNum) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         $self->SUPER::delete($itemNum);
 }
 
 
 sub deleteAll {
     my ($self) = @_;
+    return $self->SUPER::deleteAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::deleteAll');
         $self->initAnimations();
         $self->SUPER::deleteAll();
 }
@@ -175,18 +185,21 @@ sub deleteAll {
 
 sub insert {
     my ($self, $itemNum, $item) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::insert');
         $self->SUPER::insert($itemNum, $item);
 }
 
 
 sub set {
     my ($self, $itemNum, $item) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::set');
         $self->SUPER::set($itemNum, $item);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $self->SUPER::paint($graphics);
 }
@@ -195,16 +208,18 @@ sub paint {
 # throws Exception
 sub paintItem {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
+    return $self->SUPER::paintItem(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintItem');
         $self->{selectedAnimationArray}->[$index]->paintXY($graphics, $x, $y);
-        return $self->SUPER::paintItem($graphics, $index, $item, $x, $y);
+        return unpack('l', pack('L', ($self->SUPER::paintItem($graphics, $index, $item, $x, $y)) & 0xffffffff));
 }
 
 
 # throws Exception
 sub paintUnselectedItem {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
+    return $self->SUPER::paintUnselectedItem(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintUnselectedItem');
         $self->{unSelectedAnimationArray}->[$index]->paintXY($graphics, $x, $y);
-        return $self->SUPER::paintUnselectedItem($graphics, $index, $item, $x, $y);
+        return unpack('l', pack('L', ($self->SUPER::paintUnselectedItem($graphics, $index, $item, $x, $y)) & 0xffffffff));
 }
 
 use java::lang::Object ();

@@ -47,7 +47,7 @@ sub start {
     my ($self, $bundleContext) = @_;
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START});
-            $bundleContext = $bundleContext;
+            $bundle::input::automation::InputAutomationBundleActivator::bundleContext = $bundleContext;
             $bundle::input::automation::InputAutomationBundleActivator::moduleManagementThread = 'java::lang::Thread'->new('org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable'->new($self));
             $bundle::input::automation::InputAutomationBundleActivator::moduleManagementThread->start();
             'org::allbinary::input::automation::InputAutomationJFrame'->create($self);

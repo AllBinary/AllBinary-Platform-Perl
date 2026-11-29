@@ -51,6 +51,7 @@ sub new {
 
 sub isMoreThan {
     my ($self, $aFloat) = @_;
+    return $self->SUPER::isMoreThan(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isMoreThan');
         if ($self->getRatios()->[scalar(@{$self->getRatios()}) - 1] > $aFloat) {
             return 1;
         } else {
@@ -61,41 +62,46 @@ sub isMoreThan {
 
 sub isCloseDeath {
     my ($self) = @_;
+    return $self->SUPER::isCloseDeath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isCloseDeath');
         return $self->{closeDeath};
 }
 
 
 sub setCloseDeath {
     my ($self, $closeDeath) = @_;
+    return $self->SUPER::setCloseDeath(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCloseDeath');
         $self->{closeDeath} = $closeDeath;
 }
 
 
 sub isDamaged {
     my ($self) = @_;
+    return $self->SUPER::isDamaged(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDamaged');
         return $self->{damaged};
 }
 
 
 sub setDamaged {
     my ($self, $damaged) = @_;
+    return $self->SUPER::setDamaged(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDamaged');
         $self->{damaged} = $damaged;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($self->{HP_LABEL});
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append($self->{IS_DAMAGED_LABEL});
         $stringBuffer->appendboolean($self->isDamaged());
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append($self->{IS_CLOSE_DEATH_LABEL});
         $stringBuffer->appendboolean($self->isCloseDeath());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

@@ -34,12 +34,12 @@ sub encode {
             my $array = $value;
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             for (my $index = 0; $index < scalar(@{$array}); $index++) {
-                $stringBuffer->append($array->[$index]->toString());
+                $stringBuffer->append(java::lang::Object::jstring($array->[$index]));
                 if ($index < scalar(@{$array}) - 1) {
                     $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
                 }
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, "DatabaseEncoder", "decode", $e);

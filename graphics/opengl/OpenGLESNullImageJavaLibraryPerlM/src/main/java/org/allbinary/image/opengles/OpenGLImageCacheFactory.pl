@@ -20,7 +20,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { $org::allbinary::image::ImageCache::NULL_IMAGE_CACHE };
+tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { ($org::allbinary::image::ImageCache::NULL_IMAGE_CACHE // java::lang::Object::jstatic('org::allbinary::image::ImageCache', 'NULL_IMAGE_CACHE')) };
 
 sub new {
     my ($class) = @_;

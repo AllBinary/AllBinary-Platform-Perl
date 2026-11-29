@@ -110,7 +110,7 @@ sub released {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{commonStrings}->{EXCEPTION_LABEL});
             $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($ev->getMotionGesture()));
-            $self->{logUtil}->put($stringBuffer->toString(), $self, "release", $e);
+            $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "release", $e);
         }
 }
 
@@ -124,9 +124,11 @@ sub onMotionGestureEvent {
     my ($self, $ev) = @_;
         try {
             my $motionGestureInput = $ev->getMotionGesture();
-            if ($motionGestureInput == 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{PRESSED}) {
+            if (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{PRESSED})
+            ) {
                 $self->onPressedMotionGestureEvent($ev);
-            } elsif ($motionGestureInput == 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{RELEASED}) {
+            } elsif (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{RELEASED})
+            ) {
                 $self->released($ev);
             } else {
                 $self->{motionGestureCollection}->add($motionGestureInput);
@@ -138,7 +140,7 @@ sub onMotionGestureEvent {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{commonStrings}->{EXCEPTION_LABEL});
             $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($ev->getMotionGesture()));
-            $self->{logUtil}->put($stringBuffer->toString(), $self, "onMotionGestureEvent", $e);
+            $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "onMotionGestureEvent", $e);
         }
 }
 

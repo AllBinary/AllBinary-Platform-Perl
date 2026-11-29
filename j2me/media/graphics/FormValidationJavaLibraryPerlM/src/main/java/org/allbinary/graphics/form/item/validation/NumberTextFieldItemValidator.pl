@@ -43,24 +43,27 @@ sub new {
 
 sub isNumberValid {
     my ($self, $value) = @_;
+    return $self->SUPER::isNumberValid(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isNumberValid');
         return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
 }
 
 
 sub toNumberVector {
     my ($self, $value) = @_;
+    return $self->SUPER::toNumberVector(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::toNumberVector');
         return 'org::allbinary::util::BasicArrayListD'->new();
 }
 
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         my $result = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
         my $string = $self->{textFieldItem}->getString();
         my $textLength = length($string);
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
             try {
-                int($self->{textFieldItem}->getString());
+                java::lang::Object::jparse_int($self->{textFieldItem}->getString());
             } catch ($e) {
                 $result = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
             }
@@ -77,6 +80,7 @@ sub isValid {
 
 sub toList {
     my ($self) = @_;
+    return $self->SUPER::toList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toList');
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         my $string = $self->{textFieldItem}->getString();
         my $textLength = length($string);
@@ -86,25 +90,25 @@ sub toList {
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
             try {
-                my $number = $smallIntegerSingletonFactory->createInstance(int($self->{textFieldItem}->getString()));
+                my $number = $smallIntegerSingletonFactory->createInstance(java::lang::Object::jparse_int($self->{textFieldItem}->getString()));
                 if (int($number) > $self->{min}) {
-                    $stringMaker->delete(0, $stringMaker->length());
-                    $list->add($stringMaker->append($name)->append(" is to small")->toString());
+                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                    $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to small")));
                 } elsif (int($number) > $self->{max}) {
-                    $stringMaker->delete(0, $stringMaker->length());
-                    $list->add($stringMaker->append($name)->append(" is to large")->toString());
+                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                    $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to large")));
                 }
             } catch ($e) {
-                $stringMaker->delete(0, $stringMaker->length());
-                $list->add($stringMaker->append($name)->append(" is not a number")->toString());
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is not a number")));
             }
         } else {
             if ($textLength < 1) {
-                $stringMaker->delete(0, $stringMaker->length());
-                $list->add($stringMaker->append($name)->append(" is to short")->toString());
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to short")));
             } elsif ($textLength > $self->{maxChars}) {
-                $stringMaker->delete(0, $stringMaker->length());
-                $list->add($stringMaker->append($name)->append(" is to long")->toString());
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to long")));
             }
         }
         return $list;

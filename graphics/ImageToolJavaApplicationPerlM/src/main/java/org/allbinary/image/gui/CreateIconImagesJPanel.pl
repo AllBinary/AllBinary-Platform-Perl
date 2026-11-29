@@ -53,8 +53,9 @@ sub new {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         do {
-            package java::lang::Thread::AnonymousN66773 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
@@ -63,7 +64,7 @@ sub process {
                 try {
                     my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
                     my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-                    my $imageProcessorInput = $self->getImageProcessorInput();
+                    my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $files = $imageProcessorInput->getFiles();
                     my $iconWidthList = 'org::allbinary::util::BasicArrayListD'->new();
                     my $iconHeightList = 'org::allbinary::util::BasicArrayListD'->new();
@@ -83,63 +84,67 @@ sub process {
                             my $filePath = $files->[$index]->getAbsolutePath();
                             my $endIndex = rindex($filePath, "\\");
                             my $path = substr($filePath, 0, ($endIndex + 1) - (0));
-                            $stringMaker->delete(0, $stringMaker->length());
+                            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                             $stringMaker->append($path)->append($ANDROID)->appendint($width)->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{_PNG});
-                            my $newFilePath = $stringMaker->toString();
+                            my $newFilePath = java::lang::Object::jstring($stringMaker);
                             $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::AbFile'->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
-                            $stringMaker->delete(0, $stringMaker->length());
+                            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                             $stringMaker->append($path)->append($IOS)->appendint($width)->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{_PNG});
-                            $newFilePath = $stringMaker->toString();
+                            $newFilePath = java::lang::Object::jstring($stringMaker);
                             $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::AbFile'->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
                         }
                     }
-                    $self->getParent()->repaint();
+                    $self->{jouter}->getParent()->repaint();
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN66773'->can('new') ? 'java::lang::Thread::AnonymousN66773'->new() : bless({}, 'java::lang::Thread::AnonymousN66773')
+            my $anonymous = 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773'->can('new') ? 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773'->new() : bless({}, 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub getImageProcessorInput {
     my ($self) = @_;
+    return $self->SUPER::getImageProcessorInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImageProcessorInput');
         return $self->{imageProcessorInput};
 }
 
 
 sub setImageProcessorInput {
     my ($self, $imageProcessorInput) = @_;
+    return $self->SUPER::setImageProcessorInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageProcessorInput'))) && __PACKAGE__->can('SUPER::setImageProcessorInput');
         $self->{imageProcessorInput} = $imageProcessorInput;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{aboveJButton} = 'javax::swing::JButton'->new();
         $self->{aboveJButton}->setText("Process");
         $self->{aboveJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN68899 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN68899 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->aboveJButtonActionPerformed($evt);
+                $self->{jouter}->aboveJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN68899'->can('new') ? 'java::awt::event::ActionListener::AnonymousN68899'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN68899')
+            my $anonymous = 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN68899'->can('new') ? 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN68899'->new() : bless({}, 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN68899'); $anonymous->{jouter} = $self; $anonymous
         });
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{aboveJButton})->addGap(0, 335, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{aboveJButton})->addContainerGap(286, 32767)));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addComponent($self->{aboveJButton})->addGap(0, 335, 32767)));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addComponent($self->{aboveJButton})->addContainerGap(286, 32767)));
 }
 
 
 sub aboveJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::aboveJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::aboveJButtonActionPerformed');
         $self->process();
 }
 

@@ -52,37 +52,43 @@ sub new {
 
 sub setX {
     my ($self, $x) = @_;
+    return $self->SUPER::setX(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setX');
         $self->{cx} = $x;
 }
 
 
 sub getX {
     my ($self) = @_;
-        return $self->{cx};
+    return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
+        return unpack('l', pack('L', ($self->{cx}) & 0xffffffff));
 }
 
 
 sub setY {
     my ($self, $y) = @_;
+    return $self->SUPER::setY(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setY');
         $self->{cy} = $y;
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->{cy};
+    return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
+        return unpack('l', pack('L', ($self->{cy}) & 0xffffffff));
 }
 
 
 sub setZ {
     my ($self, $z) = @_;
+    return $self->SUPER::setZ(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setZ');
         $self->{cz} = $z;
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->{cz};
+    return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
+        return unpack('l', pack('L', ($self->{cz}) & 0xffffffff));
 }
 
 use java::lang::Object ();

@@ -32,12 +32,14 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $level) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::initImageCache('org::allbinary::image::opengles::OpenGLImageCacheFactory'->getInstance(), $level);
 }
 
 
 sub isFeature {
     my ($self) = @_;
+    return $self->SUPER::isFeature(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isFeature');
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
             return 1;
         } else {

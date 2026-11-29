@@ -70,6 +70,7 @@ sub new {
 
 sub init {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $self->{animationFactoryInitializationVisitor}->{dx} = $dx;
         $self->{animationFactoryInitializationVisitor}->{dy} = $dy;
 }
@@ -77,6 +78,7 @@ sub init {
 
 sub initW {
     my ($self, $dx) = @_;
+    return $self->SUPER::initW(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initW');
         $self->init($dx, 0);
         $self->{animationFactoryInitializationVisitor}->{dx} += -(POSIX::floor(($self->{animationFactoryInitializationVisitor}->{width}) / (2 ** (2))));
 }
@@ -85,6 +87,7 @@ sub initW {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $sprite = $self->{animationFactorySpriteScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             return 'org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation'->new($sprite, $self->getImage(), 'org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ZERO_ARRAY}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());

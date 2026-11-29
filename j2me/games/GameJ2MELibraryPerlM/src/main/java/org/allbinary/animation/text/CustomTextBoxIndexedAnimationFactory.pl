@@ -44,8 +44,8 @@ sub getInstance {
     my ($self, $instanceId) = @_;
         my $abToGBUtil = 'org::allbinary::game::canvas::ABToGBUtil'->getInstance();
         my $abCanvas = $abToGBUtil->{abCanvas};
-        my $font = 'javax::microedition::lcdui::Font'->getFont($javax::microedition::lcdui::Font::FACE_SYSTEM, $javax::microedition::lcdui::Font::STYLE_PLAIN, $self->{scaleProperties}->{scaleHeight});
-        my $customTextBox = 'org::allbinary::animation::text::CustomTextBox2'->new($abCanvas->getCustomCommandListener(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{maxLength}, $javax::microedition::lcdui::TextField::ANY, $font, $abCanvas->getLayerManager()->getBackgroundBasicColor(), $abCanvas->getLayerManager()->getForegroundBasicColor());
+        my $font = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), $self->{scaleProperties}->{scaleHeight});
+        my $customTextBox = 'org::allbinary::animation::text::CustomTextBox2'->new($abCanvas->getCustomCommandListener(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{maxLength}, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), $font, $abCanvas->getLayerManager()->getBackgroundBasicColor(), $abCanvas->getLayerManager()->getForegroundBasicColor());
         return 'org::allbinary::animation::text::CustomTextBoxIndexedAnimation'->new($customTextBox);
 }
 

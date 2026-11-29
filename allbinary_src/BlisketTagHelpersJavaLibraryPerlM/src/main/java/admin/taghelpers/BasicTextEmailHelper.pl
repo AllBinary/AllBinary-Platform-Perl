@@ -41,12 +41,13 @@ sub new {
 # throws Exception
 sub send {
     my ($self) = @_;
+    return $self->SUPER::send(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::send');
         my $adminEmailSubject = $self->{hashMap}->get("Subject");
         my $adminEmailTextBody = $self->{hashMap}->get("Body");
         my $adminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($adminEmailSubject, $adminEmailTextBody);
         my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER);
-        $adminUserEmailEventHandler->receiveEmailInfo($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER, $adminEmailInfo);
+        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, ($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'INSTALLER')));
+        $adminUserEmailEventHandler->receiveEmailInfo(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'INSTALLER')), $adminEmailInfo);
 }
 
 use java::lang::Object ();

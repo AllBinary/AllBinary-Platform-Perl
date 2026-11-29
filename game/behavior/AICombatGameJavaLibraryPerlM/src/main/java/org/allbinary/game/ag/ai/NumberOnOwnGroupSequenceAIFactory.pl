@@ -52,7 +52,7 @@ sub getInstance {
         $stringBuffer->appendint(scalar(@{$artificialIntelligenceInterface}));
         $stringBuffer->append(" + 1");
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $commonStrings->{GET_INSTANCE});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE});
         if (scalar(@{$artificialIntelligenceInterface}) - 1 > $list->size()) {
             die ("Not enough AI properties.");
         }

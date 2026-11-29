@@ -93,13 +93,13 @@ sub setCurrentTotalDigits {
 
 sub getCurrentTotalDigits {
     my ($self) = @_;
-        return $self->{currentTotalDigits};
+        return unpack('l', pack('L', ($self->{currentTotalDigits}) & 0xffffffff));
 }
 
 
 sub getMaxDigits {
     my ($self) = @_;
-        return $self->{maxDigits};
+        return unpack('l', pack('L', ($self->{maxDigits}) & 0xffffffff));
 }
 
 use java::lang::Object ();

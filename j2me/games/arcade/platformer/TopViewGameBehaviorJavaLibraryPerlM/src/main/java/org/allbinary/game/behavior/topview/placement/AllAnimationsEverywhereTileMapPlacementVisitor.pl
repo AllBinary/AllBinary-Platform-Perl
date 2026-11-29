@@ -29,6 +29,7 @@ sub new {
 
 sub visit {
     my ($self, $lastMap, $mapData) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::mapeditor::core::TiledMap'))) && __PACKAGE__->can('SUPER::visit');
         my $size = scalar(@{$mapData});
         my $size2 = scalar(@{$mapData->[0]}) - 7;
         for (my $index = 0; $index < $size; $index++) {

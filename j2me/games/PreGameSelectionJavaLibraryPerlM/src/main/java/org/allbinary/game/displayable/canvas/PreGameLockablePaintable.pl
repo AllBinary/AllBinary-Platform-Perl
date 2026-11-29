@@ -40,6 +40,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics, $currentIndex, $x, $y) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paint');
         if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked() && $self->getPaintableForm()->getSelectedIndex() >= $self->getLockedIndex()) {
             $self->getAnimation()->paintXY($graphics, $self->getPaintableForm()->getDx() - $self->{halfWidth}, $self->getPaintableForm()->getDy() + 34);
         }
@@ -48,6 +49,7 @@ sub paint {
 
 sub getPaintableForm {
     my ($self) = @_;
+    return $self->SUPER::getPaintableForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPaintableForm');
         return $self->{paintableForm};
 }
 

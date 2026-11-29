@@ -47,6 +47,7 @@ sub new {
 # throws Exception
 sub initImageArray {
     my ($self, $imageArray, $angleInfo, $totalAngle) = @_;
+    return $self->SUPER::initImageArray(@_[1..$#_]) if (@_ != 4 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::math::AngleInfo'))) && __PACKAGE__->can('SUPER::initImageArray');
         $self->{expectedTotalFrames} = $totalAngle / $self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement();
         $self->{angleInfo}->adjustAngle(0);
         if ($self->{expectedTotalFrames} != $self->getSize()) {
@@ -57,6 +58,7 @@ sub initImageArray {
 
 sub setImageArray {
     my ($self, $imageArray) = @_;
+    return $self->SUPER::setImageArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setImageArray');
         $self->SUPER::setImageArray($imageArray);
         $self->{angleInfo}->adjustAngle(0);
 }

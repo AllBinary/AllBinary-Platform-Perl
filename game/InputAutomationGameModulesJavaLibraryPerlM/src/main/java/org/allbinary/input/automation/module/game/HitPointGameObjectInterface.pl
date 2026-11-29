@@ -24,18 +24,21 @@ use parent -norequire,'org::allbinary::input::automation::module::game::MeteredG
 
 sub isMoreThan {
     my ($self, $aFloat) = @_;
+    return $self->SUPER::isMoreThan(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isMoreThan');
     die "abstract method isMoreThan";
 }
 
 
 sub isCloseDeath {
     my ($self) = @_;
+    return $self->SUPER::isCloseDeath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isCloseDeath');
     die "abstract method isCloseDeath";
 }
 
 
 sub isDamaged {
     my ($self) = @_;
+    return $self->SUPER::isDamaged(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDamaged');
     die "abstract method isDamaged";
 }
 

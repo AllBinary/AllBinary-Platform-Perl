@@ -42,7 +42,7 @@ sub getInstance {
 
 sub init {
     my ($self, $gl, $shader, $attributeArray) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 use java::lang::Object ();

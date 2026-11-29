@@ -78,8 +78,8 @@ sub adjust_j3 {
 
 sub adjust {
     my ($invocant, @arguments) = @_;
-    return $invocant->adjust_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->adjust_j3(@arguments) if scalar(@arguments) == 3;
+    return adjust_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return adjust_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method adjust takes " . scalar(@arguments) . " arguments";
 }
 

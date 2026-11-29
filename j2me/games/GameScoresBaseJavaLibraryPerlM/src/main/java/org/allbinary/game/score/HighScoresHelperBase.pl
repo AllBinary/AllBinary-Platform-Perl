@@ -38,7 +38,7 @@ sub setHighScoresArray {
     my ($self, $highScoresArrayP) = @_;
         if (defined($highScoresArrayP)) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($commonStrings->{START})->appendint(scalar(@{$highScoresArrayP}))->toString(), $self, "setHighScoresArray");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonStrings->{START})->appendint(scalar(@{$highScoresArrayP}))), $self, "setHighScoresArray");
         } else {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             $self->{logUtil}->putF($commonStrings->{START}, $self, "setHighScoresArray");

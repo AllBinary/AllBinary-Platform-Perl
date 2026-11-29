@@ -20,7 +20,7 @@ no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::view::ViewPosition';
 
 tie our $tiledLayer, 'java::lang::LazyStatic', sub { 'org::allbinary::layer::NullLayer'->getInstance() };
-tie our $layer, 'java::lang::LazyStatic', sub { $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER };
+tie our $layer, 'java::lang::LazyStatic', sub { ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')) };
 
 
 sub new {
@@ -33,19 +33,22 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->SUPER::getX() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getXP();
+    return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
+        return unpack('l', pack('L', ($self->SUPER::getX() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getXP()) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->SUPER::getY() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getYP();
+    return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
+        return unpack('l', pack('L', ($self->SUPER::getY() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getYP()) & 0xffffffff));
 }
 
 
 sub getZ {
     my ($self) = @_;
-        return $self->SUPER::getZ() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getZP();
+    return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
+        return unpack('l', pack('L', ($self->SUPER::getZ() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getZP()) & 0xffffffff));
 }
 
 

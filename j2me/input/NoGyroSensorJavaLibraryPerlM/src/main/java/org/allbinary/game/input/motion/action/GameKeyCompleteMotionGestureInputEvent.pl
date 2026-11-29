@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::input::CompleteMotionGestureInputEv
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameKey} = $org::allbinary::game::input::GameKey::NULL_GAME_KEY;
-    $self->{gameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
+    $self->{gameKey} = ($org::allbinary::game::input::GameKey::NULL_GAME_KEY // java::lang::Object::jstatic('org::allbinary::game::input::GameKey', 'NULL_GAME_KEY'));
+    $self->{gameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
 }
 
 
@@ -38,35 +38,41 @@ sub new {
 
 sub getSourceId {
     my ($self) = @_;
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
         return 0;
 }
 
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
 }
 
 
 sub setGameKeyEvent {
     my ($self, $gameKeyEvent) = @_;
+    return $self->SUPER::setGameKeyEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::event::GameKeyEvent'))) && __PACKAGE__->can('SUPER::setGameKeyEvent');
         $self->{gameKeyEvent} = $gameKeyEvent;
 }
 
 
 sub getGameKeyEvent {
     my ($self) = @_;
+    return $self->SUPER::getGameKeyEvent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameKeyEvent');
         return $self->{gameKeyEvent};
 }
 
 
 sub setGameKey {
     my ($self, $gameKey) = @_;
+    return $self->SUPER::setGameKey(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey'))) && __PACKAGE__->can('SUPER::setGameKey');
         $self->{gameKey} = $gameKey;
 }
 
 
 sub getGameKey {
     my ($self) = @_;
+    return $self->SUPER::getGameKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameKey');
         return $self->{gameKey};
 }
 

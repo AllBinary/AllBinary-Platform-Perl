@@ -132,8 +132,8 @@ sub setAuthenticated_j1 {
 
 sub setAuthenticated {
     my ($invocant, @arguments) = @_;
-    return $invocant->setAuthenticated_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->setAuthenticated_j1(@arguments) if scalar(@arguments) == 1;
+    return setAuthenticated_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return setAuthenticated_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method setAuthenticated takes " . scalar(@arguments) . " arguments";
 }
 

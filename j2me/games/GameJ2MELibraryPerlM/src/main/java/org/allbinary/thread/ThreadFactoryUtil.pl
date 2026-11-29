@@ -56,19 +56,19 @@ sub getInstanceType {
     my ($self, $runnable, $type) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         if ('org::allbinary::J2MEUtil'->isHTML()) {
-            if ($type == $org::allbinary::game::displayable::canvas::DemoCanvas::TYPE || $type == $org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE) {
+            if ($type == ($org::allbinary::game::displayable::canvas::DemoCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::DemoCanvas', 'TYPE')) || $type == ($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::AllBinaryGameCanvas', 'TYPE'))) {
                 my $demoGameSingleThreadStartRunnable = 'org::allbinary::game::displayable::canvas::RunnableCanvasSingleThreadStartRunnable'->new($runnable);
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($runnable))->toString(), $self, $commonStrings->{CONSTRUCTOR});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($runnable))), $self, $commonStrings->{CONSTRUCTOR});
                 my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();
                 $primaryThreadPool->runTask($demoGameSingleThreadStartRunnable);
             } else {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Using Pseudo Thread for Runnable under PlayN/HTML5: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($runnable))->toString(), $self, $commonStrings->{CONSTRUCTOR});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Using Pseudo Thread for Runnable under PlayN/HTML5: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($runnable))), $self, $commonStrings->{CONSTRUCTOR});
                 my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();
                 $primaryThreadPool->runTask($runnable);
             }
         }
-        my $thread = 'java::lang::Thread'->new($runnable, $runnable->toString());
-        $self->{logUtil}->putF($thread->toString(), $self, $commonStrings->{CONSTRUCTOR});
+        my $thread = 'java::lang::Thread'->new($runnable, java::lang::Object::jstring($runnable));
+        $self->{logUtil}->putF(java::lang::Object::jstring($thread), $self, $commonStrings->{CONSTRUCTOR});
         return $thread;
 }
 

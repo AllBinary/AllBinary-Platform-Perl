@@ -55,15 +55,15 @@ sub isCollision_j8 {
 
 sub isCollision {
     my ($invocant, @arguments) = @_;
-    return $invocant->isCollision_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->isCollision_j8(@arguments) if scalar(@arguments) == 8;
+    return isCollision_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return isCollision_j8($invocant, @arguments) if scalar(@arguments) == 8;
     die "No method isCollision takes " . scalar(@arguments) . " arguments";
 }
 
 sub isCollision_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->isCollision_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->isCollision_j2_2(@arguments);
+    return isCollision_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::graphics::GPoint'));
+    return isCollision_j2_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

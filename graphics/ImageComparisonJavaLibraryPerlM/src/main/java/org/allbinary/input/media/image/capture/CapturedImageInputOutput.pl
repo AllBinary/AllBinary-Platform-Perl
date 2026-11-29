@@ -38,7 +38,7 @@ sub save_j1 {
     my ($self, $frame) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $capturedBufferedImageCacheable = (('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance())->get($frame));
-        $self->{logUtil}->putF(("Saving: " . $capturedBufferedImageCacheable->toString()), $self, $commonStrings->{SAVE});
+        $self->{logUtil}->putF(("Saving: " . java::lang::Object::jstring($capturedBufferedImageCacheable)), $self, $commonStrings->{SAVE});
         $self->save($capturedBufferedImageCacheable->getBufferedImage(), $frame);
 }
 
@@ -48,10 +48,10 @@ sub save_j2 {
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
         my $filePathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $filePathStringBuffer->append($org::allbinary::input::automation::ImageOutputData::SAVE_PATH);
+        $filePathStringBuffer->append(($org::allbinary::input::automation::ImageOutputData::SAVE_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::ImageOutputData', 'SAVE_PATH')));
         $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($frame))));
         $filePathStringBuffer->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
-        my $filePath = $filePathStringBuffer->toString();
+        my $filePath = java::lang::Object::jstring($filePathStringBuffer);
         $self->{logUtil}->putF(("Image File Path: " . $filePath . $imageUtil->toString($bufferedImage)), $self, $commonStrings->{SAVE});
         my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
         $imagePersistanceUtil->saveWithImageIO($filePath, $bufferedImage);
@@ -59,8 +59,8 @@ sub save_j2 {
 
 sub save {
     my ($invocant, @arguments) = @_;
-    return $invocant->save_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->save_j2(@arguments) if scalar(@arguments) == 2;
+    return save_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return save_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method save takes " . scalar(@arguments) . " arguments";
 }
 

@@ -48,8 +48,10 @@ sub new {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
+        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
+            ) {
             $self->{imageModifierUtil}->setColor($self->{originalImage}, $self->getImage(), 0, $basicColor);
             $changed = 1;
         }
@@ -63,12 +65,14 @@ sub setBasicColorP {
 
 sub changeBasicColor {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         $self->setBasicColorP($basicColor);
 }
 
 
 sub setAlpha {
     my ($self, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlpha');
         my $changed = 0;
         if ($self->{alphaP} != $alpha) {
             $changed = 1;
@@ -84,6 +88,7 @@ sub setAlpha {
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
         $self->SUPER::nextRotation();
         $self->{matrix}->setRotate($self->{increment}, $self->{halfWidth}, $self->{halfHeight});
         $self->updateImage();
@@ -92,6 +97,7 @@ sub nextRotation {
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
         $self->SUPER::previousRotation();
         $self->{matrix}->setRotate(-$self->{increment}, $self->{halfWidth}, $self->{halfHeight});
         $self->updateImage();
@@ -100,12 +106,14 @@ sub previousRotation {
 
 sub updateImage {
     my ($self) = @_;
+    return $self->SUPER::updateImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateImage');
         $self->{androidImageUtil}->rotate($self->getImage(), $self->{originalImage}, $self->{matrix}, $self->{imageModifierUtil}->{paint});
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         my $currentFrame = $self->{circularIndexUtil}->getIndex();
         $self->{circularIndexUtil}->setIndex($index);
         my $newFrame = $self->{circularIndexUtil}->getIndex();

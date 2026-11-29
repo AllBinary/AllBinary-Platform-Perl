@@ -53,9 +53,9 @@ sub new {
     _init_fields($self);
         $self->{DEFAULT_CHILD_NAME_LIST}->add($self->{canvasStrings}->{ABOUT});
         $self->{DEFAULT_CHILD_NAME_LIST}->add($self->{canvasStrings}->{OPTIONS});
-        $self->{DEFAULT_CHILD_NAME_LIST}->add($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::NAME);
-        $self->{DEFAULT_CHILD_NAME_LIST}->add($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::NAME);
-        $self->{DEFAULT_CHILD_NAME_LIST}->add($org::allbinary::game::score::displayable::HighScoresCanvas::NAME);
+        $self->{DEFAULT_CHILD_NAME_LIST}->add(($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::NAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'NAME')));
+        $self->{DEFAULT_CHILD_NAME_LIST}->add(($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::NAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas', 'NAME')));
+        $self->{DEFAULT_CHILD_NAME_LIST}->add(($org::allbinary::game::score::displayable::HighScoresCanvas::NAME // java::lang::Object::jstatic('org::allbinary::game::score::displayable::HighScoresCanvas', 'NAME')));
     return $self;
 }
 
@@ -64,7 +64,7 @@ sub setMyCanvas {
     my ($self, $displayable) = @_;
         if ((Scalar::Util::blessed($self->{displayable}) && $self->{displayable}->isa('org::allbinary::graphics::displayable::MyCanvas'))) {
             if ($displayable->hasChild($self->{displayable})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("Child Displayable is already set for: ")->append($self->{stringUtil}->toString($displayable))->toString(), $self, $self->{SET_DISPLAYABLE});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Child Displayable is already set for: ")->append($self->{stringUtil}->toString($displayable))), $self, $self->{SET_DISPLAYABLE});
                 return;
             }
         }
@@ -94,19 +94,20 @@ sub getOpenGlReadydisplayable {
 
 sub setRunnable {
     my ($self, $runnable) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($runnable))->toString(), $self, $self->{SET_RUNNABLE});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($runnable))), $self, $self->{SET_RUNNABLE});
         $self->{runnable} = $runnable;
-        if ($self->{usedRunnable} != $self->{runnable}) {
+        if (!java::lang::Object::jsame($self->{usedRunnable}, $self->{runnable})
+            ) {
             $self->update();
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE_WAS_ALREADY_IN_USE})->append($self->{stringUtil}->toString($runnable))->toString(), $self, $self->{SET_RUNNABLE});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE_WAS_ALREADY_IN_USE})->append($self->{stringUtil}->toString($runnable))), $self, $self->{SET_RUNNABLE});
         }
 }
 
 
 sub clearRunnable {
     my ($self) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE})->append($self->{stringUtil}->toString('org::allbinary::thread::NullRunnable'->getInstance()))->toString(), $self, $self->{CLEAR_RUNNABLE});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE})->append($self->{stringUtil}->toString('org::allbinary::thread::NullRunnable'->getInstance()))), $self, $self->{CLEAR_RUNNABLE});
         $self->setUsedRunnable('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance());
 }
 
@@ -118,17 +119,17 @@ sub update {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
             my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
             $stringMaker->append($self->{stringUtil}->toString($self->{openGlReadydisplayable}));
-            if ($org::allbinary::game::layer::SWTUtil::isSWT && !$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringMaker->append($commonSeps->{SPACE})->append($org::allbinary::game::layer::SWTUtil::SWT)->append($commonSeps->{SPACE})->append($self->{RUNNABLE})->append($self->{stringUtil}->toString('org::allbinary::thread::NullRunnable'->getInstance()))->toString(), $self, $self->{commonStrings}->{UPDATE});
+            if (($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT')) && !($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append($commonSeps->{SPACE})->append(($org::allbinary::game::layer::SWTUtil::SWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'SWT')))->append($commonSeps->{SPACE})->append($self->{RUNNABLE})->append($self->{stringUtil}->toString('org::allbinary::thread::NullRunnable'->getInstance()))), $self, $self->{commonStrings}->{UPDATE});
                 $self->setUsedRunnable('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance());
             } elsif ('org::allbinary::J2MEUtil'->isHTML()) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringMaker->append($commonSeps->{SPACE})->append('org::allbinary::graphics::GraphicsStrings'->getInstance()->{HTML})->append($commonSeps->{SPACE})->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($self->{runnable}))->toString(), $self, $self->{commonStrings}->{UPDATE});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append($commonSeps->{SPACE})->append('org::allbinary::graphics::GraphicsStrings'->getInstance()->{HTML})->append($commonSeps->{SPACE})->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($self->{runnable}))), $self, $self->{commonStrings}->{UPDATE});
                 $self->setUsedRunnable($self->{runnable});
             } elsif ((Scalar::Util::blessed($self->{openGlReadydisplayable}) && $self->{openGlReadydisplayable}->isa('org::allbinary::game::displayable::canvas::DemoCanvas')) || (Scalar::Util::blessed($self->{openGlReadydisplayable}) && $self->{openGlReadydisplayable}->isa('org::allbinary::game::displayable::canvas::AllBinaryGameCanvas')) || $features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringMaker->append($commonSeps->{SPACE})->append('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}->toString())->append($commonSeps->{SPACE})->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($self->{runnable}))->toString(), $self, $self->{commonStrings}->{UPDATE});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append($commonSeps->{SPACE})->append(java::lang::Object::jstring('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))->append($commonSeps->{SPACE})->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($self->{runnable}))), $self, $self->{commonStrings}->{UPDATE});
                 $self->setUsedRunnable($self->{runnable});
             } else {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringMaker->append($self->{RUNNABLE})->append($self->{stringUtil}->toString('org::allbinary::thread::NullRunnable'->getInstance()))->toString(), $self, $self->{commonStrings}->{UPDATE});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append($self->{RUNNABLE})->append($self->{stringUtil}->toString('org::allbinary::thread::NullRunnable'->getInstance()))), $self, $self->{commonStrings}->{UPDATE});
                 $self->setUsedRunnable('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance());
             }
         }
@@ -149,7 +150,7 @@ sub getUsedRunnable {
 
 sub setUsedRunnable {
     my ($self, $usedRunnable) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($self->{runnable}))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP})->append($self->{stringUtil}->toString($usedRunnable))->toString(), $self, $self->{SET_USED_RUNNABLE});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{RUNNABLE})->append($self->{stringUtil}->toString($self->{runnable}))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP})->append($self->{stringUtil}->toString($usedRunnable))), $self, $self->{SET_USED_RUNNABLE});
         $self->{usedRunnable} = $usedRunnable;
 }
 

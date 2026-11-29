@@ -24,24 +24,28 @@ use parent -norequire,'org::allbinary::input::automation::actions::script::condi
 
 sub setInputRobotInterface {
     my ($self, $inputRobotInterface) = @_;
+    return $self->SUPER::setInputRobotInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::automation::robot::InputRobotInterface'))) && __PACKAGE__->can('SUPER::setInputRobotInterface');
     die "abstract method setInputRobotInterface";
 }
 
 
 sub getInputRobotInterface {
     my ($self) = @_;
+    return $self->SUPER::getInputRobotInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputRobotInterface');
     die "abstract method getInputRobotInterface";
 }
 
 
 sub getTime {
     my ($self) = @_;
+    return $self->SUPER::getTime(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTime');
     die "abstract method getTime";
 }
 
 
 sub setTime {
     my ($self, $time) = @_;
+    return $self->SUPER::setTime(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setTime');
     die "abstract method setTime";
 }
 

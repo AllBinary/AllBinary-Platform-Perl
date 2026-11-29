@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onVirtualKeyboardEvent {
     my ($self, $virtualKeyboardEvent) = @_;
+    return $self->SUPER::onVirtualKeyboardEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onVirtualKeyboardEvent');
     die "abstract method onVirtualKeyboardEvent";
 }
 

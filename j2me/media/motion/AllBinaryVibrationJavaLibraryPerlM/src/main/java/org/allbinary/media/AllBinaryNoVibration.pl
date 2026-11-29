@@ -30,6 +30,7 @@ sub new {
 
 sub vibrate {
     my ($self, $duration, $type, $volume) = @_;
+    return $self->SUPER::vibrate(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::vibrate');
 }
 
 use java::lang::Object ();

@@ -43,6 +43,7 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
         my $result = $booleanFactory->{TRUE};
         my $string = $self->{textFieldItem}->getString();
@@ -61,6 +62,7 @@ sub isValid {
 
 sub toList {
     my ($self) = @_;
+    return $self->SUPER::toList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toList');
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         my $string = $self->{textFieldItem}->getString();
         my $textLength = length($string);
@@ -69,9 +71,9 @@ sub toList {
             my $label = $self->{textFieldItem}->getLabel();
             my $name = substr($label, 0, (length($label) - 2) - (0));
             if ($textLength < $self->{min}) {
-                $list->add('org::allbinary::logic::string::StringMaker'->new()->append($name)->append(" is to short")->toString());
+                $list->add(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($name)->append(" is to short")));
             } elsif ($textLength > $self->{max}) {
-                $list->add('org::allbinary::logic::string::StringMaker'->new()->append($name)->append(" is to long")->toString());
+                $list->add(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($name)->append(" is to long")));
             }
         }
         return $list;

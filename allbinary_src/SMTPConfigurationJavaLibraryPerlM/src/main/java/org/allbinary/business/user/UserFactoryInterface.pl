@@ -24,6 +24,7 @@ no warnings 'experimental::try';
 # throws Exception
 sub getInstance {
     my ($self, $hashMap) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
     die "abstract method getInstance";
 }
 

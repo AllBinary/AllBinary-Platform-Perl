@@ -54,6 +54,7 @@ sub new {
 
 sub onHealthChange {
     my ($self, $newX2) = @_;
+    return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onHealthChange');
         $self->{x2} = $newX2;
         my $quarter = (POSIX::floor(($self->{allbinaryLayer}->getWidth()) / (2 ** (2))));
         if ($self->{x2} > $quarter * 3) {
@@ -74,13 +75,14 @@ sub onHealthChange {
 
 sub getY {
     my ($self) = @_;
+    return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
         my $basicHudFactory = 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance();
         if ($self->{location} == $basicHudFactory->{TOPLEFT}) {
-            return $self->{allbinaryLayer}->getViewPosition()->getY() - 4;
+            return unpack('l', pack('L', ($self->{allbinaryLayer}->getViewPosition()->getY() - 4) & 0xffffffff));
         } elsif ($self->{location} == $basicHudFactory->{BOTTOMLEFT}) {
-            return $self->{allbinaryLayer}->getViewPosition()->getY2() + 4;
+            return unpack('l', pack('L', ($self->{allbinaryLayer}->getViewPosition()->getY2() + 4) & 0xffffffff));
         }
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 use java::lang::Object ();

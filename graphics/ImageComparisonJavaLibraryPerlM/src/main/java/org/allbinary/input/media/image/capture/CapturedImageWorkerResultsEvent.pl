@@ -40,18 +40,21 @@ sub new {
 
 sub getBufferedImage {
     my ($self) = @_;
+    return $self->SUPER::getBufferedImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBufferedImage');
         return $self->{bufferedImage};
 }
 
 
 sub setBufferedImage {
     my ($self, $bufferedImage) = @_;
+    return $self->SUPER::setBufferedImage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setBufferedImage');
         $self->{bufferedImage} = $bufferedImage;
 }
 
 
 sub getFrame {
     my ($self) = @_;
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
         return $self->{frame};
 }
 

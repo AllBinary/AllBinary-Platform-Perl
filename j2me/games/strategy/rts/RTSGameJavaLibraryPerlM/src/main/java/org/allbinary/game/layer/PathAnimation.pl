@@ -45,6 +45,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->{allBinaryGameLayerManagerP} = $allBinaryGameLayerManager;
 }
 
@@ -52,11 +53,13 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         try {
             my $waypointBehaviorBase = $self->{pathFindingLayer}->getWaypointBehavior();
             if (defined($waypointBehaviorBase)) {
@@ -67,7 +70,7 @@ sub paintXY {
                     my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
                     my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
                     my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-                    my $geographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                    my $geographicMapCellPosition = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
                     my $nextPoint = undef;
                     my $point = undef;
                     my $start = $size - 2;

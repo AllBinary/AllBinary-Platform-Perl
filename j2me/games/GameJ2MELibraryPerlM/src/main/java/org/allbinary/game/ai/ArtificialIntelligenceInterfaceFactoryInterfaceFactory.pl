@@ -48,7 +48,7 @@ sub getInstance {
 
 sub getInstanceFromCollection {
     my ($self, $hashtable) = @_;
-        my $typeInteger = $hashtable->get($org::allbinary::game::ai::BasicAI::ID);
+        my $typeInteger = $hashtable->get(($org::allbinary::game::ai::BasicAI::ID // java::lang::Object::jstatic('org::allbinary::game::ai::BasicAI', 'ID')));
         my $type = int($typeInteger);
         my $artificialIntelligenceInterfaceFactoryInterface = $self->{list}->{objectArray}->[$type - 1];
         return $artificialIntelligenceInterfaceFactoryInterface;

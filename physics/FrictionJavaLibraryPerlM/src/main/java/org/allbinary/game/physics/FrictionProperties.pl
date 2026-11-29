@@ -30,7 +30,7 @@ sub new {
 
 sub friction {
     my ($self, $velocityProperties, $nominator) = @_;
-        $org::allbinary::game::physics::velocity::DragVelocityBehavior::instance->reduce($velocityProperties, $nominator, 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator());
+        ($org::allbinary::game::physics::velocity::DragVelocityBehavior::instance // java::lang::Object::jstatic('org::allbinary::game::physics::velocity::DragVelocityBehavior', 'instance'))->reduce($velocityProperties, $nominator, 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator());
 }
 
 use java::lang::Object ();

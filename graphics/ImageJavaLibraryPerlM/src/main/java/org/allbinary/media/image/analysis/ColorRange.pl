@@ -47,7 +47,7 @@ sub new {
 
 sub getMinRed {
     my ($self) = @_;
-        return $self->{minRed};
+        return unpack('l', pack('L', ($self->{minRed}) & 0xffffffff));
 }
 
 
@@ -59,7 +59,7 @@ sub setMinRed {
 
 sub getMaxRed {
     my ($self) = @_;
-        return $self->{maxRed};
+        return unpack('l', pack('L', ($self->{maxRed}) & 0xffffffff));
 }
 
 
@@ -71,7 +71,7 @@ sub setMaxRed {
 
 sub getMinGreen {
     my ($self) = @_;
-        return $self->{minGreen};
+        return unpack('l', pack('L', ($self->{minGreen}) & 0xffffffff));
 }
 
 
@@ -83,7 +83,7 @@ sub setMinGreen {
 
 sub getMaxGreen {
     my ($self) = @_;
-        return $self->{maxGreen};
+        return unpack('l', pack('L', ($self->{maxGreen}) & 0xffffffff));
 }
 
 
@@ -95,7 +95,7 @@ sub setMaxGreen {
 
 sub getMinBlue {
     my ($self) = @_;
-        return $self->{minBlue};
+        return unpack('l', pack('L', ($self->{minBlue}) & 0xffffffff));
 }
 
 
@@ -107,7 +107,7 @@ sub setMinBlue {
 
 sub getMaxBlue {
     my ($self) = @_;
-        return $self->{maxBlue};
+        return unpack('l', pack('L', ($self->{maxBlue}) & 0xffffffff));
 }
 
 
@@ -147,7 +147,7 @@ sub toString {
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         $stringBuffer->append("getMaxBlue(): ");
         $stringBuffer->appendint($self->getMaxBlue());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

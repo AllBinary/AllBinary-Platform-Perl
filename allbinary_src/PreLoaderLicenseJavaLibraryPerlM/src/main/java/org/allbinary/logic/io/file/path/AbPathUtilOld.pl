@@ -48,14 +48,14 @@ sub new {
 # throws Exception
 sub getExtension_j1_1 {
     my ($self, $abFilePath) = @_;
-        return $self->getExtension($abFilePath->toString());
+        return $self->getExtension(java::lang::Object::jstring($abFilePath));
 }
 
 
 # throws Exception
 sub getExtension_j1_2 {
     my ($self, $abPath) = @_;
-        return $self->getExtension($abPath->toString());
+        return $self->getExtension(java::lang::Object::jstring($abPath));
 }
 
 
@@ -67,7 +67,7 @@ sub getExtension_j1_3 {
         }
         my $beginIndex = length($filePath) - $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN;
         my $extension = substr($filePath, $beginIndex + 1);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("FileExtension: " . $extension, $self, "getExtension()");
         }
         return $extension;
@@ -75,29 +75,29 @@ sub getExtension_j1_3 {
 
 sub getExtension {
     my ($invocant, @arguments) = @_;
-    return $invocant->getExtension_j1(@arguments) if scalar(@arguments) == 1;
+    return getExtension_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getExtension takes " . scalar(@arguments) . " arguments";
 }
 
 sub getExtension_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getExtension_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getExtension_j1_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getExtension_j1_3(@arguments);
+    return getExtension_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbFilePath'));
+    return getExtension_j1_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbPath'));
+    return getExtension_j1_3($invocant, @arguments);
 }
 
 
 # throws Exception
 sub getWithoutExtension_j1_1 {
     my ($self, $abFilePath) = @_;
-        return $self->getWithoutExtension($abFilePath->toString());
+        return $self->getWithoutExtension(java::lang::Object::jstring($abFilePath));
 }
 
 
 # throws Exception
 sub getWithoutExtension_j1_2 {
     my ($self, $abPath) = @_;
-        return $self->getWithoutExtension($abPath->toString());
+        return $self->getWithoutExtension(java::lang::Object::jstring($abPath));
 }
 
 
@@ -109,7 +109,7 @@ sub getWithoutExtension_j1_3 {
         }
         my $endIndex = length($filePath) - $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN;
         my $pathWithoutExtension = substr($filePath, 0, ($endIndex) - (0));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("FileWithoutExtension: " . $pathWithoutExtension, $self, "getWithoutExtension()");
         }
         return $pathWithoutExtension;
@@ -117,15 +117,15 @@ sub getWithoutExtension_j1_3 {
 
 sub getWithoutExtension {
     my ($invocant, @arguments) = @_;
-    return $invocant->getWithoutExtension_j1(@arguments) if scalar(@arguments) == 1;
+    return getWithoutExtension_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getWithoutExtension takes " . scalar(@arguments) . " arguments";
 }
 
 sub getWithoutExtension_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getWithoutExtension_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getWithoutExtension_j1_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->getWithoutExtension_j1_3(@arguments);
+    return getWithoutExtension_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbFilePath'));
+    return getWithoutExtension_j1_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbPath'));
+    return getWithoutExtension_j1_3($invocant, @arguments);
 }
 
 
@@ -142,7 +142,7 @@ sub isValid {
 
 sub isValidStart {
     my ($self, $path) = @_;
-        if (substr($path, 0, 1) == $self->{abPathData}->{SEPARATORCHAR}) {
+        if (substr($path, 0, 1) eq $self->{abPathData}->{SEPARATORCHAR}) {
             return 1;
         } else {
             return 0;
@@ -155,7 +155,7 @@ sub isValidEnd {
         if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
             return 0;
         }
-        if (substr($path, length($path) - 1, 1) == $self->{abPathData}->{SEPARATORCHAR}) {
+        if (substr($path, length($path) - 1, 1) eq $self->{abPathData}->{SEPARATORCHAR}) {
             return 1;
         } else {
             return 0;
@@ -165,7 +165,7 @@ sub isValidEnd {
 
 sub adjustStart {
     my ($self, $path) = @_;
-        if (!$self->isValidStart($path)) {
+        if (!($self->isValidStart($path))) {
             $path = $self->{abPathData}->{SEPARATOR} . $path;
         }
         return $path;
@@ -174,7 +174,7 @@ sub adjustStart {
 
 sub adjustEnd {
     my ($self, $path) = @_;
-        if (!$self->isValidEnd($path)) {
+        if (!($self->isValidEnd($path))) {
             $path = $path . $self->{abPathData}->{SEPARATOR};
         }
         return $path;

@@ -45,23 +45,27 @@ sub new {
 # throws Exception
 sub setThread {
     my ($self, $thread) = @_;
+    return $self->SUPER::setThread(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setThread');
 }
 
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         return $self->{running};
 }
 
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{running} = $running;
 }
 
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
@@ -73,7 +77,7 @@ sub run {
                 $filePathStringBuffer->append($self->{savedCaptureGenericProfileDataWorkerType}->getPath());
                 $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($frame))));
                 $filePathStringBuffer->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
-                my $filePath = $filePathStringBuffer->toString();
+                my $filePath = java::lang::Object::jstring($filePathStringBuffer);
                 $self->{logUtil}->putF("Loading Image File Path: " . $filePath, $self, $self->{commonStrings}->{RUN});
                 my $file = 'java::io::File'->new($filePath);
                 if ($file->isFile()) {

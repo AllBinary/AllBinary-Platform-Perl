@@ -71,13 +71,13 @@ sub shutdown {
 sub createPlayer {
     my ($class, $resource) = @_;
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{SOUND})) {
-            if ('org::allbinary::TsUtil'->getInstance()->compareTo($resource, $javax::microedition::media::Manager::TONE_DEVICE_LOCATOR) == 0) {
+            if ('org::allbinary::TsUtil'->getInstance()->compareTo($resource, ($javax::microedition::media::Manager::TONE_DEVICE_LOCATOR // java::lang::Object::jstatic('javax::microedition::media::Manager', 'TONE_DEVICE_LOCATOR'))) == 0) {
                 return 'javax::microedition::media::Manager'->createPlayer($resource);
             } else {
                 return 'javax::microedition::media::Manager'->createPlayer(substr($resource, 0, (length($resource) - 4) - (0)));
             }
         } else {
-            return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+            return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
         }
 }
 

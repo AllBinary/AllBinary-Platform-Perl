@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{tiledLayerP} = undef unless exists $self->{tiledLayerP};
     $self->{debugColor} = undef unless exists $self->{debugColor};
-    $self->{font2} = 'javax::microedition::lcdui::Font'->getFont($javax::microedition::lcdui::Font::FACE_SYSTEM, $javax::microedition::lcdui::Font::STYLE_PLAIN, 4);
+    $self->{font2} = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), 4);
 }
 
 
@@ -42,12 +42,14 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{tiledLayerP}->paint($graphics);
 }
 
 
 sub paintDebug {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintDebug(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintDebug');
         my $font = $graphics->getFont();
         $graphics->setFont($self->{font2});
         $graphics->setColor($self->{debugColor});
@@ -74,8 +76,8 @@ sub paintDebug {
                     next;
                 }
                 $tile--;
-                $stringMaker->delete(0, $stringMaker->length());
-                $graphics->drawString($stringMaker->appendint($columnIndex)->append($commonSeps->{COMMA})->appendint($rowIndex)->append($commonSeps->{COLON})->appendint($tile)->toString(), $x + 5, $y + 10, 0);
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $graphics->drawString(java::lang::Object::jstring($stringMaker->appendint($columnIndex)->append($commonSeps->{COMMA})->appendint($rowIndex)->append($commonSeps->{COLON})->appendint($tile)), $x + 5, $y + 10, 0);
             }
         }
         $graphics->setFont($font);
@@ -84,6 +86,7 @@ sub paintDebug {
 
 sub moveDXY {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::moveDXY(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::moveDXY');
         $self->{tiledLayerP}->move($dx, $dy);
         $self->SUPER::moveDXY(-$dx, -$dy);
 }
@@ -91,6 +94,7 @@ sub moveDXY {
 
 sub setPosition {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::setPosition(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setPosition');
         $self->{tiledLayerP}->setPosition($x, $y);
         $self->SUPER::setPosition(-$x, -$y, $z);
 }
@@ -98,49 +102,57 @@ sub setPosition {
 
 sub getTiledLayer {
     my ($self) = @_;
+    return $self->SUPER::getTiledLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTiledLayer');
         return $self->{tiledLayerP};
 }
 
 
 sub getCellWidth {
     my ($self) = @_;
-        return $self->{tiledLayerP}->getCellWidth();
+    return $self->SUPER::getCellWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellWidth');
+        return unpack('l', pack('L', ($self->{tiledLayerP}->getCellWidth()) & 0xffffffff));
 }
 
 
 sub getCellHeight {
     my ($self) = @_;
-        return $self->{tiledLayerP}->getCellHeight();
+    return $self->SUPER::getCellHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellHeight');
+        return unpack('l', pack('L', ($self->{tiledLayerP}->getCellHeight()) & 0xffffffff));
 }
 
 
 sub getCell {
     my ($self, $col, $row) = @_;
-        return $self->{tiledLayerP}->getCell($col, $row);
+    return $self->SUPER::getCell(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getCell');
+        return unpack('l', pack('L', ($self->{tiledLayerP}->getCell($col, $row)) & 0xffffffff));
 }
 
 
 sub getColumns {
     my ($self) = @_;
-        return $self->{tiledLayerP}->getColumns();
+    return $self->SUPER::getColumns(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColumns');
+        return unpack('l', pack('L', ($self->{tiledLayerP}->getColumns()) & 0xffffffff));
 }
 
 
 sub getRows {
     my ($self) = @_;
-        return $self->{tiledLayerP}->getRows();
+    return $self->SUPER::getRows(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRows');
+        return unpack('l', pack('L', ($self->{tiledLayerP}->getRows()) & 0xffffffff));
 }
 
 
 sub setCell {
     my ($self, $col, $row, $index) = @_;
+    return $self->SUPER::setCell(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setCell');
         $self->{tiledLayerP}->setCell($col, $row, $index);
 }
 
 
 sub getAnimatedTile {
     my ($self, $animationTileIndex) = @_;
-        return $self->{tiledLayerP}->getAnimatedTile($animationTileIndex);
+    return $self->SUPER::getAnimatedTile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getAnimatedTile');
+        return unpack('l', pack('L', ($self->{tiledLayerP}->getAnimatedTile($animationTileIndex)) & 0xffffffff));
 }
 
 use java::lang::Object ();

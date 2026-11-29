@@ -36,6 +36,7 @@ sub new {
 
 sub setHighScoresArray {
     my ($self, $highScoresArrayP) = @_;
+    return $self->SUPER::setHighScoresArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHighScoresArray');
         $self->SUPER::setHighScoresArray($highScoresArrayP);
         $self->{circularIndexUtil}->setSize(scalar(@{$self->{highScoresArrayP}}));
 }
@@ -43,6 +44,7 @@ sub setHighScoresArray {
 
 sub getNextHighScores {
     my ($self) = @_;
+    return $self->SUPER::getNextHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNextHighScores');
         my $highScores = $self->{highScoresArrayP}->[$self->{circularIndexUtil}->getIndex()];
         my $index = 0;
         while (($highScores->getTotal() < 1 || $self->{lastIndex} == $self->{circularIndexUtil}->getIndex()) && $index < scalar(@{$self->{highScoresArrayP}})) {
@@ -57,6 +59,7 @@ sub getNextHighScores {
 
 sub isAnyHighScores {
     my ($self) = @_;
+    return $self->SUPER::isAnyHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAnyHighScores');
         if (scalar(@{$self->{highScoresArrayP}}) < 1) {
             return 0;
         }

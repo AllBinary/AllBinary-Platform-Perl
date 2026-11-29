@@ -40,7 +40,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::identification::GroupCommonFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::identification::GroupCommonFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::identification::GroupCommonFactory::instance = 'org::allbinary::game::identification::GroupCommonFactory'->new();
         }
         return $org::allbinary::game::identification::GroupCommonFactory::instance;

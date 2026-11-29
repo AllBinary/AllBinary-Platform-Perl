@@ -165,7 +165,7 @@ sub toStringAt {
         if ($elapsed > 0) {
             my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
             my $elapsedAsString = ("" . ($elapsed));
-            return 'org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString)->toString();
+            return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString));
         } else {
             return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
         }
@@ -179,7 +179,7 @@ sub toString {
         if ($elapsed > 0) {
             my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
             my $elapsedAsString = ("" . ($elapsed));
-            return 'org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString)->toString();
+            return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString));
         } else {
             return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
         }

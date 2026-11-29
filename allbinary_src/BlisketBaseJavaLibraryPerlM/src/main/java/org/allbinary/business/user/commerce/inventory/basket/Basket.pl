@@ -81,7 +81,7 @@ sub getTotalWeight {
                 $totalWeight->add(("" . ($weightFloat)));
             }
         }
-        return $totalWeight->toString();
+        return java::lang::Object::jstring($totalWeight);
 }
 
 
@@ -127,7 +127,7 @@ sub getSubTotal {
                 my $itemInterface = $inventoryEntity->getItem($product);
                 my $productTotal = $itemInterface->getPrice();
                 $productTotal->multiply(int($self->getNumberOf($product)));
-                $subTotal->add($productTotal->toString());
+                $subTotal->add(java::lang::Object::jstring($productTotal));
             }
         }
         return $subTotal;

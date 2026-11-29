@@ -36,6 +36,7 @@ sub new {
 
 sub visit {
     my ($self, $anyType) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $value = $anyType;
         if (length($value) < 2) {
             my $charValue = substr($value, 0, 1);
@@ -61,6 +62,7 @@ sub visit {
 
 sub isLetter {
     my ($self, $charValue) = @_;
+    return $self->SUPER::isLetter(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isLetter');
         my $value = ord($charValue);
         return ($value > 64 && $value < 91) || ($value > 96 && $value < 123);
 }

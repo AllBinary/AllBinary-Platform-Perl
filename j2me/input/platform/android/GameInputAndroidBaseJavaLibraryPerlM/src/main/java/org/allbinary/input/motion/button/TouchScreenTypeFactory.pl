@@ -41,21 +41,21 @@ sub update {
         my $touchScreenTypesFactory = 'org::allbinary::input::motion::button::TouchScreenTypesFactory'->getInstance();
         my $configuration = $activity->getResources()->getConfiguration();
         my $touchScreen = $configuration->{touchscreen};
-        if ($touchScreen == $android::content::res::Configuration::TOUCHSCREEN_FINGER) {
+        if ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_FINGER // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_FINGER'))) {
             $touchScreenFactory->setTouchScreenType($touchScreenTypesFactory->{FINGER});
-            if (!$touchScreenFactory->isTouch()) {
+            if (!($touchScreenFactory->isTouch())) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", $self, $commonStrings->{PROCESS});
                 $touchScreenFactory->setTouch(1);
             }
-        } elsif ($touchScreen == $android::content::res::Configuration::TOUCHSCREEN_STYLUS) {
+        } elsif ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_STYLUS // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_STYLUS'))) {
             $touchScreenFactory->setTouchScreenType($touchScreenTypesFactory->{STYLUS});
-            if (!$touchScreenFactory->isTouch()) {
+            if (!($touchScreenFactory->isTouch())) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", $self, $commonStrings->{PROCESS});
                 $touchScreenFactory->setTouch(1);
             }
-        } elsif ($touchScreen == $android::content::res::Configuration::TOUCHSCREEN_NOTOUCH) {
+        } elsif ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_NOTOUCH // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_NOTOUCH'))) {
             $touchScreenFactory->setTouchScreenType($touchScreenTypesFactory->{NOTOUCH});
-        } elsif ($touchScreen == $android::content::res::Configuration::TOUCHSCREEN_UNDEFINED) {
+        } elsif ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_UNDEFINED // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_UNDEFINED'))) {
             $touchScreenFactory->setTouchScreenType($touchScreenTypesFactory->{UNDEFINED});
         }
 }

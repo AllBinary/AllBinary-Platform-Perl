@@ -44,6 +44,7 @@ sub getInstance {
 
 sub update {
     my ($self, $originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 9) && __PACKAGE__->can('SUPER::update');
         try {
             $self->{imageScaleUtil}->scale2($originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY);
         } catch ($e) {

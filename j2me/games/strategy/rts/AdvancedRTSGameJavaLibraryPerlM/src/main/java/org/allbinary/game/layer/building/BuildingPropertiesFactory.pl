@@ -42,7 +42,7 @@ sub getInstance {
 
 sub getEfficiencyPerLevel {
     my ($self, $buildingLayer) = @_;
-        return 10000 / $buildingLayer->getMaxLevel() + 10000 % $buildingLayer->getMaxLevel();
+        return unpack('l', pack('L', (10000 / $buildingLayer->getMaxLevel() + 10000 % $buildingLayer->getMaxLevel()) & 0xffffffff));
 }
 
 

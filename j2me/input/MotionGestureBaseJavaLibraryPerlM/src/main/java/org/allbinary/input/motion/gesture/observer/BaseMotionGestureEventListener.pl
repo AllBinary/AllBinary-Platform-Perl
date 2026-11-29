@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 
 sub onMotionGestureEvent {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::onMotionGestureEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onMotionGestureEvent');
     die "abstract method onMotionGestureEvent";
 }
 
 
 sub onScrolledMotionGestureEvent {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::onScrolledMotionGestureEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onScrolledMotionGestureEvent');
     die "abstract method onScrolledMotionGestureEvent";
 }
 

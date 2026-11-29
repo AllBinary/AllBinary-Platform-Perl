@@ -39,7 +39,7 @@ sub new {
 
 sub getLevel {
     my ($self) = @_;
-        return $self->{level};
+        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
 }
 
 

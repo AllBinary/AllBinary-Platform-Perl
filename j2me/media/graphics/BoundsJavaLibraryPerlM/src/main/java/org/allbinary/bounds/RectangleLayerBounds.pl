@@ -31,6 +31,7 @@ sub new {
 
 sub visit {
     my ($self, $boundsVisitorInterface) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         if ($boundsVisitorInterface->getX() > $self->{rectangle}->getMaxX()) {
             $boundsVisitorInterface->maxX();
         }

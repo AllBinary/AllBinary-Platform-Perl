@@ -72,8 +72,8 @@ sub add {
         my $helpSet = $inputRobotInterface->getHelpSet();
         if (defined($self->{helpSetListenerInterface})) {
             if (defined($helpSet)) {
-                if (!'org::allbinary::logic::java::help::JavaHelpSetNotifier'->isNotified($helpSet)) {
-                    my $helpSetEvent = 'javax::help::event::HelpSetEvent'->new($self, $helpSet, $javax::help::event::HelpSetEvent::HELPSET_ADDED);
+                if (!('org::allbinary::logic::java::help::JavaHelpSetNotifier'->isNotified($helpSet))) {
+                    my $helpSetEvent = 'javax::help::event::HelpSetEvent'->new($self, $helpSet, ($javax::help::event::HelpSetEvent::HELPSET_ADDED // java::lang::Object::jstatic('javax::help::event::HelpSetEvent', 'HELPSET_ADDED')));
                     $self->{helpSetListenerInterface}->helpSetAdded($helpSetEvent);
                 }
             } else {
@@ -112,8 +112,8 @@ sub loadLibraries_j1 {
 
 sub loadLibraries {
     my ($invocant, @arguments) = @_;
-    return $invocant->loadLibraries_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->loadLibraries_j1(@arguments) if scalar(@arguments) == 1;
+    return loadLibraries_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return loadLibraries_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method loadLibraries takes " . scalar(@arguments) . " arguments";
 }
 
@@ -164,8 +164,8 @@ sub get_j1 {
 
 sub get {
     my ($invocant, @arguments) = @_;
-    return $invocant->get_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->get_j1(@arguments) if scalar(@arguments) == 1;
+    return get_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return get_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method get takes " . scalar(@arguments) . " arguments";
 }
 

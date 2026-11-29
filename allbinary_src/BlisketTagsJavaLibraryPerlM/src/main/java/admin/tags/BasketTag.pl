@@ -39,12 +39,14 @@ sub new {
 
 sub setCommand {
     my ($self, $command) = @_;
+    return $self->SUPER::setCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCommand');
         $self->{command} = $command;
 }
 
 
 sub setStoreName {
     my ($self, $value) = @_;
+    return $self->SUPER::setStoreName(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStoreName');
         $self->{storeName} = $value;
 }
 
@@ -52,6 +54,7 @@ sub setStoreName {
 # throws LicensingException
 sub isBasketEmpty {
     my ($self) = @_;
+    return $self->SUPER::isBasketEmpty(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isBasketEmpty');
         try {
             my $anyType = 'admin::taghelpers::BasketHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("isBasketEmpty", undef);
@@ -66,6 +69,7 @@ sub isBasketEmpty {
 # throws LicensingException
 sub addItemToBasket {
     my ($self) = @_;
+    return $self->SUPER::addItemToBasket(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addItemToBasket');
         try {
             my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("addItemToBasket", undef);
@@ -80,6 +84,7 @@ sub addItemToBasket {
 # throws LicensingException
 sub removeItemFromBasket {
     my ($self) = @_;
+    return $self->SUPER::removeItemFromBasket(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeItemFromBasket');
         try {
             my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("removeItemFromBasket", undef);
@@ -94,6 +99,7 @@ sub removeItemFromBasket {
 # throws LicensingException
 sub adjustBasket {
     my ($self) = @_;
+    return $self->SUPER::adjustBasket(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::adjustBasket');
         try {
             my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("adjustBasket", undef);
@@ -108,30 +114,31 @@ sub adjustBasket {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->{command})) {
                 $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
                 $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-                if (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::INSERT) == 0) {
-                    if (!$self->addItemToBasket()) {
+                if (($self->{command} cmp ($org::allbinary::business::user::commerce::inventory::basket::BasketData::INSERT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'INSERT'))) == 0) {
+                    if (!($self->addItemToBasket())) {
                         $self->{pageContext}->getOut()->println("Item is not currently being sold.<p/>");
                     }
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::DELETE) == 0) {
+                } elsif (($self->{command} cmp ($org::allbinary::business::user::commerce::inventory::basket::BasketData::DELETE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'DELETE'))) == 0) {
                     $self->removeItemFromBasket();
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::ADJUST) == 0) {
+                } elsif (($self->{command} cmp ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ADJUST // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ADJUST'))) == 0) {
                     $self->adjustBasket();
-                } elsif (($self->{command} cmp $org::allbinary::business::user::commerce::inventory::basket::BasketData::ISEMPTY) == 0) {
+                } elsif (($self->{command} cmp ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ISEMPTY // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ISEMPTY'))) == 0) {
                     if ($self->isBasketEmpty()) {
-                        return $self->{EVAL_BODY_INCLUDE};
+                        return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
                     } else {
-                        return java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY');
+                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 0xffffffff));
                     }
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

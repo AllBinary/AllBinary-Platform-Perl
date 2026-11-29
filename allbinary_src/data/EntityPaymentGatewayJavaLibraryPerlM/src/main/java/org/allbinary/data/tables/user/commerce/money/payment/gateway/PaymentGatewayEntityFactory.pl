@@ -36,7 +36,7 @@ sub getInstance {
             return 'org::allbinary::data::tables::user::commerce::money::payment::gateway::PaymentGatewayEntity'->new();
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
                 $logUtil->put($commonStrings->{EXCEPTION}, "PaymentGatewayEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;

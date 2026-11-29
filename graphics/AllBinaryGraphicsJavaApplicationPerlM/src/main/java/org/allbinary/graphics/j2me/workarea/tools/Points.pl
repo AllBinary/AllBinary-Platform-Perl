@@ -65,7 +65,7 @@ sub isValid {
 
 sub getSize {
     my ($self) = @_;
-        return $self->{pointVector}->size();
+        return unpack('l', pack('L', ($self->{pointVector}->size()) & 0xffffffff));
 }
 
 use java::lang::Object ();

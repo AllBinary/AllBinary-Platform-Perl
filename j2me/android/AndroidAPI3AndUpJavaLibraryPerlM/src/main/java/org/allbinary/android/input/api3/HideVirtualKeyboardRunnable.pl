@@ -40,7 +40,7 @@ sub run {
     my ($self) = @_;
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         try {
-            my $inputMethodManager = $self->{activity}->getSystemService($android::content::Context::INPUT_METHOD_SERVICE);
+            my $inputMethodManager = $self->{activity}->getSystemService(($android::content::Context::INPUT_METHOD_SERVICE // java::lang::Object::jstatic('android::content::Context', 'INPUT_METHOD_SERVICE')));
             my $viewCompositeInterface = $self->{activity};
             if (!defined($viewCompositeInterface)) {
                 'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Activity Null", $self);

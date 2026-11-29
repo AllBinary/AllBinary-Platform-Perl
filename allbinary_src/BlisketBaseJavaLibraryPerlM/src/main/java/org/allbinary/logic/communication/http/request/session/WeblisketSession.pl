@@ -69,43 +69,43 @@ sub getId {
 
 sub setPassword {
     my ($self, $password) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::UserData::PASSWORD, $password);
+        $self->{session}->setAttribute(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD')), $password);
 }
 
 
 sub setUserName {
     my ($self, $userName) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::UserData::USERNAME, $userName);
+        $self->{session}->setAttribute(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')), $userName);
 }
 
 
 sub setPaymentMethod {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString(), $value);
+        $self->{session}->setAttribute(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))), $value);
 }
 
 
 sub setAuthenticated_j0 {
     my ($self) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
 }
 
 
 sub setRole {
     my ($self, $aRole) = @_;
-        $self->{session}->setAttribute($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $aRole);
+        $self->{session}->setAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $aRole);
 }
 
 
 sub setAttempts {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::ATTEMPTS, $value);
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::ATTEMPTS // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'ATTEMPTS')), $value);
 }
 
 
 sub setTimeout {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT, $value);
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'TIMEOUT')), $value);
 }
 
 
@@ -117,43 +117,43 @@ sub setStoreName {
 
 sub getWebAppPath {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::globals::GLOBALS2::WEBAPPPATH);
+        return $self->{session}->getAttribute(($org::allbinary::globals::GLOBALS2::WEBAPPPATH // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'WEBAPPPATH')));
 }
 
 
 sub getUserName {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::UserData::USERNAME);
+        return $self->{session}->getAttribute(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
 }
 
 
 sub getPassword {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::UserData::PASSWORD);
+        return $self->{session}->getAttribute(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD')));
 }
 
 
 sub getPaymentMethod {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
+        return $self->{session}->getAttribute(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
 }
 
 
 sub getAuthentication {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED);
+        return $self->{session}->getAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')));
 }
 
 
 sub getAttempts {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::ATTEMPTS);
+        return $self->{session}->getAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::ATTEMPTS // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'ATTEMPTS')));
 }
 
 
 sub getTimeout {
     my ($self) = @_;
-        return $self->{session}->getAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT);
+        return $self->{session}->getAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'TIMEOUT')));
 }
 
 
@@ -166,7 +166,7 @@ sub getStoreName {
 # throws Exception
 sub getRole {
     my ($self) = @_;
-        my $userRole = $self->{session}->getAttribute($org::allbinary::business::user::role::UserRoleData::NAME->toString());
+        my $userRole = $self->{session}->getAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
         if (defined($userRole)) {
             return 'org::allbinary::business::user::role::UserRoleB'->getRole($userRole->getBasicUserRole()->getRole());
         } else {
@@ -180,7 +180,7 @@ sub getOrder {
     my ($self) = @_;
         my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getStoreName());
         my $basketName = $storeFrontInterface->getBasketName();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($basketName)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($basketName))) {
             my $orderInterface = $self->{session}->getAttribute($basketName);
             if (!defined($orderInterface)) {
                 $orderInterface = 'org::allbinary::business::user::commerce::inventory::order::Order'->new('org::allbinary::business::user::commerce::inventory::basket::Basket'->new());
@@ -195,23 +195,23 @@ sub getOrder {
 
 sub setAuthenticated_j1 {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE_STRING});
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE_STRING});
 }
 
 sub setAuthenticated {
     my ($invocant, @arguments) = @_;
-    return $invocant->setAuthenticated_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->setAuthenticated_j1(@arguments) if scalar(@arguments) == 1;
+    return setAuthenticated_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return setAuthenticated_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method setAuthenticated takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub clear {
     my ($self) = @_;
-        $self->{session}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED);
-        $self->{session}->removeAttribute($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT);
-        $self->{session}->removeAttribute($org::allbinary::business::user::role::UserRoleData::NAME->toString());
-        $self->{session}->removeAttribute($org::allbinary::business::user::UserData::USERNAME);
+        $self->{session}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')));
+        $self->{session}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'TIMEOUT')));
+        $self->{session}->removeAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
+        $self->{session}->removeAttribute(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
 }
 
 
@@ -231,7 +231,7 @@ sub removeBasket {
     my ($self) = @_;
         my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getStoreName());
         my $basketName = $storeFrontInterface->getBasketName();
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($basketName)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($basketName))) {
             $self->{session}->removeAttribute($basketName);
         }
 }

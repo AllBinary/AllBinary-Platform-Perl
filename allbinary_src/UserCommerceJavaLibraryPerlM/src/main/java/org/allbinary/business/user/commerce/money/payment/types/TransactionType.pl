@@ -37,7 +37,7 @@ sub new {
 
 sub isEqual {
     my ($self, $transactionType) = @_;
-        if (($self->toString() cmp $transactionType->toString()) == 0) {
+        if ((java::lang::Object::jstring($self) cmp java::lang::Object::jstring($transactionType)) == 0) {
             return 1;
         } else {
             return 0;

@@ -92,7 +92,7 @@ sub _new1_1 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->getFormData('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             $self->{logUtil}->putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", $self, "StoreFront");
         }
         $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance("Admin"));
@@ -116,7 +116,7 @@ sub _new1_2 {
 
 sub isColumn {
     my ($self, $columnName) = @_;
-        if (($columnName cmp 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}) == 0 || ($columnName cmp $org::allbinary::business::user::UserData::MAINEMAIL) == 0) {
+        if (($columnName cmp 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}) == 0 || ($columnName cmp ($org::allbinary::business::user::UserData::MAINEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAINEMAIL'))) == 0) {
             return 1;
         } else {
             return 0;
@@ -139,8 +139,8 @@ sub createPath_j3 {
 
 sub createPath {
     my ($invocant, @arguments) = @_;
-    return $invocant->createPath_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->createPath_j3(@arguments) if scalar(@arguments) == 3;
+    return createPath_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return createPath_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method createPath takes " . scalar(@arguments) . " arguments";
 }
 
@@ -202,7 +202,7 @@ sub getFormData {
 
 sub isNameValid {
     my ($self) = @_;
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{name}, $self->{MINSTORENAMELENGTH}, $self->{MAXCHAR})) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{name}, $self->{MINSTORENAMELENGTH}, $self->{MAXCHAR}))) {
             return 0;
         } else {
             my $isEscapedCharactersContained = 0;
@@ -230,76 +230,76 @@ sub isValid {
         my $valid = 1;
         $valid = $self->isNameValid();
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{homeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired($self->{homeHostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{homeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{homeHostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{hostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired($self->{hostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{hostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{hostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{testHomeHostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{testHomeHostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{testHostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{testHostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{imagePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{imagePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{staticPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{staticPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{categoryPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{categoryPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{inventoryControl}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired($self->{inventoryControl}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{subStores}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{subStores}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{tagLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{tagLocation}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidRequired($self->{packageLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired($self->{packageLocation}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{ftp}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{ftpPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{ftpUserName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{ftpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{ftpPassword}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{testFtp}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{testFtpPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{testFtpUserName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
         if ($valid == 1) {
@@ -313,12 +313,12 @@ sub isValid {
 sub nameValidationInfo {
     my ($self) = @_;
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isValidRequired($self->{name}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+        if (!($stringValidationUtil->isValidRequired($self->{name}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Name is invalid. Must be < ");
             $stringBuffer->appendint($self->{MAXCHAR});
             $stringBuffer->append(" and > 0 characters.<br>");
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         }
         return $self->{EMPTY_STRING};
 }
@@ -330,91 +330,91 @@ sub validationInfo {
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->nameValidationInfo());
-            if (!$stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Basket name is invalid. Must be < ");
                 $stringBuffer->appendint($self->{MAXCHAR});
                 $stringBuffer->append(" and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{homeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired($self->{homeHostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Home host name is invalid. Must be < ");
                 $stringBuffer->appendint($self->{MAXCHAR});
                 $stringBuffer->append(" and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{homeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{homeHostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Home host name path is invalid. Must be < ");
                 $stringBuffer->appendint($self->{MAXCHAR});
                 $stringBuffer->append(" and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{hostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired($self->{hostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Host name is invalid. Must be < ");
                 $stringBuffer->appendint($self->{MAXCHAR});
                 $stringBuffer->append(" and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{hostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{hostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Host name path is invalid. Must be < ");
                 $stringBuffer->appendint($self->{MAXCHAR});
                 $stringBuffer->append(" and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{testHomeHostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test home host name is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHomeHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{testHomeHostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test home host name path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHostName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{testHostName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test host name is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testHostNamePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{testHostNamePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test host name path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{imagePath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{imagePath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Image path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{staticPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{staticPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Static path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{categoryPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired(java::lang::Object::jstring($self->{categoryPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Category path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{inventoryControl}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired($self->{inventoryControl}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Inventory control is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{subStores}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{subStores}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Sub stores is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{tagLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{tagLocation}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Tag location is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{packageLocation}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidRequired($self->{packageLocation}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Package location is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{ftp}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Ftp is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{ftpPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Ftp path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{ftpUserName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Ftp username is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{ftpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{ftpPassword}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Ftp password is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtp}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{testFtp}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test ftp is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPath}->toString(), $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired(java::lang::Object::jstring($self->{testFtpPath}), $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test ftp Path is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtpUserName}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{testFtpUserName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test ftp username is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            if (!$stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR})) {
+            if (!($stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Test ftp password is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -496,7 +496,7 @@ sub getHomeHostName {
 
 sub getHomeHostNamePath {
     my ($self) = @_;
-        return $self->{homeHostNamePath}->toString();
+        return java::lang::Object::jstring($self->{homeHostNamePath});
 }
 
 
@@ -508,7 +508,7 @@ sub getHostName {
 
 sub getHostNamePath {
     my ($self) = @_;
-        return $self->{hostNamePath}->toString();
+        return java::lang::Object::jstring($self->{hostNamePath});
 }
 
 
@@ -520,7 +520,7 @@ sub getTestHomeHostName {
 
 sub getTestHomeHostNamePath {
     my ($self) = @_;
-        return $self->{testHomeHostNamePath}->toString();
+        return java::lang::Object::jstring($self->{testHomeHostNamePath});
 }
 
 
@@ -532,19 +532,19 @@ sub getTestHostName {
 
 sub getTestHostNamePath {
     my ($self) = @_;
-        return $self->{testHostNamePath}->toString();
+        return java::lang::Object::jstring($self->{testHostNamePath});
 }
 
 
 sub getStaticPath {
     my ($self) = @_;
-        return $self->{staticPath}->toString();
+        return java::lang::Object::jstring($self->{staticPath});
 }
 
 
 sub getCategoryPath {
     my ($self) = @_;
-        return $self->{categoryPath}->toString();
+        return java::lang::Object::jstring($self->{categoryPath});
 }
 
 
@@ -617,13 +617,13 @@ sub getTestFtpPassword {
 
 sub getFtpPath {
     my ($self) = @_;
-        return $self->{ftpPath}->toString();
+        return java::lang::Object::jstring($self->{ftpPath});
 }
 
 
 sub getTestFtpPath {
     my ($self) = @_;
-        return $self->{testFtpPath}->toString();
+        return java::lang::Object::jstring($self->{testFtpPath});
 }
 
 
@@ -755,8 +755,8 @@ sub getPackageLocation_j1 {
 
 sub getPackageLocation {
     my ($invocant, @arguments) = @_;
-    return $invocant->getPackageLocation_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getPackageLocation_j1(@arguments) if scalar(@arguments) == 1;
+    return getPackageLocation_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getPackageLocation_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getPackageLocation takes " . scalar(@arguments) . " arguments";
 }
 
@@ -827,13 +827,13 @@ sub setTestFtpPath {
 sub createDirectories {
     my ($self) = @_;
         my $storeAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() + $self->getCurrentHomeHostNamePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        if (!$self->{directory}->create($storeAbPath)) {
+        if (!($self->{directory}->create($storeAbPath))) {
             return 0;
         }
-        if (!$self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getCategoryPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}))) {
+        if (!($self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getCategoryPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})))) {
             return 0;
         }
-        if (!$self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}))) {
+        if (!($self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})))) {
             return 0;
         }
         return 1;
@@ -844,31 +844,31 @@ sub createDirectories {
 sub install {
     my ($self, $current, $total) = @_;
         try {
-            if (!$self->createDirectories()) {
+            if (!($self->createDirectories())) {
                 die ("Unable to create store directories");
             }
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
             $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
-            my $viewPath = $stringBuffer->toString();
-            $stringBuffer->delete(0, $stringBuffer->length());
+            my $viewPath = java::lang::Object::jstring($stringBuffer);
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($viewPath);
             $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{INSTALLPATH});
-            my $fromDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $stringBuffer->delete(0, $stringBuffer->length());
+            my $fromDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($viewPath);
             $stringBuffer->append("special");
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            my $fromSpecialDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            $stringBuffer->delete(0, $stringBuffer->length());
+            my $fromSpecialDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($viewPath);
             $stringBuffer->append($self->getName());
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            my $toDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            my $toDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
             if ($current == 0) {
-                if (!$self->{directory}->create($toDirectoryAbPath)) {
-                    die ("Unable to create store view directory: " . $toDirectoryAbPath->toString());
+                if (!($self->{directory}->create($toDirectoryAbPath))) {
+                    die ("Unable to create store view directory: " . java::lang::Object::jstring($toDirectoryAbPath));
                 }
             }
             my $viewTotal = int(($total * 85) / 100);
@@ -891,7 +891,7 @@ sub install {
                 $self->installMedia($fromDirectoryAbPath, $current - $installTotal, $total - $installTotal);
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "install()", $e);
             }
             die $e;
@@ -910,17 +910,17 @@ sub installViews {
 sub installResources {
     my ($self, $fromDirectoryAbPath, $current, $total) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($fromDirectoryAbPath->toString());
+        $stringBuffer->append(java::lang::Object::jstring($fromDirectoryAbPath));
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
         $stringBuffer->append("Resources");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $installCategoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $stringBuffer->delete(0, $stringBuffer->length());
+        my $installCategoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
         $stringBuffer->append($self->getCurrentHomeHostNamePath());
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
         $stringBuffer->append($self->getCategoryPath());
-        my $categoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        my $categoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($installCategoryAbPath, $categoryAbPath, 1, 0, $current, $total);
 }
 
@@ -929,12 +929,12 @@ sub installResources {
 sub installMedia {
     my ($self, $fromDirectoryAbPath, $current, $total) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($fromDirectoryAbPath->toString());
+        $stringBuffer->append(java::lang::Object::jstring($fromDirectoryAbPath));
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
         $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{TEMPLATEPATH});
         $stringBuffer->append("images");
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $viewStoreImagesDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        my $viewStoreImagesDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         my $storeAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() + $self->getCurrentHomeHostNamePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($viewStoreImagesDirectoryAbPath, $storeAbPath, 1, 0, $current, $total);
 }
@@ -946,16 +946,16 @@ sub toVector {
         my $dataVector = 'org::allbinary::util::BasicArrayListD'->new();
         $dataVector->add($self->{name});
         $dataVector->add($self->{homeHostName});
-        $dataVector->add($self->{homeHostNamePath}->toString());
+        $dataVector->add(java::lang::Object::jstring($self->{homeHostNamePath}));
         $dataVector->add($self->{hostName});
-        $dataVector->add($self->{hostNamePath}->toString());
+        $dataVector->add(java::lang::Object::jstring($self->{hostNamePath}));
         $dataVector->add($self->{testHomeHostName});
-        $dataVector->add($self->{testHomeHostNamePath}->toString());
+        $dataVector->add(java::lang::Object::jstring($self->{testHomeHostNamePath}));
         $dataVector->add($self->{testHostName});
-        $dataVector->add($self->{testHostNamePath}->toString());
-        $dataVector->add($self->{imagePath}->toString());
-        $dataVector->add($self->{staticPath}->toString());
-        $dataVector->add($self->{categoryPath}->toString());
+        $dataVector->add(java::lang::Object::jstring($self->{testHostNamePath}));
+        $dataVector->add(java::lang::Object::jstring($self->{imagePath}));
+        $dataVector->add(java::lang::Object::jstring($self->{staticPath}));
+        $dataVector->add(java::lang::Object::jstring($self->{categoryPath}));
         $dataVector->add($self->{inventoryControl});
         my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
         $dataVector->add($contextConfigurationDomDocumentMapping->toDomDocumentString());
@@ -963,15 +963,15 @@ sub toVector {
         $dataVector->add($self->{tagLocation});
         $dataVector->add($self->{packageLocation});
         $dataVector->add($self->{ftp});
-        $dataVector->add($self->{ftpPath}->toString());
+        $dataVector->add(java::lang::Object::jstring($self->{ftpPath}));
         $dataVector->add($self->{ftpUserName});
         $dataVector->add($self->{ftpPassword});
         $dataVector->add($self->{testFtp});
-        $dataVector->add($self->{testFtpPath}->toString());
+        $dataVector->add(java::lang::Object::jstring($self->{testFtpPath}));
         $dataVector->add($self->{testFtpUserName});
         $dataVector->add($self->{testFtpPassword});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $dataVector->add($time);
         $dataVector->add($time);
         return $dataVector;
@@ -985,16 +985,16 @@ sub toHashMap {
         my $dataHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
         $dataHashMap->put($storeFrontData->{NAME}, $self->{name});
         $dataHashMap->put($storeFrontData->{HOMEHOSTNAME}, $self->{homeHostName});
-        $dataHashMap->put($storeFrontData->{HOMEHOSTNAMEPATH}, $self->{homeHostNamePath}->toString());
+        $dataHashMap->put($storeFrontData->{HOMEHOSTNAMEPATH}, java::lang::Object::jstring($self->{homeHostNamePath}));
         $dataHashMap->put($storeFrontData->{HOSTNAME}, $self->{hostName});
-        $dataHashMap->put($storeFrontData->{HOSTNAMEPATH}, $self->{hostNamePath}->toString());
+        $dataHashMap->put($storeFrontData->{HOSTNAMEPATH}, java::lang::Object::jstring($self->{hostNamePath}));
         $dataHashMap->put($storeFrontData->{TESTHOMEHOSTNAME}, $self->{testHomeHostName});
-        $dataHashMap->put($storeFrontData->{TESTHOMEHOSTNAMEPATH}, $self->{testHomeHostNamePath}->toString());
+        $dataHashMap->put($storeFrontData->{TESTHOMEHOSTNAMEPATH}, java::lang::Object::jstring($self->{testHomeHostNamePath}));
         $dataHashMap->put($storeFrontData->{TESTHOSTNAME}, $self->{testHostName});
-        $dataHashMap->put($storeFrontData->{TESTHOSTNAMEPATH}, $self->{testHostNamePath}->toString());
-        $dataHashMap->put($storeFrontData->{IMAGEPATH}, $self->{imagePath}->toString());
-        $dataHashMap->put($storeFrontData->{STATICPATH}, $self->{staticPath}->toString());
-        $dataHashMap->put($storeFrontData->{CATEGORYPATH}, $self->{categoryPath}->toString());
+        $dataHashMap->put($storeFrontData->{TESTHOSTNAMEPATH}, java::lang::Object::jstring($self->{testHostNamePath}));
+        $dataHashMap->put($storeFrontData->{IMAGEPATH}, java::lang::Object::jstring($self->{imagePath}));
+        $dataHashMap->put($storeFrontData->{STATICPATH}, java::lang::Object::jstring($self->{staticPath}));
+        $dataHashMap->put($storeFrontData->{CATEGORYPATH}, java::lang::Object::jstring($self->{categoryPath}));
         $dataHashMap->put($storeFrontData->{INVENTORYCONTROL}, $self->{inventoryControl});
         my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
         $dataHashMap->put($storeFrontData->{CONFIGURATION}, $contextConfigurationDomDocumentMapping->toDomDocumentString());
@@ -1002,15 +1002,15 @@ sub toHashMap {
         $dataHashMap->put($storeFrontData->{TAGLOCATION}, $self->{tagLocation});
         $dataHashMap->put($storeFrontData->{PACKAGELOCATION}, $self->{packageLocation});
         $dataHashMap->put($storeFrontData->{FTP}, $self->{ftp});
-        $dataHashMap->put($storeFrontData->{FTPPATH}, $self->{ftpPath}->toString());
+        $dataHashMap->put($storeFrontData->{FTPPATH}, java::lang::Object::jstring($self->{ftpPath}));
         $dataHashMap->put($storeFrontData->{FTPUSERNAME}, $self->{ftpUserName});
         $dataHashMap->put($storeFrontData->{FTPPASSWORD}, $self->{ftpPassword});
         $dataHashMap->put($storeFrontData->{TESTFTP}, $self->{testFtp});
-        $dataHashMap->put($storeFrontData->{TESTFTPPATH}, $self->{testFtpPath}->toString());
+        $dataHashMap->put($storeFrontData->{TESTFTPPATH}, java::lang::Object::jstring($self->{testFtpPath}));
         $dataHashMap->put($storeFrontData->{TESTFTPUSERNAME}, $self->{testFtpUserName});
         $dataHashMap->put($storeFrontData->{TESTFTPPASSWORD}, $self->{testFtpPassword});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $dataHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $dataHashMap;
 }

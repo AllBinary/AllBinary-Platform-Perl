@@ -39,6 +39,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         my $size = scalar(@{$self->{artificialIntelligenceInterfaceArray}});
         for (my $index = 0; $index < $size; $index++) {
             $self->{artificialIntelligenceInterfaceArray}->[$index]->processAI($allBinaryLayerManager);
@@ -48,6 +49,7 @@ sub processAI {
 
 sub getArtificialIntelligenceInterface {
     my ($self) = @_;
+    return $self->SUPER::getArtificialIntelligenceInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getArtificialIntelligenceInterface');
         return $self->{artificialIntelligenceInterfaceArray};
 }
 

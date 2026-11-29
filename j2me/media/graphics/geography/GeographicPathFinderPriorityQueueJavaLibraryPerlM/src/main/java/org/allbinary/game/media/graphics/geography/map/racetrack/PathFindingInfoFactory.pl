@@ -55,6 +55,7 @@ sub new {
 # throws Exception
 sub getInstancePathFindingInfo {
     my ($self, $geographicMapInterface, $mapArray) = @_;
+    return $self->SUPER::getInstancePathFindingInfo(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::getInstancePathFindingInfo');
         my $pathFindingInfo = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new($self->{pathFindingInfo}->getPathFindingNodeCostInfoFactoryInterface(), 'org::allbinary::util::BasicArrayListS'->new(1), 'org::allbinary::util::BasicArrayListS'->new(1));
         'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance()->init();
         $self->init($geographicMapInterface, $pathFindingInfo, $mapArray);
@@ -67,6 +68,7 @@ sub getInstancePathFindingInfo {
 # throws Exception
 sub init {
     my ($self, $geographicMapInterface, $pathFindingInfo, $mapArray) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'))) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::init($geographicMapInterface, $pathFindingInfo, $mapArray);
         $self->buildPathFindingNodes($geographicMapInterface, $pathFindingInfo, $mapArray);
 }
@@ -75,12 +77,14 @@ sub init {
 # throws Exception
 sub buildPathFindingNodesForCellPosition {
     my ($self, $geographicMapInterface, $pathFindingInfo, $mapArray, $cellPosition) = @_;
+    return $self->SUPER::buildPathFindingNodesForCellPosition(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::buildPathFindingNodesForCellPosition');
 }
 
 
 # throws Exception
 sub buildPathFindingNodes {
     my ($self, $geographicMapInterface, $pathFindingInfo, $mapArray) = @_;
+    return $self->SUPER::buildPathFindingNodes(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'))) && __PACKAGE__->can('SUPER::buildPathFindingNodes');
         my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
         my $totalColumns = $allBinaryTiledLayer->getColumns();

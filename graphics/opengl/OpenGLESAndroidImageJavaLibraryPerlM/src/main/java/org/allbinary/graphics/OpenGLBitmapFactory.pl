@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::Op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{ARGB_8888} = 'org::allbinary::graphics::OpenGLBitmapConfig'->new($android::graphics::Bitmap::Config->{ARGB_8888});
+    $self->{ARGB_8888} = 'org::allbinary::graphics::OpenGLBitmapConfig'->new(($android::graphics::Bitmap::Config // java::lang::Object::jstatic('android::graphics::Bitmap', 'Config'))->{ARGB_8888});
 }
 
 sub new {
@@ -37,6 +37,7 @@ sub createBitmap_j3 {
 # throws IOException
 sub decodeStream {
     my ($self, $inputStream) = @_;
+    return $self->SUPER::decodeStream(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::decodeStream');
         return 'org::allbinary::graphics::OpenGLBitmap'->new('android::graphics::BitmapFactory'->decodeStream($inputStream));
 }
 
@@ -48,14 +49,15 @@ sub createBitmap_j1 {
 
 sub createBitmap {
     my ($invocant, @arguments) = @_;
-    return $invocant->createBitmap_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->createBitmap_j1(@arguments) if scalar(@arguments) == 1;
+    return createBitmap_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return createBitmap_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return $invocant->SUPER::createBitmap(@arguments) if __PACKAGE__->can('SUPER::createBitmap');
     die "No method createBitmap takes " . scalar(@arguments) . " arguments";
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::lcdui::Image ();
 # use android::graphics::Bitmap ();
 # use android::graphics::BitmapFactory ();

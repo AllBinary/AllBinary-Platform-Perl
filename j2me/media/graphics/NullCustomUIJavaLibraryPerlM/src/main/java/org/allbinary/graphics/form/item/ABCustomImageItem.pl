@@ -25,7 +25,8 @@ sub new {
 
 sub getImage {
     my ($self) = @_;
-        return $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+    return $self->SUPER::getImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImage');
+        return ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
 }
 
 use java::lang::Object ();

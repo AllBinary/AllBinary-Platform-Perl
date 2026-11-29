@@ -59,9 +59,9 @@ sub createTransformer_j2 {
         my $transformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
         $transformerFactory->setAttribute($self->{INDENT_NUMBER}, $indent);
         my $transformer = $transformerFactory->newTransformer();
-        $transformer->setOutputProperty($javax::xml::transform::OutputKeys::ENCODING, 'org::allbinary::logic::java::characters::CharacterSetData'->getInstance()->{UTF_8});
-        $transformer->setOutputProperty($javax::xml::transform::OutputKeys::OMIT_XML_DECLARATION, ($ignoreDeclaration ? $booleanFactory->{YES} : $booleanFactory->{NO}));
-        $transformer->setOutputProperty($javax::xml::transform::OutputKeys::INDENT, $booleanFactory->{YES});
+        $transformer->setOutputProperty(($javax::xml::transform::OutputKeys::ENCODING // java::lang::Object::jstatic('javax::xml::transform::OutputKeys', 'ENCODING')), 'org::allbinary::logic::java::characters::CharacterSetData'->getInstance()->{UTF_8});
+        $transformer->setOutputProperty(($javax::xml::transform::OutputKeys::OMIT_XML_DECLARATION // java::lang::Object::jstatic('javax::xml::transform::OutputKeys', 'OMIT_XML_DECLARATION')), ($ignoreDeclaration ? $booleanFactory->{YES} : $booleanFactory->{NO}));
+        $transformer->setOutputProperty(($javax::xml::transform::OutputKeys::INDENT // java::lang::Object::jstatic('javax::xml::transform::OutputKeys', 'INDENT')), $booleanFactory->{YES});
         return $transformer;
 }
 
@@ -80,8 +80,8 @@ sub createTransformer_j0 {
 
 sub createTransformer {
     my ($invocant, @arguments) = @_;
-    return $invocant->createTransformer_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->createTransformer_j0(@arguments) if scalar(@arguments) == 0;
+    return createTransformer_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return createTransformer_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method createTransformer takes " . scalar(@arguments) . " arguments";
 }
 
@@ -100,7 +100,7 @@ sub formatWithTransformer {
         my $document = 'javax::xml::parsers::DocumentBuilderFactory'->newInstance()->newDocumentBuilder()->parse($src);
         my $out = 'java::io::StringWriter'->new();
         $transformer->transform('javax::xml::transform::dom::DOMSource'->new($document), 'javax::xml::transform::stream::StreamResult'->new($out));
-        return $out->toString();
+        return java::lang::Object::jstring($out);
 }
 
 
@@ -114,7 +114,7 @@ sub toString {
             my $copyTransformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
             my $copyTransformer = $copyTransformerFactory->newTransformer();
             $copyTransformer->transform($domSource, $streamResult);
-            return $byteArrayOutputStream->toString();
+            return java::lang::Object::jstring($byteArrayOutputStream);
         } catch ($e) {
             die $e;
         }
@@ -122,8 +122,8 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::StringReader ();
+use java::io::ByteArrayOutputStream ();
+use java::io::StringReader ();
 # use java::io::StringWriter ();
 # use java::io::Writer ();
 # use javax::xml::parsers::DocumentBuilderFactory ();

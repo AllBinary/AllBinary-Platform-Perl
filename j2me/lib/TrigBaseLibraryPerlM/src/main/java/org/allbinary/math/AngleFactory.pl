@@ -108,7 +108,7 @@ sub main {
         for (my $index = 0; $index < 360; $index++) {
             $stringMaker->appendint($index)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->appendshort(((int($angleFactory->getClosestDirection($index)->getValue()) + 32768) % 65536 - 32768))->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         }
-        'org::allbinary::logic::communication::log::LogUtil'->getInstance()->putF($stringMaker->toString(), "main", "main");
+        'org::allbinary::logic::communication::log::LogUtil'->getInstance()->putF(java::lang::Object::jstring($stringMaker), "main", "main");
 }
 
 use java::lang::Object ();

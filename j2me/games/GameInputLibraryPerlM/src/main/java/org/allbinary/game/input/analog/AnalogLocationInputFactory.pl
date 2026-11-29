@@ -31,11 +31,12 @@ sub new {
 
 sub addPlayer {
     my ($self, $playerInputId) = @_;
-        my $analogLocationInput = $org::allbinary::game::input::analog::AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT;
+        my $analogLocationInput = ($org::allbinary::game::input::analog::AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT // java::lang::Object::jstatic('org::allbinary::game::input::analog::AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'));
         if ($playerInputId < $self->{list}->size()) {
             $analogLocationInput = $self->{list}->get($playerInputId);
         }
-        if ($analogLocationInput == $org::allbinary::game::input::analog::AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT) {
+        if (java::lang::Object::jsame($analogLocationInput, ($org::allbinary::game::input::analog::AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT // java::lang::Object::jstatic('org::allbinary::game::input::analog::AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT')))
+            ) {
             $analogLocationInput = 'org::allbinary::game::input::analog::AnalogLocationInput'->new($playerInputId);
             $self->{list}->add($analogLocationInput);
         }

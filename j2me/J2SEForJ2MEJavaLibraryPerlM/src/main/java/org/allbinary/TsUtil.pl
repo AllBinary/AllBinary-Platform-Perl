@@ -50,7 +50,7 @@ sub intBitsToFloat {
 
 sub hashCode {
     my ($self, $anyType) = @_;
-        return java::lang::Object::jhash($anyType);
+        return unpack('l', pack('L', (java::lang::Object::jhash($anyType)) & 0xffffffff));
 }
 
 
@@ -77,7 +77,7 @@ sub getRecord {
 
 sub compareTo {
     my ($self, $a, $b) = @_;
-        return ($a cmp $b);
+        return unpack('l', pack('L', (($a cmp $b)) & 0xffffffff));
 }
 
 
@@ -101,13 +101,13 @@ sub getClassClassLoader {
 
 sub toNumberFromChar {
     my ($self, $value) = @_;
-        return ord($value);
+        return unpack('l', pack('L', (ord($value)) & 0xffffffff));
 }
 
 
 sub toNumber {
     my ($self, $value) = @_;
-        return $value;
+        return unpack('l', pack('L', ($value) & 0xffffffff));
 }
 
 

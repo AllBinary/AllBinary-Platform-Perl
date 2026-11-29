@@ -37,26 +37,30 @@ sub get_j2 {
 
 sub get {
     my ($invocant, @arguments) = @_;
-    return $invocant->get_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->get_j2(@arguments) if scalar(@arguments) == 2;
+    return get_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return get_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return $invocant->SUPER::get(@arguments) if __PACKAGE__->can('SUPER::get');
     die "No method get takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub delete {
     my ($self, $value) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
     die "abstract method delete";
 }
 
 
 sub insert {
     my ($self, $values) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
     die "abstract method insert";
 }
 
 
 sub update {
     my ($self, $updatedValues) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
     die "abstract method update";
 }
 

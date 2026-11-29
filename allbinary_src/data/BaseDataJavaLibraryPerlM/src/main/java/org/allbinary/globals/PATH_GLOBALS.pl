@@ -45,27 +45,27 @@ sub new {
         my $abPathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
         $stringBuffer->append("data");
         $stringBuffer->append($abPathData->{SEPARATOR});
-        $self->{DATA_PATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{DATA_PATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{DATA_PATH});
         $stringBuffer->append('org::allbinary::string::CommonStrings'->getInstance()->{INIT});
         $stringBuffer->append($abPathData->{SEPARATOR});
-        $self->{INIT_PATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{INIT_PATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{DATA_PATH});
         $stringBuffer->append("log");
         $stringBuffer->append($abPathData->{SEPARATOR});
-        $self->{LOG_PATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{LOG_PATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{DATA_PATH});
         $stringBuffer->append("backup");
         $stringBuffer->append($abPathData->{SEPARATOR});
-        $self->{BACKUP_PATH} = $stringBuffer->toString();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $self->{BACKUP_PATH} = java::lang::Object::jstring($stringBuffer);
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{INIT_PATH});
         $stringBuffer->append("views");
         $stringBuffer->append($abPathData->{SEPARATOR});
-        $self->{VIEWS_PATH} = $stringBuffer->toString();
+        $self->{VIEWS_PATH} = java::lang::Object::jstring($stringBuffer);
     return $self;
 }
 

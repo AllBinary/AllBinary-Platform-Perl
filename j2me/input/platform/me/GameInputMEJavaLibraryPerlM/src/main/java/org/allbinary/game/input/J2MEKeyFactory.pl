@@ -53,7 +53,8 @@ sub init {
 
 sub isSubmission {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{FIRE}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{FIRE})
+            ) {
             return 1;
         }
         return 0;
@@ -62,7 +63,8 @@ sub isSubmission {
 
 sub isDelete {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{GAME_D}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{GAME_D})
+            ) {
             return 1;
         }
         return 0;
@@ -77,7 +79,8 @@ sub isBackSpace {
 
 sub isUp {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{UP}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{UP})
+            ) {
             return 1;
         }
         return 0;
@@ -86,7 +89,8 @@ sub isUp {
 
 sub isDown {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{DOWN}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{DOWN})
+            ) {
             return 1;
         }
         return 0;
@@ -95,7 +99,8 @@ sub isDown {
 
 sub isLeft {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{LEFT}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{LEFT})
+            ) {
             return 1;
         }
         return 0;
@@ -104,7 +109,8 @@ sub isLeft {
 
 sub isRight {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{RIGHT}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{RIGHT})
+            ) {
             return 1;
         }
         return 0;
@@ -113,7 +119,8 @@ sub isRight {
 
 sub isEnter {
     my ($self, $input) = @_;
-        if ($input == $self->{gameKeyFactory}->{FIRE}) {
+        if (java::lang::Object::jsame($input, $self->{gameKeyFactory}->{FIRE})
+            ) {
             return 1;
         }
         return 0;

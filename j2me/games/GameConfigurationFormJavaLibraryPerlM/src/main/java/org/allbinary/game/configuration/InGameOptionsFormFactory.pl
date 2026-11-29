@@ -37,7 +37,8 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::configuration::InGameOptionsFormFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::configuration::InGameOptionsFormFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::configuration::InGameOptionsFormFactory::instance = 'org::allbinary::game::configuration::InGameOptionsFormFactory'->new();
         }
         return $org::allbinary::game::configuration::InGameOptionsFormFactory::instance;
@@ -47,7 +48,8 @@ sub getInstance {
 sub init {
     my ($self, $commandListener, $initInterface, $title, $backgrounBasicColor, $foregroundBasicColor) = @_;
         try {
-            if ($self->{SINGLETON} == 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm()) {
+            if (java::lang::Object::jsame($self->{SINGLETON}, 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm())
+            ) {
                 $initInterface->init();
                 $self->{SINGLETON} = 'org::allbinary::game::configuration::InGameOptionsForm'->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
             }

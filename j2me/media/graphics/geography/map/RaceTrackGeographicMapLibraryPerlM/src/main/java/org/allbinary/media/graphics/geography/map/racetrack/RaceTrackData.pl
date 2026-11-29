@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{tileSetImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
-    $self->{miniTileSetImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+    $self->{tileSetImage} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
+    $self->{miniTileSetImage} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
     $self->{cellWidth} = 0;
     $self->{cellHeight} = 0;
     $self->{miniCellWidth} = 0;
@@ -83,7 +83,7 @@ sub setCellWidth {
 
 sub getCellWidth {
     my ($self) = @_;
-        return $self->{cellWidth};
+        return unpack('l', pack('L', ($self->{cellWidth}) & 0xffffffff));
 }
 
 
@@ -95,7 +95,7 @@ sub setCellHeight {
 
 sub getCellHeight {
     my ($self) = @_;
-        return $self->{cellHeight};
+        return unpack('l', pack('L', ($self->{cellHeight}) & 0xffffffff));
 }
 
 
@@ -137,7 +137,7 @@ sub setMiniTileSetImage {
 
 sub getMiniCellWidth {
     my ($self) = @_;
-        return $self->{miniCellWidth};
+        return unpack('l', pack('L', ($self->{miniCellWidth}) & 0xffffffff));
 }
 
 
@@ -149,7 +149,7 @@ sub setMiniCellWidth {
 
 sub getMiniCellHeight {
     my ($self) = @_;
-        return $self->{miniCellHeight};
+        return unpack('l', pack('L', ($self->{miniCellHeight}) & 0xffffffff));
 }
 
 

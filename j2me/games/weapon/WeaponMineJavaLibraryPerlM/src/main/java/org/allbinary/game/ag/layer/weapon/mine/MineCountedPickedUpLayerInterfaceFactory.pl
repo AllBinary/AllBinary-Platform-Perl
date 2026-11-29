@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory';
 
-tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub { $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY };
+tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub { ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -53,6 +53,7 @@ sub getInstance {
 
 sub getTotal {
     my ($self) = @_;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
         return 3;
 }
 
@@ -60,6 +61,7 @@ sub getTotal {
 # throws Exception
 sub getNextInstance {
     my ($self, $hashtable, $x, $y, $z) = @_;
+    return $self->SUPER::getNextInstance(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::getNextInstance');
         my $sourceLayerInterface = $hashtable->get($self->{smallIntegerSingletonFactory}->getAt(0));
         my $angle = $hashtable->get($self->{smallIntegerSingletonFactory}->getAt(1));
         my $scoreableInterface = $sourceLayerInterface;

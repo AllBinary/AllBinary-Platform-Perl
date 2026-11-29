@@ -30,7 +30,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::ag::layer::pickup::FallingPickupLayer'->new($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO);
+        return 'org::allbinary::game::ag::layer::pickup::FallingPickupLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')));
 }
 
 use java::lang::Object ();

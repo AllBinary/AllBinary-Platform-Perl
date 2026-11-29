@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub createPaintable {
     my ($class) = @_;
-        if ($org::allbinary::game::layer::SWTUtil::isSWT) {
+        if (($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
             return 'org::allbinary::game::layer::SWTBlackPaintable'->new();
         }
         return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
@@ -52,17 +52,20 @@ sub new {
 # throws Exception
 sub set {
     my ($self, $gl) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub move {
     my ($self) = @_;
+    return $self->SUPER::move(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::move');
 }
 
 
 sub getGameKeyEventList {
     my ($self) = @_;
+    return $self->SUPER::getGameKeyEventList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameKeyEventList');
         return $self->{gameKeyEventList};
 }
 
@@ -70,6 +73,7 @@ sub getGameKeyEventList {
 # throws Exception
 sub processInput {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
@@ -77,12 +81,14 @@ sub processInput {
 # throws Exception
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
@@ -90,6 +96,7 @@ sub onEvent {
 # throws Exception
 sub onViewPositionChangeEvent {
     my ($self) = @_;
+    return $self->SUPER::onViewPositionChangeEvent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onViewPositionChangeEvent');
         $self->onChangeEvent($self->{viewPositionEvent});
 }
 
@@ -97,6 +104,7 @@ sub onViewPositionChangeEvent {
 # throws Exception
 sub onChangeEvent {
     my ($self, $layerManagerEvent) = @_;
+    return $self->SUPER::onChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::view::event::ViewPositionEvent'))) && __PACKAGE__->can('SUPER::onChangeEvent');
         if ('org::allbinary::game::layer::GameLayerUtil'->isOnScreen($self)) {
             $self->setVisible(1);
         } else {
@@ -107,12 +115,14 @@ sub onChangeEvent {
 
 sub paintFirst {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintFirst(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintFirst');
         $self->{paintable}->paint($graphics);
 }
 
 
 sub paintDebug {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintDebug(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintDebug');
         my $viewPosition = $self->getViewPosition();
         my $viewX = $viewPosition->getX();
         my $viewY = $viewPosition->getY();
@@ -123,6 +133,7 @@ sub paintDebug {
 
 sub setWidth {
     my ($self, $width) = @_;
+    return $self->SUPER::setWidth(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWidth');
         $self->SUPER::setLayerWidth($width);
         $self->setHalfWidth(POSIX::floor(($width) / (2 ** (1))));
 }
@@ -130,6 +141,7 @@ sub setWidth {
 
 sub setHeight {
     my ($self, $height) = @_;
+    return $self->SUPER::setHeight(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHeight');
         $self->SUPER::setLayerHeight($height);
         $self->setHalfHeight(POSIX::floor(($height) / (2 ** (1))));
 }

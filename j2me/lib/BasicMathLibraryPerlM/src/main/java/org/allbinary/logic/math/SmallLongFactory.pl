@@ -95,7 +95,7 @@ sub getString {
     my ($self, $index) = @_;
         my $i = $index + $self->{NEGATIVE_MAX};
         if (!defined($self->{STRING_ARRAY}->[$i])) {
-            $self->{STRING_ARRAY}->[$i] = $self->{INTEGER_ARRAY}->[$i]->toString();
+            $self->{STRING_ARRAY}->[$i] = java::lang::Object::jstring($self->{INTEGER_ARRAY}->[$i]);
         }
         return $self->{STRING_ARRAY}->[$i];
 }

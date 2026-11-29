@@ -42,7 +42,7 @@ sub getCustomMapArray {
 # throws Exception
 sub getCustomType {
     my ($self, $column, $row, $currentType) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 use java::lang::Object ();

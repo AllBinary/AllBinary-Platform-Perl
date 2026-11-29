@@ -52,7 +52,7 @@ sub new {
 
 sub create {
     my ($self, $width, $height) = @_;
-        my $display = $org::microemu::app::BareMain::shell->getDisplay();
+        my $display = ($org::microemu::app::BareMain::shell // java::lang::Object::jstatic('org::microemu::app::BareMain', 'shell'))->getDisplay();
         return 'org::eclipse::swt::graphics::Image'->new($display, $width, $height);
 }
 
@@ -135,22 +135,22 @@ sub createBufferedImage6 {
             $ratioX = $widthRatio;
             $ratioY = $heightRatio;
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->appendfloat($width)->append($self->{commonSeps}->{FORWARD_SLASH})->appendfloat($height)->append($self->{commonSeps}->{COLON})->appendint($newWidth)->append($self->{commonSeps}->{FORWARD_SLASH})->appendint($newHeight)->append($self->{commonSeps}->{COLON})->appendfloat($widthRatio)->append($self->{commonSeps}->{FORWARD_SLASH})->appendfloat($heightRatio)->toString(), $self, $self->{CREATE_BUFFERED_IMAGE});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->appendfloat($width)->append($self->{commonSeps}->{FORWARD_SLASH})->appendfloat($height)->append($self->{commonSeps}->{COLON})->appendint($newWidth)->append($self->{commonSeps}->{FORWARD_SLASH})->appendint($newHeight)->append($self->{commonSeps}->{COLON})->appendfloat($widthRatio)->append($self->{commonSeps}->{FORWARD_SLASH})->appendfloat($heightRatio)), $self, $self->{CREATE_BUFFERED_IMAGE});
         my $dx = 0.0;
         my $dy = 0.0;
-        if (!$scale && $allowTranslate) {
+        if (!($scale) && $allowTranslate) {
             $dx = ($newWidth - $width) / 2.0;
             $dy = ($newHeight - $height) / 2.0;
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Translate dx: ")->appendfloat($dx)->append(" dy: ")->appendfloat($dy)->toString(), $self, $self->{CREATE_BUFFERED_IMAGE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Translate dx: ")->appendfloat($dx)->append(" dy: ")->appendfloat($dy)), $self, $self->{CREATE_BUFFERED_IMAGE});
         }
-        my $newBufferedImage = 'org::eclipse::swt::graphics::Image'->new($org::microemu::app::BareMain::shell->getDisplay(), $newWidth, $newHeight);
+        my $newBufferedImage = 'org::eclipse::swt::graphics::Image'->new(($org::microemu::app::BareMain::shell // java::lang::Object::jstatic('org::microemu::app::BareMain', 'shell'))->getDisplay(), $newWidth, $newHeight);
         my $gc = 'org::eclipse::swt::graphics::GC'->new($newBufferedImage);
         my $affineTransform = 'org::eclipse::swt::graphics::Transform'->new($gc->getDevice());
         $affineTransform->scale($ratioX, $ratioY);
         $affineTransform->translate($dx, $dy);
         $gc->setTransform($affineTransform);
-        $gc->setAntialias($org::eclipse::swt::SWT::ON);
-        $gc->setInterpolation($org::eclipse::swt::SWT::HIGH);
+        $gc->setAntialias(($org::eclipse::swt::SWT::ON // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'ON')));
+        $gc->setInterpolation(($org::eclipse::swt::SWT::HIGH // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'HIGH')));
         $gc->drawImage($bufferedImage, 0, 0, $bufferedImage->getBounds()->{width}, $bufferedImage->getBounds()->{height}, 0, 0, $newWidth, $newHeight);
         $gc->dispose();
         return $newBufferedImage;
@@ -159,22 +159,22 @@ sub createBufferedImage6 {
 
 sub drawTransformedImage {
     my ($self, $image, $parent, $dx, $dy, $width, $height) = @_;
-        my $imageCanvas = 'org::eclipse::swt::widgets::Canvas'->new($parent, $org::eclipse::swt::SWT::NONE);
+        my $imageCanvas = 'org::eclipse::swt::widgets::Canvas'->new($parent, ($org::eclipse::swt::SWT::NONE // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'NONE')));
         $imageCanvas->addPaintListener(do {
-            package org::eclipse::swt::events::PaintListener::AnonymousN70717 { our @ISA = ('org::eclipse::swt::events::PaintListener', 'java::lang::Object');
+            package org::allbinary::media::image::ImageUtil::AnonymousN70717 { our @ISA = ('org::eclipse::swt::events::PaintListener', 'java::lang::Object');
             
 
             sub paintControl {
                 my ($self, $event) = @_;
                 my $gc = $event->{gc};
                 my $affineTransform = 'org::eclipse::swt::graphics::Transform'->new($gc->getDevice());
-                $affineTransform->translate($dx, $dy);
-                $gc->setAntialias($org::eclipse::swt::SWT::ON);
-                $gc->setInterpolation($org::eclipse::swt::SWT::HIGH);
-                $gc->drawImage($image, 0, 0, $image->getBounds()->{width}, $image->getBounds()->{height}, 0, 0, $width, $height);
+                $affineTransform->translate($self->{jcaptures}->{dx}, $self->{jcaptures}->{dy});
+                $gc->setAntialias(($org::eclipse::swt::SWT::ON // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'ON')));
+                $gc->setInterpolation(($org::eclipse::swt::SWT::HIGH // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'HIGH')));
+                $gc->drawImage($self->{jcaptures}->{image}, 0, 0, $self->{jcaptures}->{image}->getBounds()->{width}, $self->{jcaptures}->{image}->getBounds()->{height}, 0, 0, $self->{jcaptures}->{width}, $self->{jcaptures}->{height});
             }
             }
-            'org::eclipse::swt::events::PaintListener::AnonymousN70717'->can('new') ? 'org::eclipse::swt::events::PaintListener::AnonymousN70717'->new() : bless({}, 'org::eclipse::swt::events::PaintListener::AnonymousN70717')
+            my $anonymous = 'org::allbinary::media::image::ImageUtil::AnonymousN70717'->can('new') ? 'org::allbinary::media::image::ImageUtil::AnonymousN70717'->new() : bless({}, 'org::allbinary::media::image::ImageUtil::AnonymousN70717'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{image} = $image; $anonymous->{jcaptures}->{dx} = $dx; $anonymous->{jcaptures}->{dy} = $dy; $anonymous->{jcaptures}->{width} = $width; $anonymous->{jcaptures}->{height} = $height; $anonymous
         });
         return $imageCanvas;
 }
@@ -192,27 +192,27 @@ sub toString {
         $stringBuffer->appendint(int($imageData->{height}));
         $stringBuffer->append(" Type: ");
         $stringBuffer->appendint(int($imageData->{type}));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use org::eclipse::swt::SWT ();
-# use org::eclipse::swt::widgets::Canvas ();
-# use org::eclipse::swt::widgets::Composite ();
-# use org::eclipse::swt::graphics::GC ();
-# use org::eclipse::swt::graphics::ImageData ();
+BEGIN { require org::eclipse::swt::SWT if grep { !ref($_) && -f "$_/org/eclipse/swt/SWT.pm" } @INC; }
+BEGIN { require org::eclipse::swt::widgets::Canvas if grep { !ref($_) && -f "$_/org/eclipse/swt/widgets/Canvas.pm" } @INC; }
+BEGIN { require org::eclipse::swt::widgets::Composite if grep { !ref($_) && -f "$_/org/eclipse/swt/widgets/Composite.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::GC if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/GC.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::string::CommonSeps ();
 use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::string::CommonLabels ();
-# use org::eclipse::swt::events::PaintEvent ();
-# use org::eclipse::swt::events::PaintListener ();
-# use org::eclipse::swt::graphics::Transform ();
+BEGIN { require org::eclipse::swt::events::PaintEvent if grep { !ref($_) && -f "$_/org/eclipse/swt/events/PaintEvent.pm" } @INC; }
+BEGIN { require org::eclipse::swt::events::PaintListener if grep { !ref($_) && -f "$_/org/eclipse/swt/events/PaintListener.pm" } @INC; }
+BEGIN { require org::eclipse::swt::graphics::Transform if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Transform.pm" } @INC; }
 use org::eclipse::swt::widgets::Display ();
 use org::microemu::app::BareMain ();
-# use org::eclipse::swt::graphics::Image ();
+BEGIN { require org::eclipse::swt::graphics::Image if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Image.pm" } @INC; }
 
 1;
 

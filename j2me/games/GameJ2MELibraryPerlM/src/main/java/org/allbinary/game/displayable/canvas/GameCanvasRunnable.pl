@@ -40,6 +40,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{allBinaryGameCanvas}->getLoopTimeHelperP()->setStartTime($self->{gameTickTimeDelayHelper}->setStartTime());
             $self->{gameTickDisplayInfoSingleton}->update();
@@ -54,6 +55,7 @@ sub run {
 # throws Exception
 sub processLoopSleep {
     my ($self) = @_;
+    return $self->SUPER::processLoopSleep(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processLoopSleep');
         $self->{allBinaryGameCanvas}->processLoopSleep();
 }
 

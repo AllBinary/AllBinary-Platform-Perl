@@ -38,9 +38,9 @@ sub new {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER, $self->{emailServerConfigurationInterface}->getSmtpServer());
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT, $self->{emailServerConfigurationInterface}->getAccountName());
-        $hashMap->put($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD, $self->{emailServerConfigurationInterface}->getPassword());
+        $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'SERVER')), $self->{emailServerConfigurationInterface}->getSmtpServer());
+        $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::ACCOUNT // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'ACCOUNT')), $self->{emailServerConfigurationInterface}->getAccountName());
+        $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'PASSWORD')), $self->{emailServerConfigurationInterface}->getPassword());
         return $hashMap;
 }
 
@@ -48,7 +48,7 @@ sub toHashMap {
 # throws Exception
 sub getKey {
     my ($self) = @_;
-        return $org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME;
+        return ($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'NAME'));
 }
 
 

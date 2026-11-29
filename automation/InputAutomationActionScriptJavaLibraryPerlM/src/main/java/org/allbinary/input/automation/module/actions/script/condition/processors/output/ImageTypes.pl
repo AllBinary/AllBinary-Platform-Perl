@@ -48,7 +48,7 @@ sub _new1 {
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $childNode = $nodeList->item($index);
-            if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPE) == 0) {
+            if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPE // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'TYPE'))) == 0) {
                 my $nextImageTypeString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
                 $self->getVector()->add('org::allbinary::input::media::image::InputImageType'->getInstance($nextImageTypeString));
             } else {
@@ -79,11 +79,11 @@ sub getVector {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $newNode = $document->createElement($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPES);
+        my $newNode = $document->createElement(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPES // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'TYPES')));
         my $size = $self->{vector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $imageType = $self->{vector}->get($index);
-            $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPE, $imageType->getName()));
+            $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPE // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'TYPE')), $imageType->getName()));
         }
         return $newNode;
 }
@@ -101,7 +101,7 @@ sub toString {
                 $stringBuffer->append(", ");
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

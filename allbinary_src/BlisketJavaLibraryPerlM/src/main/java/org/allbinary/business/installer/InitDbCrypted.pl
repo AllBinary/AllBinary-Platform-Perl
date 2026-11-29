@@ -44,6 +44,7 @@ sub new {
 
 sub addUsers {
     my ($self) = @_;
+    return $self->SUPER::addUsers(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addUsers');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{METHOD_ADD_USERS});
             $self->{userDbInitInfo} = 'org::allbinary::business::init::db::UserDbInitInfo'->new();
@@ -54,35 +55,35 @@ sub addUsers {
             my $CUSTOMERDB = $self->{userDbInitInfo}->getName();
             my $CUSTOMERDBUSER = $self->{userDbInitInfo}->getUserName();
             my $CUSTOMERDBPASSWORD = $self->{userDbInitInfo}->getPassword();
-            if (!$self->addDbUser($CUSTOMERDB, $CUSTOMERDBUSER, $CUSTOMERDBPASSWORD)) {
+            if (!($self->addDbUser($CUSTOMERDB, $CUSTOMERDBUSER, $CUSTOMERDBPASSWORD))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_USER} . $CUSTOMERDBUSER, $self, $self->{METHOD_ADD_USERS});
                 return 0;
             }
             my $INVENTORYDB = $self->{inventoryDbInitInfo}->getName();
             my $INVENTORYDBUSER = $self->{inventoryDbInitInfo}->getUserName();
             my $INVENTORYDBPASSWORD = $self->{inventoryDbInitInfo}->getPassword();
-            if (!$self->addDbUser($INVENTORYDB, $INVENTORYDBUSER, $INVENTORYDBPASSWORD)) {
+            if (!($self->addDbUser($INVENTORYDB, $INVENTORYDBUSER, $INVENTORYDBPASSWORD))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_USER} . $INVENTORYDBUSER, $self, $self->{METHOD_ADD_USERS});
                 return 0;
             }
             my $HISTORYDB = $self->{historyDbInitInfo}->getName();
             my $HISTORYDBUSER = $self->{historyDbInitInfo}->getUserName();
             my $HISTORYDBPASSWORD = $self->{historyDbInitInfo}->getPassword();
-            if (!$self->addDbUser($HISTORYDB, $HISTORYDBUSER, $HISTORYDBPASSWORD)) {
+            if (!($self->addDbUser($HISTORYDB, $HISTORYDBUSER, $HISTORYDBPASSWORD))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_USER} . $HISTORYDBUSER, $self, $self->{METHOD_ADD_USERS});
                 return 0;
             }
             my $STATICPAGESDB = $self->{staticpagesDbInitInfo}->getName();
             my $STATICPAGESDBUSER = $self->{staticpagesDbInitInfo}->getUserName();
             my $STATICPAGESDBPASSWORD = $self->{staticpagesDbInitInfo}->getPassword();
-            if (!$self->addDbUser($STATICPAGESDB, $STATICPAGESDBUSER, $STATICPAGESDBPASSWORD)) {
+            if (!($self->addDbUser($STATICPAGESDB, $STATICPAGESDBUSER, $STATICPAGESDBPASSWORD))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_USER} . $STATICPAGESDBUSER, $self, $self->{METHOD_ADD_USERS});
                 return 0;
             }
             my $LOGDB = $self->{logDbInitInfo}->getName();
             my $LOGDBUSER = $self->{logDbInitInfo}->getUserName();
             my $LOGDBPASSWORD = $self->{logDbInitInfo}->getPassword();
-            if (!$self->addDbUser($LOGDB, $LOGDBUSER, $LOGDBPASSWORD)) {
+            if (!($self->addDbUser($LOGDB, $LOGDBUSER, $LOGDBPASSWORD))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_USER} . $LOGDBUSER, $self, $self->{METHOD_ADD_USERS});
                 return 0;
             }
@@ -97,6 +98,7 @@ sub addUsers {
 
 sub addDatabases {
     my ($self) = @_;
+    return $self->SUPER::addDatabases(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDatabases');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{METHOD_ADD_DATABASES});
             $self->{userDbInitInfo} = 'org::allbinary::business::init::db::UserDbInitInfo'->new();
@@ -105,34 +107,34 @@ sub addDatabases {
             $self->{staticpagesDbInitInfo} = 'org::allbinary::business::init::db::StaticPagesDbInitInfo'->new();
             $self->{logDbInitInfo} = 'org::allbinary::business::init::db::LogDbInitInfo'->new();
             my $CUSTOMERDB = $self->{userDbInitInfo}->getName();
-            if (!$self->addDb($CUSTOMERDB)) {
+            if (!($self->addDb($CUSTOMERDB))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_DATABASE} . $CUSTOMERDB, $self, $self->{METHOD_ADD_DATABASES});
                 return 0;
             }
             my $INVENTORYDB = $self->{inventoryDbInitInfo}->getName();
-            if (!$self->addDb($INVENTORYDB)) {
+            if (!($self->addDb($INVENTORYDB))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_DATABASE} . $INVENTORYDB, $self, $self->{METHOD_ADD_DATABASES});
                 return 0;
             }
             my $HISTORYDB = $self->{historyDbInitInfo}->getName();
-            if (!$self->addDb($HISTORYDB)) {
+            if (!($self->addDb($HISTORYDB))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_DATABASE} . $HISTORYDB, $self, $self->{METHOD_ADD_DATABASES});
                 return 0;
             }
             my $STATICPAGESDB = $self->{staticpagesDbInitInfo}->getName();
-            if (!$self->addDb($STATICPAGESDB)) {
+            if (!($self->addDb($STATICPAGESDB))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_DATABASE} . $STATICPAGESDB, $self, $self->{METHOD_ADD_DATABASES});
                 return 0;
             }
             my $LOGDB = $self->{logDbInitInfo}->getName();
-            if (!$self->addDb($LOGDB)) {
+            if (!($self->addDb($LOGDB))) {
                 $self->{logUtil}->putF($self->{UNABLE_TO_CREATE_DATABASE} . $LOGDB, $self, $self->{METHOD_ADD_DATABASES});
                 return 0;
             }
             my $file = 'org::allbinary::logic::io::file::FileFactory'->getInstance()->getInstance($self->{SQL_FILE});
             $file->createNewFile();
             my $idOutData = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($file);
-            $idOutData->writeBytes($self->{sqlCommandLog}->toString());
+            $idOutData->writeBytes(java::lang::Object::jstring($self->{sqlCommandLog}));
             return 1;
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{METHOD_ADD_DATABASES}, $e);
@@ -143,6 +145,7 @@ sub addDatabases {
 
 sub addTables {
     my ($self) = @_;
+    return $self->SUPER::addTables(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addTables');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{METHOD_ADD_TABLES});
@@ -162,7 +165,7 @@ sub addTables {
             $stringBuffer->append('org::allbinary::data::tables::log::LogTableEntityFactory'->getInstance()->getLogTableEntityInstance()->createTable());
             $stringBuffer->append('org::allbinary::data::tables::staticpages::StaticPagesEntityFactory'->getInstance()->getStaticPagesEntityInstance()->createTable());
             $stringBuffer->append('org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->createTable());
-            $self->{logUtil}->putF(java::lang::Object::jstatic('org::allbinary::business::installer::InitDbCrypted', 'ADD_TABLES_RESULTS_LABEL') . $stringBuffer->toString(), $self, $self->{METHOD_ADD_TABLES});
+            $self->{logUtil}->putF(java::lang::Object::jstatic('org::allbinary::business::installer::InitDbCrypted', 'ADD_TABLES_RESULTS_LABEL') . java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_ADD_TABLES});
             return 1;
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{METHOD_ADD_TABLES}, $e);

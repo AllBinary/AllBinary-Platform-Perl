@@ -45,7 +45,7 @@ sub new {
 
 sub getId {
     my ($self) = @_;
-        return $self->{id};
+        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
 }
 
 
@@ -93,12 +93,12 @@ sub setName {
 sub toString {
     my ($self) = @_;
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        return 'org::allbinary::logic::string::StringMaker'->new()->append($self->{name})->append($commonSeps->{COLON})->appendlong($self->{score})->append($commonSeps->{FORWARD_SLASH})->append($self->{scoreString})->toString();
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{name})->append($commonSeps->{COLON})->appendlong($self->{score})->append($commonSeps->{FORWARD_SLASH})->append($self->{scoreString}));
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::DataOutputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::DataOutputStream ();
 use org::allbinary::game::GameInfo ();
 use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::string::CommonSeps ();

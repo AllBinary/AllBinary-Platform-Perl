@@ -53,7 +53,7 @@ sub getImage {
     my ($self, $resourceId) = @_;
         my $imageCanBeNull = $self->{hashtable}->get($resourceId);
         if (!defined($imageCanBeNull)) {
-            return $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+            return ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
         }
         return $imageCanBeNull;
 }
@@ -65,7 +65,7 @@ sub releaseAll {
             $self->{availableListOfList}->[$index]->clear();
             $self->{availableListOfList}->[$index]->addAllList($self->{listOfList}->[$index]);
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("ImageCache: ")->append($self->toString())->toString(), $self, "releaseAll");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("ImageCache: ")->append(java::lang::Object::jstring($self))), $self, "releaseAll");
 }
 
 
@@ -76,10 +76,10 @@ sub getIndexWH {
         for (my $index = 0; $index < $size; $index++) {
             if ($self->{widths}->[$index] == $width && $self->{heights}->[$index] == $height) {
                 $foundIndex = $index;
-                return $foundIndex;
+                return unpack('l', pack('L', ($foundIndex) & 0xffffffff));
             }
         }
-        return $foundIndex;
+        return unpack('l', pack('L', ($foundIndex) & 0xffffffff));
 }
 
 
@@ -91,7 +91,7 @@ sub getFromAvailable {
                 return $list->removeAt($list->size() - 1);
             }
         }
-        return $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+        return ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
 }
 
 
@@ -141,7 +141,7 @@ sub toString {
             $stringBuffer->append(" available: ");
             $stringBuffer->appendint($totalAvailable);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -161,7 +161,7 @@ sub initProgress {
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::logic::StdUtil ();

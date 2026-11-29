@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onCreateLayerManagerEvent {
     my ($self, $layerManagerEvent) = @_;
+    return $self->SUPER::onCreateLayerManagerEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onCreateLayerManagerEvent');
     die "abstract method onCreateLayerManagerEvent";
 }
 
@@ -32,6 +33,7 @@ sub onCreateLayerManagerEvent {
 # throws Exception
 sub onDeleteLayerManagerEvent {
     my ($self, $layerManagerEvent) = @_;
+    return $self->SUPER::onDeleteLayerManagerEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDeleteLayerManagerEvent');
     die "abstract method onDeleteLayerManagerEvent";
 }
 

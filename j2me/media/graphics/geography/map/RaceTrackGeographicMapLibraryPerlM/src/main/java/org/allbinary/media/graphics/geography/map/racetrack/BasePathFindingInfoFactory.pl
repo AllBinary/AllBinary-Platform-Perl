@@ -97,7 +97,7 @@ sub init {
                     }
                 } catch ($e) {
                     my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-                    $self->{pathFindingInfoFactory}->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($row)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($column)->append("] in [")->appendint(scalar(@{$self->{mapArray}}))->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint(scalar(@{$self->{mapArray}->[0]}))->append($commonSeps->{BRACKET_CLOSE})->toString(), $self, "visit", $e);
+                    $self->{pathFindingInfoFactory}->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($row)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($column)->append("] in [")->appendint(scalar(@{$self->{mapArray}}))->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint(scalar(@{$self->{mapArray}->[0]}))->append($commonSeps->{BRACKET_CLOSE})), $self, "visit", $e);
                     die $e;
                 }
         }

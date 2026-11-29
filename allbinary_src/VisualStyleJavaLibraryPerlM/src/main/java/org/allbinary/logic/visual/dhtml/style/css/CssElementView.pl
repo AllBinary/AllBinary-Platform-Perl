@@ -59,7 +59,7 @@ sub _new1 {
     my $self = bless({}, $class);
     _init_fields($self);
         try {
-            my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::data::tree::dom::DomData::VALUE, $node->getChildNodes());
+            my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $node->getChildNodes());
             $self->{value} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($valueNode);
             my $titleValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($self->{TITLE}, $node->getChildNodes());
             if (defined($titleValueNode)) {
@@ -74,19 +74,19 @@ sub _new1 {
             } else {
                 $self->{description} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})), $self, $self->{commonStrings}->{CONSTRUCTOR});
             }
             my $cssElementStyleNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::dhtml::style::css::CssElementData'->getInstance()->{NAME}, $node->getChildNodes());
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Child Css Elements: " . $cssElementStyleNodeVector->size(), $self, "CssElementView()");
             }
             $self->{cssElementVector} = 'org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'->getInstance($cssElementStyleNodeVector);
             my $nodeList = $node->getChildNodes();
             $self->{cssPropertyVector} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory'->getInstance($nodeList);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+                $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die ("CssElementView");
         }
@@ -103,7 +103,7 @@ sub getValue {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::data::tree::dom::DomData::VALUE, $self->{value});
+        $hashMap->put(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $self->{value});
         $hashMap->put($self->{TITLE}, $self->{title});
         $hashMap->put($self->{DESCRIPTION}, $self->{description});
         return $hashMap;
@@ -114,8 +114,8 @@ sub toHashMap {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $hashMap = $self->toHashMap();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("CssView HashMap: " . $hashMap->toString(), $self, "toXmlNode");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("CssView HashMap: " . java::lang::Object::jstring($hashMap), $self, "toXmlNode");
         }
         my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::css::CssElementData'->getInstance()->{NAME}, $hashMap);
         my $size = $self->{cssPropertyVector}->size();

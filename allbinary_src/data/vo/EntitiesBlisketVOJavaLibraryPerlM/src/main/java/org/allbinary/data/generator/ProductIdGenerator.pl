@@ -34,8 +34,8 @@ sub new {
         $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
         $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
         $stringBuffer->append($self->{IDFILE});
-        $stringBuffer->append($org::allbinary::data::generator::UniqueIdGenerator::EXT);
-        $self->SUPER::setFile($stringBuffer->toString(), $self->{IDFILE});
+        $stringBuffer->append(($org::allbinary::data::generator::UniqueIdGenerator::EXT // java::lang::Object::jstatic('org::allbinary::data::generator::UniqueIdGenerator', 'EXT')));
+        $self->SUPER::setFile(java::lang::Object::jstring($stringBuffer), $self->{IDFILE});
     return $self;
 }
 

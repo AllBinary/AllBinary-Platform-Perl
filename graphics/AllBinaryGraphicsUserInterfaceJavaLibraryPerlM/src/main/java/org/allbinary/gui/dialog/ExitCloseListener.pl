@@ -30,7 +30,7 @@ sub new {
 
 sub onClose {
     my ($self) = @_;
-        exit(-1);
+        'java::lang::System'->exit(-1);
 }
 
 use java::lang::Object ();

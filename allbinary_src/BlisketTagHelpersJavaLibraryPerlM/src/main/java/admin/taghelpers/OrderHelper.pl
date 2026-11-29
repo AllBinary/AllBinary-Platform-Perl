@@ -39,7 +39,7 @@ sub new {
         $self->{pageContext} = $pageContext;
         $self->{request} = $pageContext->getRequest();
         my $storeName = $propertiesHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($storeName)) {
+        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($storeName))) {
             $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
         }
         $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($self->{propertiesHashMap}, $self->{pageContext});
@@ -49,11 +49,12 @@ sub new {
 
 sub setPaymentGateway {
     my ($self) = @_;
+    return $self->SUPER::setPaymentGateway(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setPaymentGateway');
         try {
             my $paymentGatewayBoolean = 0;
             my $orderInterface = $self->{weblisketSession}->getOrder();
-            my $requestPaymentGateway = $self->{request}->getParameter($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
-            if (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($requestPaymentGateway)) {
+            my $requestPaymentGateway = $self->{request}->getParameter(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
+            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($requestPaymentGateway))) {
                 $self->{weblisketSession}->setPaymentMethod($requestPaymentGateway);
                 $orderInterface->setPaymentMethod($requestPaymentGateway);
                 $paymentGatewayBoolean = 1;
@@ -68,17 +69,17 @@ sub setPaymentGateway {
                 $orderInterface->setPaymentMethod($paymentGateway);
                 $paymentGatewayBoolean = 1;
             }
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Successfully set PaymentGateway Order: ");
                 $stringBuffer->append($orderInterface->getId());
                 $stringBuffer->append(" to: ");
                 $stringBuffer->append($orderInterface->getPaymentMethod());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "setPaymentGateway()");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "setPaymentGateway()");
             }
             return $paymentGatewayBoolean;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Failed to set PaymentGateway for Order: ");
                 try {
@@ -91,7 +92,7 @@ sub setPaymentGateway {
                 } catch ($ex) {
                     $stringBuffer->append(" Exception Getting");
                 }
-                $self->{logUtil}->put($stringBuffer->toString(), $self, "setPaymentGateway()", $e);
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "setPaymentGateway()", $e);
             }
             return 0;
         }
@@ -100,11 +101,12 @@ sub setPaymentGateway {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         try {
             my $order = $self->{weblisketSession}->getOrder();
             $order->setStoreName($self->{storeFrontInterface}->getName());
             my $result = 'org::allbinary::business::user::commerce::inventory::order::OrderProcessorUtil'->getInstance()->process($self->{weblisketSession}->getUserName(), $order);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF("Successfully Processed Order: " . $result, $self, "processOrder()");
             }
             return $result;
@@ -116,8 +118,8 @@ sub process {
             } catch ($ex) {
                 $stringBuffer->append(" Exception Getting Id");
             }
-            my $error = $stringBuffer->toString();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            my $error = java::lang::Object::jstring($stringBuffer);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
             }
             return $error;

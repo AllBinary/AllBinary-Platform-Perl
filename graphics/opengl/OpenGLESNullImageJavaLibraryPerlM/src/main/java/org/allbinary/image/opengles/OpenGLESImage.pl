@@ -20,7 +20,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'javax::microedition::lcdui::Image','org::allbinary::image::opengles::OpenGLSurfaceChangedInterface';
 
-tie our $NULL_OPENGL_IMAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImage'->new($javax::microedition::lcdui::NullImage::NULL_IMAGE, $org::allbinary::platform::graphics::PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY, $org::allbinary::platform::opengles::PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY) };
+tie our $NULL_OPENGL_IMAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImage'->new(($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), ($org::allbinary::platform::graphics::PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY // java::lang::Object::jstatic('org::allbinary::platform::graphics::PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), ($org::allbinary::platform::opengles::PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY // java::lang::Object::jstatic('org::allbinary::platform::opengles::PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY'))) };
 tie our $texture2dList, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
 our $TYPE = 4;
 
@@ -48,29 +48,34 @@ sub new {
 # throws Exception
 sub set {
     my ($self, $gl) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         die ($self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub initTexture {
     my ($self, $gl) = @_;
+    return $self->SUPER::initTexture(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initTexture');
         return 0;
 }
 
 
 sub drawRegion {
     my ($self, $gl, $viewHeight, $x_src, $y_src, $width, $height, $x, $y, $z) = @_;
+    return $self->SUPER::drawRegion(@_[1..$#_]) if (@_ != 10) && __PACKAGE__->can('SUPER::drawRegion');
 }
 
 
 sub draw {
     my ($self, $gl, $x, $y, $z) = @_;
+    return $self->SUPER::draw(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::draw');
 }
 
 
 sub getType {
     my ($self) = @_;
-        return $org::allbinary::image::opengles::OpenGLESImage::TYPE;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
+        return unpack('l', pack('L', ($org::allbinary::image::opengles::OpenGLESImage::TYPE) & 0xffffffff));
 }
 
 use java::lang::Object ();

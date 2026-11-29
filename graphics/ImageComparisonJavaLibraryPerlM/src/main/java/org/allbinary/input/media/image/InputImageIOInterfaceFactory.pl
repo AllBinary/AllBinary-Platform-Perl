@@ -31,14 +31,17 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $imageType) = @_;
-        if ($imageType == $org::allbinary::input::media::image::InputImageType::CAPTURE) {
+        if (java::lang::Object::jsame($imageType, ($org::allbinary::input::media::image::InputImageType::CAPTURE // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'CAPTURE')))
+            ) {
             return 'org::allbinary::input::media::image::capture::CapturedImageInputOutput'->new();
-        } elsif ($imageType == $org::allbinary::input::media::image::InputImageType::COMPARISON) {
+        } elsif (java::lang::Object::jsame($imageType, ($org::allbinary::input::media::image::InputImageType::COMPARISON // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'COMPARISON')))
+            ) {
             return 'org::allbinary::media::image::comparison::ComparisonImageInputOutput'->new();
-        } elsif ($imageType == $org::allbinary::input::media::image::InputImageType::MOTION) {
+        } elsif (java::lang::Object::jsame($imageType, ($org::allbinary::input::media::image::InputImageType::MOTION // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'MOTION')))
+            ) {
             return 'org::allbinary::media::image::comparison::motion::MotionRectanglesImageInputOutput'->new();
         } else {
-            die ("No ImageIOInterface for: " . $imageType->toString());
+            die ("No ImageIOInterface for: " . java::lang::Object::jstring($imageType));
         }
 }
 

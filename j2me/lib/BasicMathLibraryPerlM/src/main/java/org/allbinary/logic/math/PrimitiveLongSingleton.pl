@@ -53,7 +53,7 @@ sub getNumberFromChar {
                 return $self->{NUMBER_ARRAY}->[$index];
             }
         }
-        die ('org::allbinary::logic::string::StringMaker'->new()->append("numberAsChar was not in array: ")->appendchar($numberAsChar)->toString());
+        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("numberAsChar was not in array: ")->appendchar($numberAsChar)));
 }
 
 use java::lang::Object ();

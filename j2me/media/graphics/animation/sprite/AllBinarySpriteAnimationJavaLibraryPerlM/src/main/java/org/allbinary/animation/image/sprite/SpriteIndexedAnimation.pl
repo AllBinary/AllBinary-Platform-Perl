@@ -37,7 +37,7 @@ sub new {
         $self->{image} = $image;
         $self->{basicColorArray} = $basicColorArray;
         if (scalar(@{$self->{basicColorArray}}) != 0 && $self->getSize() != scalar(@{$self->{basicColorArray}})) {
-            die ('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL})->appendint($self->getSize())->append("!=")->appendint(scalar(@{$self->{basicColorArray}}))->toString());
+            die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL})->appendint($self->getSize())->append("!=")->appendint(scalar(@{$self->{basicColorArray}}))));
         }
     return $self;
 }
@@ -46,14 +46,17 @@ sub new {
 # throws Exception
 sub getAnimationSize {
     my ($self) = @_;
-        return $self->getSize();
+    return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
+        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
 }
 
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         for (my $index = 0; $index < scalar(@{$self->{basicColorArray}}); $index++) {
-            if ($basicColor == $self->{basicColorArray}->[$index]) {
+            if (java::lang::Object::jsame($basicColor, $self->{basicColorArray}->[$index])
+            ) {
                 $self->setFrame($index);
                 last;
             }
@@ -63,6 +66,7 @@ sub setBasicColorP {
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         if (scalar(@{$self->{basicColorArray}}) < $self->getFrame()) {
             return $self->{basicColorArray}->[$self->getFrame()];
         } else {
@@ -73,6 +77,7 @@ sub getBasicColorP {
 
 sub paintFrame {
     my ($self, $graphics, $frame, $x, $y) = @_;
+    return $self->SUPER::paintFrame(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintFrame');
         $self->setFrame($frame);
         $self->{sprite}->setPosition($x, $y);
         $self->{sprite}->paint($graphics);
@@ -81,6 +86,7 @@ sub paintFrame {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{sprite}->setPosition($x, $y);
         $self->{sprite}->paint($graphics);
 }
@@ -88,42 +94,49 @@ sub paintXY {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{sprite}->paint($graphics);
 }
 
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         $self->{sprite}->nextFrame();
 }
 
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
         $self->{sprite}->prevFrame();
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return $self->{sprite}->getRawFrameCount();
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
+        return unpack('l', pack('L', ($self->{sprite}->getRawFrameCount()) & 0xffffffff));
 }
 
 
 sub setFrame {
     my ($self, $frame) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->{sprite}->setFrame($frame);
 }
 
 
 sub getFrame {
     my ($self) = @_;
-        return $self->{sprite}->getFrame();
+    return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
+        return unpack('l', pack('L', ($self->{sprite}->getFrame()) & 0xffffffff));
 }
 
 
 sub isLastFrame {
     my ($self) = @_;
+    return $self->SUPER::isLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLastFrame');
         if ($self->{sprite}->getFrame() == $self->getSize() - 1) {
             return 1;
         } else {
@@ -134,17 +147,20 @@ sub isLastFrame {
 
 sub getLastFrame {
     my ($self) = @_;
-        return $self->getSize();
+    return $self->SUPER::getLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastFrame');
+        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
 }
 
 
 sub setSequence {
     my ($self, $sequence) = @_;
+    return $self->SUPER::setSequence(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSequence');
 }
 
 
 sub getSequence {
     my ($self) = @_;
+    return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
         return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
 }
 
@@ -152,12 +168,14 @@ sub getSequence {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
 }
 
 
 # throws Throwable
 sub finalize {
     my ($self) = @_;
+    return $self->SUPER::finalize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finalize');
 }
 
 use java::lang::Object ();

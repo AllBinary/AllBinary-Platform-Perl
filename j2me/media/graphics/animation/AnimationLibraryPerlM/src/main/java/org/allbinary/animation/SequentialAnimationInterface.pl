@@ -24,12 +24,14 @@ use parent -norequire,'org::allbinary::animation::AnimationInterface','org::allb
 
 sub getSize {
     my ($self) = @_;
+    return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
     die "abstract method getSize";
 }
 
 
 sub previousFrame {
     my ($self) = @_;
+    return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
     die "abstract method previousFrame";
 }
 

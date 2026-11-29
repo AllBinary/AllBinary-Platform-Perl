@@ -53,11 +53,11 @@ sub forward {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append($self->{page});
                 $stringBuffer->append($params);
-                $self->{pageContext}->forward($stringBuffer->toString());
+                $self->{pageContext}->forward(java::lang::Object::jstring($stringBuffer));
             }
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "forward()", $e);
             }
         }
@@ -85,15 +85,15 @@ sub getParams {
             $stringBuffer->append($EQUALS);
             $stringBuffer->append($value);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub shouldForward {
     my ($self) = @_;
         my $hashMap = $self->{requestMapInterface}->getRequestHashMap();
-        my $requestCommand = $hashMap->get($org::allbinary::globals::GLOBALS2::ADMINCOMMAND);
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{command}) || (!'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($requestCommand) && ($self->{command} cmp $requestCommand) == 0)) {
+        my $requestCommand = $hashMap->get(($org::allbinary::globals::GLOBALS2::ADMINCOMMAND // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'ADMINCOMMAND')));
+        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{command}) || (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($requestCommand)) && ($self->{command} cmp $requestCommand) == 0)) {
             return 1;
         }
         return 0;

@@ -29,7 +29,7 @@ sub new {
         my $abPathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
         $self->{schema} = $self->getSchema($aPath);
         $self->setName($pathData->getNameFromPath($aPath));
-        $self->setPath($abPathUtil->adjust($self->getPathFromPath($abPathUtil->removeNameFromPath($aPath)->toString())));
+        $self->setPath($abPathUtil->adjust($self->getPathFromPath(java::lang::Object::jstring($abPathUtil->removeNameFromPath($aPath)))));
     return $self;
 }
 

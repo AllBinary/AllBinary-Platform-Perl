@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::audio::SoundI
 sub _init_fields {
     my ($self) = @_;
     $self->{resource} = undef unless exists $self->{resource};
-    $self->{player} = $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+    $self->{player} = ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
 }
 
 
@@ -62,7 +62,7 @@ sub init {
 
 sub getDuration {
     my ($self) = @_;
-        return -1;
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 

@@ -106,7 +106,7 @@ sub getLayerAt {
 
 sub getSize {
     my ($self) = @_;
-        return $self->{list}->size();
+        return unpack('l', pack('L', ($self->{list}->size()) & 0xffffffff));
 }
 
 

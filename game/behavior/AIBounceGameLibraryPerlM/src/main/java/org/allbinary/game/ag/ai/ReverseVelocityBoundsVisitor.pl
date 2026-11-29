@@ -41,13 +41,13 @@ sub new {
 
 sub getX {
     my ($self) = @_;
-        return $self->{layerInterface}->getXP();
+        return unpack('l', pack('L', ($self->{layerInterface}->getXP()) & 0xffffffff));
 }
 
 
 sub getY {
     my ($self) = @_;
-        return $self->{layerInterface}->getYP();
+        return unpack('l', pack('L', ($self->{layerInterface}->getYP()) & 0xffffffff));
 }
 
 

@@ -21,7 +21,7 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{rtsLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+    $self->{rtsLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
 }
 
 
@@ -36,22 +36,25 @@ sub new {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append("RTSLayerEvent: \n");
         $stringBuffer->append("RTSLayer: ");
-        $stringBuffer->append($self->getRtsLayer()->toString());
-        return $stringBuffer->toString();
+        $stringBuffer->append(java::lang::Object::jstring($self->getRtsLayer()));
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getRtsLayer {
     my ($self) = @_;
+    return $self->SUPER::getRtsLayer(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRtsLayer');
         return $self->{rtsLayer};
 }
 
 
 sub setRtsLayer {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::setRtsLayer(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRtsLayer');
         $self->{rtsLayer} = $rtsLayer;
 }
 

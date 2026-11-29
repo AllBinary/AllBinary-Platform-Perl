@@ -29,7 +29,7 @@ sub _init_fields {
     $self->{rawRectangle} = undef unless exists $self->{rawRectangle};
     $self->{xBorder} = undef unless exists $self->{xBorder};
     $self->{yBorder} = undef unless exists $self->{yBorder};
-    $self->{rectangle} = $org::allbinary::graphics::RectangleFactory::SINGLETON;
+    $self->{rectangle} = ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON'));
     $self->{cellPosition} = undef unless exists $self->{cellPosition};
     $self->{animationX} = 0 unless exists $self->{animationX};
     $self->{animationY} = 0 unless exists $self->{animationY};
@@ -47,19 +47,21 @@ sub new {
         $self->{xBorder} = $xBorder;
         $self->{yBorder} = $yBorder;
         $self->updateRectangle();
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Created: ")->append($self->toString())->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Created: ")->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{animationInterface}->paintXY($graphics, $self->{animationX}, $self->{animationY});
 }
 
 
 sub updateRectangle {
     my ($self) = @_;
+    return $self->SUPER::updateRectangle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRectangle');
         try {
             my $x = $self->{rawRectangle}->getWidth() * $self->{cellPosition}->getColumn();
             my $y = $self->{rawRectangle}->getHeight() * $self->{cellPosition}->getRow();
@@ -76,24 +78,28 @@ sub updateRectangle {
 
 sub getCellPositionP {
     my ($self) = @_;
+    return $self->SUPER::getCellPositionP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellPositionP');
         return $self->{cellPosition};
 }
 
 
 sub getRectangleP {
     my ($self) = @_;
+    return $self->SUPER::getRectangleP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRectangleP');
         return $self->{rectangle};
 }
 
 
 sub getTouchButtonInput {
     my ($self) = @_;
+    return $self->SUPER::getTouchButtonInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTouchButtonInput');
         return $self->{touchButtonInput};
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         $stringBuffer->append("TouchButton: ");
@@ -104,7 +110,7 @@ sub toString {
         $stringBuffer->appendint($self->{xBorder});
         $stringBuffer->append(" yBorder: ");
         $stringBuffer->appendint($self->{yBorder});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

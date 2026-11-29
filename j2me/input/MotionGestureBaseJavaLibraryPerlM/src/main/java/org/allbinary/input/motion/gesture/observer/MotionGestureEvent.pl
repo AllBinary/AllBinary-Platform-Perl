@@ -45,42 +45,49 @@ sub new {
 
 sub getMotionGesture {
     my ($self) = @_;
+    return $self->SUPER::getMotionGesture(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMotionGesture');
         return $self->{motionGesture};
 }
 
 
 sub setMotionGesture {
     my ($self, $motionGesture) = @_;
+    return $self->SUPER::setMotionGesture(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::MotionGestureInput'))) && __PACKAGE__->can('SUPER::setMotionGesture');
         $self->{motionGesture} = $motionGesture;
 }
 
 
 sub getPreviousPoint {
     my ($self) = @_;
+    return $self->SUPER::getPreviousPoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPreviousPoint');
         return $self->{previousPoint};
 }
 
 
 sub setPreviousPoint {
     my ($self, $previousPoint) = @_;
+    return $self->SUPER::setPreviousPoint(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::setPreviousPoint');
         $self->{previousPoint} = $previousPoint;
 }
 
 
 sub getCurrentPoint {
     my ($self) = @_;
+    return $self->SUPER::getCurrentPoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentPoint');
         return $self->{currentPoint};
 }
 
 
 sub setCurrentPoint {
     my ($self, $currentPoint) = @_;
+    return $self->SUPER::setCurrentPoint(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::setCurrentPoint');
         $self->{currentPoint} = $currentPoint;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         $stringBuffer->append($stringUtil->toString($self->{motionGesture}));
@@ -90,13 +97,14 @@ sub toString {
         $stringBuffer->append($stringUtil->toString($self->{previousPoint}));
         $stringBuffer->append($org::allbinary::input::motion::gesture::observer::MotionGestureEvent::HASHCODE);
         $stringBuffer->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)));
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getId {
     my ($self) = @_;
-        return $self->{id};
+    return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
+        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
 }
 
 use java::lang::Object ();

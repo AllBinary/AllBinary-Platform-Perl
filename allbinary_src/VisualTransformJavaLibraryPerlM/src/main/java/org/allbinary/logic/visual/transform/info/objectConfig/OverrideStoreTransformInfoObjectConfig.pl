@@ -58,6 +58,7 @@ sub _new4 {
 # throws Exception
 sub generate {
     my ($self, $objectConfigDocument) = @_;
+    return $self->SUPER::generate(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::generate');
         my $newObjectConfigDocument = $self->SUPER::generate($objectConfigDocument);
         return $newObjectConfigDocument;
 }

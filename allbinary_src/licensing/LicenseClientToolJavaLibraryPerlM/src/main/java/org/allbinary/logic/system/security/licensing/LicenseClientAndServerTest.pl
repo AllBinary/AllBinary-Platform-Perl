@@ -31,12 +31,12 @@ sub new {
     my ($class, $options) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
         for (my $index = 1; $index < scalar(@{$options}); $index++) {
             $self->{vector}->add($options->[$index]);
         }
         if (scalar(@{$options}) < 2) {
-            my $file = 'java::io::File'->new($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH . "testlicenseservers.txt");
+            my $file = 'java::io::File'->new(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) . "testlicenseservers.txt");
             my $reader = 'java::io::FileReader'->new($file);
             my $lineNumberReader = 'java::io::LineNumberReader'->new($reader);
             while ($lineNumberReader->ready()) {
@@ -69,19 +69,19 @@ sub test {
                     my $abeLicenseInterface = $xmlRpcAbeLicenseClient->get(undef);
                     if (defined($abeLicenseInterface)) {
                         $stringBuffer->append($PROCESSING);
-                        $stringBuffer->append($abeLicenseInterface->toString());
+                        $stringBuffer->append(java::lang::Object::jstring($abeLicenseInterface));
                     }
                     $stringBuffer->append($END);
-                    $self->{logUtil}->putF($RESULT . $stringBuffer->toString(), $self, "test");
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                    $self->{logUtil}->putF($RESULT . java::lang::Object::jstring($stringBuffer), $self, "test");
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 } catch ($e) {
                     $list->add($serverName);
-                    $self->{logUtil}->put("Test Error: " . $stringBuffer->toString(), $self, "test", $e);
+                    $self->{logUtil}->put("Test Error: " . java::lang::Object::jstring($stringBuffer), $self, "test", $e);
                 }
             }
-            $self->{logUtil}->putF("Total Servers Failed: " . $list->size() . " Failed Servers: " . $list->toString(), $self, "test");
+            $self->{logUtil}->putF("Total Servers Failed: " . $list->size() . " Failed Servers: " . java::lang::Object::jstring($list), $self, "test");
         } catch ($e) {
-            $self->{logUtil}->put("Test Error: " . $stringBuffer->toString(), $self, "test", $e);
+            $self->{logUtil}->put("Test Error: " . java::lang::Object::jstring($stringBuffer), $self, "test", $e);
         }
 }
 

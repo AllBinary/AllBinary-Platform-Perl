@@ -45,27 +45,27 @@ sub new {
 
 sub getExtensionWithAbFilePath {
     my ($self, $abFilePath) = @_;
-        return $self->{abPathData}->getExtension($abFilePath->toString());
+        return $self->{abPathData}->getExtension(java::lang::Object::jstring($abFilePath));
 }
 
 
 sub getExtensionWithAbPath {
     my ($self, $abPath) = @_;
-        return $self->{abPathData}->getExtension($abPath->toString());
+        return $self->{abPathData}->getExtension(java::lang::Object::jstring($abPath));
 }
 
 
 # throws Exception
 sub getWithoutExtensionWithAbFilePath {
     my ($self, $abFilePath) = @_;
-        return $self->getWithoutExtension($abFilePath->toString());
+        return $self->getWithoutExtension(java::lang::Object::jstring($abFilePath));
 }
 
 
 # throws Exception
 sub getWithoutExtensionWithAbPath {
     my ($self, $abPath) = @_;
-        return $self->getWithoutExtension($abPath->toString());
+        return $self->getWithoutExtension(java::lang::Object::jstring($abPath));
 }
 
 
@@ -94,7 +94,7 @@ sub isValid {
 
 sub isValidStart {
     my ($self, $path) = @_;
-        if (substr($path, 0, 1) == $self->{abPathData}->{SEPARATORCHAR} || substr($path, 0, 1) eq ".") {
+        if (substr($path, 0, 1) eq $self->{abPathData}->{SEPARATORCHAR} || substr($path, 0, 1) eq ".") {
             return 1;
         } else {
             return 0;
@@ -108,7 +108,7 @@ sub isValidEnd {
         if ($stringValidationUtil->isEmpty($path)) {
             return 0;
         }
-        if (substr($path, length($path) - 1, 1) == $self->{abPathData}->{SEPARATORCHAR}) {
+        if (substr($path, length($path) - 1, 1) eq $self->{abPathData}->{SEPARATORCHAR}) {
             return 1;
         } else {
             return 0;
@@ -118,7 +118,7 @@ sub isValidEnd {
 
 sub adjustStart {
     my ($self, $path) = @_;
-        if (!$self->isValidStart($path)) {
+        if (!($self->isValidStart($path))) {
             $path = $self->{abPathData}->{SEPARATOR} . $path;
         }
         return $path;
@@ -127,7 +127,7 @@ sub adjustStart {
 
 sub adjustEnd {
     my ($self, $path) = @_;
-        if (!$self->isValidEnd($path)) {
+        if (!($self->isValidEnd($path))) {
             $path = $path . $self->{abPathData}->{SEPARATOR};
         }
         return $path;

@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{dismissTitleProgressBarRunnable} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable'->new($self) };
     $self->{progressDialogPortionSetProgressRunnable} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable'->new($self) };
     $self->{progressDialogSetProgressRunnable} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable'->new($self) };
-    $self->{progressActivity} = $org::allbinary::android::activity::NullProgressActivity::NULL_PROGRESS_ACTIVITY;
+    $self->{progressActivity} = ($org::allbinary::android::activity::NullProgressActivity::NULL_PROGRESS_ACTIVITY // java::lang::Object::jstatic('org::allbinary::android::activity::NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'));
     $self->{portion} = 0;
 }
 
@@ -42,13 +42,16 @@ sub new {
 
 sub init {
     my ($self, $activity) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::android::activity::ProgressActivityInterface'))) && __PACKAGE__->can('SUPER::init');
         $self->{progressActivity} = $activity;
 }
 
 
 sub isInitialized {
     my ($self) = @_;
-        if ($self->{progressActivity} != $org::allbinary::android::activity::NullProgressActivity::NULL_PROGRESS_ACTIVITY) {
+    return $self->SUPER::isInitialized(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isInitialized');
+        if (!java::lang::Object::jsame($self->{progressActivity}, ($org::allbinary::android::activity::NullProgressActivity::NULL_PROGRESS_ACTIVITY // java::lang::Object::jstatic('org::allbinary::android::activity::NullProgressActivity', 'NULL_PROGRESS_ACTIVITY')))
+            ) {
             return 1;
         } else {
             return 0;
@@ -58,6 +61,7 @@ sub isInitialized {
 
 sub start {
     my ($self) = @_;
+    return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START_METHOD_NAME});
             $self->SUPER::start();
@@ -70,6 +74,7 @@ sub start {
 
 sub end {
     my ($self) = @_;
+    return $self->SUPER::end(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::end');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
             $self->{progressActivity}->runOnUiThread($self->{dismissTitleProgressBarRunnable});
@@ -82,6 +87,7 @@ sub end {
 
 sub addPortion {
     my ($self, $value, $text, $index) = @_;
+    return $self->SUPER::addPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addPortion');
         try {
             $self->SUPER::addPortion($value, $text, $index);
             $self->{portion} = $value;
@@ -94,6 +100,7 @@ sub addPortion {
 
 sub addNormalPortion {
     my ($self, $value, $text) = @_;
+    return $self->SUPER::addNormalPortion(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addNormalPortion');
         try {
             $self->SUPER::addNormalPortion($value, $text);
             $self->{portion} = $value;
@@ -106,6 +113,7 @@ sub addNormalPortion {
 
 sub setValue {
     my ($self, $value) = @_;
+    return $self->SUPER::setValue(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setValue');
         try {
             $self->SUPER::setValue($value);
             $self->{progressActivity}->runOnUiThread($self->{progressDialogSetProgressRunnable});
@@ -117,11 +125,13 @@ sub setValue {
 
 sub waitUntilDisplayed {
     my ($self) = @_;
+    return $self->SUPER::waitUntilDisplayed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::waitUntilDisplayed');
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
 }
 {
     package org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable;

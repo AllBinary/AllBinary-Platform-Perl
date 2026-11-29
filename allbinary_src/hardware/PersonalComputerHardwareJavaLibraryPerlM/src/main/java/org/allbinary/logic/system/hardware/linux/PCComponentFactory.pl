@@ -46,28 +46,28 @@ sub getInstance_j2 {
     my ($self, $component, $componentData) = @_;
         try {
             if (defined($component)) {
-                if (($component cmp $self->{componentFactory}->{ETHERNET}->toString()) == 0) {
+                if (($component cmp java::lang::Object::jstring($self->{componentFactory}->{ETHERNET})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::Ethernet'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{BRIDGE}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{BRIDGE})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::Bridge'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{IDE}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{IDE})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::HardDriveController'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{MULTIMEDIA}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{MULTIMEDIA})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::Media'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{SCSI}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{SCSI})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::HardDriveController'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{USB}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{USB})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::Usb'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{VGA}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{VGA})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::Video'->new($componentData);
-                } elsif (($component cmp $self->{componentFactory}->{PCI}->toString()) == 0) {
+                } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{PCI})) == 0) {
                     return 'org::allbinary::logic::system::hardware::components::linux::PCI'->new($componentData);
                 }
             }
             return 'org::allbinary::logic::system::hardware::components::linux::Unknown'->new($componentData);
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             return 'org::allbinary::logic::system::hardware::components::linux::Unknown'->new($commonStrings->{EXCEPTION});
@@ -76,32 +76,32 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
 
 sub getComponentType {
     my ($self, $component) = @_;
-        if (index($component, $self->{componentFactory}->{ETHERNET}->toString()) >= 0) {
-            return $self->{componentFactory}->{ETHERNET}->toString();
-        } elsif (index($component, $self->{componentFactory}->{BRIDGE}->toString()) >= 0) {
-            return $self->{componentFactory}->{BRIDGE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{IDE}->toString()) >= 0) {
-            return $self->{componentFactory}->{IDE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{MULTIMEDIA}->toString()) >= 0) {
-            return $self->{componentFactory}->{MULTIMEDIA}->toString();
-        } elsif (index($component, $self->{componentFactory}->{SCSI}->toString()) >= 0) {
-            return $self->{componentFactory}->{SCSI}->toString();
-        } elsif (index($component, $self->{componentFactory}->{USB}->toString()) >= 0) {
-            return $self->{componentFactory}->{USB}->toString();
-        } elsif (index($component, $self->{componentFactory}->{VGA}->toString()) >= 0) {
-            return $self->{componentFactory}->{VGA}->toString();
-        } elsif (($component cmp $self->{componentFactory}->{PCI}->toString()) == 0) {
-            return $self->{componentFactory}->{PCI}->toString();
+        if (index($component, java::lang::Object::jstring($self->{componentFactory}->{ETHERNET})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{ETHERNET});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{BRIDGE})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{BRIDGE});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{IDE})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{IDE});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{MULTIMEDIA})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{MULTIMEDIA});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{SCSI})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{SCSI});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{USB})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{USB});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{VGA})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{VGA});
+        } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{PCI})) == 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{PCI});
         }
-        return $self->{componentFactory}->{UNKNOWN}->toString();
+        return java::lang::Object::jstring($self->{componentFactory}->{UNKNOWN});
 }
 
 use java::lang::Object ();

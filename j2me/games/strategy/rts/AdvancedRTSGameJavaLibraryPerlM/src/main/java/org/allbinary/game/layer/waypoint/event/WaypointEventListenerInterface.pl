@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onWaypointEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onWaypointEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayerEvent'))) && __PACKAGE__->can('SUPER::onWaypointEvent');
     die "abstract method onWaypointEvent";
 }
 

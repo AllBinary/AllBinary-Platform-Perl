@@ -42,7 +42,8 @@ sub createNull {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::displayable::canvas::NullGameCanvas::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::displayable::canvas::NullGameCanvas::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::displayable::canvas::NullGameCanvas::instance = 'org::allbinary::game::displayable::canvas::NullGameCanvas'->createNull();
         }
         return $org::allbinary::game::displayable::canvas::NullGameCanvas::instance;
@@ -61,7 +62,7 @@ sub createCanvas {
 
 sub new {
     my ($class, $gameLayerManager) = @_;
-    my $self = $class->SUPER::new($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER, $gameLayerManager, 'org::allbinary::game::score::NoHighScoresFactory'->getInstance(), $org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY, 0);
+    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), $gameLayerManager, 'org::allbinary::game::score::NoHighScoresFactory'->getInstance(), ($org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::init::BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY')), 0);
     _init_fields($self);
         # super(...) made $self above
         $self->SUPER::setWait(1200);
@@ -71,36 +72,42 @@ sub new {
 
 sub isGameOver {
     my ($self) = @_;
+    return $self->SUPER::isGameOver(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isGameOver');
         return 0;
 }
 
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{runningNull} = $running;
 }
 
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         return $self->{runningNull};
 }
 
 
 sub pause {
     my ($self) = @_;
+    return $self->SUPER::pause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pause');
         $self->setPaused(1);
 }
 
 
 sub unPause {
     my ($self) = @_;
+    return $self->SUPER::unPause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::unPause');
         $self->setPaused(0);
 }
 
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         $self->setCommandListener($cmdListener);
 }
@@ -109,16 +116,19 @@ sub initCommands {
 # throws Exception
 sub buildGameInit {
     my ($self, $isProgress) = @_;
+    return $self->SUPER::buildGameInit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::buildGameInit');
 }
 
 
 sub draw {
     my ($self, $graphics) = @_;
+    return $self->SUPER::draw(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::draw');
 }
 
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
             $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
@@ -130,7 +140,8 @@ sub run {
 
 sub getType {
     my ($self) = @_;
-        return $org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
+        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE) & 0xffffffff));
 }
 
 use java::lang::Object ();

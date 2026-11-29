@@ -41,12 +41,12 @@ sub _new1 {
     my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition::NAME, $node);
     _init_fields($self);
         # super(...) made $self above
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME, $node->getChildNodes());
+        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'NAME')), $node->getChildNodes());
         if (defined($actionNode)) {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME) == 0) {
+                if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'TIME'))) == 0) {
                     my $interval = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
                     $self->setTimeDelayHelper('org::allbinary::time::TimeDelayHelper'->new(("" . ($interval))));
                 } else {
@@ -74,21 +74,24 @@ sub _new0 {
 
 sub init {
     my ($self) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         $self->{timeIntervalActionScriptConditionJPanel} = 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel'->new($self);
 }
 
 
 sub showDialog {
     my ($self) = @_;
+    return $self->SUPER::showDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showDialog');
         $self->{timeIntervalActionScriptConditionJPanel}->getTimeIntervalActionJDialog()->setVisible(1);
 }
 
 
 sub toHashMap {
     my ($self) = @_;
+    return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME, ("" . ($self->{timeHelper}->{delay})));
-        $self->{logUtil}->putF("HashMap: " . $hashMap->toString(), $self, "toHashMap()");
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'TIME')), ("" . ($self->{timeHelper}->{delay})));
+        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -96,26 +99,30 @@ sub toHashMap {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $node = $self->SUPER::toXmlNode($document);
-        $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME, $self->toHashMap()));
+        $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'NAME')), $self->toHashMap()));
         return $node;
 }
 
 
 sub log {
     my ($self) = @_;
+    return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
         $self->{logUtil}->putF("Time Interval: " . $self->{timeHelper}->{delay}, $self, "log");
 }
 
 
 sub getTimeDelayHelper {
     my ($self) = @_;
+    return $self->SUPER::getTimeDelayHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTimeDelayHelper');
         return $self->{timeHelper};
 }
 
 
 sub setTimeDelayHelper {
     my ($self, $timeHelper) = @_;
+    return $self->SUPER::setTimeDelayHelper(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::time::TimeDelayHelper'))) && __PACKAGE__->can('SUPER::setTimeDelayHelper');
         $self->{timeHelper} = $timeHelper;
 }
 
@@ -123,6 +130,7 @@ sub setTimeDelayHelper {
 # throws Exception
 sub shouldProcess {
     my ($self, $frame) = @_;
+    return $self->SUPER::shouldProcess(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::shouldProcess');
         my $timeHelper = $self->getTimeDelayHelper();
         if ($timeHelper->isTimeTNT()) {
             $timeHelper->setStartTimeTNT();

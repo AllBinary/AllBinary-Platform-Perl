@@ -92,7 +92,7 @@ sub toString {
         for (my $index = 0; $index < $size; $index++) {
             $stringMaker->appendint($self->{types}->[$index])->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA});
         }
-        return $stringMaker->toString();
+        return java::lang::Object::jstring($stringMaker);
 }
 
 use java::lang::Object ();

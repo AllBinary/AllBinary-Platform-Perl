@@ -77,7 +77,7 @@ sub getGrid {
 
 sub getZoom {
     my ($self) = @_;
-        return $self->{zoom};
+        return unpack('l', pack('L', ($self->{zoom}) & 0xffffffff));
 }
 
 

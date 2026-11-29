@@ -50,6 +50,7 @@ sub new {
 # throws Exception
 sub update {
     my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::update($allBinaryGameLayerManager, $geographicMapInterface);
         my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
         $self->{cellWidth} = $tiledLayer->getCellWidth() / $self->{cellsPerRowOrColumn};
@@ -60,6 +61,7 @@ sub update {
 # throws Exception
 sub drop {
     my ($self, $allBinaryLayerManager, $index) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::drop');
         my $geographicMapCellPosition = $self->{list}->get($index);
         my $point = $geographicMapCellPosition->getPoint();
         my $randomCell = $self->{myRandomFactory}->getAbsoluteNextInt($self->{totalCells});

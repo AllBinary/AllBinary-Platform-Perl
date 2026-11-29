@@ -38,7 +38,8 @@ sub new {
 sub getLayerInterface {
     my ($self, $geographicMapCellPosition) = @_;
         my $layerInterface = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getLayerInterface($geographicMapCellPosition);
-        if ($layerInterface == $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER) {
+        if (java::lang::Object::jsame($layerInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))
+            ) {
             $layerInterface = 'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->getLayerInterface($geographicMapCellPosition);
         }
         return $layerInterface;

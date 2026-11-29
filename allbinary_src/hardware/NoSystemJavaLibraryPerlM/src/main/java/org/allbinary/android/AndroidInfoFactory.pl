@@ -42,7 +42,7 @@ sub getInstance {
 
 sub getVersion {
     my ($self) = @_;
-        return $self->{version};
+        return unpack('l', pack('L', ($self->{version}) & 0xffffffff));
 }
 
 use java::lang::Object ();

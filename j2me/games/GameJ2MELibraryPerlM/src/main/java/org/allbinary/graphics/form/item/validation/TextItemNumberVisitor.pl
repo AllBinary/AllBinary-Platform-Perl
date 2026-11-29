@@ -36,6 +36,7 @@ sub new {
 
 sub visit {
     my ($self, $anyType) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $value = $anyType;
         if (length($value) < 2) {
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();

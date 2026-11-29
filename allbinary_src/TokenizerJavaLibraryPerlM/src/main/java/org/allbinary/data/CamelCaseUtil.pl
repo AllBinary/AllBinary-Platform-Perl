@@ -44,7 +44,7 @@ sub getInstance {
 sub getAsCamelCase {
     my ($self, $string, $stringBuilder) = @_;
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        $stringBuilder->delete(0, $stringBuilder->length());
+        $stringBuilder->delete(0, java::lang::Object::jstring_call($stringBuilder, 'length'));
         my $list = 'org::allbinary::util::BasicArrayListD'->new();
         my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($self->{commonSeps}->{UNDERSCORE});
         $tokenizer->getTokensFromString($string, $list);
@@ -52,10 +52,10 @@ sub getAsCamelCase {
         my $word = undef;
         for (my $i = 0; $i < $size; $i++) {
             $word = $list->get($i);
-            $word = ($stringValidationUtil->isEmpty($word) ? $word : 'org::allbinary::logic::string::StringMaker'->new()->appendchar(uc(substr($word, 0, 1)))->append(lc(substr($word, 1)))->toString());
+            $word = ($stringValidationUtil->isEmpty($word) ? $word : java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->appendchar(uc(substr($word, 0, 1)))->append(lc(substr($word, 1)))));
             $stringBuilder->append($word);
         }
-        return $stringBuilder->toString();
+        return java::lang::Object::jstring($stringBuilder);
 }
 
 use java::lang::Object ();

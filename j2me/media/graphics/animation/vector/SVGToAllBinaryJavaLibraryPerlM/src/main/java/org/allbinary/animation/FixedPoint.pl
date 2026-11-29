@@ -31,43 +31,43 @@ sub getInstance {
 
 sub toFixed_j1_1 {
     my ($self, $val) = @_;
-        return int(($val * 65536.0));
+        return unpack('l', pack('L', (int(($val * 65536.0))) & 0xffffffff));
 }
 
 
 sub toFixed_j1_2 {
     my ($self, $val) = @_;
-        return int(($val * 65536.0));
+        return unpack('l', pack('L', (int(($val * 65536.0))) & 0xffffffff));
 }
 
 sub toFixed {
     my ($invocant, @arguments) = @_;
-    return $invocant->toFixed_j1(@arguments) if scalar(@arguments) == 1;
+    return toFixed_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method toFixed takes " . scalar(@arguments) . " arguments";
 }
 
 sub toFixed_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->toFixed_j1_1(@arguments) if 1 && !ref($arguments[0]);
-    return $invocant->toFixed_j1_2(@arguments);
+    return toFixed_j1_1($invocant, @arguments) if 1 && !ref($arguments[0]);
+    return toFixed_j1_2($invocant, @arguments);
 }
 
 
 sub mul {
     my ($self, $a, $b) = @_;
-        return (POSIX::floor((($a * $b)) / (2 ** (16))));
+        return unpack('l', pack('L', ((POSIX::floor((($a * $b)) / (2 ** (16))))) & 0xffffffff));
 }
 
 
 sub div {
     my ($self, $a, $b) = @_;
-        return (int((($a) << 16) / $b));
+        return unpack('l', pack('L', ((int((($a) << 16) / $b))) & 0xffffffff));
 }
 
 
 sub toInt {
     my ($self, $fixed) = @_;
-        return POSIX::floor(($fixed) / (2 ** (16)));
+        return unpack('l', pack('L', (POSIX::floor(($fixed) / (2 ** (16)))) & 0xffffffff));
 }
 
 use java::lang::Object ();

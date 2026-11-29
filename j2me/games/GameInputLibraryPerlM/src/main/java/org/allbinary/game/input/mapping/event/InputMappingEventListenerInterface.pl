@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onInputMappingEvent {
     my ($self, $inputMappingEvent) = @_;
+    return $self->SUPER::onInputMappingEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onInputMappingEvent');
     die "abstract method onInputMappingEvent";
 }
 

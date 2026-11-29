@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::input::PlayerGameInput','org::allbi
 sub _init_fields {
     my ($self) = @_;
     $self->{motionGestureEventList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{canvas} = $javax::microedition::lcdui::NullCanvas::NULL_CANVAS;
+    $self->{canvas} = ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS'));
 }
 
 
@@ -39,23 +39,27 @@ sub new {
 
 sub onMotionGestureEvent {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::onMotionGestureEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::onMotionGestureEvent');
         $self->{motionGestureEventList}->add($motionGestureEvent);
 }
 
 
 sub onScrolledMotionGestureEvent {
     my ($self, $motionGestureEvent) = @_;
+    return $self->SUPER::onScrolledMotionGestureEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))) && __PACKAGE__->can('SUPER::onScrolledMotionGestureEvent');
 }
 
 
 sub setCanvas {
     my ($self, $canvas) = @_;
+    return $self->SUPER::setCanvas(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::MyCanvas'))) && __PACKAGE__->can('SUPER::setCanvas');
         $self->{canvas} = $canvas;
 }
 
 
 sub getCanvas {
     my ($self) = @_;
+    return $self->SUPER::getCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCanvas');
         return $self->{canvas};
 }
 
@@ -63,7 +67,8 @@ sub getCanvas {
 # throws Exception
 sub processInputList {
     my ($self) = @_;
-        return -1;
+    return $self->SUPER::processInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processInputList');
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 use java::lang::Object ();

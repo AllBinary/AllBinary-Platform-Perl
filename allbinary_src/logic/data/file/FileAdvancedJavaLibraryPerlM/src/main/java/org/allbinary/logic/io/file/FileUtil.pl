@@ -99,11 +99,11 @@ sub fixPath {
     my ($self, $file, $path, $realPath, $cloud) = @_;
         my $beginIndex = $file->getPath()->indexOf($cloud) + length($cloud);
         my $endIndex = $file->getPath()->indexOf($file->getName());
-        my $fixedPathString = $realPath->toFileSystemString() . $file->getPath()->substring($beginIndex, $endIndex);
+        my $fixedPathString = $realPath->toFileSystemString() . java::lang::Object::jstring_call($file->getPath(), 'substring', $beginIndex, $endIndex);
         my $fixedPath = 'org::allbinary::logic::io::path::AbPath'->new($fixedPathString, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         $self->{directory}->create($fixedPath);
         my $string = $fixedPath->toFileSystemString();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
             $self->{logUtil}->putF($string, $self, "fixPath");
         }
         my $outPath = 'org::allbinary::logic::io::path::AbPath'->new($string, $file->getName());
@@ -124,29 +124,29 @@ sub copyToCloud_j6 {
         try {
             my $outPath = $self->fixPath($file, $path, $realPath, $cloud);
             my $outFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($outPath);
-            if (!$self->copyPrepare($file, $outFile, $overwriteNewer, $overwriteAll)) {
+            if (!($self->copyPrepare($file, $outFile, $overwriteNewer, $overwriteAll))) {
                 return;
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("Out File: ");
                     $stringBuffer->append($outFile->getPath());
                     $stringBuffer->append(" In File: ");
                     $stringBuffer->append($file->getPath());
                     $stringBuffer->append(" to cloud.");
-                    $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyToCloud");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyToCloud");
                 }
             }
             my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($outFile);
             my $fileInputStream = 'org::allbinary::logic::io::AbFileLocalInputStream'->new($file);
             $self->copy($fileInputStream, $dataOutputStream);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Error Copying File File: ");
-                $stringBuffer->append($file->toString());
+                $stringBuffer->append(java::lang::Object::jstring($file));
                 $stringBuffer->append(" to cloud.");
-                $self->{logUtil}->put($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyToCloud", $e);
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyToCloud", $e);
             }
             die $e;
         }
@@ -165,29 +165,29 @@ sub copyToCloud_j4_2 {
     my ($self, $file, $outFile, $overwriteNewer, $overwriteAll) = @_;
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if (!$self->copyPrepare($file, $outFile, $overwriteNewer, $overwriteAll)) {
+            if (!($self->copyPrepare($file, $outFile, $overwriteNewer, $overwriteAll))) {
                 return;
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("Out File: ");
                     $stringBuffer->append($outFile->getPath());
                     $stringBuffer->append(" In File: ");
                     $stringBuffer->append($file->getPath());
                     $stringBuffer->append(" to cloud.");
-                    $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyToCloud");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyToCloud");
                 }
             }
             my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($outFile);
             my $fileInputStream = 'org::allbinary::logic::io::AbFileLocalInputStream'->new($file);
             $self->copy($fileInputStream, $dataOutputStream);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Error Copying File File: ");
-                $stringBuffer->append($file->toString());
+                $stringBuffer->append(java::lang::Object::jstring($file));
                 $stringBuffer->append(" to cloud.");
-                $self->{logUtil}->put($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyToCloud", $e);
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyToCloud", $e);
             }
             die $e;
         }
@@ -195,16 +195,16 @@ sub copyToCloud_j4_2 {
 
 sub copyToCloud {
     my ($invocant, @arguments) = @_;
-    return $invocant->copyToCloud_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->copyToCloud_j6(@arguments) if scalar(@arguments) == 6;
-    return $invocant->copyToCloud_j2(@arguments) if scalar(@arguments) == 2;
+    return copyToCloud_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return copyToCloud_j6($invocant, @arguments) if scalar(@arguments) == 6;
+    return copyToCloud_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method copyToCloud takes " . scalar(@arguments) . " arguments";
 }
 
 sub copyToCloud_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->copyToCloud_j4_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY')) && !ref($arguments[3]);
-    return $invocant->copyToCloud_j4_2(@arguments);
+    return copyToCloud_j4_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::file::AbFile')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::path::AbPath')) && (!defined($arguments[2]) || UNIVERSAL::isa($arguments[2], 'org::allbinary::logic::io::path::AbPath')) && !ref($arguments[3]);
+    return copyToCloud_j4_2($invocant, @arguments);
 }
 
 
@@ -214,29 +214,29 @@ sub copyPrepare {
         if ($toFile->exists()) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             if ($overwriteAll) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("Overwriting File: ");
                     $stringBuffer->append($toFile->getPath());
-                    $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyFile");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyFile");
                 }
                 $toFile->delete();
                 $toFile->createNewFile();
             } elsif ($toFile->lastModified() < $fromFile->lastModified() && $overwriteNewer) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("Newer by: ");
                     $stringBuffer->appendlong(int($fromFile->lastModified() - $toFile->lastModified()));
                     $stringBuffer->append("ms ");
                     $stringBuffer->append("Copying File: ");
                     $stringBuffer->append($toFile->getPath());
-                    $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyFile");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyFile");
                 }
                 $toFile->delete();
                 $toFile->createNewFile();
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("File Already Exists");
                     if ($overwriteNewer) {
                         $stringBuffer->append(" And Is Not Older");
@@ -245,7 +245,7 @@ sub copyPrepare {
                     }
                     $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
                     $stringBuffer->append($toFile->getPath());
-                    $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyFile");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyFile");
                 }
                 return 0;
             }
@@ -267,30 +267,30 @@ sub copyFile_j2 {
 sub copyFile_j4 {
     my ($self, $fromFile, $toFile, $overwriteNewer, $overwriteAll) = @_;
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Copying ");
-                $stringBuffer->appendlong($fromFile->length());
+                $stringBuffer->appendlong(java::lang::Object::jstring_call($fromFile, 'length'));
                 $stringBuffer->append(" bytes from File: ");
                 $stringBuffer->append($fromFile->getPath());
                 $stringBuffer->append(" to: ");
                 $stringBuffer->append($toFile->getPath());
-                $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyFile");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyFile");
             }
-            if (!$self->copyPrepare($fromFile, $toFile, $overwriteNewer, $overwriteAll)) {
+            if (!($self->copyPrepare($fromFile, $toFile, $overwriteNewer, $overwriteAll))) {
                 return;
             }
             my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($toFile);
             my $fileInputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($fromFile);
             $self->copy($fileInputStream, $dataOutputStream);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Error Copying File fromFile: ");
-                $stringBuffer->append($fromFile->toString());
+                $stringBuffer->append(java::lang::Object::jstring($fromFile));
                 $stringBuffer->append(" to: ");
-                $stringBuffer->append($toFile->toString());
-                $self->{logUtil}->put($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyFile", $e);
+                $stringBuffer->append(java::lang::Object::jstring($toFile));
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyFile", $e);
             }
             die $e;
         }
@@ -298,8 +298,8 @@ sub copyFile_j4 {
 
 sub copyFile {
     my ($invocant, @arguments) = @_;
-    return $invocant->copyFile_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->copyFile_j4(@arguments) if scalar(@arguments) == 4;
+    return copyFile_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return copyFile_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method copyFile takes " . scalar(@arguments) . " arguments";
 }
 
@@ -324,7 +324,7 @@ sub getNewDirectory {
 sub copyDirectoryPortion {
     my ($self, $fromDirectoryAbPath, $toDirectoryAbPath, $overwriteNewer, $overwriteAll, $current, $total) = @_;
         my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($fromDirectoryAbPath);
-        if (!$file->isDirectory()) {
+        if (!($file->isDirectory())) {
             die ("Not a directory: " . $file->getPath());
         }
         my $fileList = $self->{directory}->search($file, 1);
@@ -344,8 +344,8 @@ sub copyDirectoryPortion {
         $stringBuffer->appendint($start);
         $stringBuffer->append(" - ");
         $stringBuffer->appendint($end);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
-            $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copySomeFilesToDirectory()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copySomeFilesToDirectory()");
         }
         my $nextFile = undef;
         for (my $index = $start; $index < $end; $index++) {
@@ -353,11 +353,11 @@ sub copyDirectoryPortion {
             if ($nextFile->isDirectory()) {
             } else {
                 my $path = 'org::allbinary::logic::io::path::AbPath'->new($nextFile->getPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})->getPath();
-                my $beginIndex = $fromDirectoryAbPath->getPath()->length();
+                my $beginIndex = java::lang::Object::jstring_call($fromDirectoryAbPath->getPath(), 'length');
                 if ($path->indexOf('org::allbinary::globals::URLGLOBALS'->getWebappPath()) < 0) {
-                    $beginIndex -= 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})->getPath()->length();
+                    $beginIndex -= java::lang::Object::jstring_call('org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})->getPath(), 'length');
                 }
-                my $newPath = $toDirectoryAbPath->toFileSystemString() . $path->substring($beginIndex);
+                my $newPath = $toDirectoryAbPath->toFileSystemString() . java::lang::Object::jstring_call($path, 'substring', $beginIndex);
                 my $toFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath('org::allbinary::logic::io::path::AbPath'->new($newPath, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}));
                 $self->copyFile($nextFile, $toFile, $overwriteNewer, $overwriteAll);
             }
@@ -369,22 +369,22 @@ sub copyDirectoryPortion {
 sub copyDirectory {
     my ($self, $fromFile, $to) = @_;
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Copying Directory from: ");
                 $stringBuffer->append($fromFile->getPath());
                 $stringBuffer->append(" to: ");
                 $stringBuffer->append($to->getPath());
-                $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyDirectory");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyDirectory");
             }
             my $newDirectory = 'org::allbinary::logic::io::file::FileUtil'->getNewDirectory($fromFile);
             my $newDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new($to->getPath() + 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR} . $newDirectory, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            if (!$self->{directory}->create($newDirectoryAbPath)) {
+            if (!($self->{directory}->create($newDirectoryAbPath))) {
                 die ("Failed to create directory: " . $newDirectoryAbPath);
             }
             my $fileArray = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fromFile->listFiles());
             my $size = scalar(@{$fileArray});
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Copying ");
                 $stringBuffer->appendint($size);
@@ -392,13 +392,13 @@ sub copyDirectory {
                 $stringBuffer->append($fromFile->getPath());
                 $stringBuffer->append(" to: ");
                 $stringBuffer->append($to->getPath());
-                $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyDirectory");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyDirectory");
             }
             my $file = undef;
             for (my $index = 0; $index < $size; $index++) {
                 $file = $fileArray->[$index];
                 if ($file->isFile()) {
-                    $self->copyFile($file, 'org::allbinary::logic::io::file::AbFile'->createAbFilePathAndName($newDirectoryAbPath->toString(), $file->getName()));
+                    $self->copyFile($file, 'org::allbinary::logic::io::file::AbFile'->createAbFilePathAndName(java::lang::Object::jstring($newDirectoryAbPath), $file->getName()));
                 } elsif ($file->isDirectory()) {
                     $self->copyDirectory($file, 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($newDirectoryAbPath));
                 } else {
@@ -406,13 +406,13 @@ sub copyDirectory {
                 }
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Error Copying Directory fromFile: ");
-                $stringBuffer->append($fromFile->toString());
+                $stringBuffer->append(java::lang::Object::jstring($fromFile));
                 $stringBuffer->append(" to: ");
-                $stringBuffer->append($to->toString());
-                $self->{logUtil}->put($stringBuffer->toString(), __PACKAGE__->getInstance(), "copyDirectory", $e);
+                $stringBuffer->append(java::lang::Object::jstring($to));
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), "copyDirectory", $e);
             }
             die $e;
         }
@@ -424,13 +424,13 @@ sub copy_j2_2 {
     my ($self, $fromAbPath, $to) = @_;
         my $COPY = "copy";
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Copying AbPaths from: ");
-                $stringBuffer->append($fromAbPath->toString());
+                $stringBuffer->append(java::lang::Object::jstring($fromAbPath));
                 $stringBuffer->append(" to: ");
-                $stringBuffer->append($to->toString());
-                $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), $COPY);
+                $stringBuffer->append(java::lang::Object::jstring($to));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), $COPY);
             }
             if (!defined($fromAbPath)) {
                 die ("Cannot Copy From A Null Location");
@@ -444,7 +444,7 @@ sub copy_j2_2 {
                 if ($toLocationFile->isDirectory()) {
                     my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileWithChild($toLocationFile, $fromLocationFile->getName());
                     $self->copyFile($fromLocationFile, $file);
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                         $stringBuffer->append("Copied file=");
                         $stringBuffer->append($fromLocationFile->getName());
@@ -452,23 +452,23 @@ sub copy_j2_2 {
                         $stringBuffer->append($fromLocationFile->getPath());
                         $stringBuffer->append(" to: ");
                         $stringBuffer->append($toLocationFile->getPath());
-                        $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), $COPY);
+                        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), $COPY);
                     }
                 } else {
                     $self->copyFile($fromLocationFile, $toLocationFile);
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                         $stringBuffer->append("Copied file with new name ");
                         $stringBuffer->append(" from: ");
                         $stringBuffer->append($fromLocationFile->getPath());
                         $stringBuffer->append(" to: ");
                         $stringBuffer->append($toLocationFile->getPath());
-                        $self->{logUtil}->putF($stringBuffer->toString(), __PACKAGE__->getInstance(), $COPY);
+                        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), $COPY);
                     }
                 }
             } elsif ($fromLocationFile->isDirectory() && $toLocationFile->isDirectory()) {
-                if ($fromAbPath->toFileSystemString()->charAt($fromAbPath->toFileSystemString()->length() - 1) eq $java::io::File::separatorChar) {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                if (java::lang::Object::jchar_at($fromAbPath->toFileSystemString(), java::lang::Object::jstring_call($fromAbPath->toFileSystemString(), 'length') - 1) eq ($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar'))) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         $self->{logUtil}->putF("Copying subdirectories", __PACKAGE__->getInstance(), $COPY);
                     }
                     my $fileArray = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fromLocationFile->listFiles());
@@ -483,28 +483,28 @@ sub copy_j2_2 {
                             die ("File Copy Error");
                         }
                     }
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         $self->{logUtil}->putF("Copied subdirectories", __PACKAGE__->getInstance(), $COPY);
                     }
                 } else {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         $self->{logUtil}->putF("Copyinhg directory", __PACKAGE__->getInstance(), $COPY);
                     }
                     $self->copyDirectory($fromLocationFile, $toLocationFile);
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILE})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         $self->{logUtil}->putF("Copied directory", __PACKAGE__->getInstance(), $COPY);
                     }
                 }
             }
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILEERROR})) {
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Error Copying fromAbPath: ");
-                $stringBuffer->append($fromAbPath->toString());
+                $stringBuffer->append(java::lang::Object::jstring($fromAbPath));
                 $stringBuffer->append(" to: ");
-                $stringBuffer->append($to->toString());
-                $self->{logUtil}->put($stringBuffer->toString(), __PACKAGE__->getInstance(), $COPY, $e);
+                $stringBuffer->append(java::lang::Object::jstring($to));
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), __PACKAGE__->getInstance(), $COPY, $e);
             }
             die $e;
         }
@@ -512,14 +512,14 @@ sub copy_j2_2 {
 
 sub copy {
     my ($invocant, @arguments) = @_;
-    return $invocant->copy_j2(@arguments) if scalar(@arguments) == 2;
+    return copy_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method copy takes " . scalar(@arguments) . " arguments";
 }
 
 sub copy_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->copy_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->copy_j2_2(@arguments);
+    return copy_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::AbFileInputStream')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::AbDataOutputStream'));
+    return copy_j2_2($invocant, @arguments);
 }
 
 
@@ -542,7 +542,7 @@ sub write_j2_3 {
     my ($self, $filePath, $string) = @_;
         my $dataOutputStream = undef;
         try {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{WRITE_LABEL})->append($filePath)->append($self->{DATA_LABEL})->append($string)->toString(), $self, $self->{WRITE_METHOD});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{WRITE_LABEL})->append($filePath)->append($self->{DATA_LABEL})->append($string)), $self, $self->{WRITE_METHOD});
             my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
             my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $filePath);
             $dataOutputStream = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
@@ -555,16 +555,16 @@ sub write_j2_3 {
 
 sub write {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->write_j3(@arguments) if scalar(@arguments) == 3;
+    return write_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return write_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method write takes " . scalar(@arguments) . " arguments";
 }
 
 sub write_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->write_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->write_j2_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->write_j2_3(@arguments);
+    return write_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'java::io::InputStream')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile'));
+    return write_j2_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'java::io::InputStream')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::AbDataOutputStream'));
+    return write_j2_3($invocant, @arguments);
 }
 
 
@@ -575,7 +575,7 @@ sub loadFileAsList {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 use org::allbinary::globals::URLGLOBALS ();
 use org::allbinary::logic::communication::log::LogUtil ();

@@ -32,6 +32,7 @@ sub new {
 
 sub initAllBinaryEventCircularPool {
     my ($self, $allBinaryEventObjectFactoryInterface) = @_;
+    return $self->SUPER::initAllBinaryEventCircularPool(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initAllBinaryEventCircularPool');
         $self->{circularIndexUtil}->setIndex(0);
         my $size = $self->{circularIndexUtil}->getSize();
         for (my $index = 0; $index < $size; $index++) {

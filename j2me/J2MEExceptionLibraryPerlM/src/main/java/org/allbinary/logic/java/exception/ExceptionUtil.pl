@@ -47,13 +47,13 @@ sub getStackTrace {
     my ($self, $e) = @_;
         my $bs = 'java::io::ByteArrayOutputStream'->new();
         print(STDERR $e, "\n");
-        my $output = $bs->toString();
+        my $output = java::lang::Object::jstring($bs);
         return ("" . $output);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
+use java::io::ByteArrayOutputStream ();
 
 1;
 

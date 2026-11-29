@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub getStoreName {
     my ($self) = @_;
+    return $self->SUPER::getStoreName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStoreName');
         return $self->getPropertiesHashMap()->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
 }
 

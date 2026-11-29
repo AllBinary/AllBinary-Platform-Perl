@@ -66,8 +66,8 @@ sub mouseMoveToTarget_j1 {
 
 sub mouseMoveToTarget {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMoveToTarget_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->mouseMoveToTarget_j1(@arguments) if scalar(@arguments) == 1;
+    return mouseMoveToTarget_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return mouseMoveToTarget_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method mouseMoveToTarget takes " . scalar(@arguments) . " arguments";
 }
 
@@ -79,8 +79,8 @@ sub mouseMove_j2 {
 
 sub mouseMove {
     my ($invocant, @arguments) = @_;
-    return $invocant->mouseMove_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->mouseMove_j2(@arguments) if scalar(@arguments) == 2;
+    return mouseMove_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return mouseMove_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method mouseMove takes " . scalar(@arguments) . " arguments";
 }
 

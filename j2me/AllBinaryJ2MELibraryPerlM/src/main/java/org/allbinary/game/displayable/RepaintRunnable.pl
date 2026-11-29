@@ -37,6 +37,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{canvas}->repaint();
             'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->process();

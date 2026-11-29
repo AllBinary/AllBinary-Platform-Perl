@@ -32,12 +32,14 @@ sub new {
 
 sub isColorAllowed {
     my ($self, $frame, $point, $color) = @_;
+    return $self->SUPER::isColorAllowed(@_[1..$#_]) if (@_ != 4 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::isColorAllowed');
         return 1;
 }
 
 
 sub isImageValid {
     my ($self, $bufferedImage) = @_;
+    return $self->SUPER::isImageValid(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isImageValid');
         return 1;
 }
 

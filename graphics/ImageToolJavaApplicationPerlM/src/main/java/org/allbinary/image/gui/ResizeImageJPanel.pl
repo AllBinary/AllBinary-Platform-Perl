@@ -64,8 +64,9 @@ sub new {
 
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         do {
-            package java::lang::Thread::AnonymousN66834 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
@@ -73,9 +74,9 @@ sub process {
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 try {
                     my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-                    my $percent = ("" . ($self->{jComboBox1}->getSelectedItem()));
-                    my $percentAsFloat = ($self->{floatPercentJTextField}->getText() + 0);
-                    my $imageProcessorInput = $self->getImageProcessorInput();
+                    my $percent = ("" . ($self->{jouter}->{jComboBox1}->getSelectedItem()));
+                    my $percentAsFloat = ($self->{jouter}->{floatPercentJTextField}->getText() + 0);
+                    my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $files = $imageProcessorInput->getFiles();
                     my $generatedBufferedImageArray = undef;
                     if (int($percentAsFloat) != -1) {
@@ -83,8 +84,8 @@ sub process {
                     } elsif (int($percent) != -1) {
                         $generatedBufferedImageArray = $imageUtil->createBufferedImageForResize($imageProcessorInput->getBufferedImageArray(), $percent, 1);
                     } else {
-                        my $width = ("" . ($self->{jTextField1}->getText()));
-                        my $height = ("" . ($self->{jTextField2}->getText()));
+                        my $width = ("" . ($self->{jouter}->{jTextField1}->getText()));
+                        my $height = ("" . ($self->{jouter}->{jTextField2}->getText()));
                         $generatedBufferedImageArray = $imageUtil->createBufferedImage3($imageProcessorInput->getBufferedImageArray(), $width, $height, 1);
                     }
                     my $araster = $generatedBufferedImageArray->[0]->getAlphaRaster();
@@ -97,121 +98,127 @@ sub process {
                     for (my $index = 0; $index < scalar(@{$generatedBufferedImageArray}); $index++) {
                         $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($files->[$index]), $generatedBufferedImageArray->[$index]);
                     }
-                    $self->getParent()->repaint();
+                    $self->{jouter}->getParent()->repaint();
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN66834'->can('new') ? 'java::lang::Thread::AnonymousN66834'->new() : bless({}, 'java::lang::Thread::AnonymousN66834')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         do {
-            package java::lang::Thread::AnonymousN68307 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
                 my ($self) = @_;
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 try {
-                    my $imageProcessorInput = $self->getImageProcessorInput();
+                    my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $size = scalar(@{$imageProcessorInput->getBufferedImageArray()});
                     my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
                     my $bufferedImage = undef;
                     for (my $index = 0; $index < $size; $index++) {
                         $bufferedImage = $bufferedImageArray->[0];
-                        $self->{jTextField1}->setText(("" . ($bufferedImage->getWidth())));
-                        $self->{jTextField2}->setText(("" . ($bufferedImage->getHeight())));
+                        $self->{jouter}->{jTextField1}->setText(("" . ($bufferedImage->getWidth())));
+                        $self->{jouter}->{jTextField2}->setText(("" . ($bufferedImage->getHeight())));
                     }
-                    $self->getParent()->repaint();
+                    $self->{jouter}->getParent()->repaint();
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN68307'->can('new') ? 'java::lang::Thread::AnonymousN68307'->new() : bless({}, 'java::lang::Thread::AnonymousN68307')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub updateFor16Above {
     my ($self) = @_;
+    return $self->SUPER::updateFor16Above(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateFor16Above');
         do {
-            package java::lang::Thread::AnonymousN69006 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
                 my ($self) = @_;
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 try {
-                    my $imageProcessorInput = $self->getImageProcessorInput();
+                    my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $size = scalar(@{$imageProcessorInput->getBufferedImageArray()});
                     my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
                     my $bufferedImage = undef;
                     for (my $index = 0; $index < $size; $index++) {
                         $bufferedImage = $bufferedImageArray->[0];
-                        $self->{jTextField1}->setText(("" . ($bufferedImage->getWidth() / 16 * 16)));
-                        $self->{jTextField2}->setText(("" . ($bufferedImage->getHeight() / 16 * 16)));
+                        $self->{jouter}->{jTextField1}->setText(("" . ($bufferedImage->getWidth() / 16 * 16)));
+                        $self->{jouter}->{jTextField2}->setText(("" . ($bufferedImage->getHeight() / 16 * 16)));
                     }
-                    $self->getParent()->repaint();
+                    $self->{jouter}->getParent()->repaint();
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN69006'->can('new') ? 'java::lang::Thread::AnonymousN69006'->new() : bless({}, 'java::lang::Thread::AnonymousN69006')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub updateFor16Below {
     my ($self) = @_;
+    return $self->SUPER::updateFor16Below(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateFor16Below');
         do {
-            package java::lang::Thread::AnonymousN69741 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741 { our @ISA = ('java::lang::Thread', 'java::lang::Object');
             
 
             sub run {
                 my ($self) = @_;
                 my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
                 try {
-                    my $imageProcessorInput = $self->getImageProcessorInput();
+                    my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $size = scalar(@{$imageProcessorInput->getBufferedImageArray()});
                     my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
                     my $bufferedImage = undef;
                     for (my $index = 0; $index < $size; $index++) {
                         $bufferedImage = $bufferedImageArray->[0];
-                        $self->{jTextField1}->setText(("" . ((($bufferedImage->getWidth() / 16) + 1) * 16)));
-                        $self->{jTextField2}->setText(("" . ((($bufferedImage->getHeight() / 16) + 1) * 16)));
+                        $self->{jouter}->{jTextField1}->setText(("" . ((($bufferedImage->getWidth() / 16) + 1) * 16)));
+                        $self->{jouter}->{jTextField2}->setText(("" . ((($bufferedImage->getHeight() / 16) + 1) * 16)));
                     }
-                    $self->getParent()->repaint();
+                    $self->{jouter}->getParent()->repaint();
                 } catch ($e) {
-                    $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
+                    $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
                 }
             }
             }
-            'java::lang::Thread::AnonymousN69741'->can('new') ? 'java::lang::Thread::AnonymousN69741'->new() : bless({}, 'java::lang::Thread::AnonymousN69741')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741'); $anonymous->{jouter} = $self; $anonymous
         }->start();
 }
 
 
 sub getImageProcessorInput {
     my ($self) = @_;
+    return $self->SUPER::getImageProcessorInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getImageProcessorInput');
         return $self->{imageProcessorInput};
 }
 
 
 sub setImageProcessorInput {
     my ($self, $imageProcessorInput) = @_;
+    return $self->SUPER::setImageProcessorInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageProcessorInput'))) && __PACKAGE__->can('SUPER::setImageProcessorInput');
         $self->{imageProcessorInput} = $imageProcessorInput;
 }
 
 
 sub initComponents {
     my ($self) = @_;
+    return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jLabel1} = 'javax::swing::JLabel'->new();
         $self->{jComboBox1} = 'javax::swing::JComboBox'->new();
         $self->{aboveJButton} = 'javax::swing::JButton'->new();
@@ -227,83 +234,87 @@ sub initComponents {
         $self->{jComboBox1}->setModel('javax::swing::DefaultComboBoxModel'->new(["Item 1", "Item 2", "Item 3", "Item 4"]));
         $self->{aboveJButton}->setText("Process");
         $self->{aboveJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71139 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71139 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->aboveJButtonActionPerformed($evt);
+                $self->{jouter}->aboveJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71139'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71139'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71139')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71139'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71139'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71139'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel2}->setText("Width:");
         $self->{jLabel3}->setText("Height:");
         $self->{updateJButton}->setText("Update");
         $self->{updateJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71338 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71338 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->updateJButtonActionPerformed($evt);
+                $self->{jouter}->updateJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71338'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71338'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71338')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71338'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71338'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71338'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{floatPercentJTextField}->setText("-1.000000");
         $self->{floatPercentJTextField}->setMinimumSize('java::awt::Dimension'->new(120, 22));
         $self->{adjustFor16AboveJButton}->setText("Adjust for 16 Above");
         $self->{adjustFor16AboveJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71556 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71556 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->adjustFor16AboveJButtonActionPerformed($evt);
+                $self->{jouter}->adjustFor16AboveJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71556'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71556'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71556')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71556'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71556'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71556'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{adjustFor16BelowJButton}->setText("Adjust for 16 Below");
         $self->{adjustFor16BelowJButton}->addActionListener(do {
-            package java::awt::event::ActionListener::AnonymousN71695 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71695 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
                 my ($self, $evt) = @_;
-                $self->adjustFor16BelowJButtonActionPerformed($evt);
+                $self->{jouter}->adjustFor16BelowJButtonActionPerformed($evt);
             }
             }
-            'java::awt::event::ActionListener::AnonymousN71695'->can('new') ? 'java::awt::event::ActionListener::AnonymousN71695'->new() : bless({}, 'java::awt::event::ActionListener::AnonymousN71695')
+            my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71695'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71695'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71695'); $anonymous->{jouter} = $self; $anonymous
         });
         my $layout = 'javax::swing::GroupLayout'->new($self);
         $self->setLayout($layout);
-        $layout->setHorizontalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{jLabel1})->addComponent($self->{jLabel2})->addComponent($self->{jLabel3}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING}, 0)->addComponent($self->{jComboBox1}, 0, $javax::swing::GroupLayout::DEFAULT_SIZE, 32767)->addComponent($self->{jTextField1})->addComponent($self->{jTextField2}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{UNRELATED})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addComponent($self->{floatPercentJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{adjustFor16AboveJButton})->addComponent($self->{adjustFor16BelowJButton}))->addContainerGap($javax::swing::GroupLayout::DEFAULT_SIZE, 32767))->addGroup($layout->createSequentialGroup()->addComponent($self->{updateJButton})->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addComponent($self->{aboveJButton})->addGap(0, 250, 32767)));
-        $layout->setVerticalGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{jComboBox1}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{floatPercentJTextField}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jTextField1}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{jLabel2})->addComponent($self->{adjustFor16AboveJButton}))->addPreferredGap($javax::swing::LayoutStyle::ComponentPlacement->{RELATED})->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{jLabel3})->addComponent($self->{jTextField2}, $javax::swing::GroupLayout::PREFERRED_SIZE, $javax::swing::GroupLayout::DEFAULT_SIZE, $javax::swing::GroupLayout::PREFERRED_SIZE)->addComponent($self->{adjustFor16BelowJButton}))->addGap(18, 18, 18)->addGroup($layout->createParallelGroup($javax::swing::GroupLayout::Alignment->{BASELINE})->addComponent($self->{aboveJButton})->addComponent($self->{updateJButton}))->addContainerGap(175, 32767)));
+        $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{jLabel1})->addComponent($self->{jLabel2})->addComponent($self->{jLabel3}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING}, 0)->addComponent($self->{jComboBox1}, 0, ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767)->addComponent($self->{jTextField1})->addComponent($self->{jTextField2}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{UNRELATED})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addComponent($self->{floatPercentJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{adjustFor16AboveJButton})->addComponent($self->{adjustFor16BelowJButton}))->addContainerGap(($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), 32767))->addGroup($layout->createSequentialGroup()->addComponent($self->{updateJButton})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{aboveJButton})->addGap(0, 250, 32767)));
+        $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($layout->createSequentialGroup()->addContainerGap()->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel1})->addComponent($self->{jComboBox1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{floatPercentJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jTextField1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{jLabel2})->addComponent($self->{adjustFor16AboveJButton}))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{jLabel3})->addComponent($self->{jTextField2}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addComponent($self->{adjustFor16BelowJButton}))->addGap(18, 18, 18)->addGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{BASELINE})->addComponent($self->{aboveJButton})->addComponent($self->{updateJButton}))->addContainerGap(175, 32767)));
 }
 
 
 sub aboveJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::aboveJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::aboveJButtonActionPerformed');
         $self->process();
 }
 
 
 sub updateJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::updateJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateJButtonActionPerformed');
         $self->update();
 }
 
 
 sub adjustFor16AboveJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::adjustFor16AboveJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFor16AboveJButtonActionPerformed');
         $self->updateFor16Above();
 }
 
 
 sub adjustFor16BelowJButtonActionPerformed {
     my ($self, $evt) = @_;
+    return $self->SUPER::adjustFor16BelowJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFor16BelowJButtonActionPerformed');
         $self->updateFor16Below();
 }
 

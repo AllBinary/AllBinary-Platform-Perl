@@ -81,7 +81,7 @@ sub write {
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 use org::allbinary::business::init::LicenseInitInfoUtil ();
 use org::allbinary::data::resource::ResourceUtil ();

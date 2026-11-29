@@ -35,7 +35,7 @@ sub new {
     my $self = $class->SUPER::new($transformInfoInterface);
     _init_fields($self);
         # super(...) made $self above
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("View Name: " . $transformInfoInterface->getName(), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         $self->{domNodeInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
@@ -46,24 +46,28 @@ sub new {
 
 sub getTypeId {
     my ($self) = @_;
-        return $self->{NO_TYPE};
+    return $self->SUPER::getTypeId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTypeId');
+        return unpack('l', pack('L', ($self->{NO_TYPE}) & 0xffffffff));
 }
 
 
 sub getTransformDocumentInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformDocumentInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformDocumentInterface');
         return $self->{transformDocumentInterface};
 }
 
 
 sub setTransformDocumentInterface {
     my ($self, $transformDocumentInterface) = @_;
+    return $self->SUPER::setTransformDocumentInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::visual::transform::data::TransformDocumentInterface'))) && __PACKAGE__->can('SUPER::setTransformDocumentInterface');
         $self->{transformDocumentInterface} = $transformDocumentInterface;
 }
 
 
 sub addDomNodeInterface {
     my ($self, $domNodeInterface) = @_;
+    return $self->SUPER::addDomNodeInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::data::tree::dom::DomNodeInterface'))) && __PACKAGE__->can('SUPER::addDomNodeInterface');
         $self->{domNodeInterfaceVector}->add($domNodeInterface);
 }
 
@@ -71,6 +75,7 @@ sub addDomNodeInterface {
 # throws Exception
 sub toXmlDoc {
     my ($self) = @_;
+    return $self->SUPER::toXmlDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toXmlDoc');
         try {
             my $size = $self->{domNodeInterfaceVector}->size();
             for (my $index = 0; $index < $size; $index++) {
@@ -79,7 +84,7 @@ sub toXmlDoc {
             }
             return $self->getTransformDocumentInterface()->getDoc();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlDoc()", $e);
             }
             die $e;
@@ -90,6 +95,7 @@ sub toXmlDoc {
 # throws Exception
 sub getDoc {
     my ($self) = @_;
+    return $self->SUPER::getDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDoc');
         my $document = $self->getTransformInfoInterface()->getDataDocument();
         my $node = 'org::allbinary::data::tree::dom::DomNodeHelper'->getFirstChildElement($document);
         if (defined($node)) {
@@ -105,13 +111,14 @@ sub getDoc {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->toXmlDoc();
             my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getDoc());
             my $result = 'org::allbinary::logic::visual::transform::BasicTransformer'->new($self->{abeClientInformation}, $self->getTransformInfoInterface())->translate($success);
             return $result;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;
@@ -122,6 +129,7 @@ sub view {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

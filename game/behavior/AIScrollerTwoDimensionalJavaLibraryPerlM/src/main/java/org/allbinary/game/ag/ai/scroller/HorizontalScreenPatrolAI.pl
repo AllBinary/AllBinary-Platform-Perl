@@ -24,7 +24,7 @@ tie our $SOUND, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::Sm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{keyDirection} = $javax::microedition::lcdui::Canvas::LEFT;
+    $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
     $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
     $self->{firingX} = $self->{displayInfoSingleton}->getLastHalfWidth();
     $self->{firedIndex} = 0;
@@ -51,6 +51,7 @@ sub new {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         $self->SUPER::processKeyAI($self->{keyDirection});
         if ($self->{timeDelayHelper}->isTimeTNT()) {
             my $layerInterface = $self->getOwnerLayerInterface();
@@ -63,7 +64,7 @@ sub processAI {
                 $self->{secondaryPlayerQueue}->add($self->{sound});
             }
             if ($currentOwnerLayerX < $self->{firingX} && $currentOwnerLayerX > -$layerInterface->getWidth()) {
-                $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM1);
+                $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
                 my $gameLayerManager = $allBinaryLayerManager;
                 my $FIRE = POSIX::floor((($gameLayerManager->getGameInfo()->getCurrentLevel() + 12)) / (2 ** (2)));
                 if ($FIRE > $self->{MAX_FIRE}) {
@@ -81,6 +82,7 @@ sub processAI {
 
 sub nextDirection {
     my ($self) = @_;
+    return $self->SUPER::nextDirection(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextDirection');
 }
 
 use java::lang::Object ();

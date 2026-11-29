@@ -55,7 +55,7 @@ sub updateUrl {
         $stringBuffer->append($self->getUserName());
         $stringBuffer->append($self->getPasswordKey());
         $stringBuffer->append($self->getPassword());
-        $self->{url} = $stringBuffer->toString();
+        $self->{url} = java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -95,12 +95,12 @@ sub updateHost {
         $stringBuffer->append($self->getSchema());
         $stringBuffer->append($self->{SCHEMA_SEP});
         $stringBuffer->append($self->getServer());
-        if (defined($self->getPort()) && $self->getPort()->length() > 1) {
+        if (defined($self->getPort()) && java::lang::Object::jstring_call($self->getPort(), 'length') > 1) {
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON});
             $stringBuffer->append($self->getPort());
         }
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $self->{host} = $stringBuffer->toString();
+        $self->{host} = java::lang::Object::jstring($stringBuffer);
 }
 
 

@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::multiplayer::layer::MultiPlayerGame
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{pickedUpLayerInterfaceFactoryInterface} = $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    $self->{pickedUpLayerInterfaceFactoryInterface} = ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'));
     $self->{destroyed} = 0 unless exists $self->{destroyed};
     $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
 }
@@ -43,6 +43,7 @@ sub new {
 
 sub init {
     my ($self, $pickedUpLayerInterfaceFactoryInterface, $animationInterface) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::animation::Animation'))) && __PACKAGE__->can('SUPER::init');
         $self->{pickedUpLayerInterfaceFactoryInterface} = $pickedUpLayerInterfaceFactoryInterface;
         $self->{animationInterface} = $animationInterface;
         $self->setDestroyed(0);
@@ -51,12 +52,14 @@ sub init {
 
 sub initXYZ {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::initXYZ(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::initXYZ');
         $self->setPosition($x, $y, $z);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $viewPosition = $self->getViewPosition();
         my $viewX = $viewPosition->getX();
         my $viewY = $viewPosition->getY();
@@ -66,6 +69,7 @@ sub paint {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
         my $viewPosition = $self->getViewPosition();
         my $viewX = $viewPosition->getX();
         my $viewY = $viewPosition->getY();
@@ -75,24 +79,28 @@ sub paintThreed {
 
 sub getPickedUpLayerInterfaceFactoryInterface {
     my ($self) = @_;
+    return $self->SUPER::getPickedUpLayerInterfaceFactoryInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPickedUpLayerInterfaceFactoryInterface');
         return $self->{pickedUpLayerInterfaceFactoryInterface};
 }
 
 
 sub setPickedUp {
     my ($self) = @_;
+    return $self->SUPER::setPickedUp(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setPickedUp');
         $self->setDestroyed(1);
 }
 
 
 sub isDestroyed {
     my ($self) = @_;
+    return $self->SUPER::isDestroyed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDestroyed');
         return $self->{destroyed};
 }
 
 
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{destroyed} = $destroyed;
         if ($self->isDestroyed()) {
             'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'->getInstance()->add($self);
@@ -102,11 +110,13 @@ sub setDestroyed {
 
 sub damage {
     my ($self, $damage, $damageType) = @_;
+    return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
 }
 
 
 sub getDamage {
     my ($self, $damageType) = @_;
+    return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
         return 0;
 }
 
@@ -114,6 +124,7 @@ sub getDamage {
 # throws Exception
 sub set {
     my ($self, $gl) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         my $openGLSurfaceChangedInterface = $self->{animationInterface};
         $openGLSurfaceChangedInterface->set($gl);
 }

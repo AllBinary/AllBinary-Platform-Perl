@@ -48,7 +48,7 @@ sub toString {
         $stringBuffer->appendint($self->{numberOfResults});
         $stringBuffer->append($self->{LAST});
         $stringBuffer->appendint($self->{lastPage});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

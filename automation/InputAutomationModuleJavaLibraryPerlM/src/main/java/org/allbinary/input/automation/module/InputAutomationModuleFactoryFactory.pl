@@ -55,8 +55,8 @@ sub add {
         $self->{hashMap}->put($inputAutomationModuleConfiguration->getName(), $inputAutomationModuleInterface);
         $self->{defaultListModelHelper}->add($inputAutomationModuleConfiguration->getName());
         my $helpSet = $inputAutomationModuleInterface->getHelpSet();
-        if (!'org::allbinary::logic::java::help::JavaHelpSetNotifier'->isNotified($helpSet)) {
-            my $helpSetEvent = 'javax::help::event::HelpSetEvent'->new($self, $helpSet, $javax::help::event::HelpSetEvent::HELPSET_ADDED);
+        if (!('org::allbinary::logic::java::help::JavaHelpSetNotifier'->isNotified($helpSet))) {
+            my $helpSetEvent = 'javax::help::event::HelpSetEvent'->new($self, $helpSet, ($javax::help::event::HelpSetEvent::HELPSET_ADDED // java::lang::Object::jstatic('javax::help::event::HelpSetEvent', 'HELPSET_ADDED')));
             $self->{helpSetListenerInterface}->helpSetAdded($helpSetEvent);
         }
 }

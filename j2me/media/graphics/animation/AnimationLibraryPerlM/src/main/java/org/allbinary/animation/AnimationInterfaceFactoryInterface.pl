@@ -25,12 +25,14 @@ use parent -norequire,'org::allbinary::animation::BasicAnimationInterfaceFactory
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
     die "abstract method getInstance";
 }
 
 
 sub setInitialScale {
     my ($self, $scaleProperties) = @_;
+    return $self->SUPER::setInitialScale(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::ScaleProperties'))) && __PACKAGE__->can('SUPER::setInitialScale');
     die "abstract method setInitialScale";
 }
 

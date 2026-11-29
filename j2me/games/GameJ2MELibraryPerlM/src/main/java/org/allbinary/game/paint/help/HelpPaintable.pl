@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
     $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{title} = undef unless exists $self->{title};
     $self->{inputInfo} = 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance();
     $self->{basicColor} = undef unless exists $self->{basicColor};
@@ -48,6 +48,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{titleBeginWidth} = (POSIX::floor(($font->stringWidth($self->{title})) / (2 ** (1))));
         $self->{charHeight} = $font->getHeight();
@@ -61,6 +62,7 @@ sub updateMeasurement {
 
 sub setInputInfoP {
     my ($self, $inputInfo) = @_;
+    return $self->SUPER::setInputInfoP(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setInputInfoP');
         $self->{inputInfo} = $inputInfo;
         $self->{beginWidthArray} = [(0) x (scalar(@{$self->{inputInfo}}))];
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
@@ -69,6 +71,7 @@ sub setInputInfoP {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         $graphics->setColor(int($self->{basicColor}));

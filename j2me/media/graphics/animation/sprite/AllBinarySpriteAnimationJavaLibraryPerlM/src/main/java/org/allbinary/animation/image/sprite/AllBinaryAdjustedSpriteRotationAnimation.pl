@@ -40,6 +40,7 @@ sub new {
 
 sub paintXY {
     my ($self, $g, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{sprite}->setPosition($x + $self->{dx}, $y + $self->{dy});
         $self->paint($g);
 }

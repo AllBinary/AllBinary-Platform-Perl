@@ -58,8 +58,10 @@ sub new {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
+        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -72,8 +74,10 @@ sub setBasicColorP {
 
 sub changeBasicColor {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
+        if (!defined($self->getChangeBasicColor()) || !java::lang::Object::jsame(int($self->getChangeBasicColor()), int($basicColor))
+            ) {
             $changed = 1;
         }
         $self->SUPER::changeBasicColor($basicColor);
@@ -86,6 +90,7 @@ sub changeBasicColor {
 
 sub setAlpha {
     my ($self, $alpha) = @_;
+    return $self->SUPER::setAlpha(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAlpha');
         my $changed = 0;
         if ($self->{alphaP} != $alpha) {
             $changed = 1;
@@ -100,6 +105,7 @@ sub setAlpha {
 
 sub setScale {
     my ($self, $scaleX, $scaleY) = @_;
+    return $self->SUPER::setScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setScale');
         $self->{scaleX} = $scaleX;
         $self->{scaleY} = $scaleY;
         if ($self->{scaleX} != $self->{lastScaleX} || $self->{scaleY} != $self->{lastScaleY}) {
@@ -113,6 +119,7 @@ sub setScale {
 
 sub setMaxScale {
     my ($self, $maxScaleX, $maxScaleY) = @_;
+    return $self->SUPER::setMaxScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setMaxScale');
         $self->{maxScaleX} = $maxScaleX;
         $self->{maxScaleY} = $maxScaleY;
         $self->{scaleProcessor}->update($self->{realOriginalImage}, $self->{originalImageArray}, $self->{twoImages}, $self->{bufferedImageIndex}, $self->{scaleX}, $self->{scaleY}, $self->{maxScaleX}, $self->{maxScaleY});
@@ -122,6 +129,7 @@ sub setMaxScale {
 
 sub nextRotation {
     my ($self) = @_;
+    return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
         $self->SUPER::nextRotation();
         $self->updateImage();
 }
@@ -129,6 +137,7 @@ sub nextRotation {
 
 sub previousRotation {
     my ($self) = @_;
+    return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
         $self->SUPER::previousRotation();
         $self->updateImage();
 }
@@ -136,16 +145,18 @@ sub previousRotation {
 
 sub updateImage {
     my ($self) = @_;
+    return $self->SUPER::updateImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateImage');
         $self->{imageRotationUtil}->rotateImage($self->{originalImageArray}->[0], $self->{twoImages}->[$self->{bufferedImageIndex}], $self->{angleInfo}->getAngle() + 90);
-        $self->{alphaProcessor}->updateAlpha($self->{imageModifierUtil}, $javax::microedition::lcdui::NullImage::NULL_IMAGE, $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{alphaP});
-        $self->{setColorProcessor}->updateColor($self->{imageModifierUtil}, $javax::microedition::lcdui::NullImage::NULL_IMAGE, $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{basicColor});
-        $self->{changeColorProcessor}->updateColor($self->{imageModifierUtil}, $javax::microedition::lcdui::NullImage::NULL_IMAGE, $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{changeBasicColorP});
+        $self->{alphaProcessor}->updateAlpha($self->{imageModifierUtil}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{alphaP});
+        $self->{setColorProcessor}->updateColor($self->{imageModifierUtil}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{basicColor});
+        $self->{changeColorProcessor}->updateColor($self->{imageModifierUtil}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{changeBasicColorP});
         $self->swap();
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->SUPER::setFrame($index);
         $self->updateImage();
 }
@@ -153,6 +164,7 @@ sub setFrame {
 
 sub swap {
     my ($self) = @_;
+    return $self->SUPER::swap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::swap');
         $self->{imageToShow} = $self->{twoImages}->[$self->{bufferedImageIndex}];
         if ($self->{bufferedImageIndex} == 0) {
             $self->{bufferedImageIndex} = 1;
@@ -164,6 +176,7 @@ sub swap {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $graphics->drawImage($self->{imageToShow}, $x, $y, $self->{anchor});
 }
 
@@ -171,6 +184,7 @@ sub paintXY {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->SUPER::close();
         my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
         my $size2 = scalar(@{$self->{twoImages}});
@@ -189,6 +203,7 @@ sub close {
 # throws Throwable
 sub finalize {
     my ($self) = @_;
+    return $self->SUPER::finalize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finalize');
         $self->SUPER::finalize();
         my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
         my $size2 = scalar(@{$self->{twoImages}});

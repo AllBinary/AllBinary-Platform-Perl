@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::layer::BasicLayerProcessor';
 
-tie our $DESTROYED_LAYER_PROCESSOR, 'java::lang::LazyStatic', sub { $org::allbinary::layer::BasicLayerProcessor::NULL_LAYER_PROCESSOR };
+tie our $DESTROYED_LAYER_PROCESSOR, 'java::lang::LazyStatic', sub { ($org::allbinary::layer::BasicLayerProcessor::NULL_LAYER_PROCESSOR // java::lang::Object::jstatic('org::allbinary::layer::BasicLayerProcessor', 'NULL_LAYER_PROCESSOR')) };
 
 
 sub new {
@@ -44,6 +44,7 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::process');
         my $list = $self->getList();
         my $size = $list->size();
         my $destroyedEventHandler = 'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance();

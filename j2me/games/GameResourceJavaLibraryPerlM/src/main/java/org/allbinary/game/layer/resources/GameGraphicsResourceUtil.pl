@@ -32,7 +32,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance = 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->new();
         }
         return $org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance;
@@ -77,14 +78,18 @@ sub getStringForFeature {
     my ($self, $graphicsFeature) = @_;
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $graphicsFeatureFactory = 'org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance();
-        $stringBuffer->delete(0, $stringBuffer->length());
+        $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ($features->isFeature($graphicsFeatureFactory->{VECTOR_GRAPHICS})) {
         } elsif ($features->isFeature($graphicsFeatureFactory->{IMAGE_GRAPHICS})) {
-            if ($graphicsFeature == $graphicsFeatureFactory->{IMAGE_TO_ARRAY_GRAPHICS} || $graphicsFeature == $graphicsFeatureFactory->{IMAGE_ROTATION_ON_THE_FLY}) {
-            } elsif ($graphicsFeature == $graphicsFeatureFactory->{SPRITE_FULL_GRAPHICS}) {
+            if (java::lang::Object::jsame($graphicsFeature, $graphicsFeatureFactory->{IMAGE_TO_ARRAY_GRAPHICS})
+             || java::lang::Object::jsame($graphicsFeature, $graphicsFeatureFactory->{IMAGE_ROTATION_ON_THE_FLY})
+            ) {
+            } elsif (java::lang::Object::jsame($graphicsFeature, $graphicsFeatureFactory->{SPRITE_FULL_GRAPHICS})
+            ) {
                 $stringBuffer->append($self->{SPRITE});
-            } elsif ($graphicsFeature == $graphicsFeatureFactory->{SPRITE_QUARTER_ROTATION_GRAPHICS}) {
+            } elsif (java::lang::Object::jsame($graphicsFeature, $graphicsFeatureFactory->{SPRITE_QUARTER_ROTATION_GRAPHICS})
+            ) {
                 $stringBuffer->append($self->{QUARTER});
                 $stringBuffer->append($self->{SPRITE});
             } else {
@@ -95,7 +100,7 @@ sub getStringForFeature {
         } else {
             die ("None/Unknown Main Image Resource Type Specified");
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

@@ -46,6 +46,7 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $eventObject, $eventListenerInterface) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::process');
         my $virtualKeyboardEventListenerInterface = $eventListenerInterface;
         $virtualKeyboardEventListenerInterface->onVirtualKeyboardEvent($eventObject);
 }
@@ -53,8 +54,9 @@ sub process {
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         try {
-            Time::HiRes::sleep((120) / 1000);
+            'java::lang::Thread'->sleep(120);
             $self->fireEvent($self->{SHOW_EVENT});
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "open", $e);
@@ -65,8 +67,9 @@ sub open {
 # throws Exception
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         try {
-            Time::HiRes::sleep((120) / 1000);
+            'java::lang::Thread'->sleep(120);
             $self->fireEvent($self->{HIDE_EVENT});
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);

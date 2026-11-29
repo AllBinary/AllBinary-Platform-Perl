@@ -24,24 +24,28 @@ use parent -norequire,'org::allbinary::animation::AnimationInterface';
 
 sub nextAnimation {
     my ($self) = @_;
+    return $self->SUPER::nextAnimation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextAnimation');
     die "abstract method nextAnimation";
 }
 
 
 sub previousAnimation {
     my ($self) = @_;
+    return $self->SUPER::previousAnimation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousAnimation');
     die "abstract method previousAnimation";
 }
 
 
 sub setAnimation {
     my ($self, $index) = @_;
+    return $self->SUPER::setAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setAnimation');
     die "abstract method setAnimation";
 }
 
 
 sub getCurrentAnimation {
     my ($self) = @_;
+    return $self->SUPER::getCurrentAnimation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentAnimation');
     die "abstract method getCurrentAnimation";
 }
 

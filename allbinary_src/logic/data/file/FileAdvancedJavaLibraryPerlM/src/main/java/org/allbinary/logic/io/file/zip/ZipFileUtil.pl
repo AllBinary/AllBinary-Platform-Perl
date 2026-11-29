@@ -60,11 +60,11 @@ sub create {
                 my $file = $fileBasicArrayList->get($i);
                 if ($file->isDirectory()) {
                 } elsif ($file->isFile()) {
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->appendint($current);
                     $stringBuffer->append(" Creating Zip File Entry: ");
                     $stringBuffer->append($file->getPath());
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "create()");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "create()");
                     try {
                         $fileInputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
                         $outputStream->putNextEntry('java::util::zip::ZipEntry'->new($file->getPath()));
@@ -99,7 +99,7 @@ sub unzip {
                 if ($zipEntry->isDirectory()) {
                 } else {
                     my $entryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($path . $entryName);
-                    $stringBuffer->delete(0, $stringBuffer->length());
+                    $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("ZipEntry Name: ");
                     $stringBuffer->append($entryName);
                     $stringBuffer->append(" isFile: ");
@@ -108,7 +108,7 @@ sub unzip {
                     $stringBuffer->appendboolean($entryFile->isDirectory());
                     $stringBuffer->append(" getParent: ");
                     $stringBuffer->append($entryFile->getParent());
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "unzip");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "unzip");
                     my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($entryFile);
                     $fileUtil->write($inputStream, $dataOutputStream, $buffer);
                 }

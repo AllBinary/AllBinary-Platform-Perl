@@ -91,11 +91,11 @@ sub put {
                         die ("RuntimeException");
                     }
                     my $hashtable = $self->{abeClientInformation}->toHashtable();
-                    $self->{stringBuffer}->delete(0, $self->{stringBuffer}->length());
+                    $self->{stringBuffer}->delete(0, java::lang::Object::jstring_call($self->{stringBuffer}, 'length'));
                     $self->{stringBuffer}->append($message);
                     $self->{stringBuffer}->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
                     $self->{stringBuffer}->append('org::allbinary::canvas::SpecialMessageUtil'->getInstance()->get());
-                    $hashtable->put($self->{MESSAGE}, $self->{stringBuffer}->toString());
+                    $hashtable->put($self->{MESSAGE}, java::lang::Object::jstring($self->{stringBuffer}));
                     'org::allbinary::logic::communication::log::XmlRpcRemoteLogClient'->new($self->{abeClientInformation})->get($hashtable);
                 } catch ($e) {
                     print("Exception", "\n");

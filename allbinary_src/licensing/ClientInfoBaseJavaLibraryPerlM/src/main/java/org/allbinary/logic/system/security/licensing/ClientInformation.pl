@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::system::secur
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{operatingSystemInterface} = $org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM;
+    $self->{operatingSystemInterface} = ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
     $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
     $self->{name} = undef unless exists $self->{name};
     $self->{shortName} = undef unless exists $self->{shortName};
@@ -42,7 +42,7 @@ sub new {
         $self->{name} = $name;
         $self->{version} = $version;
         $self->{specialName} = $specialName;
-        $self->{shortName} = 'org::allbinary::logic::string::StringMaker'->new()->append($shortName)->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($version)->toString();
+        $self->{shortName} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($shortName)->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($version));
         $self->init();
     return $self;
 }
@@ -97,7 +97,7 @@ sub getLicenseServer {
 
 sub getNumberOfLicenseServers {
     my ($self) = @_;
-        return $self->{licenseServers}->size();
+        return unpack('l', pack('L', ($self->{licenseServers}->size()) & 0xffffffff));
 }
 
 
@@ -113,9 +113,9 @@ sub toHashtable {
         $clientInfoHashtable->put($abeClientInformationData->{OSNAME}, $genericOperatingSystem->getName());
         $clientInfoHashtable->put($abeClientInformationData->{OSARCH}, $genericOperatingSystem->getArch());
         $clientInfoHashtable->put($abeClientInformationData->{OSVERSION}, $genericOperatingSystem->getVersion());
-        $clientInfoHashtable->put($abeClientInformationData->{OS}, $genericOperatingSystem->toString());
+        $clientInfoHashtable->put($abeClientInformationData->{OS}, java::lang::Object::jstring($genericOperatingSystem));
         my $hardwareInterface = 'org::allbinary::logic::system::hardware::SystemHardwareFactory'->getInstance()->getInstance($genericOperatingSystem);
-        my $hardwareString = $hardwareInterface->toString();
+        my $hardwareString = java::lang::Object::jstring($hardwareInterface);
         $clientInfoHashtable->put($abeClientInformationData->{HARDWARE}, $hardwareString);
         return $clientInfoHashtable;
 }

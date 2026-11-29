@@ -52,9 +52,9 @@ sub create_j1_2 {
     my ($self, $directory) = @_;
         try {
             my $directoryFile = 'org::allbinary::logic::io::file::FileFactory'->getInstance()->getInstance($directory);
-            if (!$directoryFile->isDirectory()) {
+            if (!($directoryFile->isDirectory())) {
                 'org::allbinary::logic::communication::log::PreLogUtil'->put("Creating Directories: " . $directory, $self, "create");
-                if (!$directoryFile->mkdirs()) {
+                if (!($directoryFile->mkdirs())) {
                     return 0;
                 }
             }
@@ -67,14 +67,14 @@ sub create_j1_2 {
 
 sub create {
     my ($invocant, @arguments) = @_;
-    return $invocant->create_j1(@arguments) if scalar(@arguments) == 1;
+    return create_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method create takes " . scalar(@arguments) . " arguments";
 }
 
 sub create_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->create_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->create_j1_2(@arguments);
+    return create_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbPath'));
+    return create_j1_2($invocant, @arguments);
 }
 
 
@@ -95,14 +95,14 @@ sub remove_j1_2 {
 
 sub remove {
     my ($invocant, @arguments) = @_;
-    return $invocant->remove_j1(@arguments) if scalar(@arguments) == 1;
+    return remove_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method remove takes " . scalar(@arguments) . " arguments";
 }
 
 sub remove_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->remove_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->remove_j1_2(@arguments);
+    return remove_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbPath'));
+    return remove_j1_2($invocant, @arguments);
 }
 
 
@@ -235,25 +235,25 @@ sub search_j3_3 {
 
 sub search {
     my ($invocant, @arguments) = @_;
-    return $invocant->search_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->search_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->search_j1(@arguments) if scalar(@arguments) == 1;
+    return search_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return search_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return search_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method search takes " . scalar(@arguments) . " arguments";
 }
 
 sub search_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->search_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->search_j2_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]);
-    return $invocant->search_j2_3(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->search_j2_4(@arguments);
+    return search_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile'));
+    return search_j2_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::file::AbFile')) && !ref($arguments[1]);
+    return search_j2_3($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile'));
+    return search_j2_4($invocant, @arguments);
 }
 
 sub search_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->search_j3_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
-    return $invocant->search_j3_2(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && !ref($arguments[2]);
-    return $invocant->search_j3_3(@arguments);
+    return search_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile')) && !ref($arguments[2]);
+    return search_j3_2($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile')) && !ref($arguments[2]);
+    return search_j3_3($invocant, @arguments);
 }
 
 use java::lang::Object ();

@@ -39,7 +39,7 @@ sub new {
 
 sub getTotalMapped {
     my ($self) = @_;
-        return $self->{hashtable}->size();
+        return unpack('l', pack('L', ($self->{hashtable}->size()) & 0xffffffff));
 }
 
 
@@ -70,24 +70,24 @@ sub remove {
         $stringBuffer->append($stringUtil->toString($input));
         $stringBuffer->append(" == ");
         $stringBuffer->append($stringUtil->toString($mappedToInput));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "InputMapping::remove");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "InputMapping::remove");
         my $list = $self->getMappedInput($input);
         if ($list->contains($mappedToInput)) {
             $list->remove($mappedToInput);
             $self->{mappedList}->remove($mappedToInput);
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("Removed: ");
             $stringBuffer->append($stringUtil->toString($input));
             $stringBuffer->append(" == ");
             $stringBuffer->append($stringUtil->toString($mappedToInput));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "InputMapping::remove");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "InputMapping::remove");
         } else {
-            $stringBuffer->delete(0, $stringBuffer->length());
+            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append("Not Deleted: ");
             $stringBuffer->append($stringUtil->toString($input));
             $stringBuffer->append(" == ");
             $stringBuffer->append($stringUtil->toString($mappedToInput));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "InputMapping::remove");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "InputMapping::remove");
         }
 }
 
@@ -102,7 +102,7 @@ sub addMapping {
 sub add {
     my ($self, $input, $mappedToInput) = @_;
         my $list = $self->getMappedInput($input);
-        if (!$list->contains($mappedToInput)) {
+        if (!($list->contains($mappedToInput))) {
             $list->add($mappedToInput);
             $self->{mappedList}->add($mappedToInput);
         }

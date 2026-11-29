@@ -36,7 +36,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Node'));
     return _new1_2($class, @arguments);
 }
 
@@ -47,7 +47,7 @@ sub _new1_1 {
     _init_fields($self);
         $self->{userEmailEventsConfigurationInterface} = 'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfiguration'->new();
         my $childNodeList = $node->getChildNodes();
-        my $emailEventConfigurationNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodesNoThrow($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME, $childNodeList);
+        my $emailEventConfigurationNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodesNoThrow(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $childNodeList);
         my $size = $emailEventConfigurationNodeVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $userEmailConfigurationNode = $emailEventConfigurationNodeVector->get($index);
@@ -77,10 +77,10 @@ sub getUserEmailEventsConfigurationInterface {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $userEmailConfigurationMapping = 'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationMapping'->new($self->{userEmailEventsConfigurationInterface});
-        my $node = $document->createElement($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData::NAME);
+        my $node = $document->createElement(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData', 'NAME')));
         my $emailEventHashMap = $self->getUserEmailEventsConfigurationInterface()->getEventConfigurationHashMap();
         my $set = $emailEventHashMap->keySet();
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
             $self->{logUtil}->putF("Number Of Email Events Specified in file: " . $set->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         my $eventNameArray = $set->toArray();

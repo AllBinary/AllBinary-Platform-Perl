@@ -71,8 +71,8 @@ sub _new0 {
             $self->{cpuInterfaceVector}->add($cpu);
             $self->{componentInterfaceVector}->add($cpu);
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-            $self->{logUtil}->putF("Hardware Data: " . $self->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+            $self->{logUtil}->putF("Hardware Data: " . java::lang::Object::jstring($self), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -85,8 +85,8 @@ sub init_j1 {
         try {
             $self->init($lineNumberReader, $filePath);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                $self->{logUtil}->put("Hardware Data: " . $self->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                $self->{logUtil}->put("Hardware Data: " . java::lang::Object::jstring($self), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die $e;
         }
@@ -113,7 +113,7 @@ sub init_j2 {
             $lineNumberReader = 'java::io::LineNumberReader'->new($pciFile);
             if (!defined($lineNumberReader)) {
                 my $fileVector = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($filePath, 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::logic::io::file::FilePathData'->getInstance()->{PATH_START}));
-                if (!$fileVector->isEmpty()) {
+                if (!($fileVector->isEmpty())) {
                     my $file = $fileVector->get(0);
                     $lineNumberReader = 'java::io::LineNumberReader'->new('java::io::FileReader'->new($file->getPath()));
                 }
@@ -122,7 +122,7 @@ sub init_j2 {
                 }
             }
             if (defined($lineNumberReader)) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
                     $self->{logUtil}->putF("PCI File Found", $self, $self->{commonStrings}->{CONSTRUCTOR});
                 }
                 my $nextLine = $lineNumberReader->readLine();
@@ -134,7 +134,7 @@ sub init_j2 {
                 }
                 while ($self->isNextHardware($nextLine)) {
                     my $componentData = 'org::allbinary::logic::string::StringMaker'->new();
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
                         $self->{logUtil}->putF("Found Hardware Device: " . $self->{componentInterfaceVector}->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
                     }
                     $componentData->append($nextLine);
@@ -149,13 +149,13 @@ sub init_j2 {
                             last;
                         }
                     }
-                    my $componentInterface = 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->getInstance()->getInstance($componentType, $componentData->toString());
+                    my $componentInterface = 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->getInstance()->getInstance($componentType, java::lang::Object::jstring($componentData));
                     if (defined($componentInterface)) {
                         $self->{componentInterfaceVector}->add($componentInterface);
                     }
                 }
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
                     $self->{logUtil}->putF("Could not load PCI File", $self, $self->{commonStrings}->{CONSTRUCTOR});
                 }
             }
@@ -169,8 +169,8 @@ sub init_j2 {
 
 sub init {
     my ($invocant, @arguments) = @_;
-    return $invocant->init_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->init_j2(@arguments) if scalar(@arguments) == 2;
+    return init_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return init_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method init takes " . scalar(@arguments) . " arguments";
 }
 
@@ -256,10 +256,10 @@ sub toString {
             $hardwareBuffer->append("Component ");
             $hardwareBuffer->appendint($index);
             $hardwareBuffer->append(": \n");
-            $hardwareBuffer->append($componentInterface->toString());
+            $hardwareBuffer->append(java::lang::Object::jstring($componentInterface));
             $hardwareBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         }
-        return $hardwareBuffer->toString();
+        return java::lang::Object::jstring($hardwareBuffer);
 }
 
 

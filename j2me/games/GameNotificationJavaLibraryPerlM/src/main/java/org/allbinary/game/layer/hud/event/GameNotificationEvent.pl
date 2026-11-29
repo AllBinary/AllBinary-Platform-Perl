@@ -44,36 +44,42 @@ sub new {
 
 sub getString {
     my ($self) = @_;
+    return $self->SUPER::getString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getString');
         return $self->{string};
 }
 
 
 sub getSeconds {
     my ($self) = @_;
+    return $self->SUPER::getSeconds(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSeconds');
         return $self->{seconds};
 }
 
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 
 
 sub getPermanent {
     my ($self) = @_;
+    return $self->SUPER::getPermanent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPermanent');
         return $self->{removeable};
 }
 
 
 sub setString {
     my ($self, $string) = @_;
+    return $self->SUPER::setString(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setString');
         $self->{string} = $string;
 }
 
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
 }
 

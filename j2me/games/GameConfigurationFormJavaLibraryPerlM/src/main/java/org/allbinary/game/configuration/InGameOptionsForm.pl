@@ -19,9 +19,9 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::graphics::displayable::screen::CommandForm';
 
-tie our $DISPLAY, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Options In Game", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1) };
-tie our $SAVE, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Save", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1) };
-tie our $DEFAULT, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Default", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $javax::microedition::lcdui::Command::SCREEN, 1) };
+tie our $DISPLAY, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Options In Game", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1) };
+tie our $SAVE, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Save", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1) };
+tie our $DEFAULT, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Default", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1) };
 
 
 sub new {
@@ -30,8 +30,8 @@ sub new {
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         my $gameFeatureFormUtil = 'org::allbinary::game::configuration::feature::GameFeatureFormUtil'->getInstance();
-        $gameFeatureFormUtil->addChoiceGroup($self, 'org::allbinary::game::configuration::feature::InGameFeatureChoiceGroups'->getExclusiveInstance()->get(), $javax::microedition::lcdui::Choice::EXCLUSIVE);
-        $gameFeatureFormUtil->addChoiceGroup($self, 'org::allbinary::game::configuration::feature::InGameFeatureChoiceGroups'->getMultipleInstance()->get(), $javax::microedition::lcdui::Choice::MULTIPLE);
+        $gameFeatureFormUtil->addChoiceGroup($self, 'org::allbinary::game::configuration::feature::InGameFeatureChoiceGroups'->getExclusiveInstance()->get(), ($javax::microedition::lcdui::Choice::EXCLUSIVE // java::lang::Object::jstatic('javax::microedition::lcdui::Choice', 'EXCLUSIVE')));
+        $gameFeatureFormUtil->addChoiceGroup($self, 'org::allbinary::game::configuration::feature::InGameFeatureChoiceGroups'->getMultipleInstance()->get(), ($javax::microedition::lcdui::Choice::MULTIPLE // java::lang::Object::jstatic('javax::microedition::lcdui::Choice', 'MULTIPLE')));
         $self->initCommands($commandListener);
     return $self;
 }
@@ -39,6 +39,7 @@ sub new {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->addCommand($org::allbinary::game::configuration::InGameOptionsForm::DEFAULT);

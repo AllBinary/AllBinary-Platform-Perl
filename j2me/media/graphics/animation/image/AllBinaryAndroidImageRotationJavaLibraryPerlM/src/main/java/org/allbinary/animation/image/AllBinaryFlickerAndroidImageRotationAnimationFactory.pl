@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{image} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
+    $self->{image} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
     $self->{angleIncrement} = undef unless exists $self->{angleIncrement};
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
 }

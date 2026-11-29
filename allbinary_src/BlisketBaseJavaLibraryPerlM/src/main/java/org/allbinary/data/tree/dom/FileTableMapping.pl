@@ -64,10 +64,10 @@ sub toHashMap {
         my $rootFileName = $pathData->getNameFromPath($pathUtil->getWithoutExtension($self->{file}->getPath()));
         my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
         $filePropertyHashMap->put($fileData->{ROOT_NAME}, $rootFileName);
-        $filePropertyHashMap->put($fileData->{ISFILE}, ("" . ($self->{file}->isFile()))->toString());
-        $filePropertyHashMap->put($fileData->{ISDIRECTORY}, ("" . ($self->{file}->isDirectory()))->toString());
-        $filePropertyHashMap->put($fileData->{ISHIDDEN}, ("" . ($self->{file}->isHidden()))->toString());
-        $filePropertyHashMap->put($fileData->{ISABSOLUTE}, ("" . ($self->{file}->isAbsolute()))->toString());
+        $filePropertyHashMap->put($fileData->{ISFILE}, java::lang::Object::jstring(("" . ($self->{file}->isFile()))));
+        $filePropertyHashMap->put($fileData->{ISDIRECTORY}, java::lang::Object::jstring(("" . ($self->{file}->isDirectory()))));
+        $filePropertyHashMap->put($fileData->{ISHIDDEN}, java::lang::Object::jstring(("" . ($self->{file}->isHidden()))));
+        $filePropertyHashMap->put($fileData->{ISABSOLUTE}, java::lang::Object::jstring(("" . ($self->{file}->isAbsolute()))));
         $filePropertyHashMap->put($fileData->{ABSOLUTE_PATH}, $self->{file}->getAbsolutePath());
         $filePropertyHashMap->put($fileData->{CANONICAL_PATH}, $self->{file}->getCanonicalPath());
         $filePropertyHashMap->put($fileData->{NAME}, $self->{file}->getName());

@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{PERMANENT_GAME_NOTIFICATION} = "Permanent Game Notification: ";
     $self->{lastString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
     $self->{string} = $self->{EMPTY_STRING};
-    $self->{point} = $org::allbinary::graphics::CustomGPoint::NULL_CUSTOM_POINT;
+    $self->{point} = ($org::allbinary::graphics::CustomGPoint::NULL_CUSTOM_POINT // java::lang::Object::jstatic('org::allbinary::graphics::CustomGPoint', 'NULL_CUSTOM_POINT'));
     $self->{width} = 0 unless exists $self->{width};
 }
 
@@ -56,6 +56,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         try {
             $self->SUPER::updateMeasurement($graphics);
             my $font = $graphics->getFont();
@@ -72,6 +73,7 @@ sub updateMeasurement {
 
 sub getPoint {
     my ($self, $x, $y) = @_;
+    return $self->SUPER::getPoint(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getPoint');
         $self->{point} = 'org::allbinary::graphics::CustomGPoint'->getInstance3(0, 0);
         $self->{point}->setX($x);
         $self->{point}->setY($y);
@@ -81,10 +83,11 @@ sub getPoint {
 
 sub add {
     my ($self, $string, $seconds, $basicColor, $permanent) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 5 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::add');
         if ($permanent) {
             if ($self->{lastString} ne $string) {
                 $self->{lastString} = $string;
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{PERMANENT_GAME_NOTIFICATION})->append($string)->toString(), $self, $self->{commonStrings}->{ADD});
+                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PERMANENT_GAME_NOTIFICATION})->append($string)), $self, $self->{commonStrings}->{ADD});
             }
             $self->{permanentGameNotification}->add($string, $seconds, $basicColor);
             $self->{circularIndexUtil}->setSize($self->{permanentGameNotification}->getSize());
@@ -97,6 +100,7 @@ sub add {
 # throws Exception
 sub processTick {
     my ($self) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processTick');
         if ($self->{timeDelayHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
             my $gameAdState = 'org::allbinary::business::advertisement::GameAdStateFactory'->getInstance()->getCurrentInstance();
             if ($gameAdState->isShowingAtLocation($self->getLocation())) {
@@ -118,6 +122,7 @@ sub processTick {
 # throws Exception
 sub setAndRemove {
     my ($self) = @_;
+    return $self->SUPER::setAndRemove(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setAndRemove');
         $self->{string} = $self->{gameNotification}->{stringList}->removeAt(0);
         $self->{processor} = $self->{setAndRemoveProcessor};
 }
@@ -126,6 +131,7 @@ sub setAndRemove {
 # throws Exception
 sub setAndRemoveProcess {
     my ($self) = @_;
+    return $self->SUPER::setAndRemoveProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setAndRemoveProcess');
         $self->setX(POSIX::floor((($self->{displayInfo}->getLastWidth() - $self->{width})) / (2 ** (1))));
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
@@ -142,6 +148,7 @@ sub setAndRemoveProcess {
 # throws Exception
 sub setNextUnremoveable {
     my ($self) = @_;
+    return $self->SUPER::setNextUnremoveable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setNextUnremoveable');
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->{string} = $self->{permanentGameNotification}->{stringList}->{objectArray}->[$index];
         $self->{processor} = $self->{nextUnremoveableProcessor};
@@ -151,6 +158,7 @@ sub setNextUnremoveable {
 # throws Exception
 sub setNextUnremoveableProcess {
     my ($self) = @_;
+    return $self->SUPER::setNextUnremoveableProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setNextUnremoveableProcess');
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->setX(POSIX::floor((($self->{displayInfo}->getLastWidth() - $self->{width})) / (2 ** (1))));
         $self->{point}->setX($self->getX());
@@ -164,6 +172,7 @@ sub setNextUnremoveableProcess {
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         $self->{gameNotification}->clear();
         $self->{permanentGameNotification}->clear();
 }
@@ -171,6 +180,7 @@ sub clear {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $self->SUPER::paintString($graphics, $self->{string});
 }

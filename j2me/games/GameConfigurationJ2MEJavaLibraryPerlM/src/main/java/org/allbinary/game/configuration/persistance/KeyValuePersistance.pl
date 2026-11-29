@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub loadAll {
     my ($self, $abeClientInformation) = @_;
+    return $self->SUPER::loadAll(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::loadAll');
         $self->loadAllSize($abeClientInformation, 1);
 }
 
@@ -45,10 +46,11 @@ sub loadAll {
 # throws Exception
 sub loadAllSize {
     my ($self, $abeClientInformation, $size) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+    return $self->SUPER::loadAllSize(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::loadAllSize');
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
-            my $recordEnum = $recordStore->enumerateRecords($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER, $org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR, 1);
+            my $recordEnum = $recordStore->enumerateRecords(($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordFilter', 'NULL_RECORD_FILTER')), ($org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordComparator', 'NULL_RECORD_COMPARATOR')), 1);
             my $hashtable = undef;
             my $name = undef;
             my $value = undef;
@@ -59,8 +61,8 @@ sub loadAllSize {
             my $inputStream = undef;
             while ($recordEnum->hasNextElement()) {
                 my $id = $recordEnum->nextRecordId();
-                $stringBuffer->delete(0, $stringBuffer->length());
-                $self->{logUtil}->putF($stringBuffer->append($self->{persistanceStrings}->{LOADING_ID})->appendint($id)->toString(), $self, $self->{persistanceStrings}->{LOAD_ALL});
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer->append($self->{persistanceStrings}->{LOADING_ID})->appendint($id)), $self, $self->{persistanceStrings}->{LOAD_ALL});
                 $recordAsBytes = $self->{tsUtil}->getRecord($recordStore, $id);
                 if (defined($recordAsBytes)) {
                     $byteArrayInputStream = 'java::io::ByteArrayInputStream'->new($recordAsBytes);
@@ -90,9 +92,10 @@ sub loadAllSize {
 # throws Exception
 sub save {
     my ($self, $abeClientInformation, $hashtable) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+    return $self->SUPER::save(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::save');
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{persistanceStrings}->{SAVING})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))->toString(), $self, $self->{commonStrings}->{SAVE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{persistanceStrings}->{SAVING})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable))), $self, $self->{commonStrings}->{SAVE});
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
             my $byteArrayOutputStream = 'java::io::ByteArrayOutputStream'->new();
             my $outputStream = 'java::io::DataOutputStream'->new($byteArrayOutputStream);
@@ -109,7 +112,7 @@ sub save {
                 $outputStream->writeUTF($value);
             }
             my $tsUtil = 'org::allbinary::TsUtil'->getInstance();
-            my $savedGameBytes = $tsUtil->getByteArray($byteArrayOutputStream->toString());
+            my $savedGameBytes = $tsUtil->getByteArray(java::lang::Object::jstring($byteArrayOutputStream));
             $recordStore->addRecord($savedGameBytes, 0, scalar(@{$savedGameBytes}));
         } catch ($e) {
             die $e;
@@ -124,15 +127,16 @@ sub save {
 
 sub get {
     my ($self, $index) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::get');
         my $hashtable = $self->{valueList}->{objectArray}->[$index];
         return $hashtable;
 }
 
 use java::lang::Object ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::DataInputStream ();
-# use java::io::DataOutputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::DataInputStream ();
+use java::io::DataOutputStream ();
 use javax::microedition::rms::RecordEnumeration ();
 use javax::microedition::rms::RecordStore ();
 use org::allbinary::TsUtil ();

@@ -53,7 +53,7 @@ sub _new2 {
         $self->setBudget($request->getParameter($quoteRequestData->{BUDGET}));
         $self->setTimeFrame($request->getParameter($quoteRequestData->{TIMEFRAME}));
         $self->setComments($request->getParameter($quoteRequestData->{COMMENTS}));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
             $self->{logUtil}->putF("Created with: " . $self->toHashMap(), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
@@ -66,13 +66,13 @@ sub _new1 {
     _init_fields($self);
         my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
         $self->{id} = $hashMap->get($quoteRequestData->{ID});
-        $self->setUserName($hashMap->get($org::allbinary::business::user::UserData::USERNAME));
+        $self->setUserName($hashMap->get(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME'))));
         $self->setProjectInfo($hashMap->get($quoteRequestData->{PROJECT_INFO}));
         $self->setUserComments($hashMap->get($quoteRequestData->{CUSTOMER_COMMENTS}));
         $self->setBudget($hashMap->get($quoteRequestData->{BUDGET}));
         $self->setTimeFrame($hashMap->get($quoteRequestData->{TIMEFRAME}));
         $self->setComments($hashMap->get($quoteRequestData->{COMMENTS}));
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
             $self->{logUtil}->putF("Created with: " . $self->toHashMap(), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
@@ -86,24 +86,24 @@ sub isValid {
             if (!defined($self->{userName}) || length($self->{userName}) < 4 || length($self->{userName}) > 250) {
                 $valid = 0;
             }
-            if (!defined($self->{projectInfo}) || length($self->{projectInfo}) < 0 || length($self->{projectInfo}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
+            if (!defined($self->{projectInfo}) || length($self->{projectInfo}) < 0 || length($self->{projectInfo}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
                 $valid = 0;
             }
-            if (!defined($self->{userComments}) || length($self->{userComments}) < 0 || length($self->{userComments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
+            if (!defined($self->{userComments}) || length($self->{userComments}) < 0 || length($self->{userComments}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
                 $valid = 0;
             }
-            if (!defined($self->{budget}) || length($self->{budget}) < 0 || length($self->{budget}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
+            if (!defined($self->{budget}) || length($self->{budget}) < 0 || length($self->{budget}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
                 $valid = 0;
             }
-            if (!defined($self->{timeFrame}) || length($self->{timeFrame}) < 0 || length($self->{timeFrame}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
+            if (!defined($self->{timeFrame}) || length($self->{timeFrame}) < 0 || length($self->{timeFrame}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
                 $valid = 0;
             }
-            if (!defined($self->{comments}) || length($self->{comments}) < 0 || length($self->{comments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
+            if (!defined($self->{comments}) || length($self->{comments}) < 0 || length($self->{comments}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
                 $valid = 0;
             }
             return $valid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -118,24 +118,24 @@ sub validationInfo {
             if (!defined($self->{userName}) || length($self->{userName}) < 4 || length($self->{userName}) > 250) {
                 $stringBuffer->append("Please enter a User Name with more than 4 characters.<br>");
             }
-            if (!defined($self->{projectInfo}) || length($self->{projectInfo}) < 0 || length($self->{projectInfo}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter Project Info with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if (!defined($self->{projectInfo}) || length($self->{projectInfo}) < 0 || length($self->{projectInfo}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
+                $stringBuffer->append("Please enter Project Info with less than " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " characters.<br>");
             }
-            if (!defined($self->{userComments}) || length($self->{userComments}) < 0 || length($self->{userComments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter User Comments with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if (!defined($self->{userComments}) || length($self->{userComments}) < 0 || length($self->{userComments}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
+                $stringBuffer->append("Please enter User Comments with less than " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " characters.<br>");
             }
-            if (!defined($self->{budget}) || length($self->{budget}) < 0 || length($self->{budget}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter Budget with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if (!defined($self->{budget}) || length($self->{budget}) < 0 || length($self->{budget}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
+                $stringBuffer->append("Please enter Budget with less than " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " characters.<br>");
             }
-            if (!defined($self->{timeFrame}) || length($self->{timeFrame}) < 0 || length($self->{timeFrame}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter time frame with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if (!defined($self->{timeFrame}) || length($self->{timeFrame}) < 0 || length($self->{timeFrame}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
+                $stringBuffer->append("Please enter time frame with less than " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " characters.<br>");
             }
-            if (!defined($self->{comments}) || length($self->{comments}) < 0 || length($self->{comments}) > $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB) {
-                $stringBuffer->append("Please enter comments with less than " . $org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB . " characters.<br>");
+            if (!defined($self->{comments}) || length($self->{comments}) < 0 || length($self->{comments}) > ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))) {
+                $stringBuffer->append("Please enter comments with less than " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " characters.<br>");
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -154,7 +154,7 @@ sub toVector {
         $values->add($self->{timeFrame});
         $values->add($self->{comments});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->add($time);
         $values->add($time);
         return $values;
@@ -165,14 +165,14 @@ sub toHashMap {
     my ($self) = @_;
         my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
         my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
+        $values->put(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')), $self->{userName});
         $values->put($quoteRequestData->{PROJECT_INFO}, $self->{projectInfo});
         $values->put($quoteRequestData->{CUSTOMER_COMMENTS}, $self->{userComments});
         $values->put($quoteRequestData->{BUDGET}, $self->{budget});
         $values->put($quoteRequestData->{TIMEFRAME}, $self->{timeFrame});
         $values->put($quoteRequestData->{COMMENTS}, $self->{comments});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }

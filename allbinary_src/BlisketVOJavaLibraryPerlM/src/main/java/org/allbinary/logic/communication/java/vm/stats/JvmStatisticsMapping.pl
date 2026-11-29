@@ -31,17 +31,18 @@ sub new {
 
 sub toHashMap {
     my ($self) = @_;
+    return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_BYTES, $self->getFreeMemoryBytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_KILOBYTES, $self->getFreeMemoryKilobytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_MEGABYTES, $self->getFreeMemoryMegabytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_BYTES, $self->getMaxMemoryBytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_KILOBYTES, $self->getMaxMemoryKilobytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_MEGABYTES, $self->getMaxMemoryMegabytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NUMBER_OF_THREADS, $self->getNumberOfThreadsString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_BYTES, $self->getTotalMemoryBytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_KILOBYTES, $self->getTotalMemoryKilobytesString());
-        $hashMap->put($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_MEGABYTES, $self->getTotalMemoryMegabytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_BYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'FREE_MEMORY_BYTES')), $self->getFreeMemoryBytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_KILOBYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'FREE_MEMORY_KILOBYTES')), $self->getFreeMemoryKilobytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_MEGABYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'FREE_MEMORY_MEGABYTES')), $self->getFreeMemoryMegabytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_BYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'MAX_MEMORY_BYTES')), $self->getMaxMemoryBytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_KILOBYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'MAX_MEMORY_KILOBYTES')), $self->getMaxMemoryKilobytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::MAX_MEMORY_MEGABYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'MAX_MEMORY_MEGABYTES')), $self->getMaxMemoryMegabytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NUMBER_OF_THREADS // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'NUMBER_OF_THREADS')), $self->getNumberOfThreadsString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_BYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'TOTAL_MEMORY_BYTES')), $self->getTotalMemoryBytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_KILOBYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'TOTAL_MEMORY_KILOBYTES')), $self->getTotalMemoryKilobytesString());
+        $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::TOTAL_MEMORY_MEGABYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'TOTAL_MEMORY_MEGABYTES')), $self->getTotalMemoryMegabytesString());
         return $hashMap;
 }
 
@@ -49,13 +50,15 @@ sub toHashMap {
 # throws Exception
 sub getKey {
     my ($self) = @_;
-        return $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NAME;
+    return $self->SUPER::getKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKey');
+        return ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'NAME'));
 }
 
 
 # throws Exception
 sub toVector {
     my ($self) = @_;
+    return $self->SUPER::toVector(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toVector');
         my $vector = 'org::allbinary::util::BasicArrayListD'->new();
         $vector->add($self->getFreeMemoryBytesString());
         $vector->add($self->getFreeMemoryKilobytesString());

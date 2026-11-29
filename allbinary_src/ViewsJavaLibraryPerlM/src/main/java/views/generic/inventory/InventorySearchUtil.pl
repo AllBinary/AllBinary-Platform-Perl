@@ -50,7 +50,7 @@ sub getBasicItemIdColumn {
         my $storeFrontInterface = $searchRequest->getStoreFront();
         my $inventorySearchUtil = 'views::generic::inventory::InventoryColumnUtil'->getInstance();
         my $column = $inventorySearchUtil->getColumnWhereLike($inventoryEntityInterface, $storeFrontInterface->getCategoryPath(), $self->{basicItemData}->{ID});
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF("Number Of Items Found: " . $column->size(), $self, "search");
         }
         my $subStoreVector = $storeFrontInterface->getSubStores();
@@ -60,7 +60,7 @@ sub getBasicItemIdColumn {
             my $substoreIdColumn = $inventorySearchUtil->getColumnWhereLike($inventoryEntityInterface, $subStore, $self->{basicItemData}->{ID});
             $column->addAllList($substoreIdColumn);
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF("Number Of Items Found Including SubStores: " . $column->size(), $self, "search");
         }
         return $column;
@@ -70,10 +70,10 @@ sub getBasicItemIdColumn {
 # throws Exception
 sub getNoResults {
     my ($self, $viewDocumentInterface, $inventoryNode) = @_;
-        $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_PAGES, $self->{commonPhoneStrings}->{ZERO}));
-        $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS, $self->{commonPhoneStrings}->{ZERO}));
+        $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_PAGES // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_PAGES')), $self->{commonPhoneStrings}->{ZERO}));
+        $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_ITEMS')), $self->{commonPhoneStrings}->{ZERO}));
         my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($viewDocumentInterface->getDoc());
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF("No Results Xml: " . $success, $self, "search");
         }
         return $success;
@@ -97,7 +97,7 @@ sub search {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             if ($startPage >= 0) {
                 if ($pageLength == 0) {
-                    $pageLength = $org::allbinary::logic::control::search::SearchData::DEFAULT_PAGE_LENGTH;
+                    $pageLength = ($org::allbinary::logic::control::search::SearchData::DEFAULT_PAGE_LENGTH // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'DEFAULT_PAGE_LENGTH'));
                 }
                 my $MAXPAGES = 100;
                 my $productListingPages = [(undef) x ($MAXPAGES)];
@@ -108,9 +108,9 @@ sub search {
                 my $numberOfResultsOnCurrentPage = 0;
                 my $numberOfResults = 0;
                 my $viewDocumentInterface = 'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($searchRequest);
-                my $inventoryNode = $viewDocumentInterface->getDoc()->createElement($org::allbinary::business::user::commerce::inventory::InventoryData::INVENTORY);
+                my $inventoryNode = $viewDocumentInterface->getDoc()->createElement(($org::allbinary::business::user::commerce::inventory::InventoryData::INVENTORY // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::InventoryData', 'INVENTORY')));
                 $viewDocumentInterface->getBaseNode()->appendChild($inventoryNode);
-                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::PAGE, $startPage->toString()));
+                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::logic::control::search::SearchData::PAGE // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'PAGE')), java::lang::Object::jstring($startPage)));
                 if (defined($searchRequest->getFileBaseName())) {
                     $inventoryNode->appendChild($searchRequest->getFileBaseNameNode($viewDocumentInterface->getDoc()));
                 }
@@ -124,21 +124,21 @@ sub search {
                     if (index($keywords, $keyword) != -1) {
                         if ($currentPage + 1 >= $startPage && $currentPage + 1 <= $endPage) {
                             my $itemNode = 'org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($itemInterface, 'org::allbinary::util::BasicArrayListD'->new())->toXmlNode($viewDocumentInterface->getDoc());
-                            $itemNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET, $self->{commonPhoneStrings}->{ONE}));
+                            $itemNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ITEMTOTALINBASKET')), $self->{commonPhoneStrings}->{ONE}));
                             $inventoryNode->appendChild($itemNode->cloneNode(1));
                         }
                         $currentPage = (int(($numberOfResults + 1) / $pageLength)) - 1;
                         $numberOfResultsOnCurrentPage++;
                         if ($lastPage < $currentPage) {
                             if ($currentPage >= $startPage && $currentPage <= $endPage) {
-                                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, $numberOfResultsOnCurrentPage->toString()));
+                                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), java::lang::Object::jstring($numberOfResultsOnCurrentPage)));
                                 $documents->[$currentPage] = $viewDocumentInterface->getDoc();
                                 $inventoryNodes->[$currentPage] = $inventoryNode;
                                 $savedPagesInRange++;
                                 $viewDocumentInterface = 'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($searchRequest);
-                                $inventoryNode = $viewDocumentInterface->getDoc()->createElement($org::allbinary::business::user::commerce::inventory::InventoryData::INVENTORY);
+                                $inventoryNode = $viewDocumentInterface->getDoc()->createElement(($org::allbinary::business::user::commerce::inventory::InventoryData::INVENTORY // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::InventoryData', 'INVENTORY')));
                                 $viewDocumentInterface->getBaseNode()->appendChild($inventoryNode);
-                                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::PAGE, $currentPage + 1->toString()));
+                                $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::logic::control::search::SearchData::PAGE // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'PAGE')), java::lang::Object::jstring($currentPage + 1)));
                                 if (defined($searchRequest->getFileBaseName())) {
                                     $inventoryNode->appendChild($searchRequest->getFileBaseNameNode($viewDocumentInterface->getDoc()));
                                 }
@@ -153,7 +153,7 @@ sub search {
                     }
                 }
                 if ($numberOfResultsOnCurrentPage > 0 && ($currentPage + 1 >= $startPage && $currentPage + 1 <= $endPage)) {
-                    $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, $numberOfResultsOnCurrentPage - 1->toString()));
+                    $inventoryNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($viewDocumentInterface->getDoc(), ($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), java::lang::Object::jstring($numberOfResultsOnCurrentPage - 1)));
                     $documents->[$lastPage + 1] = $viewDocumentInterface->getDoc();
                     $inventoryNodes->[$lastPage + 1] = $inventoryNode;
                     $savedPagesInRange++;
@@ -167,18 +167,18 @@ sub search {
                 for (my $index = $startPage; $index <= $endPage; $index++) {
                     if ($index <= $lastPage) {
                         my $tempDocument = $documents->[$index];
-                        $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_PAGES, $lastPage + 1->toString()));
-                        $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS, $numberOfResults->toString()));
+                        $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, ($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_PAGES // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_PAGES')), java::lang::Object::jstring($lastPage + 1)));
+                        $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, ($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_ITEMS')), java::lang::Object::jstring($numberOfResults)));
                         for (my $pageIndex = 0; $pageIndex <= $lastPage; $pageIndex++) {
-                            $stringBuffer->delete(0, $stringBuffer->length());
+                            $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                             $stringBuffer->append($searchRequest->getFileBaseName());
-                            if ($stringBuffer->length() > 0) {
+                            if (java::lang::Object::jstring_call($stringBuffer, 'length') > 0) {
                                 if ($pageIndex != 0) {
                                     $stringBuffer->append(("" . ($pageIndex)));
                                 }
-                                $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::PAGE_INFO, ("" . ($pageIndex)), $stringBuffer->toString()));
+                                $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, ($org::allbinary::logic::control::search::SearchData::PAGE_INFO // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'PAGE_INFO')), ("" . ($pageIndex)), java::lang::Object::jstring($stringBuffer)));
                             } else {
-                                $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, $org::allbinary::logic::control::search::SearchData::PAGE_INFO, ("" . ($pageIndex)), $org::allbinary::logic::control::search::SearchData::SEARCH));
+                                $inventoryNodes->[$index]->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($tempDocument, ($org::allbinary::logic::control::search::SearchData::PAGE_INFO // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'PAGE_INFO')), ("" . ($pageIndex)), ($org::allbinary::logic::control::search::SearchData::SEARCH // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'SEARCH'))));
                             }
                         }
                         my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($tempDocument);
@@ -194,7 +194,7 @@ sub search {
                 return undef;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "search", $e);
             }
             return undef;

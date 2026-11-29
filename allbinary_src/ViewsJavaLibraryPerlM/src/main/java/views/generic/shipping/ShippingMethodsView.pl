@@ -42,8 +42,9 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
-            my $shippingMethodsNode = $document->createElement($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODSORDERSUMMARIES);
+            my $shippingMethodsNode = $document->createElement(($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODSORDERSUMMARIES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SHIPPINGMETHODSORDERSUMMARIES')));
             my $order = $self->getWeblisketSession()->getOrder();
             my $basket = $self->getWeblisketSession()->getOrder()->getBasket();
             my $shippingAddressesEntityInterface = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory'->getInstance()->getInstance($self->getWeblisketSession()->getUserName());
@@ -51,7 +52,7 @@ sub toXmlNode {
             my $shippingVector = $self->{shippingMethods}->get();
             my $size = $shippingVector->size();
             for (my $index = 0; $index < $size; $index++) {
-                my $shippingMethodNode = $document->createElement($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODORDERSUMMARY);
+                my $shippingMethodNode = $document->createElement(($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODORDERSUMMARY // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SHIPPINGMETHODORDERSUMMARY')));
                 my $shipping = $shippingVector->get($index);
                 my $shippingView = $shipping;
                 $shippingMethodNode->appendChild($shippingView->toXmlNode($document));
@@ -60,22 +61,22 @@ sub toXmlNode {
                 my $taxRate = 'org::allbinary::business::user::commerce::money::tax::TaxFactory'->getInstance()->getInstance($self->{abeClientInformation}, $self->{storeFrontInterface})->getTaxRate($streetAddress, $self->{storeFrontInterface});
                 my $tax = 'org::allbinary::business::user::commerce::money::Money'->new();
                 my $total = 'org::allbinary::business::user::commerce::money::Money'->new();
-                $total->add($shippingCost->toString());
-                $total->add($subTotal->toString());
-                $tax->add($total->toString());
+                $total->add(java::lang::Object::jstring($shippingCost));
+                $total->add(java::lang::Object::jstring($subTotal));
+                $tax->add(java::lang::Object::jstring($total));
                 $tax->multiply($taxRate);
-                $total->add($tax->toString());
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGCOST, $shippingCost->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAXRATE, ("" . ($taxRate))));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SUBTOTAL, $subTotal->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAX, $tax->toString()));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TOTAL, $total->toString()));
+                $total->add(java::lang::Object::jstring($tax));
+                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGCOST // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SHIPPINGCOST')), java::lang::Object::jstring($shippingCost)));
+                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAXRATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TAXRATE')), ("" . ($taxRate))));
+                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SUBTOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SUBTOTAL')), java::lang::Object::jstring($subTotal)));
+                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TAX')), java::lang::Object::jstring($tax)));
+                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TOTAL')), java::lang::Object::jstring($total)));
                 $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, $self->{shippingMethods}->getDefault()->getName()));
                 $shippingMethodsNode->appendChild($shippingMethodNode);
             }
             return $shippingMethodsNode;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             die $e;
@@ -85,18 +86,20 @@ sub toXmlNode {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         $self->addDomNodeInterface($self);
 }
 
 
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
             my $error = "Failed to view ShippingMethods";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             return $error;

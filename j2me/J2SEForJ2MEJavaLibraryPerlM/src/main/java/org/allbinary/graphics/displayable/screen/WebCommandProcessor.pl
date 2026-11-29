@@ -45,7 +45,7 @@ sub getInstance {
 sub process {
     my ($self, $midletCommandListener, $command, $canvas) = @_;
         try {
-            if ('java::awt::Desktop'->isDesktopSupported() && 'java::awt::Desktop'->getDesktop()->isSupported($java::awt::Desktop::Action->{BROWSE})) {
+            if ('java::awt::Desktop'->isDesktopSupported() && 'java::awt::Desktop'->getDesktop()->isSupported(($java::awt::Desktop::Action // java::lang::Object::jstatic('java::awt::Desktop', 'Action'))->{BROWSE})) {
                 'java::awt::Desktop'->getDesktop()->browse('java::net::URI'->new($self->{list}->removeAt(0)));
             }
         } catch ($e) {

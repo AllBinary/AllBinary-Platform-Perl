@@ -63,7 +63,8 @@ sub initAll {
         my $onDemandResources = undef;
         for (my $onDemandIndex = $self->{onDemandResourcesFactory}->size(); --$onDemandIndex >= 0; ) {
             $onDemandResources = $self->{onDemandResourcesFactory}->remove($onDemandIndex);
-            if ($onDemandResources != $org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES) {
+            if (!java::lang::Object::jsame($onDemandResources, ($org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES // java::lang::Object::jstatic('org::allbinary::game::layer::resources::OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')))
+            ) {
                 $index = $onDemandResources->initAt($imageCache, $self->{resourceAnimationInterfaceFactoryInterfaceFactory}, $portion, $loadingString, $index);
             }
         }
@@ -77,11 +78,12 @@ sub initLevel {
         my $portion = 120;
         my $index = 0;
         my $onDemandArray = $layerPlacementInterfaceBasicArrayListFactoryInterface->getOnDemandResources();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($commonStrings->{START})->appendint(scalar(@{$onDemandArray}))->toString(), $self, "initLevel");
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonStrings->{START})->appendint(scalar(@{$onDemandArray}))), $self, "initLevel");
         my $onDemandResources = undef;
         for (my $onDemandIndex = scalar(@{$onDemandArray}); --$onDemandIndex >= 0; ) {
             $onDemandResources = $self->{onDemandResourcesFactory}->remove($onDemandArray->[$onDemandIndex]);
-            if ($onDemandResources != $org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES) {
+            if (!java::lang::Object::jsame($onDemandResources, ($org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES // java::lang::Object::jstatic('org::allbinary::game::layer::resources::OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')))
+            ) {
                 $index = $onDemandResources->initAt($imageCache, $self->{resourceAnimationInterfaceFactoryInterfaceFactory}, $portion, $loadingString, $index);
             }
         }

@@ -49,8 +49,8 @@ sub getInstance_j1 {
             my $httpTransformInfoInterface = $transformInfoInterface;
             my $pageContext = $httpTransformInfoInterface->getPageContext();
             my $httpServletRequest = $pageContext->getRequest();
-            my $command = $httpServletRequest->getParameter($org::allbinary::globals::GLOBALS2::ADMINCOMMAND);
-            if (defined($command) && ($command cmp $org::allbinary::globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR) == 0) {
+            my $command = $httpServletRequest->getParameter(($org::allbinary::globals::GLOBALS2::ADMINCOMMAND // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'ADMINCOMMAND')));
+            if (defined($command) && ($command cmp ($org::allbinary::globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) == 0) {
                 return $self->generateFromTestData($transformInfoInterface);
             } else {
                 my $propertiesHashMap = $httpTransformInfoInterface->getPropertiesHashMap();
@@ -61,17 +61,17 @@ sub getInstance_j1 {
                 my $orderHistoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance();
                 my $orderReview = $orderHistoryEntityInterface->getOrder($orderId);
                 my $orderPaymentInfo = $orderReview->getPaymentInfo();
-                $orderPaymentInfo->setTransactionType('org::allbinary::business::user::commerce::money::payment::types::TransactionTypeFactory'->getInstance()->{SALE}->toString());
-                $orderPaymentInfo->setTenderType('org::allbinary::business::user::commerce::money::payment::types::TenderTypeFactory'->getInstance()->{CREDITCARD}->toString());
+                $orderPaymentInfo->setTransactionType(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::types::TransactionTypeFactory'->getInstance()->{SALE}));
+                $orderPaymentInfo->setTenderType(java::lang::Object::jstring('org::allbinary::business::user::commerce::money::payment::types::TenderTypeFactory'->getInstance()->{CREDITCARD}));
                 $orderReview->setPaymentInfo($orderPaymentInfo);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENT})) {
                     $self->{logUtil}->putF($orderReview->getId(), $self, "getPaymentTransactionInterface()");
                 }
                 my $paymentTransactionInterface = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceFactory'->getInstance()->getInstance($orderReview);
                 return $paymentTransactionInterface;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getPaymentTransactionInterface()", $e);
             }
             die $e;
@@ -80,8 +80,8 @@ sub getInstance_j1 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j1(@arguments) if scalar(@arguments) == 1;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 
@@ -98,10 +98,10 @@ sub generateFromTestData {
             my $httpServletRequest = $pageContext->getRequest();
             my $gatewayName = $weblisketSession->getPaymentMethod();
             if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($gatewayName)) {
-                $gatewayName = $httpServletRequest->getParameter($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME->toString());
+                $gatewayName = $httpServletRequest->getParameter(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
             }
-            my $transactionType = $httpServletRequest->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE);
-            my $tenderType = $httpServletRequest->getParameter($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE);
+            my $transactionType = $httpServletRequest->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::TRANSACTIONTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TRANSACTIONTYPE')));
+            my $tenderType = $httpServletRequest->getParameter(($org::allbinary::business::user::commerce::money::payment::PaymentData::TENDERTYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TENDERTYPE')));
             my $payment = 'org::allbinary::business::user::commerce::money::payment::Payment'->new();
             $payment->setTransactionType($transactionType);
             $payment->setTenderType($tenderType);
@@ -150,7 +150,7 @@ sub generateFromTestData {
             my $paymentTransactionInterface = 'org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceFactory'->getInstance()->getInstance($orderReview);
             return $paymentTransactionInterface;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generatePaymentTransactionInterfaceFromTestData()", $e);
             }
             die $e;

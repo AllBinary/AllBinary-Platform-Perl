@@ -83,23 +83,23 @@ sub override {
         my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
         my $aName = $hashMap->get($transformInfoData->{NAME});
-        if (!$stringValidationUtil->isEmpty($aName)) {
+        if (!($stringValidationUtil->isEmpty($aName))) {
             $self->{name} = $aName;
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("TransformInfo properties overridden for: ");
             $stringBuffer->append($self->getName());
             $stringBuffer->append("\n properties: ");
-            $stringBuffer->append($hashMap->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "override(HashMap hashMap)");
+            $stringBuffer->append(java::lang::Object::jstring($hashMap));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "override(HashMap hashMap)");
         }
         my $aStoreName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
-        if (!$stringValidationUtil->isEmpty($aStoreName)) {
+        if (!($stringValidationUtil->isEmpty($aStoreName))) {
             $self->{storeName} = $aStoreName;
         }
         my $aObjectFileName = $hashMap->get($transformInfoData->{OBJECTFILENAME});
-        if (!$stringValidationUtil->isEmpty($aObjectFileName)) {
+        if (!($stringValidationUtil->isEmpty($aObjectFileName))) {
             $self->{objectFileName} = $aObjectFileName;
         }
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
@@ -107,73 +107,73 @@ sub override {
         $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
         $stringBuffer->append($self->{storeName});
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        my $fileAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
         my $aObject = $hashMap->get($transformInfoData->{OBJECT});
-        if (!$stringValidationUtil->isEmpty($aObject)) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (!($stringValidationUtil->isEmpty($aObject))) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("TransformInfo override view Object for: " . $self->getName(), $self, "override(HashMap hashMap)");
             }
-            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new($fileAbPath->toString(), $aObject));
+            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::viewObject::TransformInfoObjectData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($fileAbPath), $aObject));
             if (defined($fileDataString)) {
                 $self->{anyType} = $fileDataString;
             }
         }
-        if (!$stringValidationUtil->isEmpty($hashMap->get($transformInfoData->{OBJECTCONFIG}))) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (!($stringValidationUtil->isEmpty($hashMap->get($transformInfoData->{OBJECTCONFIG})))) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("TransformInfo override ObjectConfig for: " . $self->getName(), $self, "override(HashMap hashMap)");
             }
             $self->setObjectConfig($hashMap->get($transformInfoData->{OBJECTCONFIG}));
         }
         my $objectConfigFileName = $hashMap->get($transformInfoData->{OBJECTCONFIGFILENAME});
-        if (!$stringValidationUtil->isEmpty($objectConfigFileName)) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (!($stringValidationUtil->isEmpty($objectConfigFileName))) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("TransformInfo override ObjectConfig File for: " . $self->getName(), $self, "override(HashMap hashMap)");
             }
             $self->setObjectConfigFile($objectConfigFileName);
         }
         my $type = $hashMap->get('org::allbinary::logic::io::OutputTypeData'->getInstance()->{NAME});
-        if (!$stringValidationUtil->isEmpty($type)) {
+        if (!($stringValidationUtil->isEmpty($type))) {
             if (!defined($self->getObjectConfigInterface())) {
                 $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig'->new($self));
             }
             $self->getObjectConfigInterface()->setOutputTypeName($type);
         }
         my $aTemplateFileName = $hashMap->get($transformInfoData->{TEMPLATEFILENAME});
-        if (!$stringValidationUtil->isEmpty($aTemplateFileName)) {
+        if (!($stringValidationUtil->isEmpty($aTemplateFileName))) {
             $self->{templateFileName} = $aTemplateFileName;
         }
         my $aTemplate = $hashMap->get($transformInfoData->{TEMPLATE});
-        if (!$stringValidationUtil->isEmpty($aTemplate)) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (!($stringValidationUtil->isEmpty($aTemplate))) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("TransformInfo override Template for: " . $self->getName(), $self, "override(HashMap hashMap)");
             }
-            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new($fileAbPath->toString(), $aTemplate));
-            if (!$stringValidationUtil->isEmpty($fileDataString)) {
+            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($fileAbPath), $aTemplate));
+            if (!($stringValidationUtil->isEmpty($fileDataString))) {
                 $self->{template} = $fileDataString;
             }
         }
         my $aDataFileName = $hashMap->get($transformInfoData->{DATAFILENAME});
-        if (!$stringValidationUtil->isEmpty($aDataFileName)) {
+        if (!($stringValidationUtil->isEmpty($aDataFileName))) {
             $self->{dataFileName} = $aDataFileName;
         }
         my $aData = $hashMap->get($transformInfoData->{DATA});
-        if (!$stringValidationUtil->isEmpty($aData)) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (!($stringValidationUtil->isEmpty($aData))) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("TransformInfo override Data for: " . $self->getName(), $self, "override(HashMap hashMap)");
             }
-            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new($fileAbPath->toString(), $aData));
-            if (!$stringValidationUtil->isEmpty($fileDataString)) {
+            my $fileDataString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{ENCRYPTED_EXTENSION})->get('org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($fileAbPath), $aData));
+            if (!($stringValidationUtil->isEmpty($fileDataString))) {
                 $self->{data} = $fileDataString;
             }
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Name: ");
             $stringBuffer->append($aName);
             $stringBuffer->append("\nTemp Object File: ");
             $stringBuffer->append($aObject);
             $stringBuffer->append("\nTemp Object Config File: ");
-            $stringBuffer->append($self->getObjectConfigFilePath()->toString());
+            $stringBuffer->append(java::lang::Object::jstring($self->getObjectConfigFilePath()));
             $stringBuffer->append("\nTemp Template File: ");
             $stringBuffer->append($aTemplate);
             $stringBuffer->append("\nTemp Data File: ");
@@ -183,9 +183,9 @@ sub override {
             $stringBuffer->append("\nObjectFile: ");
             $stringBuffer->append($self->getObjectFile());
             $stringBuffer->append("->TransformInfo");
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, "TransformInfoInterface(HashMap)");
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "TransformInfoInterface(HashMap)");
         }
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
             $self->{logUtil}->putF($self->log(), $self, "override");
         }
 }
@@ -210,7 +210,7 @@ sub log {
         $stringBuffer->append($self->getObjectFile());
         $stringBuffer->append("->TransformInfo");
         $stringBuffer->append("TransformInfoInterface(HashMap)");
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -352,28 +352,28 @@ sub getData {
     my ($self) = @_;
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
         my $dataFileString = $self->getDataFile();
-        if (!$stringValidationUtil->isEmpty($dataFileString)) {
+        if (!($stringValidationUtil->isEmpty($dataFileString))) {
             try {
                 my $fileData = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::data::TransformInfoDataData'->getInstance()->{ENCRYPTED_EXTENSION})->get($self->getDataFilePath());
-                if (!$stringValidationUtil->isEmpty($self->{data})) {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                if (!($stringValidationUtil->isEmpty($self->{data}))) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                         $self->{logUtil}->putF("Data File overriding existing data: " . $self->getDataFilePath(), $self, "getData()");
                     }
                 }
                 $self->{data} = $fileData;
             } catch ($e) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                     $self->{logUtil}->put("Could Not Load Data from: " . $self->getDataFile(), $self, "getData()", $e);
                 }
             }
         }
         try {
-            if (!$stringValidationUtil->isEmpty($self->{data})) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (!($stringValidationUtil->isEmpty($self->{data}))) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                     $self->{logUtil}->putF("Data: " . 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString('org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($self->{data})), $self, "getData()");
                 }
             } else {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("Name: ");
                     $stringBuffer->append($self->{name});
@@ -381,13 +381,13 @@ sub getData {
                     $stringBuffer->append($dataFileString);
                     $stringBuffer->append("\nPath: ");
                     $stringBuffer->append($self->getDataFilePath()->toFileSystemString());
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
-                        $self->{logUtil}->putF($stringBuffer->toString(), $self, "getData()");
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+                        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getData()");
                     }
                 }
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Could Not Preview Data: " . $self->{data}, $self, "getData()", $e);
             }
         }
@@ -401,7 +401,7 @@ sub getDataDocument {
         my $localData = $self->getData();
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
         if ($stringValidationUtil->isEmpty($localData)) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->putF("No Data So Creating New Document", $self, "getDataDocument()");
             }
             return 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
@@ -427,13 +427,13 @@ sub toHashMap {
         $hashMap->put($transformInfoData->{OBJECTFILENAME}, $self->{objectFileName});
         $hashMap->put($transformInfoData->{OBJECT}, $self->{anyType});
         $hashMap->put($transformInfoData->{OBJECTCONFIGFILENAME}, $self->getObjectConfigFile());
-        $hashMap->put($transformInfoData->{OBJECTCONFIG}, 'org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->getObjectConfigInterface()->toString())]));
+        $hashMap->put($transformInfoData->{OBJECTCONFIG}, 'org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", java::lang::Object::jstring($self->getObjectConfigInterface()))]));
         $hashMap->put($transformInfoData->{TEMPLATEFILENAME}, $self->{templateFileName});
         $hashMap->put($transformInfoData->{TEMPLATE}, $self->{template});
         $hashMap->put($transformInfoData->{DATAFILENAME}, $self->{dataFileName});
         $hashMap->put($transformInfoData->{DATA}, 'org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->{data})]));
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $hashMap;
 }
@@ -447,13 +447,13 @@ sub toVector {
         $vector->add($self->{objectFileName});
         $vector->add($self->{anyType});
         $vector->add($self->getObjectConfigFile());
-        $vector->add('org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->getObjectConfigInterface()->toString())]));
+        $vector->add('org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", java::lang::Object::jstring($self->getObjectConfigInterface()))]));
         $vector->add($self->{templateFileName});
         $vector->add($self->{template});
         $vector->add($self->{dataFileName});
         $vector->add('org::allbinary::logic::control::crypt::Encoder'->encode([unpack("C*", $self->{data})]));
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $vector->add($time);
         $vector->add($time);
         return $vector;

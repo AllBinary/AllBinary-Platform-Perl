@@ -40,8 +40,8 @@ sub paint_j4 {
 
 sub paint {
     my ($invocant, @arguments) = @_;
-    return $invocant->paint_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->paint_j4(@arguments) if scalar(@arguments) == 4;
+    return paint_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return paint_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method paint takes " . scalar(@arguments) . " arguments";
 }
 
@@ -61,7 +61,7 @@ sub createImageFromInputStream {
 
 use java::lang::Object ();
 # use java::io::IOException ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use org::allbinary::graphics::OpenGLBitmap ();
 use org::allbinary::graphics::color::BasicColor ();
 

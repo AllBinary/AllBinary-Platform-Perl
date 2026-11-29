@@ -37,12 +37,14 @@ sub new {
 
 sub getTypeId {
     my ($self) = @_;
-        return $self->{NO_TYPE};
+    return $self->SUPER::getTypeId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTypeId');
+        return unpack('l', pack('L', ($self->{NO_TYPE}) & 0xffffffff));
 }
 
 
 sub getTransformDocumentInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformDocumentInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformDocumentInterface');
         return undef;
 }
 
@@ -50,18 +52,21 @@ sub getTransformDocumentInterface {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return undef;
 }
 
 
 sub setTransformDocumentInterface {
     my ($self, $viewDocumentInterface) = @_;
+    return $self->SUPER::setTransformDocumentInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::visual::transform::data::TransformDocumentInterface'))) && __PACKAGE__->can('SUPER::setTransformDocumentInterface');
 }
 
 
 # throws Exception
 sub toXmlDoc {
     my ($self) = @_;
+    return $self->SUPER::toXmlDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toXmlDoc');
         my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
         $document->appendChild('org::allbinary::business::category::CategoryView'->new($self->getCategoryInterface())->toXmlNode($document));
         return $document;
@@ -71,6 +76,7 @@ sub toXmlDoc {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         return undef;
 }
 

@@ -44,6 +44,7 @@ sub getInstance {
 
 sub onWaypointEvent {
     my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
+    return $self->SUPER::onWaypointEvent(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::onWaypointEvent');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" onWaypointEvent: ");
@@ -52,12 +53,13 @@ sub onWaypointEvent {
             $stringBuffer->append(" With Parent: ");
             $stringBuffer->append($advancedRTSGameLayer->getParentLayer()->getName());
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "onWaypointEvent");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "onWaypointEvent");
 }
 
 
 sub addWaypointFromBuilding {
     my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
+    return $self->SUPER::addWaypointFromBuilding(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::addWaypointFromBuilding');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Adding Waypoint: ");
@@ -66,22 +68,24 @@ sub addWaypointFromBuilding {
             $stringBuffer->append(" With Parent: ");
             $stringBuffer->append($advancedRTSGameLayer->getParentLayer()->getName());
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: onWaypointEvent");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "selected: onWaypointEvent");
 }
 
 
 sub addWaypointFromBuildingList {
     my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer, $list) = @_;
+    return $self->SUPER::addWaypointFromBuildingList(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::addWaypointFromBuildingList');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Waypoints: ");
         $stringBuffer->append($self->{stringUtil}->toString($list));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: onWaypointEvent");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "selected: onWaypointEvent");
 }
 
 
 sub insertWaypoint {
     my ($self, $associatedAdvancedRTSGameLayer, $index, $rtsLayer, $waypointName) = @_;
+    return $self->SUPER::insertWaypoint(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))) && __PACKAGE__->can('SUPER::insertWaypoint');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
@@ -89,12 +93,13 @@ sub insertWaypoint {
         $stringBuffer->append(" Insert: ");
         $stringBuffer->append($rtsLayer->getName());
         $stringBuffer->append(" for Waypoint: ");
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: insertWaypoint");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "selected: insertWaypoint");
 }
 
 
 sub insertWaypointList {
     my ($self, $associatedAdvancedRTSGameLayer, $index, $rtsLayer, $waypointName, $list) = @_;
+    return $self->SUPER::insertWaypointList(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insertWaypointList');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
@@ -103,12 +108,13 @@ sub insertWaypointList {
         $stringBuffer->append($rtsLayer->getName());
         $stringBuffer->append(" Waypoints: ");
         $stringBuffer->append($self->{stringUtil}->toString($list));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: insertWaypoint");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "selected: insertWaypoint");
 }
 
 
 sub setRandomGeographicMapCellHistoryList {
     my ($self, $associatedAdvancedRTSGameLayer, $pathsList) = @_;
+    return $self->SUPER::setRandomGeographicMapCellHistoryList(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::setRandomGeographicMapCellHistoryList');
         my $size = $pathsList->size();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
@@ -117,40 +123,46 @@ sub setRandomGeographicMapCellHistoryList {
         $stringBuffer->appendint($size);
         $stringBuffer->append(" -> ");
         $stringBuffer->append($self->{stringUtil}->toString($pathsList));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: setRandomGeographicMapCellHistory");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "selected: setRandomGeographicMapCellHistory");
 }
 
 
 sub moveAwayFromBuilding {
     my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Trying to move away from building")->toString(), $self, "selected: moveAwayFromBuilding");
+    return $self->SUPER::moveAwayFromBuilding(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::moveAwayFromBuilding');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Trying to move away from building")), $self, "selected: moveAwayFromBuilding");
 }
 
 
 sub needToMove {
     my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append($unitWaypointBehavior->getMovementLogicAsString())->toString(), $self, "needToMove");
+    return $self->SUPER::needToMove(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase'))) && __PACKAGE__->can('SUPER::needToMove');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append($unitWaypointBehavior->getMovementLogicAsString())), $self, "needToMove");
 }
 
 
 sub setRandomGeographicMapCellHistory {
     my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" pathsList is null")->toString(), $self, "setRandomGeographicMapCellHistory");
+    return $self->SUPER::setRandomGeographicMapCellHistory(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::setRandomGeographicMapCellHistory');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" pathsList is null")), $self, "setRandomGeographicMapCellHistory");
 }
 
 
 sub setCurrentPathGeographicMapCellPosition {
     my ($self, $associatedAdvancedRTSGameLayer, $existingCurrentPathGeographicMapCellPosition, $currentPathGeographicMapCellPosition) = @_;
+    return $self->SUPER::setCurrentPathGeographicMapCellPosition(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::setCurrentPathGeographicMapCellPosition');
         if (!defined($existingCurrentPathGeographicMapCellPosition)) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" currentPathGeographicMapCellPosition: ")->append($self->{stringUtil}->toString($currentPathGeographicMapCellPosition))->toString(), $self, "setCurrentPathGeographicMapCellPosition");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" currentPathGeographicMapCellPosition: ")->append($self->{stringUtil}->toString($currentPathGeographicMapCellPosition))), $self, "setCurrentPathGeographicMapCellPosition");
         }
 }
 
 
 sub setNextUnvisitedPathGeographicMapCellPosition {
     my ($self, $associatedAdvancedRTSGameLayer, $existingNextUnvisitedPathGeographicMapCellPosition, $nextUnvisitedPathGeographicMapCellPosition) = @_;
-        if ($existingNextUnvisitedPathGeographicMapCellPosition != $nextUnvisitedPathGeographicMapCellPosition) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" nextUnvisitedPathGeographicMapCellPosition: ")->append($self->{stringUtil}->toString($nextUnvisitedPathGeographicMapCellPosition))->toString(), $self, "setNextUnvisitedPathGeographicMapCellPosition");
+    return $self->SUPER::setNextUnvisitedPathGeographicMapCellPosition(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::setNextUnvisitedPathGeographicMapCellPosition');
+        if (!java::lang::Object::jsame($existingNextUnvisitedPathGeographicMapCellPosition, $nextUnvisitedPathGeographicMapCellPosition)
+            ) {
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" nextUnvisitedPathGeographicMapCellPosition: ")->append($self->{stringUtil}->toString($nextUnvisitedPathGeographicMapCellPosition))), $self, "setNextUnvisitedPathGeographicMapCellPosition");
         }
 }
 

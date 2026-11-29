@@ -46,13 +46,13 @@ sub add {
 
 sub getCurrentLap {
     my ($self) = @_;
-        return $self->{numberOfLaps};
+        return unpack('l', pack('L', ($self->{numberOfLaps}) & 0xffffffff));
 }
 
 
 sub getTotalLaps {
     my ($self) = @_;
-        return $self->{totalLaps};
+        return unpack('l', pack('L', ($self->{totalLaps}) & 0xffffffff));
 }
 
 
@@ -74,7 +74,7 @@ sub toString {
         $stringBuffer->appendint($self->getCurrentLap());
         $stringBuffer->append(" Total Laps: ");
         $stringBuffer->appendint($self->getTotalLaps());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

@@ -40,13 +40,14 @@ sub new {
 
 sub toXmlNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
-            my $node = $document->createElement($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData::NAME);
+            my $node = $document->createElement(($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData', 'NAME')));
             my $unsortedCustomizerViewVector = 'org::allbinary::util::BasicArrayListD'->new();
             my $size = $self->{customizersVector}->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $viewName = $self->{customizersVector}->get($index);
-                if (index($viewName, $org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME) > 0 && index($viewName, $org::allbinary::globals::GLOBALS2::EDIT) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{VIEWNAMEKEY}) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{VIEWNAMEKEY}) > 0) {
+                if (index($viewName, ($org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData', 'NAME'))) > 0 && index($viewName, ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{VIEWNAMEKEY}) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{VIEWNAMEKEY}) > 0) {
                     $unsortedCustomizerViewVector->add($viewName);
                 }
             }
@@ -54,12 +55,12 @@ sub toXmlNode {
             'java::util::Arrays'->sort($objectArray, 'org::allbinary::logic::control::sort::StringComparator'->new());
             for (my $index = 0; $index < scalar(@{$objectArray}); $index++) {
                 my $viewName = $objectArray->[$index];
-                my $viewNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData::NAME, $viewName, 'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'->getInstance()->getPageNameHack($viewName, $self->getWeblisketSession()->getStoreName()));
+                my $viewNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData', 'NAME')), $viewName, 'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'->getInstance()->getPageNameHack($viewName, $self->getWeblisketSession()->getStoreName()));
                 $node->appendChild($viewNameNode);
             }
             return $node;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             return undef;
@@ -69,6 +70,7 @@ sub toXmlNode {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         $self->addDomNodeInterface($self);
 }
 
@@ -76,11 +78,12 @@ sub addDomNodeInterfaces {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;

@@ -37,14 +37,14 @@ sub new {
 
 sub getFrameForAngle {
     my ($self, $angle, $angleIncrement) = @_;
-        return int($self->adjustAngleToFrameAngle($angle) / $angleIncrement);
+        return unpack('l', pack('L', (int($self->adjustAngleToFrameAngle($angle) / $angleIncrement)) & 0xffffffff));
 }
 
 
 sub getFrameAngle {
     my ($self, $frame, $angleIncrement) = @_;
         my $frameAngle = $angleIncrement * $frame - 90;
-        return $self->adjustAngleToFrameAngle($frameAngle);
+        return unpack('l', pack('L', ($self->adjustAngleToFrameAngle($frameAngle)) & 0xffffffff));
 }
 
 
@@ -63,7 +63,7 @@ sub adjustAngleToFrameAngle {
                 $currentAngle = ($currentAngle + $angleFactory->{TOTAL_ANGLE});
             }
         }
-        return $currentAngle;
+        return unpack('l', pack('L', ($currentAngle) & 0xffffffff));
 }
 
 use java::lang::Object ();

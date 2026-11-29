@@ -38,7 +38,7 @@ sub getCurrentGameState {
 
 sub setCurrentGameState {
     my ($self, $currentGameState) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{CURRENT})->append(" GameState: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($currentGameState))->toString(), $self, "setCurrentGameState");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{CURRENT})->append(" GameState: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($currentGameState))), $self, "setCurrentGameState");
         $self->{currentGameState} = $currentGameState;
 }
 

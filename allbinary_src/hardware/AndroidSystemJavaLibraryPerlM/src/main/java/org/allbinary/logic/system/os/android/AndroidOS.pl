@@ -106,8 +106,9 @@ sub new {
 
 sub isOverScan {
     my ($self) = @_;
+    return $self->SUPER::isOverScan(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isOverScan');
         my $properties = 'org::allbinary::logic::system::os::android::AndroidSystemProperties'->getInstance();
-        if (index($properties->getDevice()->toLowerCase(), $self->{OUYA}) >= 0) {
+        if (index(java::lang::Object::jstring_call($properties->getDevice(), 'toLowerCase'), $self->{OUYA}) >= 0) {
             return 1;
         }
         return 0;
@@ -116,24 +117,27 @@ sub isOverScan {
 
 sub getOverScanXPercent {
     my ($self) = @_;
+    return $self->SUPER::getOverScanXPercent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOverScanXPercent');
         return 90;
 }
 
 
 sub getOverScanYPercent {
     my ($self) = @_;
+    return $self->SUPER::getOverScanYPercent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOverScanYPercent');
         return 90;
 }
 
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $osBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $osBuffer->append($self->SUPER::toString());
+        $osBuffer->append(java::lang::Object::jstring($self));
         $osBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $osBuffer->append("Other System Info: \n");
-        $osBuffer->append($self->{stringBuffer}->toString());
-        return $osBuffer->toString();
+        $osBuffer->append(java::lang::Object::jstring($self->{stringBuffer}));
+        return java::lang::Object::jstring($osBuffer);
 }
 
 use java::lang::Object ();

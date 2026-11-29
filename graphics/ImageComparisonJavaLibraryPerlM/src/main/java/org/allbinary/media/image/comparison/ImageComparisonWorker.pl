@@ -44,18 +44,21 @@ sub new {
 
 sub isRunning {
     my ($self) = @_;
+    return $self->SUPER::isRunning(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunning');
         return $self->{running};
 }
 
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->{running} = $running;
 }
 
 
 sub onCaptureEvent {
     my ($self, $capturedImageWorkerResultsEvent) = @_;
+    return $self->SUPER::onCaptureEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent'))) && __PACKAGE__->can('SUPER::onCaptureEvent');
         $self->{bufferedImageVector}->add($capturedImageWorkerResultsEvent);
         if ($self->{bufferedImageVector}->size() > 1) {
             $self->run();
@@ -65,12 +68,14 @@ sub onCaptureEvent {
 
 sub onEvent {
     my ($self, $allBinaryEventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         $self->onCaptureEvent($allBinaryEventObject);
 }
 
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
@@ -86,14 +91,14 @@ sub run {
                     my $imageComparisonResultFrameCacheable = 'org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable'->new($imageComparisonResult, $frame);
                     'org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'->getInstance()->add($imageComparisonResultFrameCacheable);
                     $self->fireEvent('org::allbinary::media::image::comparison::ImageComparisonResultsEvent'->new($self, $imageComparisonResult));
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Image Comparison Result: ")->append($imageComparisonResult->toString())->append(" for frame: ")->appendlong($frame)->toString(), $self, $self->{commonStrings}->{RUN});
+                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Image Comparison Result: ")->append(java::lang::Object::jstring($imageComparisonResult))->append(" for frame: ")->appendlong($frame)), $self, $self->{commonStrings}->{RUN});
                 } else {
                     $self->{logUtil}->putF("An Image Was Not Valid: Image Worker Event Processing terminated", $self, $self->{commonStrings}->{RUN});
                 }
             }
             $self->{bufferedImageVector}->remove(0);
             $self->{index2}++;
-            my $message = 'org::allbinary::logic::string::StringMaker'->new()->append("Frame: ")->appendint($self->{index2})->append('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED})->appendlong(int($timeHelper->getElapsedTNT()))->toString();
+            my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Frame: ")->appendint($self->{index2})->append('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED})->appendlong(int($timeHelper->getElapsedTNT())));
             $self->{logUtil}->putF($message, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(0);
             $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});

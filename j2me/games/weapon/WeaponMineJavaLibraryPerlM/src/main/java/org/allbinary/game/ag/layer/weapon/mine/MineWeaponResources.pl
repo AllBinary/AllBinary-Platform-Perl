@@ -31,7 +31,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources::instance = 'org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'->new();
         }
         return $org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources::instance;

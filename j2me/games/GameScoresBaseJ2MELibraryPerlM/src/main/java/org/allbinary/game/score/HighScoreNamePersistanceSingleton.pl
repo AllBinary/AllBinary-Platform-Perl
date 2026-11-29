@@ -73,9 +73,9 @@ sub getRecordId {
 # throws Exception
 sub delete {
     my ($self, $abeClientInformation, $gameInfo, $deleteId) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Deleting: ")->appendint($deleteId)->toString(), $self, $self->{commonStrings}->{delete});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Deleting: ")->appendint($deleteId)), $self, $self->{commonStrings}->{delete});
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
             $recordStore->deleteRecord($deleteId);
         } catch ($e) {
@@ -97,19 +97,19 @@ sub getIds {
 
 sub load {
     my ($self, $abeClientInformation, $gameInfo) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
             if ($self->{name} eq 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) {
                 my $LOADING_ID = "Loading id: ";
                 $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
-                my $recordEnum = $recordStore->enumerateRecords($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER, $org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR, 1);
+                my $recordEnum = $recordStore->enumerateRecords(($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordFilter', 'NULL_RECORD_FILTER')), ($org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordComparator', 'NULL_RECORD_COMPARATOR')), 1);
                 my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
                 my $recordAsBytes = undef;
                 my $byteArrayInputStream = undef;
                 my $inputStream = undef;
                 while ($recordEnum->hasNextElement()) {
                     my $id = $recordEnum->nextRecordId();
-                    $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($LOADING_ID)->appendint($id)->toString(), $self, $self->{commonStrings}->{LOAD});
+                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($LOADING_ID)->appendint($id)), $self, $self->{commonStrings}->{LOAD});
                     $recordAsBytes = $self->{tsUtil}->getRecord($recordStore, $id);
                     $byteArrayInputStream = 'java::io::ByteArrayInputStream'->new($recordAsBytes);
                     $inputStream = 'java::io::DataInputStream'->new($byteArrayInputStream);
@@ -121,7 +121,7 @@ sub load {
             }
         } catch ($e) {
             $self->save($abeClientInformation, $gameInfo, $self->{name});
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::java::exception::ExceptionUtil'->getInstance()->getStackTrace($e))->toString(), $self, $self->{commonStrings}->{LOAD});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::java::exception::ExceptionUtil'->getInstance()->getStackTrace($e))), $self, $self->{commonStrings}->{LOAD});
         } finally {
             try {
                 if (defined($recordStore)) {
@@ -138,9 +138,9 @@ sub load {
 
 sub save {
     my ($self, $abeClientInformation, $gameInfo, $name) = @_;
-        my $recordStore = $org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE;
+        my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Saving: ")->append($name)->toString(), $self, $self->{commonStrings}->{SAVE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Saving: ")->append($name)), $self, $self->{commonStrings}->{SAVE});
             $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
             my $byteArrayOutputStream = 'java::io::ByteArrayOutputStream'->new();
             my $outputStream = 'java::io::DataOutputStream'->new($byteArrayOutputStream);
@@ -164,10 +164,10 @@ sub save {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::DataInputStream ();
-# use java::io::DataOutputStream ();
+use java::io::ByteArrayInputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::DataInputStream ();
+use java::io::DataOutputStream ();
 use javax::microedition::rms::RecordEnumeration ();
 use javax::microedition::rms::RecordStore ();
 use javax::microedition::rms::RecordStoreException ();

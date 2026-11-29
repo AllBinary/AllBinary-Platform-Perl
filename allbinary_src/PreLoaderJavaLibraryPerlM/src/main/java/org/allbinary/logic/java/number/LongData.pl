@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $MAX_LONG_LENGTH, 'java::lang::LazyStatic', sub { length(9223372036854775807->toString()) };
+tie our $MAX_LONG_LENGTH, 'java::lang::LazyStatic', sub { length(java::lang::Object::jstring(9223372036854775807)) };
 
 
 sub new {

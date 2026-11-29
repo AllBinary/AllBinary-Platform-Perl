@@ -39,6 +39,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
         $self->{fontHeight} = (2 * $font->getHeight());
@@ -47,6 +48,7 @@ sub updateMeasurement {
 
 sub updateSelectionInfo {
     my ($self) = @_;
+    return $self->SUPER::updateSelectionInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateSelectionInfo');
         $self->SUPER::updateSelectionInfo();
         my $rtsLayer = $self->{rtsLayerP};
         my $list = $rtsLayer->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
@@ -61,6 +63,7 @@ sub updateSelectionInfo {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
         $self->{keyvalueDrawString}->paint($graphics, ($self->{y} + $self->{fontHeight}));
 }

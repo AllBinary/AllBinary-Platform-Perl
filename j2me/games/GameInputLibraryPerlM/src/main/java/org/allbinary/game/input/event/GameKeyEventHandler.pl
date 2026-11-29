@@ -54,7 +54,7 @@ sub removeAllListeners {
 
 sub addListenerForPlayer {
     my ($self, $eventListenerInterface, $playerInputId) = @_;
-        $self->{logUtil}->putF($eventListenerInterface->toString(), $self, $self->{commonStrings}->{ADD_LISTENER});
+        $self->{logUtil}->putF(java::lang::Object::jstring($eventListenerInterface), $self, $self->{commonStrings}->{ADD_LISTENER});
         $self->{pressGameKeyEventHandler}->addListenerSingleThreaded($eventListenerInterface);
         $self->{upGameKeyEventHandler}->getInstanceForPlayer($playerInputId)->addListenerSingleThreaded($eventListenerInterface);
         $self->{downGameKeyEventHandler}->getInstanceForPlayer($playerInputId)->addListenerSingleThreaded($eventListenerInterface);
@@ -63,7 +63,7 @@ sub addListenerForPlayer {
 
 sub addListener {
     my ($self, $eventListenerInterface) = @_;
-        $self->{logUtil}->putF($eventListenerInterface->toString(), $self, $self->{commonStrings}->{ADD_LISTENER});
+        $self->{logUtil}->putF(java::lang::Object::jstring($eventListenerInterface), $self, $self->{commonStrings}->{ADD_LISTENER});
         $self->{pressGameKeyEventHandler}->addListenerSingleThreaded($eventListenerInterface);
         $self->{upGameKeyEventHandler}->addListenerSingleThreaded($eventListenerInterface);
         $self->{downGameKeyEventHandler}->addListenerSingleThreaded($eventListenerInterface);
@@ -72,7 +72,7 @@ sub addListener {
 
 sub removeListener {
     my ($self, $eventListenerInterface) = @_;
-        $self->{logUtil}->putF($eventListenerInterface->toString(), $self, $self->{commonStrings}->{REMOVE_LISTENER});
+        $self->{logUtil}->putF(java::lang::Object::jstring($eventListenerInterface), $self, $self->{commonStrings}->{REMOVE_LISTENER});
         $self->{pressGameKeyEventHandler}->removeListenerSingleThreaded($eventListenerInterface);
         $self->{upGameKeyEventHandler}->removeListenerSingleThreaded($eventListenerInterface);
         $self->{downGameKeyEventHandler}->removeListenerSingleThreaded($eventListenerInterface);

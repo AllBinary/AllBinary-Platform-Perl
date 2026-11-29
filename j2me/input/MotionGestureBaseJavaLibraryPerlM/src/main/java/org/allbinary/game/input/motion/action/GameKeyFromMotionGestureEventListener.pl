@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::input::CompleteMotionGestureInputEv
 sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{previousGameKeyEvent} = $org::allbinary::game::input::event::GameKeyEvent::NONE;
+    $self->{previousGameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
 }
 
 sub new {
@@ -36,21 +36,26 @@ sub new {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onCompleteMotionGestureInputEvent {
     my ($self, $completeMotionGestureInputEvent) = @_;
+    return $self->SUPER::onCompleteMotionGestureInputEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::CompleteMotionGestureInputEvent'))) && __PACKAGE__->can('SUPER::onCompleteMotionGestureInputEvent');
         try {
             my $gameKeyCompleteMotionGestureInputEvent = $completeMotionGestureInputEvent;
             my $gameKeyEvent = $gameKeyCompleteMotionGestureInputEvent->getGameKeyEvent();
-            if ($gameKeyEvent != $self->{previousGameKeyEvent}) {
-                if ($self->{previousGameKeyEvent} != $org::allbinary::game::input::event::GameKeyEvent::NONE) {
+            if (!java::lang::Object::jsame($gameKeyEvent, $self->{previousGameKeyEvent})
+            ) {
+                if (!java::lang::Object::jsame($self->{previousGameKeyEvent}, ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')))
+            ) {
                     'org::allbinary::game::input::event::UpGameKeyEventHandler'->getInstance()->fireEvent($self->{previousGameKeyEvent});
                 }
                 $self->{previousGameKeyEvent} = $gameKeyEvent;
-                if (defined($gameKeyEvent) && $gameKeyEvent != $org::allbinary::game::input::event::GameKeyEvent::NONE) {
+                if (defined($gameKeyEvent) && !java::lang::Object::jsame($gameKeyEvent, ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')))
+            ) {
                     'org::allbinary::game::input::event::DownGameKeyEventHandler'->getInstance()->fireEvent($gameKeyEvent);
                 }
             }

@@ -45,6 +45,7 @@ sub new {
 # throws Exception
 sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
+    return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
@@ -58,9 +59,11 @@ sub setAllBinaryGameLayerManager {
 # throws Exception
 sub processAtPoint {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point) = @_;
+    return $self->SUPER::processAtPoint(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::processAtPoint');
         my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
         my $index = $scrollSelectionForm->getSelectedIndexForPoint($point);
-        if ($self->isStickyItemSelected() && $associatedRtsLayer == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             if ($self->getSelectedStickyItemIndex() <= $self->{itemIndex}->[0]) {
                 $self->{rtsFormInputArray}->[0]->processAtPoint($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point);
             }
@@ -73,9 +76,11 @@ sub processAtPoint {
 # throws Exception
 sub processGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index) = @_;
+    return $self->SUPER::processGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processGameSpecific');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL} + $index . " > " . $self->{itemIndex}->[0], $self, $commonStrings->{PROCESS});
-        if ($self->isStickyItemSelected() && $associatedRtsLayer == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
+        if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+            ) {
             if ($self->getSelectedStickyItemIndex() <= $self->{itemIndex}->[0]) {
                 $self->{rtsFormInputArray}->[0]->processGameSpecific($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index);
             }
@@ -88,6 +93,7 @@ sub processGameSpecific {
 # throws Exception
 sub processSticky {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point) = @_;
+    return $self->SUPER::processSticky(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::processSticky');
         return $self->{rtsFormInputArray}->[0]->processSticky($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point);
 }
 
@@ -95,36 +101,42 @@ sub processSticky {
 # throws Exception
 sub processStickyGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index) = @_;
+    return $self->SUPER::processStickyGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processStickyGameSpecific');
         $self->{rtsFormInputArray}->[0]->processStickyGameSpecific($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index);
 }
 
 
 sub getSelectedStickyItemIndex {
     my ($self) = @_;
-        return $self->{rtsFormInputArray}->[0]->getSelectedStickyItemIndex();
+    return $self->SUPER::getSelectedStickyItemIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedStickyItemIndex');
+        return unpack('l', pack('L', ($self->{rtsFormInputArray}->[0]->getSelectedStickyItemIndex()) & 0xffffffff));
 }
 
 
 sub isStickyItemSelected {
     my ($self) = @_;
+    return $self->SUPER::isStickyItemSelected(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isStickyItemSelected');
         return $self->{rtsFormInputArray}->[0]->isStickyItemSelected();
 }
 
 
 sub setStickyItemSelected {
     my ($self, $stickyItemSelected) = @_;
+    return $self->SUPER::setStickyItemSelected(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStickyItemSelected');
         $self->{rtsFormInputArray}->[0]->setStickyItemSelected($stickyItemSelected);
 }
 
 
 sub getSelectedStickyItem {
     my ($self) = @_;
+    return $self->SUPER::getSelectedStickyItem(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedStickyItem');
         return $self->{rtsFormInputArray}->[0]->getSelectedStickyItem();
 }
 
 
 sub setSelectedStickyItem {
     my ($self, $selectedStickyItem) = @_;
+    return $self->SUPER::setSelectedStickyItem(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::setSelectedStickyItem');
         $self->{rtsFormInputArray}->[0]->setSelectedStickyItem($selectedStickyItem);
 }
 

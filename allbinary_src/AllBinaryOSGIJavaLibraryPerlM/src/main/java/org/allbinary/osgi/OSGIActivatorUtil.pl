@@ -41,15 +41,16 @@ sub registerAsService_j4 {
         my $serviceRegistration = $bundleContext->registerService($serviceName, $anyType, $properties);
         my $serviceReference = $serviceRegistration->getReference();
         $serviceReference = $bundleContext->getServiceReference($serviceName);
-        if ($serviceReference == 'org::osgi::framework::NullServiceReferenceFactory'->getInstance()->{NULL_SERVICE_REFERENCE}) {
+        if (java::lang::Object::jsame($serviceReference, 'org::osgi::framework::NullServiceReferenceFactory'->getInstance()->{NULL_SERVICE_REFERENCE})
+            ) {
             die ("No Such Service Reference");
         }
 }
 
 sub registerAsService {
     my ($invocant, @arguments) = @_;
-    return $invocant->registerAsService_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->registerAsService_j4(@arguments) if scalar(@arguments) == 4;
+    return registerAsService_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return registerAsService_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method registerAsService takes " . scalar(@arguments) . " arguments";
 }
 

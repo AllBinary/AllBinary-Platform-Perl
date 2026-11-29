@@ -18,17 +18,17 @@ sub new {
 sub tokenize {
     my ($class, $d) = @_;
         my $tokens = 'org::allbinary::util::BasicArrayListD'->new();
-        my $sb = "";
+        my $sb = 'java::lang::StringBuilder'->new();
         for (my $i = 0; $i < length($d); $i++) {
             my $c = substr($d, $i, 1);
             if ($c eq " " || $c eq "," || $c eq "\t" || $c eq "\n" || $c eq "\r") {
-                if ($sb->length() > 0) {
-                    $tokens->add($sb->toString());
+                if (java::lang::Object::jstring_call($sb, 'length') > 0) {
+                    $tokens->add(java::lang::Object::jstring($sb));
                     $sb->setLength(0);
                 }
             } elsif ($c eq "M" || $c eq "m" || $c eq "L" || $c eq "l" || $c eq "V" || $c eq "v" || $c eq "C" || $c eq "c" || $c eq "Z" || $c eq "z") {
-                if ($sb->length() > 0) {
-                    $tokens->add($sb->toString());
+                if (java::lang::Object::jstring_call($sb, 'length') > 0) {
+                    $tokens->add(java::lang::Object::jstring($sb));
                     $sb->setLength(0);
                 }
                 $tokens->add(("" . ($c)));
@@ -36,8 +36,8 @@ sub tokenize {
                 $sb->append($c);
             }
         }
-        if ($sb->length() > 0) {
-            $tokens->add($sb->toString());
+        if (java::lang::Object::jstring_call($sb, 'length') > 0) {
+            $tokens->add(java::lang::Object::jstring($sb));
         }
         my $res = [(undef) x ($tokens->size())];
         $tokens->toArrayType($res);
@@ -118,7 +118,7 @@ sub parsePath {
                 $outY->[$count->[0]] = $curY;
                 $count->[0]++;
             }
-            while ($idx < scalar(@{$tokens}) && !__PACKAGE__->isCommand($tokens->[$idx])) {
+            while ($idx < scalar(@{$tokens}) && !(__PACKAGE__->isCommand($tokens->[$idx]))) {
                 if ($cmd eq "M" || $cmd eq "m" || $cmd eq "L" || $cmd eq "l") {
                     my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                     my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
@@ -143,7 +143,7 @@ sub parsePath {
                 }
             }
         }
-        return $count->[0];
+        return unpack('l', pack('L', ($count->[0]) & 0xffffffff));
 }
 
 
@@ -154,6 +154,7 @@ sub isCommand {
 }
 
 use java::lang::Object ();
+use java::lang::StringBuilder ();
 use org::allbinary::util::BasicArrayList ();
 use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::logic::StdUtil ();

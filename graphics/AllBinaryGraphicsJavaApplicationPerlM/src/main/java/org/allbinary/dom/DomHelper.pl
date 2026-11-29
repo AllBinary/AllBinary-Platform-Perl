@@ -69,8 +69,8 @@ sub createDocument_j1 {
 
 sub createDocument {
     my ($invocant, @arguments) = @_;
-    return $invocant->createDocument_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->createDocument_j1(@arguments) if scalar(@arguments) == 1;
+    return createDocument_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return createDocument_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method createDocument takes " . scalar(@arguments) . " arguments";
 }
 
@@ -85,7 +85,7 @@ sub toString {
             my $copyTransformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
             my $copyTransformer = $copyTransformerFactory->newTransformer();
             $copyTransformer->transform($domSource, $streamResult);
-            return $byteArrayOutputStream->toString();
+            return java::lang::Object::jstring($byteArrayOutputStream);
         } catch ($e) {
             die $e;
         }
@@ -130,7 +130,8 @@ sub getChildrenWithoutTextNodes {
         my $numberOfChildren = $childNodeList->getLength();
         for (my $index = 0; $index < $numberOfChildren; $index++) {
             my $node = $childNodeList->item($index);
-            if ($node->getNodeType() != $org::w3c::dom::Node::TEXT_NODE) {
+            if (!java::lang::Object::jsame($node->getNodeType(), ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE')))
+            ) {
                 $list->add($node);
             }
         }
@@ -145,7 +146,8 @@ sub getWithoutTextNodes {
         my $numberOfChildren = $nodeList->getLength();
         for (my $index = 0; $index < $numberOfChildren; $index++) {
             my $node = $nodeList->item($index);
-            if ($node->getNodeType() != $org::w3c::dom::Node::TEXT_NODE) {
+            if (!java::lang::Object::jsame($node->getNodeType(), ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE')))
+            ) {
                 $list->add($node);
             }
         }
@@ -184,19 +186,19 @@ sub searchNodeList_j2_2 {
 
 sub searchNodeList {
     my ($invocant, @arguments) = @_;
-    return $invocant->searchNodeList_j2(@arguments) if scalar(@arguments) == 2;
+    return searchNodeList_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method searchNodeList takes " . scalar(@arguments) . " arguments";
 }
 
 sub searchNodeList_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->searchNodeList_j2_1(@arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->searchNodeList_j2_2(@arguments);
+    return searchNodeList_j2_1($invocant, @arguments) if 1 && !ref($arguments[0]) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::w3c::dom::NodeList'));
+    return searchNodeList_j2_2($invocant, @arguments);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
+use java::io::ByteArrayOutputStream ();
 use java::io::File ();
 # use javax::xml::parsers::DocumentBuilder ();
 # use javax::xml::parsers::DocumentBuilderFactory ();

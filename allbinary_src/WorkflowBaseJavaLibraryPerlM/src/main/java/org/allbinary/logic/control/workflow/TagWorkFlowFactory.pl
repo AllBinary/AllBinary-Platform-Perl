@@ -45,7 +45,7 @@ sub new {
 sub getInstance_j3 {
     my ($self, $abeClientInformation, $propertiesHashMap, $pageContext) = @_;
         try {
-            my $workFlowClassName = $propertiesHashMap->get($org::allbinary::business::DynamicObjectData::NAME);
+            my $workFlowClassName = $propertiesHashMap->get(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')));
             my $params = [(undef) x (2)];
             my $classes = [(undef) x (2)];
             $classes->[0] = ref($propertiesHashMap);
@@ -54,15 +54,15 @@ sub getInstance_j3 {
             $params->[1] = $pageContext;
             return 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $workFlowClassName, $classes, $params);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $workFlowClassName = $propertiesHashMap->get($org::allbinary::business::DynamicObjectData::NAME);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $workFlowClassName = $propertiesHashMap->get(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')));
                 my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                 $stringBuffer->append("Failed To Get Instance: ");
                 $stringBuffer->append($workFlowClassName);
                 $stringBuffer->append("->");
                 $stringBuffer->append(ref($org::allbinary::logic::control::workflow::TagWorkFlowFactory::instance));
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($stringBuffer->toString(), $self, $commonStrings->{GET_INSTANCE}, $e);
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;
         }
@@ -70,8 +70,8 @@ sub getInstance_j3 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j3(@arguments) if scalar(@arguments) == 3;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

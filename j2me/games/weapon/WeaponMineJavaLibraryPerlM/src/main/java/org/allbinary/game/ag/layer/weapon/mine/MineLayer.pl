@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $viewPosition) = @_;
-    my $self = $class->SUPER::new($org::allbinary::game::ag::layer::weapon::mine::MineLayer::NAME, $org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO, -1, 'org::allbinary::physics::movement::NoMovementFactory'->getInstance()->getMovmentInstance(), 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'->getInstance()->{RESOURCE})->getInstance(0), 'org::allbinary::game::layer::weapon::SimpleWeaponLayer'->createDestroyed(), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 10, 10), $viewPosition);
+    my $self = $class->SUPER::new($org::allbinary::game::ag::layer::weapon::mine::MineLayer::NAME, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), -1, 'org::allbinary::physics::movement::NoMovementFactory'->getInstance()->getMovmentInstance(), 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'->getInstance()->{RESOURCE})->getInstance(0), 'org::allbinary::game::layer::weapon::SimpleWeaponLayer'->createDestroyed(), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 10, 10), $viewPosition);
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -38,6 +38,7 @@ sub new {
 
 sub initXYZ {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::initXYZ(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::initXYZ');
         $self->setPosition($x + 5, $y + 5, $z);
         $self->{viewPositionEventHandler}->addListener($self);
         'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::DropWeaponSound'->getInstance());
@@ -46,19 +47,22 @@ sub initXYZ {
 
 sub damage {
     my ($self, $damage, $damageType) = @_;
+    return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
         $self->{totalDamage} = $self->getInitDamage() + 1;
 }
 
 
 sub getDamage {
     my ($self, $damageType) = @_;
+    return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
         $self->SUPER::getDamage($damageType);
-        return $self->getInitDamage();
+        return unpack('l', pack('L', ($self->getInitDamage()) & 0xffffffff));
 }
 
 
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
             $self->{viewPositionEventHandler}->removeListener($self);

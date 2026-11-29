@@ -38,7 +38,7 @@ sub getInstance {
 
 sub round {
     my ($self, $value) = @_;
-        return POSIX::floor($value + 0.5);
+        return unpack('l', pack('L', (POSIX::floor($value + 0.5)) & 0xffffffff));
 }
 
 

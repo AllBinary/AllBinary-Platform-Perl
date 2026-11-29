@@ -30,6 +30,7 @@ sub new {
 
 sub setState {
     my ($self, $state) = @_;
+    return $self->SUPER::setState(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setState');
 }
 
 use java::lang::Object ();

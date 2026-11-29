@@ -38,6 +38,7 @@ sub new {
 
 sub setLevel {
     my ($self, $level) = @_;
+    return $self->SUPER::setLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLevel');
         $self->{level} = $level;
         $self->{resourceLoadingLevel} = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance()->{LEVEL};
 }
@@ -45,12 +46,14 @@ sub setLevel {
 
 sub getLevel {
     my ($self) = @_;
-        return $self->{level};
+    return $self->SUPER::getLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLevel');
+        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
 }
 
 
 sub setResourceLoadingLevel {
     my ($self, $resourceLoadingLevel) = @_;
+    return $self->SUPER::setResourceLoadingLevel(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::resource::ResourceLoadingLevel'))) && __PACKAGE__->can('SUPER::setResourceLoadingLevel');
         $self->{resourceLoadingLevel} = $resourceLoadingLevel;
         $self->{level} = $self->{resourceLoadingLevel}->getLevel();
 }
@@ -58,6 +61,7 @@ sub setResourceLoadingLevel {
 
 sub getResourceLoadingLevel {
     my ($self) = @_;
+    return $self->SUPER::getResourceLoadingLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getResourceLoadingLevel');
         return $self->{resourceLoadingLevel};
 }
 

@@ -37,24 +37,28 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
+    return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $valid = 1;
-            if ($self->{order}->isIdValid() == 0) {
+            if (java::lang::Object::jsame($self->{order}->isIdValid(), 0)
+            ) {
                 return 0;
             } else {
                 $self->{orderHistory} = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{order}->getId());
-                if (!defined($self->{orderHistory}) || $self->{orderHistory}->isValid() == 0) {
+                if (!defined($self->{orderHistory}) || java::lang::Object::jsame($self->{orderHistory}->isValid(), 0)
+            ) {
                     return 0;
                 }
                 my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
                 $self->{basketReview} = $orderItems->getBasketReview($self->{order}->getId());
-                if (!defined($self->{basketReview}) || $self->{basketReview}->isValid() == 0) {
+                if (!defined($self->{basketReview}) || java::lang::Object::jsame($self->{basketReview}->isValid(), 0)
+            ) {
                     return 0;
                 }
             }
             return $valid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
@@ -64,13 +68,16 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
+    return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            if ($self->{order}->isIdValid() == 0) {
+            if (java::lang::Object::jsame($self->{order}->isIdValid(), 0)
+            ) {
                 $stringBuffer->append($self->{order}->getIdValidationInfo());
             } else {
                 $self->{orderHistory} = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{order}->getId());
-                if (!defined($self->{orderHistory}) || $self->{orderHistory}->isValid() == 0) {
+                if (!defined($self->{orderHistory}) || java::lang::Object::jsame($self->{orderHistory}->isValid(), 0)
+            ) {
                     $stringBuffer->append("Order History data error for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");
@@ -81,15 +88,16 @@ sub validationInfo {
                     $stringBuffer->append("Order Items data error - does not exist for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");
-                } elsif ($self->{basketReview}->isValid() == 0) {
+                } elsif (java::lang::Object::jsame($self->{basketReview}->isValid(), 0)
+            ) {
                     $stringBuffer->append("Order Items data error - not valid for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");
                 }
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -99,12 +107,14 @@ sub validationInfo {
 
 sub toValidationInfoDoc {
     my ($self) = @_;
+    return $self->SUPER::toValidationInfoDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toValidationInfoDoc');
         return undef;
 }
 
 
 sub toValidationInfoNode {
     my ($self, $document) = @_;
+    return $self->SUPER::toValidationInfoNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toValidationInfoNode');
         return undef;
 }
 
@@ -112,6 +122,7 @@ sub toValidationInfoNode {
 # throws Exception
 sub getTransformInfoInterface {
     my ($self) = @_;
+    return $self->SUPER::getTransformInfoInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTransformInfoInterface');
         return $self->SUPER::getTransformInfoInterface();
 }
 

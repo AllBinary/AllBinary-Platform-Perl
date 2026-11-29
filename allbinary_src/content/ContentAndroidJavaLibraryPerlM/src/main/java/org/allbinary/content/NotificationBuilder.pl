@@ -30,7 +30,7 @@ sub new {
 
 sub build {
     my ($self, $context, $command, $message, $integer, $pendingIntent) = @_;
-        return $org::allbinary::android::NullParcelable::NULL_PARCELABLE;
+        return ($org::allbinary::android::NullParcelable::NULL_PARCELABLE // java::lang::Object::jstatic('org::allbinary::android::NullParcelable', 'NULL_PARCELABLE'));
 }
 
 use java::lang::Object ();

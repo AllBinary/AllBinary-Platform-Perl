@@ -66,7 +66,7 @@ sub initKeyMapping {
 sub init {
     my ($self, $abeClientInformation, $commandListener, $level) = @_;
         my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
-        if (!$self->isInitialized() && ($level == $resourceLoadingLevelFactory->{LOAD_ALL}->getLevel() || $level == $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel())) {
+        if (!($self->isInitialized()) && ($level == $resourceLoadingLevelFactory->{LOAD_ALL}->getLevel() || $level == $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel())) {
             my $localPortion = 40;
             if ($level == $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel()) {
                 $localPortion = 8;
@@ -148,7 +148,7 @@ sub isGameInitialized {
 
 sub getPortion {
     my ($self) = @_;
-        return $self->{portion};
+        return unpack('l', pack('L', ($self->{portion}) & 0xffffffff));
 }
 
 

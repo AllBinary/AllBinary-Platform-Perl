@@ -49,6 +49,7 @@ sub new {
 
 sub transition {
     my ($self) = @_;
+    return $self->SUPER::transition(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::transition');
         my $rotationAnimationInterface = $self->{rotationAnimationInterface};
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();
@@ -61,6 +62,7 @@ sub transition {
 # throws Exception
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         my $rotationAnimationInterface = ($self->{rotationAnimationInterface});
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $frame = $self->{rotationAnimationInterface}->getFrame();
@@ -77,20 +79,21 @@ sub processAI {
         }
         my $index = $self->{circularIndexUtil}->getIndex();
         if ($index % $self->{currentSpeedDivisor} == 0 && $index % 2 == 0) {
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::UP);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')));
             $self->{velocityInterface}->limitMaxXYVelocity($self->{velocityInterface}->getMaxForwardVelocity() / $self->{currentSpeedDivisor});
         }
         $self->{circularIndexUtil}->next();
         if ($frame == int($angleIncrementInfo->{LEFT_FRAME})) {
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_NUM0);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0')));
         } elsif ($frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
-            $self->SUPER::processKeyAI($javax::microedition::lcdui::Canvas::KEY_POUND);
+            $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_POUND // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_POUND')));
         }
 }
 
 
 sub reverse {
     my ($self) = @_;
+    return $self->SUPER::reverse(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reverse');
         my $rotationAnimationInterface = $self->{rotationAnimationInterface};
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $frame = $self->{rotationAnimationInterface}->getFrame();
@@ -108,6 +111,7 @@ sub reverse {
 
 sub accelerate {
     my ($self) = @_;
+    return $self->SUPER::accelerate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::accelerate');
         if ($self->{currentSpeedDivisor} > 1) {
             $self->{currentSpeedDivisor}--;
         }
@@ -116,6 +120,7 @@ sub accelerate {
 
 sub drop {
     my ($self) = @_;
+    return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
         my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $y = $ownerLayerInterface->getYP();
@@ -130,7 +135,8 @@ sub drop {
 
 sub getId {
     my ($self) = @_;
-        return $org::allbinary::ai::ArtificialIntelligence::AI_ID;
+    return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
+        return unpack('l', pack('L', (($org::allbinary::ai::ArtificialIntelligence::AI_ID // java::lang::Object::jstatic('org::allbinary::ai::ArtificialIntelligence', 'AI_ID'))) & 0xffffffff));
 }
 
 use java::lang::Object ();

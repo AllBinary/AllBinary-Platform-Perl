@@ -60,7 +60,7 @@ sub setHasRead {
 # throws Exception
 sub updateIfNeeded {
     my ($class) = @_;
-        if (!$org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead) {
+        if (!($org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead)) {
             'org::allbinary::logic::communication::log::config::LoggingInitInfo'->read();
             $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 1;
             if (!defined($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList)) {
@@ -114,7 +114,7 @@ sub getTypeList {
 # throws Exception
 sub getNumberOfLogConfigs {
     my ($self) = @_;
-        return $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
+        return unpack('l', pack('L', ($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size()) & 0xffffffff));
 }
 
 

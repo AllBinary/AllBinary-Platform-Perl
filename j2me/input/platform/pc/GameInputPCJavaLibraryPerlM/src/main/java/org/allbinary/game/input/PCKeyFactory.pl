@@ -122,7 +122,8 @@ sub getInstance {
 
 sub isSubmission {
     my ($self, $input) = @_;
-        if ($input == $self->{ENTER}) {
+        if (java::lang::Object::jsame($input, $self->{ENTER})
+            ) {
             return 1;
         }
         return 0;
@@ -131,7 +132,8 @@ sub isSubmission {
 
 sub isDelete {
     my ($self, $input) = @_;
-        if ($input == $self->{DEL}) {
+        if (java::lang::Object::jsame($input, $self->{DEL})
+            ) {
             return 1;
         }
         return 0;
@@ -140,7 +142,8 @@ sub isDelete {
 
 sub isBackSpace {
     my ($self, $input) = @_;
-        if ($input == $self->{BACK_SPACE}) {
+        if (java::lang::Object::jsame($input, $self->{BACK_SPACE})
+            ) {
             return 1;
         }
         return 0;
@@ -149,7 +152,9 @@ sub isBackSpace {
 
 sub isUp {
     my ($self, $input) = @_;
-        if ($input == $self->{DPAD_UP} || $input == $self->{DPAD_UP2}) {
+        if (java::lang::Object::jsame($input, $self->{DPAD_UP})
+             || java::lang::Object::jsame($input, $self->{DPAD_UP2})
+            ) {
             return 1;
         }
         return 0;
@@ -158,7 +163,9 @@ sub isUp {
 
 sub isDown {
     my ($self, $input) = @_;
-        if ($input == $self->{DPAD_DOWN} || $input == $self->{DPAD_DOWN2}) {
+        if (java::lang::Object::jsame($input, $self->{DPAD_DOWN})
+             || java::lang::Object::jsame($input, $self->{DPAD_DOWN2})
+            ) {
             return 1;
         }
         return 0;
@@ -167,7 +174,9 @@ sub isDown {
 
 sub isLeft {
     my ($self, $input) = @_;
-        if ($input == $self->{DPAD_LEFT} || $input == $self->{DPAD_LEFT2}) {
+        if (java::lang::Object::jsame($input, $self->{DPAD_LEFT})
+             || java::lang::Object::jsame($input, $self->{DPAD_LEFT2})
+            ) {
             return 1;
         }
         return 0;
@@ -176,7 +185,9 @@ sub isLeft {
 
 sub isRight {
     my ($self, $input) = @_;
-        if ($input == $self->{DPAD_RIGHT} || $input == $self->{DPAD_RIGHT2}) {
+        if (java::lang::Object::jsame($input, $self->{DPAD_RIGHT})
+             || java::lang::Object::jsame($input, $self->{DPAD_RIGHT2})
+            ) {
             return 1;
         }
         return 0;
@@ -185,7 +196,8 @@ sub isRight {
 
 sub isEnter {
     my ($self, $input) = @_;
-        if ($input == $self->{ENTER}) {
+        if (java::lang::Object::jsame($input, $self->{ENTER})
+            ) {
             return 1;
         }
         return 0;

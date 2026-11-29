@@ -31,6 +31,7 @@ sub new {
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         $self->{buffers}->clear();
 }
 
@@ -38,6 +39,7 @@ sub clear {
 # throws Exception
 sub remove {
     my ($self, $key) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $size = $self->{buffers}->size();
         if ($size > 0) {
             return $self->{buffers}->removeAt($size - 1);
@@ -50,6 +52,7 @@ sub remove {
 # throws Exception
 sub addAll {
     my ($self, $usedList) = @_;
+    return $self->SUPER::addAll(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::addAll');
         for (my $index = $usedList->size(); --$index >= 0; ) {
             my $anyType = $usedList->{objectArray}->[$index];
             $self->add($anyType);
@@ -61,6 +64,7 @@ sub addAll {
 # throws Exception
 sub releaseUsedBackToPool {
     my ($self, $usedList) = @_;
+    return $self->SUPER::releaseUsedBackToPool(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::releaseUsedBackToPool');
         for (my $index = $usedList->size(); --$index >= 0; ) {
             my $list = $usedList->{objectArray}->[$index];
             if ($list->size() == 0) {

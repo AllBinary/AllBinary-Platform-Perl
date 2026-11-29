@@ -43,8 +43,9 @@ sub new {
 # throws Exception
 sub encrypt {
     my ($self, $array) = @_;
+    return $self->SUPER::encrypt(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::encrypt');
         $array = $self->mutilate($array);
-        $self->{cipher}->init($javax::crypto::Cipher::ENCRYPT_MODE, $self->{secretKey});
+        $self->{cipher}->init(($javax::crypto::Cipher::ENCRYPT_MODE // java::lang::Object::jstatic('javax::crypto::Cipher', 'ENCRYPT_MODE')), $self->{secretKey});
         return $self->{cipher}->doFinal($array);
 }
 
@@ -52,13 +53,15 @@ sub encrypt {
 # throws Exception
 sub decrypt {
     my ($self, $array) = @_;
-        $self->{cipher}->init($javax::crypto::Cipher::DECRYPT_MODE, $self->{secretKey});
+    return $self->SUPER::decrypt(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::decrypt');
+        $self->{cipher}->init(($javax::crypto::Cipher::DECRYPT_MODE // java::lang::Object::jstatic('javax::crypto::Cipher', 'DECRYPT_MODE')), $self->{secretKey});
         return $self->mutilate($self->{cipher}->doFinal($array));
 }
 
 
 sub mutilate {
     my ($self, $array) = @_;
+    return $self->SUPER::mutilate(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mutilate');
         for (my $index = 0; $index < scalar(@{$self->{key}}); $index++) {
             my $value = $self->{key}->[$index];
             if ($value < 8 && $value > 0) {

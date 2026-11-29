@@ -37,10 +37,11 @@ sub new {
 # throws Exception, LicensingException
 sub getInstance {
     my ($self, $hashMap, $pageContext) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getInstance');
         try {
             return 'taghelpers::ViewHelper'->new($hashMap, $pageContext);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
             }
             return undef;

@@ -31,15 +31,15 @@ sub new {
 sub getKeyName {
     my ($class, $key) = @_;
         my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-        if ($key == $javax::microedition::lcdui::Canvas::UP) {
+        if ($key == ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))) {
             return $commonPhoneStrings->{UP};
-        } elsif ($key == $javax::microedition::lcdui::Canvas::DOWN) {
+        } elsif ($key == ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))) {
             return $commonPhoneStrings->{DOWN};
-        } elsif ($key == $javax::microedition::lcdui::Canvas::RIGHT) {
+        } elsif ($key == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))) {
             return $commonPhoneStrings->{RIGHT};
-        } elsif ($key == $javax::microedition::lcdui::Canvas::LEFT) {
+        } elsif ($key == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))) {
             return $commonPhoneStrings->{LEFT};
-        } elsif ($key == $javax::microedition::lcdui::Canvas::FIRE) {
+        } elsif ($key == ($javax::microedition::lcdui::Canvas::FIRE // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'FIRE'))) {
             return $commonPhoneStrings->{FIRE};
         }
         return "UNKNOWN KEY";

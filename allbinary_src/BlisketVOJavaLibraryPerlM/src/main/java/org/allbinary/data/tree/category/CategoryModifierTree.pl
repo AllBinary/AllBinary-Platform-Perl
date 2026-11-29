@@ -33,7 +33,7 @@ sub new {
     my $self = $class->SUPER::new($categoryFactoryInterface);
     _init_fields($self);
         # super(...) made $self above
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)");
         }
     return $self;
@@ -42,15 +42,16 @@ sub new {
 
 sub insert {
     my ($self, $parentCategoryInterface, $newChildCategoryInterface) = @_;
+    return $self->SUPER::insert(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::category::CategoryInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::business::category::CategoryInterface'))) && __PACKAGE__->can('SUPER::insert');
         try {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF("Inserting", $self, "insert()");
             }
             if ($parentCategoryInterface->isValid()) {
                 $parentCategoryInterface->addChild($newChildCategoryInterface);
-                my $directoryToBeCreatedAbPath = 'org::allbinary::logic::io::path::AbPath'->new($newChildCategoryInterface->getRootFilePath()->toString() . $newChildCategoryInterface->getPath()->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                my $directoryToBeCreatedAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($newChildCategoryInterface->getRootFilePath()) . java::lang::Object::jstring($newChildCategoryInterface->getPath()), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
                 $self->{directory}->create($directoryToBeCreatedAbPath);
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
                     $self->{logUtil}->putF("Saving", $self, "insert()");
                 }
                 $self->save($parentCategoryInterface);
@@ -59,7 +60,7 @@ sub insert {
                 die ("Will Not Add Null Category");
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "insert", $e);
             }
         }
@@ -68,10 +69,11 @@ sub insert {
 
 sub delete {
     my ($self, $parentCategoryInterface, $existingChildCategoryInterface) = @_;
+    return $self->SUPER::delete(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::category::CategoryInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::business::category::CategoryInterface'))) && __PACKAGE__->can('SUPER::delete');
         try {
             if ($parentCategoryInterface->isValid()) {
                 $parentCategoryInterface->addChild($existingChildCategoryInterface);
-                my $directoryToBeDeletedAbPath = 'org::allbinary::logic::io::path::AbPath'->new($existingChildCategoryInterface->getRootFilePath()->toString() . $existingChildCategoryInterface->getPath()->toString(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+                my $directoryToBeDeletedAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($existingChildCategoryInterface->getRootFilePath()) . java::lang::Object::jstring($existingChildCategoryInterface->getPath()), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
                 $self->delete($existingChildCategoryInterface);
                 $parentCategoryInterface->removeChild($existingChildCategoryInterface);
                 $self->save($parentCategoryInterface);
@@ -80,7 +82,7 @@ sub delete {
                 die ("Will Not Add Null Category");
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
             }
         }

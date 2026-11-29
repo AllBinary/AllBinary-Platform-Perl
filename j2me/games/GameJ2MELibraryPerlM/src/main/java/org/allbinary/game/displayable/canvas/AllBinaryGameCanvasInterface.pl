@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::graphics::displayable::DisplayableInterfa
 
 sub getLayerManager {
     my ($self) = @_;
+    return $self->SUPER::getLayerManager(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerManager');
     die "abstract method getLayerManager";
 }
 

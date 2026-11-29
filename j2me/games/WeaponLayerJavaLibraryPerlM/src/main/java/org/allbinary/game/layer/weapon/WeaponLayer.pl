@@ -25,13 +25,13 @@ sub _init_fields {
     $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
     $self->{initAnimationInterface} = undef unless exists $self->{initAnimationInterface};
     $self->{destroyedAnimationInterface} = undef unless exists $self->{destroyedAnimationInterface};
-    $self->{sourceLayerInterface} = $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+    $self->{sourceLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
     $self->{totalDamage} = 0 unless exists $self->{totalDamage};
     $self->{initDamage} = 0 unless exists $self->{initDamage};
     $self->{destroyed} = 1;
     $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
     $self->{movement} = undef unless exists $self->{movement};
-    $self->{weaponProperties} = $org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES;
+    $self->{weaponProperties} = ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES'));
     $self->{multiPlayerType} = undef unless exists $self->{multiPlayerType};
     $self->{collidableWeaponBehavior} = 'org::allbinary::game::layer::weapon::CollidableWeaponBehavior'->getNullInstance();
 }
@@ -53,6 +53,7 @@ sub new {
 
 sub setCollidableInferface {
     my ($self, $collidableInferface) = @_;
+    return $self->SUPER::setCollidableInferface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::collision::CollidableBaseBehavior'))) && __PACKAGE__->can('SUPER::setCollidableInferface');
         $self->SUPER::setCollidableInferface($collidableInferface);
         $self->{collidableWeaponBehavior} = $self->getCollidableInferface();
 }
@@ -61,6 +62,7 @@ sub setCollidableInferface {
 # throws Exception
 sub initXYZ {
     my ($self, $x, $y, $z) = @_;
+    return $self->SUPER::initXYZ(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::initXYZ');
         $self->{x} = $x;
         $self->{y} = $y;
         $self->{z} = $z;
@@ -70,6 +72,7 @@ sub initXYZ {
 # throws Exception
 sub init {
     my ($self, $sourceLayerInterface, $angle, $otherAngle, $weaponProperties, $scoreable) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::game::combat::weapon::WeaponProperties')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::game::score::ScoreableInterface'))) && __PACKAGE__->can('SUPER::init');
         $self->setWeaponPropertiesP($weaponProperties);
         $self->setReadyForExplosion(0);
         $self->setAnimationInterface($self->getInitAnimationInterfaceP());
@@ -88,8 +91,10 @@ sub init {
 
 sub setGroupInterfaces {
     my ($self) = @_;
+    return $self->SUPER::setGroupInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setGroupInterfaces');
         my $basicGroupFactory = 'org::allbinary::game::identification::BasicGroupFactory'->getInstance();
-        if ($self->{sourceLayerInterface}->getGroupInterface()->[0] == $basicGroupFactory->{ENEMY}) {
+        if (java::lang::Object::jsame($self->{sourceLayerInterface}->getGroupInterface()->[0], $basicGroupFactory->{ENEMY})
+            ) {
             $self->setGroupInterface($basicGroupFactory->{ENEMY_ARRAY});
         } else {
             $self->setGroupInterface($self->{sourceLayerInterface}->getGroupInterface());
@@ -100,7 +105,8 @@ sub setGroupInterfaces {
 # throws Exception
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
-        if ($self->isExhausted() && !$self->isDestroyed()) {
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
+        if ($self->isExhausted() && !($self->isDestroyed())) {
             if ($self->isReadyForExplosion()) {
                 my $indexedAnimationInterface = $self->getAnimationInterface();
                 my $currentFrame = $indexedAnimationInterface->getFrame();
@@ -127,24 +133,28 @@ sub processTick {
 
 sub isDestroyed {
     my ($self) = @_;
+    return $self->SUPER::isDestroyed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDestroyed');
         return $self->{destroyed};
 }
 
 
 sub damage {
     my ($self, $damage, $damageType) = @_;
+    return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
         $self->{totalDamage} += $damage * $damage;
 }
 
 
 sub givePoints {
     my ($self, $total) = @_;
+    return $self->SUPER::givePoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::givePoints');
         $self->{scoreableInterface}->addPoints('org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->getCompetitionValue() * $total);
 }
 
 
 sub isExhausted {
     my ($self) = @_;
+    return $self->SUPER::isExhausted(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isExhausted');
         if ($self->{totalDamage} > $self->getInitDamage() || $self->{totalDamage} < 0) {
             return 1;
         } else {
@@ -155,10 +165,11 @@ sub isExhausted {
 
 sub getDamage {
     my ($self, $damageType) = @_;
-        if (!$self->isExhausted()) {
+    return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
+        if (!($self->isExhausted())) {
             my $total = $self->getInitDamage() - $self->{totalDamage};
             $self->givePoints($total);
-            return $total;
+            return unpack('l', pack('L', ($total) & 0xffffffff));
         }
         return 0;
 }
@@ -166,6 +177,7 @@ sub getDamage {
 
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{destroyed} = $destroyed;
         if ($self->isDestroyed()) {
             $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
@@ -176,54 +188,63 @@ sub setDestroyed {
 
 sub getInitDamage {
     my ($self) = @_;
-        return $self->{initDamage};
+    return $self->SUPER::getInitDamage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitDamage');
+        return unpack('l', pack('L', ($self->{initDamage}) & 0xffffffff));
 }
 
 
 sub setAnimationInterface {
     my ($self, $animationInterface) = @_;
+    return $self->SUPER::setAnimationInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::Animation'))) && __PACKAGE__->can('SUPER::setAnimationInterface');
         $self->{animationInterface} = $animationInterface;
 }
 
 
 sub getAnimationInterface {
     my ($self) = @_;
+    return $self->SUPER::getAnimationInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationInterface');
         return $self->{animationInterface};
 }
 
 
 sub getInitAnimationInterfaceP {
     my ($self) = @_;
+    return $self->SUPER::getInitAnimationInterfaceP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitAnimationInterfaceP');
         return $self->{initAnimationInterface};
 }
 
 
 sub setInitAnimationInterfaceP {
     my ($self, $initAnimationInterface) = @_;
+    return $self->SUPER::setInitAnimationInterfaceP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::Animation'))) && __PACKAGE__->can('SUPER::setInitAnimationInterfaceP');
         $self->{initAnimationInterface} = $initAnimationInterface;
 }
 
 
 sub getDestroyedAnimationInterface {
     my ($self) = @_;
+    return $self->SUPER::getDestroyedAnimationInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDestroyedAnimationInterface');
         return $self->{destroyedAnimationInterface};
 }
 
 
 sub getOwnerLayerInterface {
     my ($self) = @_;
+    return $self->SUPER::getOwnerLayerInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOwnerLayerInterface');
         return $self->{sourceLayerInterface};
 }
 
 
 sub setOwnerLayerInterface {
     my ($self, $sourceLayerInterface) = @_;
+    return $self->SUPER::setOwnerLayerInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::setOwnerLayerInterface');
         $self->{sourceLayerInterface} = $sourceLayerInterface;
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $viewPosition = $self->getViewPosition();
         $self->{animationInterface}->paintXY($graphics, $viewPosition->getX() - $self->getHalfWidth(), $viewPosition->getY() - $self->getHalfHeight());
 }
@@ -231,6 +252,7 @@ sub paint {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
         my $viewPosition = $self->getViewPosition();
         $self->{animationInterface}->paintThreedXYZ($graphics, $viewPosition->getX() - $self->getHalfWidth(), $viewPosition->getY() - $self->getHalfHeight(), $viewPosition->getZ() - $self->getHalfDepth());
 }
@@ -238,19 +260,22 @@ sub paintThreed {
 
 sub getMovement {
     my ($self) = @_;
+    return $self->SUPER::getMovement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMovement');
         return $self->{movement};
 }
 
 
 sub setMovement {
     my ($self, $movement) = @_;
+    return $self->SUPER::setMovement(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::physics::movement::Movement'))) && __PACKAGE__->can('SUPER::setMovement');
         $self->{movement} = $movement;
 }
 
 
 sub getType {
     my ($self) = @_;
-        return 'org::allbinary::game::layer::weapon::WeaponLayer'->getStaticType();
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
+        return unpack('l', pack('L', ('org::allbinary::game::layer::weapon::WeaponLayer'->getStaticType()) & 0xffffffff));
 }
 
 
@@ -262,24 +287,28 @@ sub getStaticType {
 
 sub getMultiPlayerType {
     my ($self) = @_;
-        return $self->{multiPlayerType};
+    return $self->SUPER::getMultiPlayerType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMultiPlayerType');
+        return unpack('l', pack('L', ($self->{multiPlayerType}) & 0xffffffff));
 }
 
 
 sub setWeaponPropertiesP {
     my ($self, $weaponProperties) = @_;
+    return $self->SUPER::setWeaponPropertiesP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::combat::weapon::WeaponProperties'))) && __PACKAGE__->can('SUPER::setWeaponPropertiesP');
         $self->{weaponProperties} = $weaponProperties;
 }
 
 
 sub getWeaponPropertiesP {
     my ($self) = @_;
+    return $self->SUPER::getWeaponPropertiesP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWeaponPropertiesP');
         return $self->{weaponProperties};
 }
 
 
 sub implmentsTickableInterface {
     my ($self) = @_;
+    return $self->SUPER::implmentsTickableInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::implmentsTickableInterface');
         return 1;
 }
 
@@ -287,6 +316,7 @@ sub implmentsTickableInterface {
 # throws Exception
 sub set {
     my ($self, $gl) = @_;
+    return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         $self->{initAnimationInterface}->set($gl);
 }
 

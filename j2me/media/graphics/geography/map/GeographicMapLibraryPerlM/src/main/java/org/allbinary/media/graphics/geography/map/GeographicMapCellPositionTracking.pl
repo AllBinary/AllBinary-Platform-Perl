@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{currentGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{previousGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{newGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{currentCellType} = $org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+    $self->{currentGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+    $self->{previousGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+    $self->{newGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+    $self->{currentCellType} = ($org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'));
 }
 
 
@@ -41,7 +41,8 @@ sub new {
 sub getCurrentOverCellType {
     my ($self, $geographicMap) = @_;
         my $geographicMapCellPosition = $self->{currentGeographicMapCellPosition};
-        if ($geographicMapCellPosition != $self->{previousGeographicMapCellPosition}) {
+        if (!java::lang::Object::jsame($geographicMapCellPosition, $self->{previousGeographicMapCellPosition})
+            ) {
             $self->{currentCellType} = $geographicMap->getCellTypeAt($geographicMapCellPosition);
         }
         return $self->{currentCellType};
@@ -51,11 +52,13 @@ sub getCurrentOverCellType {
 # throws Exception
 sub updateStart {
     my ($self, $gameCanvasInterface, $layer) = @_;
-        if ($gameCanvasInterface != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (!java::lang::Object::jsame($gameCanvasInterface, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
+            ) {
             my $geographicMapCompositeInterface = $gameCanvasInterface->getLayerManager();
             my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
             $self->{newGeographicMapCellPosition} = $geographicMapInterface->getCellPositionAtXY($layer->getXP() + $layer->getHalfWidth(), $layer->getYP() + $layer->getHalfHeight());
-            if ($self->{newGeographicMapCellPosition} != $self->{currentGeographicMapCellPosition}) {
+            if (!java::lang::Object::jsame($self->{newGeographicMapCellPosition}, $self->{currentGeographicMapCellPosition})
+            ) {
                 $self->{currentGeographicMapCellPosition} = $self->{newGeographicMapCellPosition};
                 return 1;
             }
@@ -66,7 +69,8 @@ sub updateStart {
 
 sub updateEnd {
     my ($self) = @_;
-        if ($self->{currentGeographicMapCellPosition} != $self->{previousGeographicMapCellPosition}) {
+        if (!java::lang::Object::jsame($self->{currentGeographicMapCellPosition}, $self->{previousGeographicMapCellPosition})
+            ) {
             $self->{previousGeographicMapCellPosition} = $self->{currentGeographicMapCellPosition};
             return 1;
         }

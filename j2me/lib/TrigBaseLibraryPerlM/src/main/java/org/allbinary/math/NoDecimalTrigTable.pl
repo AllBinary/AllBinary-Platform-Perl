@@ -1204,7 +1204,7 @@ sub antiTan {
         $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
         $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{DX_LABEL});
         $stringBuffer->appendint($dy);
-        die ($stringBuffer->toString());
+        die (java::lang::Object::jstring($stringBuffer));
 }
 
 
@@ -1214,7 +1214,7 @@ sub antiTanDebug {
         my $METHOD_NAME = "antiTanDebug";
         my $TARGET_ANGLE = " Targeting angle: ";
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($stringMaker->append("screenX: ")->appendint($screenX)->append(" screenY: ")->appendint($screenY)->append(" targetX: ")->appendint($targetX)->append(" targetY: ")->appendint($targetY)->toString(), $self, $METHOD_NAME);
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append("screenX: ")->appendint($screenX)->append(" screenY: ")->appendint($screenY)->append(" targetX: ")->appendint($targetX)->append(" targetY: ")->appendint($targetY)), $self, $METHOD_NAME);
         my $targetX2 = -$targetX;
         my $targetY2 = -$targetY;
         my $screenX2 = -$screenX;
@@ -1236,8 +1236,8 @@ sub antiTanDebug {
             for (my $index2 = 0; $index2 < scalar(@{$dy}); $index2++) {
                 $angleOfTarget = $self->antiTan($dx->[$index], $dy->[$index2]);
                 $angle = $angleFactory->getAt($angleOfTarget);
-                $stringMaker->delete(0, $stringMaker->length());
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL})->appendint($index)->append(" index2: ")->appendint($index2)->append('org::allbinary::math::PositionStrings'->getInstance()->{DX_LABEL})->appendint($dx->[$index])->append('org::allbinary::math::PositionStrings'->getInstance()->{DY_LABEL})->appendint($dy->[$index2])->append($TARGET_ANGLE)->appendshort($angleOfTarget)->append('org::allbinary::string::CommonSeps'->getInstance()->{EQUALS})->appendshort(((int($angle->getValue()) + 32768) % 65536 - 32768))->toString(), $self, $METHOD_NAME);
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL})->appendint($index)->append(" index2: ")->appendint($index2)->append('org::allbinary::math::PositionStrings'->getInstance()->{DX_LABEL})->appendint($dx->[$index])->append('org::allbinary::math::PositionStrings'->getInstance()->{DY_LABEL})->appendint($dy->[$index2])->append($TARGET_ANGLE)->appendshort($angleOfTarget)->append('org::allbinary::string::CommonSeps'->getInstance()->{EQUALS})->appendshort(((int($angle->getValue()) + 32768) % 65536 - 32768))), $self, $METHOD_NAME);
             }
         }
         $angleOfTarget = $self->antiTan($dx->[0], $dy->[0]);

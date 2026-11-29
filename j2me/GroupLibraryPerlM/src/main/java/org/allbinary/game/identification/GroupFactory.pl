@@ -73,8 +73,8 @@ sub init {
             if ($size < scalar(@{$nameArray})) {
                 $name = $nameArray->[$size];
             } else {
-                $stringMaker->delete(0, $stringMaker->length());
-                $name = $stringMaker->append($TEAM)->appendint($size)->toString();
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $name = java::lang::Object::jstring($stringMaker->append($TEAM)->appendint($size));
             }
             $self->{list}->add('org::allbinary::game::identification::Group'->new($name, ((int(($size + 3)) + 32768) % 65536 - 32768)));
             $size++;

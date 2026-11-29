@@ -48,6 +48,7 @@ sub new {
 # throws Exception
 sub copyMapIntoCustomMap {
     my ($self) = @_;
+    return $self->SUPER::copyMapIntoCustomMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::copyMapIntoCustomMap');
         my $mapArray = $self->{raceTrackGeographicMap}->getRaceTrackData()->getMapArray();
         my $startIndex2 = scalar(@{$mapArray->[0]}) - 1;
         for (my $index = scalar(@{$mapArray}) - 1; $index >= 0; $index--) {
@@ -61,25 +62,29 @@ sub copyMapIntoCustomMap {
 # throws Exception
 sub getCustomType {
     my ($self, $column, $row, $currentType) = @_;
+    return $self->SUPER::getCustomType(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::getCustomType');
         my $emptyType = $self->{geographicMapCellTypeFactory}->getEmptyType();
         my $geographicMapCellPositionFactory = $self->{raceTrackGeographicMap}->getGeographicMapCellPositionFactory();
         my $cellPosition = $geographicMapCellPositionFactory->getAt($column, $row);
         if ($self->{dropCellPositionHistory}->isCellPositionWithDrop($cellPosition)) {
             my $layer = $self->{dropCellPositionHistory}->getLayerInterface($cellPosition);
-            if ($layer == $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER) {
-                return $emptyType;
+            if (java::lang::Object::jsame($layer, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))
+            ) {
+                return unpack('l', pack('L', ($emptyType) & 0xffffffff));
             }
             my $rtsLayer = $layer;
-            if (!($rtsLayer->getType() == 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType())) {
-                return $emptyType;
+            if (!((java::lang::Object::jsame($rtsLayer->getType(), 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType())
+            ))) {
+                return unpack('l', pack('L', ($emptyType) & 0xffffffff));
             }
         }
-        return $currentType;
+        return unpack('l', pack('L', ($currentType) & 0xffffffff));
 }
 
 
 sub getCustomMapArray {
     my ($self) = @_;
+    return $self->SUPER::getCustomMapArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCustomMapArray');
         return $self->{customMapArray};
 }
 

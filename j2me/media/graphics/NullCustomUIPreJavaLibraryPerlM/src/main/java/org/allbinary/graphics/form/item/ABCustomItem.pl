@@ -12,7 +12,8 @@ tie our $NULL_CUSTOM_ITEM, 'java::lang::LazyStatic', sub { 'org::allbinary::logi
 
 sub getNullInstance {
     my ($class) = @_;
-        if ($org::allbinary::graphics::form::item::ABCustomItem::NULL_CUSTOM_ITEM == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::graphics::form::item::ABCustomItem::NULL_CUSTOM_ITEM, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::graphics::form::item::ABCustomItem::NULL_CUSTOM_ITEM = 'org::allbinary::graphics::form::item::ABCustomItem'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::form::item::ABCustomItem::NULL_CUSTOM_ITEM;

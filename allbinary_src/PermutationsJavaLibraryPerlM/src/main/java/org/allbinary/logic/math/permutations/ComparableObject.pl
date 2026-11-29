@@ -30,7 +30,7 @@ sub new {
 sub compareTo {
     my ($self, $anyType) = @_;
         if ('org::allbinary::TsUtil'->getInstance()->hashCode($self) < 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)) {
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         } elsif ('org::allbinary::TsUtil'->getInstance()->hashCode($self) > 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)) {
             return 1;
         }

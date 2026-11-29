@@ -44,7 +44,7 @@ sub getInstance {
 
 sub setStatusNoLog {
     my ($self, $status) = @_;
-        $org::allbinary::graphics::j2me::MyFrame::statusJLabel->setText($status);
+        ($org::allbinary::graphics::j2me::MyFrame::statusJLabel // java::lang::Object::jstatic('org::allbinary::graphics::j2me::MyFrame', 'statusJLabel'))->setText($status);
 }
 
 

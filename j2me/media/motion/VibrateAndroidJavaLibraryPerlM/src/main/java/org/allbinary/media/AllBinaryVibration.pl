@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::media::AllBinaryVibrationME';
 
-tie our $VIBRATION, 'java::lang::LazyStatic', sub { $org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION };
+tie our $VIBRATION, 'java::lang::LazyStatic', sub { ($org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION // java::lang::Object::jstatic('org::allbinary::media::AllBinaryNoVibration', 'NO_VIBRATION')) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{vibrator} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService($android::content::Context::VIBRATOR_SERVICE);
+    $self->{vibrator} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService(($android::content::Context::VIBRATOR_SERVICE // java::lang::Object::jstatic('android::content::Context', 'VIBRATOR_SERVICE')));
 }
 
 
@@ -44,7 +44,7 @@ sub getInstance {
 sub init {
     my ($class) = @_;
         if (int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{VIBRATION}->getValue()) == 0) {
-            $org::allbinary::media::AllBinaryVibration::VIBRATION = $org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION;
+            $org::allbinary::media::AllBinaryVibration::VIBRATION = ($org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION // java::lang::Object::jstatic('org::allbinary::media::AllBinaryNoVibration', 'NO_VIBRATION'));
         } else {
             $org::allbinary::media::AllBinaryVibration::VIBRATION = 'org::allbinary::media::AllBinaryVibration'->new();
         }
@@ -53,6 +53,7 @@ sub init {
 
 sub vibrate {
     my ($self, $duration, $type, $volume) = @_;
+    return $self->SUPER::vibrate(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::vibrate');
         $self->{vibrator}->vibrate($duration);
 }
 

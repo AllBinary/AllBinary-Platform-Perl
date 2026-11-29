@@ -53,8 +53,9 @@ sub new {
 # throws Exception
 sub getCanvasImage {
     my ($self) = @_;
+    return $self->SUPER::getCanvasImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCanvasImage');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        if ($self->{resizeCanvasForRotation} && !$features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+        if ($self->{resizeCanvasForRotation} && !($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
             return 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImageScale($self->getImage(), 1.44, 0);
         } else {
             return $self->getImage();
@@ -65,6 +66,7 @@ sub getCanvasImage {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $imageCopyUtil = 'org::allbinary::media::image::ImageCopyUtil'->getInstance();
         my $canvasImage = $self->getCanvasImage();
         my $scaledImage = $self->{animationFactoryImageScaleUtil}->createImage($canvasImage, $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
@@ -82,6 +84,7 @@ sub getInstance {
 
 sub getAngleIncrement {
     my ($self) = @_;
+    return $self->SUPER::getAngleIncrement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngleIncrement');
         return $self->{angleIncrementP};
 }
 

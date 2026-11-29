@@ -36,6 +36,7 @@ sub getInstance {
 
 sub colorMask {
     my ($self, $gl, $red, $green, $blue, $alpha) = @_;
+    return $self->SUPER::colorMask(@_[1..$#_]) if (@_ != 6) && __PACKAGE__->can('SUPER::colorMask');
         $gl->glColor4f($red, $green, $blue, $alpha);
 }
 

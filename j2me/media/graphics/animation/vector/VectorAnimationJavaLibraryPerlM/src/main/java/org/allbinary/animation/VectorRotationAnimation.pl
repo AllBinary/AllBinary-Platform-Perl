@@ -32,6 +32,7 @@ sub new {
 
 sub setFrameByDirection {
     my ($self, $direction) = @_;
+    return $self->SUPER::setFrameByDirection(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::direction::Direction'))) && __PACKAGE__->can('SUPER::setFrameByDirection');
         my $angle = $self->{directionUtil}->getFrameAngle($direction);
         $self->adjustFrameToAngle($angle);
 }
@@ -39,12 +40,14 @@ sub setFrameByDirection {
 
 sub setFrameToAngle {
     my ($self, $angle) = @_;
+    return $self->SUPER::setFrameToAngle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::math::Angle'))) && __PACKAGE__->can('SUPER::setFrameToAngle');
         $self->adjustFrameToAngle($angle);
 }
 
 
 sub setFrame {
     my ($self, $index) = @_;
+    return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         $self->SUPER::setFrame($index);
         $self->{angleInfo}->adjustAngle($self->getFrame());
 }
@@ -52,12 +55,14 @@ sub setFrame {
 
 sub adjustFrame {
     my ($self, $newAngle) = @_;
+    return $self->SUPER::adjustFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFrame');
         $self->setFrame($self->{frameUtil}->getFrameForAngle($newAngle, int($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())));
 }
 
 
 sub adjustFrameToAngle {
     my ($self, $newAngle) = @_;
+    return $self->SUPER::adjustFrameToAngle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::math::Angle'))) && __PACKAGE__->can('SUPER::adjustFrameToAngle');
         $self->adjustFrame($newAngle->getValue());
 }
 

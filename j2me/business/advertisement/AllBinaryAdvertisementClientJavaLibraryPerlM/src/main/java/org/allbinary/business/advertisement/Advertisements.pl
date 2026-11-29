@@ -37,7 +37,7 @@ sub new {
 
 sub addPage {
     my ($self, $advertisementProcessorInterface) = @_;
-        if (!$self->{pageList}->contains($advertisementProcessorInterface)) {
+        if (!($self->{pageList}->contains($advertisementProcessorInterface))) {
             $self->{pageList}->add($advertisementProcessorInterface);
         }
 }
@@ -78,7 +78,7 @@ sub stopAllPage {
 
 sub addBanner {
     my ($self, $advertisementProcessorInterface) = @_;
-        if (!$self->{bannerList}->contains($advertisementProcessorInterface)) {
+        if (!($self->{bannerList}->contains($advertisementProcessorInterface))) {
             $self->{bannerList}->add($advertisementProcessorInterface);
         }
 }

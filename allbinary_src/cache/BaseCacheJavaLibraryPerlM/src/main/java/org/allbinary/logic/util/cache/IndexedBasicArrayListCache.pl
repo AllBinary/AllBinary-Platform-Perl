@@ -48,6 +48,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $size) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         if ($self->{size} < $size) {
             $self->{list}->ensureCapacity($size);
             for (my $index = $size - 1; $index >= $self->{size}; $index--) {
@@ -60,6 +61,7 @@ sub init {
 
 sub getAt {
     my ($self, $index) = @_;
+    return $self->SUPER::getAt(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getAt');
         return $self->{list}->{objectArray}->[$index];
 }
 
@@ -67,12 +69,14 @@ sub getAt {
 # throws Exception
 sub addDefault {
     my ($self) = @_;
+    return $self->SUPER::addDefault(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDefault');
 }
 
 
 # throws Exception
 sub addObject {
     my ($self, $anyType) = @_;
+    return $self->SUPER::addObject(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addObject');
         $self->{list}->add($anyType);
 }
 
@@ -80,6 +84,7 @@ sub addObject {
 # throws Exception
 sub add {
     my ($self, $cacheableInterface) = @_;
+    return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         $self->{list}->add($cacheableInterface);
 }
 
@@ -87,12 +92,14 @@ sub add {
 # throws Exception
 sub addArray {
     my ($self, $cacheableInterfaces) = @_;
+    return $self->SUPER::addArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addArray');
         die ("No Imple");
 }
 
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         $self->{index} = 0;
 }
 

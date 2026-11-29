@@ -36,6 +36,7 @@ sub getInstance {
 
 sub isChangedGameConfiguration {
     my ($self, $gameConfiguration) = @_;
+    return $self->SUPER::isChangedGameConfiguration(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::configuration::GameConfiguration'))) && __PACKAGE__->can('SUPER::isChangedGameConfiguration');
         return $self->{list}->contains($gameConfiguration);
 }
 

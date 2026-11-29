@@ -37,6 +37,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self, $anyType) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
         $self->setNoSensors();
 }
 
@@ -44,6 +45,7 @@ sub process {
 # throws Exception
 sub sendNotifications {
     my ($self, $anyType) = @_;
+    return $self->SUPER::sendNotifications(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::sendNotifications');
 }
 
 use java::lang::Object ();

@@ -36,18 +36,21 @@ sub new {
 
 sub setSelectedHighScores {
     my ($self, $selectedHighScores) = @_;
+    return $self->SUPER::setSelectedHighScores(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSelectedHighScores');
         $self->{selectedHighScores} = $selectedHighScores;
 }
 
 
 sub getSelectedHighScores {
     my ($self) = @_;
+    return $self->SUPER::getSelectedHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedHighScores');
         return $self->{selectedHighScores};
 }
 
 
 sub setHighScoresArray {
     my ($self, $highScoresArrayP) = @_;
+    return $self->SUPER::setHighScoresArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHighScoresArray');
         $self->SUPER::setHighScoresArray($highScoresArrayP);
         $self->{circularIndexUtil}->setSize(scalar(@{$self->{highScoresArrayP}}));
         $self->selectHighScores();
@@ -56,6 +59,7 @@ sub setHighScoresArray {
 
 sub selectHighScores {
     my ($self) = @_;
+    return $self->SUPER::selectHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::selectHighScores');
         if (scalar(@{$self->{highScoresArrayP}}) == 0) {
             $self->setSelectedHighScores('org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance());
             return;

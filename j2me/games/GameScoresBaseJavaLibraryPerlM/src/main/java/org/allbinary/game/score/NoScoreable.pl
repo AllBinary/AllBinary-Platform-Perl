@@ -38,11 +38,13 @@ sub new {
 
 sub addPoints {
     my ($self, $points) = @_;
+    return $self->SUPER::addPoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addPoints');
 }
 
 
 sub removePoints {
     my ($self, $points) = @_;
+    return $self->SUPER::removePoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removePoints');
 }
 
 use java::lang::Object ();

@@ -24,7 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullU
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance = 'org::allbinary::game::layer::geological::resources::GeologicalGameResources'->new();
         }
         return $org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance;
@@ -49,6 +50,7 @@ sub new {
 # throws Exception
 sub append {
     my ($self, $ROOT, $sizeString) = @_;
+    return $self->SUPER::append(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::append');
         $self->SUPER::append($ROOT, $sizeString);
 }
 
@@ -56,6 +58,7 @@ sub append {
 # throws Exception
 sub getString {
     my ($self) = @_;
+    return $self->SUPER::getString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getString');
         if ('org::allbinary::AndroidUtil'->isAndroid()) {
             return 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getStringForFeature('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance()->{SPRITE_QUARTER_ROTATION_GRAPHICS});
         } else {

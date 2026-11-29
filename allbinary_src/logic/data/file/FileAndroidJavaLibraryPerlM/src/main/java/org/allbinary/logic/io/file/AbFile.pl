@@ -181,7 +181,7 @@ sub lastModified {
 
 sub length {
     my ($self) = @_;
-        return $self->{file}->length();
+        return java::lang::Object::jstring_call($self->{file}, 'length');
 }
 
 
@@ -267,7 +267,7 @@ sub setReadOnly {
 
 sub compareTo {
     my ($self, $pathname) = @_;
-        return $self->{file}->compareTo($pathname);
+        return unpack('l', pack('L', ($self->{file}->compareTo($pathname)) & 0xffffffff));
 }
 
 
@@ -279,13 +279,13 @@ sub equals {
 
 sub hashCode {
     my ($self) = @_;
-        return $self->{file}->hashCode();
+        return unpack('l', pack('L', (java::lang::Object::jhash($self->{file})) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
-        return $self->{file}->toString();
+        return java::lang::Object::jstring($self->{file});
 }
 
 use java::lang::Object ();

@@ -88,7 +88,7 @@ sub next {
 }
 
 use java::lang::Object ();
-# use java::io::DataInputStream ();
+use java::io::DataInputStream ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::string::CommonSeps ();
 use org::allbinary::string::CommonStrings ();

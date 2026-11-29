@@ -40,7 +40,7 @@ sub viewAll {
             $stringBuffer->append($interfaces->[$index]->getName());
             $stringBuffer->append($lineBreak);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -82,14 +82,14 @@ sub isImplemented_j2_2 {
 
 sub isImplemented {
     my ($invocant, @arguments) = @_;
-    return $invocant->isImplemented_j2(@arguments) if scalar(@arguments) == 2;
+    return isImplemented_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method isImplemented takes " . scalar(@arguments) . " arguments";
 }
 
 sub isImplemented_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->isImplemented_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->isImplemented_j2_2(@arguments);
+    return isImplemented_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
+    return isImplemented_j2_2($invocant, @arguments);
 }
 
 
@@ -105,7 +105,7 @@ sub isImplementedView {
             $stringBuffer->append($classes->[$index]->getName());
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

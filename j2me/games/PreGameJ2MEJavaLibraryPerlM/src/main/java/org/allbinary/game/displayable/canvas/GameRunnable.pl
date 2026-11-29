@@ -46,7 +46,7 @@ sub run {
 # throws Exception
 sub processLoopSleep {
     my ($self) = @_;
-        Time::HiRes::sleep(($self->{waitInMillis}) / 1000);
+        'java::lang::Thread'->sleep($self->{waitInMillis});
 }
 
 use java::lang::Object ();

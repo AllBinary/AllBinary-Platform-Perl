@@ -66,7 +66,7 @@ sub remove {
 
 sub getTotal {
     my ($self) = @_;
-        return $self->{total};
+        return unpack('l', pack('L', ($self->{total}) & 0xffffffff));
 }
 
 

@@ -31,10 +31,13 @@ sub new {
 
 sub isCollision {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
+    return $self->SUPER::isCollision(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::isCollision');
         my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
         my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
-        if ($collisionType == $collisionTypeFactory->{PICKUP}) {
-        } elsif ($collisionType == $collisionTypeFactory->{COLLISION}) {
+        if (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{PICKUP})
+            ) {
+        } elsif (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{COLLISION})
+            ) {
             return $self->SUPER::isCollision($ownerLayer, $collidableInterfaceCompositeInterface);
         } else {
             if ($collidableInterfaceCompositeInterface->getX2() <= $ownerLayer->getXP() || $collidableInterfaceCompositeInterface->getY2() <= $ownerLayer->getYP() || $collidableInterfaceCompositeInterface->getYP() >= $ownerLayer->getY2() || $collidableInterfaceCompositeInterface->getXP() >= $ownerLayer->getX2()) {
@@ -50,10 +53,13 @@ sub isCollision {
 # throws Exception
 sub collide {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
+    return $self->SUPER::collide(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::collide');
         my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
         my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
-        if ($collisionType == $collisionTypeFactory->{PICKUP}) {
-        } elsif ($collisionType == $collisionTypeFactory->{COLLISION}) {
+        if (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{PICKUP})
+            ) {
+        } elsif (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{COLLISION})
+            ) {
             $self->SUPER::collide($ownerLayer, $collidableInterfaceCompositeInterface);
         } else {
             $self->collideNone($ownerLayer, $collidableInterfaceCompositeInterface);
@@ -64,6 +70,7 @@ sub collide {
 # throws Exception
 sub collideNone {
     my ($self, $ownerLayer, $collidableInterface) = @_;
+    return $self->SUPER::collideNone(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::collideNone');
 }
 
 use java::lang::Object ();

@@ -37,11 +37,11 @@ sub visit {
     my ($self, $visitorInterface, $timeDelayHelper) = @_;
         my $tookTooLong = 0;
         my $WAITING_FOR = "Waiting for: ";
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($WAITING_FOR)->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($visitorInterface))->toString(), $self, $self->{commonStrings}->{VISIT});
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($WAITING_FOR)->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($visitorInterface))), $self, $self->{commonStrings}->{VISIT});
         my $index = 0;
         while ($self->visitBool($visitorInterface)) {
             if ($index % 10 == 0) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($WAITING_FOR)->appendint($index)->toString(), $self, $self->{commonStrings}->{VISIT});
+                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($WAITING_FOR)->appendint($index)), $self, $self->{commonStrings}->{VISIT});
             }
             $index++;
             {; # synchronized ($self)
@@ -53,9 +53,9 @@ sub visit {
             }
         }
         if ($tookTooLong) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{VISIT}, ('org::allbinary::logic::string::StringMaker'->new()->append("Took Too Long: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($visitorInterface))->toString()));
+            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{VISIT}, (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Took Too Long: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($visitorInterface)))));
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($timeDelayHelper->toString(), $self, $self->{commonStrings}->{VISIT});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($timeDelayHelper), $self, $self->{commonStrings}->{VISIT});
         }
 }
 

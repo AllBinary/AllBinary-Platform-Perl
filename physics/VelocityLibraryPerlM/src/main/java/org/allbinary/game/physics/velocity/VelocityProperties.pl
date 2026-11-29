@@ -40,78 +40,91 @@ sub new {
 
 sub getMaxForwardVelocity {
     my ($self) = @_;
-        return $self->{maxForwardVelocity};
+    return $self->SUPER::getMaxForwardVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxForwardVelocity');
+        return unpack('l', pack('L', ($self->{maxForwardVelocity}) & 0xffffffff));
 }
 
 
 sub setMaxForwardVelocity {
     my ($self, $maxForwardVelocity) = @_;
+    return $self->SUPER::setMaxForwardVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMaxForwardVelocity');
         $self->{maxForwardVelocity} = $maxForwardVelocity;
 }
 
 
 sub getMaxReverseVelocity {
     my ($self) = @_;
-        return $self->{maxReverseVelocity};
+    return $self->SUPER::getMaxReverseVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxReverseVelocity');
+        return unpack('l', pack('L', ($self->{maxReverseVelocity}) & 0xffffffff));
 }
 
 
 sub setMaxReverseVelocity {
     my ($self, $maxReverseVelocity) = @_;
+    return $self->SUPER::setMaxReverseVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMaxReverseVelocity');
         $self->{maxReverseVelocity} = $maxReverseVelocity;
 }
 
 
 sub limitMaxXYForwardVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitMaxXYForwardVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitMaxXYForwardVelocity');
         $self->limitMaxXYVelocity($self->getMaxForwardVelocity());
 }
 
 
 sub limitMaxXYReverseVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitMaxXYReverseVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitMaxXYReverseVelocity');
         $self->limitMaxXYVelocity($self->getMaxReverseVelocity());
 }
 
 
 sub limitMaxYForwardVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitMaxYForwardVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitMaxYForwardVelocity');
         $self->limitMaxYVelocity($self->getMaxForwardVelocity());
 }
 
 
 sub limitMaxYReverseVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitMaxYReverseVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitMaxYReverseVelocity');
         $self->limitMaxYVelocity($self->getMaxReverseVelocity());
 }
 
 
 sub limitMaxXForwardVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitMaxXForwardVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitMaxXForwardVelocity');
         $self->limitMaxXVelocity($self->getMaxForwardVelocity());
 }
 
 
 sub limitMaxXReverseVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitMaxXReverseVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitMaxXReverseVelocity');
         $self->limitMaxXVelocity($self->getMaxReverseVelocity());
 }
 
 
 sub isOverXYMaxForwardVelocity {
     my ($self) = @_;
+    return $self->SUPER::isOverXYMaxForwardVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isOverXYMaxForwardVelocity');
         return $self->isOverXYMaxVelocity($self->getMaxForwardVelocity());
 }
 
 
 sub isOverXYMaxReverseVelocity {
     my ($self) = @_;
+    return $self->SUPER::isOverXYMaxReverseVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isOverXYMaxReverseVelocity');
         return $self->isOverXYMaxVelocity($self->getMaxReverseVelocity());
 }
 
 
 sub limitXYToForwardAndReverseMaxVelocity {
     my ($self) = @_;
+    return $self->SUPER::limitXYToForwardAndReverseMaxVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::limitXYToForwardAndReverseMaxVelocity');
         $self->limitMaxXYForwardVelocity();
         $self->limitMaxXYReverseVelocity();
 }
@@ -119,6 +132,7 @@ sub limitXYToForwardAndReverseMaxVelocity {
 
 sub limitMaxXYVelocity {
     my ($self, $maxVelocity) = @_;
+    return $self->SUPER::limitMaxXYVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::limitMaxXYVelocity');
         $self->limitMaxXVelocity($maxVelocity);
         $self->limitMaxYVelocity($maxVelocity);
 }
@@ -126,6 +140,7 @@ sub limitMaxXYVelocity {
 
 sub limitMaxPositiveYVelocity {
     my ($self, $maxVelocity) = @_;
+    return $self->SUPER::limitMaxPositiveYVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::limitMaxPositiveYVelocity');
         if ($self->{velocityYBasicDecimal}->getUnscaled() > $maxVelocity) {
             $self->{velocityYBasicDecimal}->setint($maxVelocity);
         }
@@ -134,6 +149,7 @@ sub limitMaxPositiveYVelocity {
 
 sub limitMaxNegativeYVelocity {
     my ($self, $maxVelocity) = @_;
+    return $self->SUPER::limitMaxNegativeYVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::limitMaxNegativeYVelocity');
         if ($self->{velocityYBasicDecimal}->getUnscaled() < -$maxVelocity) {
             $self->{velocityYBasicDecimal}->setint(-$maxVelocity);
         }
@@ -142,6 +158,7 @@ sub limitMaxNegativeYVelocity {
 
 sub limitMaxYVelocity {
     my ($self, $maxVelocity) = @_;
+    return $self->SUPER::limitMaxYVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::limitMaxYVelocity');
         $self->limitMaxPositiveYVelocity($maxVelocity);
         $self->limitMaxNegativeYVelocity($maxVelocity);
 }
@@ -149,6 +166,7 @@ sub limitMaxYVelocity {
 
 sub limitMaxXVelocity {
     my ($self, $maxVelocity) = @_;
+    return $self->SUPER::limitMaxXVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::limitMaxXVelocity');
         if ($self->{velocityXBasicDecimal}->getUnscaled() > $maxVelocity) {
             $self->{velocityXBasicDecimal}->setint($maxVelocity);
         }
@@ -160,6 +178,7 @@ sub limitMaxXVelocity {
 
 sub isOverXYMaxVelocity {
     my ($self, $maxVelocity) = @_;
+    return $self->SUPER::isOverXYMaxVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isOverXYMaxVelocity');
         if ($self->{velocityXBasicDecimal}->getUnscaled() > $maxVelocity) {
             return 1;
         }
@@ -178,6 +197,7 @@ sub isOverXYMaxVelocity {
 
 sub setVelocityi {
     my ($self, $magnitude, $angle, $otherAngle) = @_;
+    return $self->SUPER::setVelocityi(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setVelocityi');
         $self->SUPER::setVelocityi($magnitude, $angle, $otherAngle);
         $self->limitXYToForwardAndReverseMaxVelocity();
 }
@@ -185,6 +205,7 @@ sub setVelocityi {
 
 sub addVelocityi {
     my ($self, $magnitude, $angle, $otherAngle) = @_;
+    return $self->SUPER::addVelocityi(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addVelocityi');
         $self->SUPER::addVelocityi($magnitude, $angle, $otherAngle);
         $self->limitXYToForwardAndReverseMaxVelocity();
 }

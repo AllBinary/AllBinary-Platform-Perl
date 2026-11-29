@@ -37,20 +37,23 @@ sub new {
 
 sub isTestingMode {
     my ($self) = @_;
+    return $self->SUPER::isTestingMode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isTestingMode');
         return 0;
 }
 
 
 sub getWebappPath {
     my ($self) = @_;
+    return $self->SUPER::getWebappPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWebappPath');
         return $self->{path};
 }
 
 
 sub setWebappPath {
     my ($self, $path) = @_;
+    return $self->SUPER::setWebappPath(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWebappPath');
         $self->{path} = $path;
-        if (!((substr($self->{path}, -length("\\")) eq "\\") || (substr($self->{path}, -length("/")) eq "/"))) {
+        if (!(((substr($self->{path}, -length("\\")) eq "\\") || (substr($self->{path}, -length("/")) eq "/")))) {
             $self->{path} = $self->{path} . "\\";
         }
 }
@@ -58,6 +61,7 @@ sub setWebappPath {
 
 sub getTestHtmlPath {
     my ($self) = @_;
+    return $self->SUPER::getTestHtmlPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTestHtmlPath');
         return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
 }
 
@@ -65,6 +69,7 @@ sub getTestHtmlPath {
 # throws Exception
 sub getMainPath {
     my ($self) = @_;
+    return $self->SUPER::getMainPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMainPath');
         return $self->{path};
 }
 

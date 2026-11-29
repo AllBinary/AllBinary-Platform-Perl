@@ -49,7 +49,9 @@ sub new {
         # super(...) made $self above
         $self->{gameInputMappingArray} = $gameInputMappingArray;
         $self->update($self->{NONE}, $self->{NONE});
-        if ($backgroundBasicColor == $self->{basicColorFactory}->{WHITE} || $basicColor == $self->{basicColorFactory}->{WHITE}) {
+        if (java::lang::Object::jsame($backgroundBasicColor, $self->{basicColorFactory}->{WHITE})
+             || java::lang::Object::jsame($basicColor, $self->{basicColorFactory}->{WHITE})
+            ) {
             $self->{selectedBasicColor} = $self->{basicColorFactory}->{RED};
         } else {
             $self->{selectedBasicColor} = $self->{basicColorFactory}->{WHITE};
@@ -60,6 +62,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         my $updateMyFontProperties = 'org::allbinary::game::paint::help::UpdateMyFontProperties'->new();
         $updateMyFontProperties->{charHeight} = $font->getHeight();
@@ -80,11 +83,11 @@ sub updateMeasurement {
         for (my $index = 0; $index < $size; $index++) {
             $list = $self->{keyMappingArray}->[$index];
             $keyMappings = $self->get($list);
-            $stringMaker->delete(0, $stringMaker->length());
-            $actionString = $stringMaker->append($inputInfo->[$index])->append($self->{commonSeps}->{COLON})->append($self->{commonSeps}->{SPACE})->append($self->{commonSeps}->{SPACE})->toString();
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $actionString = java::lang::Object::jstring($stringMaker->append($inputInfo->[$index])->append($self->{commonSeps}->{COLON})->append($self->{commonSeps}->{SPACE})->append($self->{commonSeps}->{SPACE}));
             $updateMyFontProperties->{actionStringArray}->[$index] = $actionString;
-            $stringMaker->delete(0, $stringMaker->length());
-            $updateMyFontProperties->{keymappingBeginWidthArray}->[$index] = (POSIX::floor(($font->stringWidth($stringMaker->append($updateMyFontProperties->{actionStringArray}->[$index])->append($keyMappings)->toString())) / (2 ** (1))));
+            $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+            $updateMyFontProperties->{keymappingBeginWidthArray}->[$index] = (POSIX::floor(($font->stringWidth(java::lang::Object::jstring($stringMaker->append($updateMyFontProperties->{actionStringArray}->[$index])->append($keyMappings)))) / (2 ** (1))));
             $updateMyFontProperties->{actionStringDeltaXArray}->[$index] = $font->stringWidth($actionString);
             $size2 = $list->size();
             $updateMyFontProperties->{inputDeltaXArray}->[$index] = [(0) x ($size2)];
@@ -117,8 +120,9 @@ sub updateMeasurement {
 
 sub update {
     my ($self, $selectedGameKey, $selectedInput) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::update');
         my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("selected GameKey: ")->append($self->{stringUtil}->toString($selectedGameKey))->append(" Input: ")->append($self->{stringUtil}->toString($selectedInput))->toString(), $self, $self->{commonStrings}->{UPDATE});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("selected GameKey: ")->append($self->{stringUtil}->toString($selectedGameKey))->append(" Input: ")->append($self->{stringUtil}->toString($selectedInput))), $self, $self->{commonStrings}->{UPDATE});
         my $gameKeyMapping = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance();
         my $size = scalar(@{$self->{gameInputMappingArray}});
         my $keyInfo = [(undef) x ($size)];
@@ -137,14 +141,15 @@ sub update {
             for (my $index2 = 0; $index2 < $size2; $index2++) {
                 $inputBasicColorArray->[$index]->[$index2] = $self->{basicColor};
             }
-            if ($gameKey == $selectedGameKey) {
-                $stringMaker->delete(0, $stringMaker->length());
-                $self->{logUtil}->putF($stringMaker->append("Found: selected GameKey: ")->append($self->{stringUtil}->toString($selectedGameKey))->toString(), $self, $self->{commonStrings}->{UPDATE});
+            if (java::lang::Object::jsame($gameKey, $selectedGameKey)
+            ) {
+                $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append("Found: selected GameKey: ")->append($self->{stringUtil}->toString($selectedGameKey))), $self, $self->{commonStrings}->{UPDATE});
                 $actionBasicColor->[$index] = $self->{selectedBasicColor};
                 my $indexOfSelectedInput = $list->indexOf($selectedInput);
                 if ($indexOfSelectedInput >= 0) {
-                    $stringMaker->delete(0, $stringMaker->length());
-                    $self->{logUtil}->putF($stringMaker->append("Found: selected Input: ")->append($self->{stringUtil}->toString($selectedInput))->toString(), $self, $self->{commonStrings}->{UPDATE});
+                    $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append("Found: selected Input: ")->append($self->{stringUtil}->toString($selectedInput))), $self, $self->{commonStrings}->{UPDATE});
                     $inputBasicColorArray->[$index]->[$indexOfSelectedInput] = $self->{selectedBasicColor};
                 }
             } else {
@@ -163,6 +168,7 @@ sub update {
 
 sub get {
     my ($self, $keyList) = @_;
+    return $self->SUPER::get(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::get');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $key = undef;
         my $size = $keyList->size();
@@ -181,12 +187,13 @@ sub get {
                 }
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         $graphics->setColor(int($self->{basicColor}));

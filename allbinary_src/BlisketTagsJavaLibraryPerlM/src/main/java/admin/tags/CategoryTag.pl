@@ -39,6 +39,7 @@ sub new {
 
 sub setXsl {
     my ($self, $value) = @_;
+    return $self->SUPER::setXsl(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setXsl');
         $self->{xsl} = $value;
 }
 
@@ -46,6 +47,7 @@ sub setXsl {
 # throws LicensingException
 sub viewCategory {
     my ($self) = @_;
+    return $self->SUPER::viewCategory(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::viewCategory');
         try {
             my $anyType = 'admin::taghelpers::CategoryRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -61,6 +63,7 @@ sub viewCategory {
 # throws LicensingException
 sub viewCategories {
     my ($self) = @_;
+    return $self->SUPER::viewCategories(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::viewCategories');
         try {
             my $anyType = 'admin::taghelpers::CategoryRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
             my $helperClass = ref($anyType);
@@ -76,29 +79,30 @@ sub viewCategories {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
                     $self->getPropertiesHashMap()->put('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{TEMPLATEFILENAME}, $self->{xsl});
                     if ($self->getCommand()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{VIEW}) == 0) {
                         my $output = $self->viewCategory();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output);
                         }
                     } elsif ($self->getCommand()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{VIEW}) == 0) {
                         my $output = $self->viewCategories();
-                        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output);
                         }
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                     }
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::CategoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::CategoryTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::CategoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::CategoryTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

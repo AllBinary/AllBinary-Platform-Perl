@@ -34,18 +34,18 @@ sub process {
     my ($class, $mouseActionScriptInputInterface) = @_;
         my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing Mouse Input at: ")->append($mouseActionScriptInputInterface->getPoint()->toString())->append(" clicks: ")->appendint(int($mouseActionScriptInputInterface->getButtonClicks()))->toString(), "MouseInputAutomationProcessor", $commonStrings->{PROCESS});
+        $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing Mouse Input at: ")->append(java::lang::Object::jstring($mouseActionScriptInputInterface->getPoint()))->append(" clicks: ")->appendint(int($mouseActionScriptInputInterface->getButtonClicks()))), "MouseInputAutomationProcessor", $commonStrings->{PROCESS});
         my $inputRobotInterface = $mouseActionScriptInputInterface->getInputRobotInterface();
         if ($mouseActionScriptInputInterface->getPoint()->{x} != -1 && $mouseActionScriptInputInterface->getPoint()->{y} != -1) {
             $inputRobotInterface->mouseMove($mouseActionScriptInputInterface->getPoint());
         }
-        Time::HiRes::sleep(($mouseActionScriptInputInterface->getTime()) / 1000);
+        'java::lang::Thread'->sleep($mouseActionScriptInputInterface->getTime());
         if ($mouseActionScriptInputInterface->getButtonClicks() != 0) {
             $inputRobotInterface->mousePress($mouseActionScriptInputInterface->getButtonClicks());
-            Time::HiRes::sleep(($mouseActionScriptInputInterface->getTime()) / 1000);
+            'java::lang::Thread'->sleep($mouseActionScriptInputInterface->getTime());
             $inputRobotInterface->mouseRelease($mouseActionScriptInputInterface->getButtonClicks());
         }
-        Time::HiRes::sleep(($mouseActionScriptInputInterface->getTime()) / 1000);
+        'java::lang::Thread'->sleep($mouseActionScriptInputInterface->getTime());
 }
 
 use java::lang::Object ();

@@ -16,7 +16,7 @@ sub _init_fields {
     $self->{commonStateStrings} = 'org::allbinary::string::CommonStateStrings'->getInstance();
     $self->{ALREADY_PLAYING} = "This is one song per music service";
     $self->{WAITING_FOR_MUSIC_TO_END} = "Waiting for music to end";
-    $self->{player} = $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER;
+    $self->{player} = ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER'));
     $self->{songId} = -1;
     $self->{leftVolume} = -1;
     $self->{rightVolume} = -1;
@@ -32,6 +32,7 @@ sub new {
 
 sub onBind {
     my ($self, $intent) = @_;
+    return $self->SUPER::onBind(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onBind');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{BIND});
         return undef;
 }
@@ -39,14 +40,17 @@ sub onBind {
 
 sub onCreate {
     my ($self) = @_;
+    return $self->SUPER::onCreate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onCreate');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{CREATE});
 }
 
 
 sub onDestroy {
     my ($self) = @_;
+    return $self->SUPER::onDestroy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onDestroy');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{DESTROY});
-        if ($self->{player} != $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER) {
+        if (!java::lang::Object::jsame($self->{player}, ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER')))
+            ) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{PAUSE});
             $self->{player}->stop();
             $self->{player}->reset();
@@ -57,7 +61,9 @@ sub onDestroy {
 
 sub pause {
     my ($self) = @_;
-        if ($self->{player} != $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER) {
+    return $self->SUPER::pause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pause');
+        if (!java::lang::Object::jsame($self->{player}, ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER')))
+            ) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{PAUSE});
             $self->{player}->pause();
         }
@@ -66,7 +72,9 @@ sub pause {
 
 sub resume {
     my ($self) = @_;
-        if ($self->{player} != $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER && !$self->{player}->isPlaying()) {
+    return $self->SUPER::resume(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::resume');
+        if (!java::lang::Object::jsame($self->{player}, ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER')))
+             && !($self->{player}->isPlaying())) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{RESUME});
             $self->{player}->start();
         }
@@ -75,6 +83,7 @@ sub resume {
 
 sub start {
     my ($self) = @_;
+    return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
         $self->{player} = 'android::media::MediaPlayer'->create($self, $self->{songId});
         $self->{player}->setVolume(($self->{leftVolume}) / 100.0, ($self->{rightVolume}) / 100.0);
         $self->{player}->setLooping(0);
@@ -84,6 +93,7 @@ sub start {
 
 sub onStart {
     my ($self, $intent, $startid) = @_;
+    return $self->SUPER::onStart(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::onStart');
         $self->onStartCommandIntent($intent);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{START});
 }
@@ -91,13 +101,15 @@ sub onStart {
 
 sub onStartCommand {
     my ($self, $intent, $flags, $startId) = @_;
+    return $self->SUPER::onStartCommand(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::onStartCommand');
         $self->onStartCommandIntent($intent);
-        return $android::app::Service::START_STICKY;
+        return unpack('l', pack('L', (($android::app::Service::START_STICKY // java::lang::Object::jstatic('android::app::Service', 'START_STICKY'))) & 0xffffffff));
 }
 
 
 sub onStartCommandIntent {
     my ($self, $intent) = @_;
+    return $self->SUPER::onStartCommandIntent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onStartCommandIntent');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{ON_START_COMMAND});
         my $musicStrings = 'org::allbinary::media::audio::music::MusicStrings'->getInstance();
         if (defined($intent)) {
@@ -119,7 +131,8 @@ sub onStartCommandIntent {
         }
         if ($self->{songId} != -1) {
             1;
-            if ($self->{player} != $org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER && $self->{player}->isPlaying()) {
+            if (!java::lang::Object::jsame($self->{player}, ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER')))
+             && $self->{player}->isPlaying()) {
                 my $player = $self->{player};
                 $self->{logUtil}->putF($self->{ALREADY_PLAYING}, $self, $self->{commonStateStrings}->{ON_START_COMMAND});
                 my $runnable = 'org::allbinary::media::audio::music::MusicRunnable'->new($self, $player, $intent);
@@ -162,13 +175,14 @@ sub onStartCommandIntent {
 
     sub run {
         my ($self) = @_;
+        return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
             my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
             my $commonStateStrings = 'org::allbinary::string::CommonStateStrings'->getInstance();
             try {
                 while ($self->{player}->isPlaying()) {
                     $logUtil->putF($self->{baseMusicService}->{WAITING_FOR_MUSIC_TO_END}, $self, $commonStateStrings->{ON_START_COMMAND});
-                    Time::HiRes::sleep((1200) / 1000);
+                    'java::lang::Thread'->sleep(1200);
                 }
                 $self->{baseMusicService}->onStartCommandIntent($self->{intent});
             } catch ($e) {

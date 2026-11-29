@@ -31,8 +31,8 @@ sub _init_fields {
     $self->{COLON} = ":";
     $self->{PERIOD} = ".";
     $self->{UNDERSCORE} = "_";
-    $self->{COLON_SEP} = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{COLON})->append($self->{SPACE})->toString();
-    $self->{COMMA_SEP} = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{COMMA})->append($self->{SPACE})->toString();
+    $self->{COLON_SEP} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{COLON})->append($self->{SPACE}));
+    $self->{COMMA_SEP} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{COMMA})->append($self->{SPACE}));
     $self->{PARENTHESIS_OPEN} = "(";
     $self->{PARENTHESIS_CLOSE} = ")";
     $self->{BRACE_OPEN} = "{";

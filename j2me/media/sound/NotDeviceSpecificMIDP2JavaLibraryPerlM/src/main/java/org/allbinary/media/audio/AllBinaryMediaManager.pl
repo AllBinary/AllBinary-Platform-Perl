@@ -71,14 +71,14 @@ sub shutdown {
 sub createPlayer {
     my ($class, $resource) = @_;
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{SOUND})) {
-            if ('org::allbinary::TsUtil'->getInstance()->compareTo($resource, $javax::microedition::media::Manager::TONE_DEVICE_LOCATOR) == 0) {
+            if ('org::allbinary::TsUtil'->getInstance()->compareTo($resource, ($javax::microedition::media::Manager::TONE_DEVICE_LOCATOR // java::lang::Object::jstatic('javax::microedition::media::Manager', 'TONE_DEVICE_LOCATOR'))) == 0) {
                 return 'javax::microedition::media::Manager'->createPlayer($resource);
             } else {
                 my $inputStream = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceAsStream($resource);
                 return 'org::allbinary::MIDPUtil'->getInstance()->createPlayerFromInputStream($inputStream, 'org::allbinary::audio::AudioContentTypeDataFactory'->getInstance()->{MIME_AUDIO_WAV}->getName());
             }
         } else {
-            return $org::allbinary::media::audio::NoPlayer::NO_PLAYER;
+            return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
         }
 }
 
@@ -92,7 +92,7 @@ sub playTone {
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::media::Manager ();
 use javax::microedition::media::MediaException ();
 use javax::microedition::media::Player ();

@@ -31,7 +31,8 @@ sub new {
 sub getFirstChildElement {
     my ($class, $parentNode) = @_;
         my $node = $parentNode->getFirstChild();
-        if (defined($node) && $node->getNodeType() != $org::w3c::dom::Node::ELEMENT_NODE) {
+        if (defined($node) && !java::lang::Object::jsame($node->getNodeType(), ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE')))
+            ) {
             my $nodeList = $parentNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 $node = $nodeList->item($index);
@@ -64,8 +65,8 @@ sub getTextNodeValue_j2 {
 
 sub getTextNodeValue {
     my ($invocant, @arguments) = @_;
-    return $invocant->getTextNodeValue_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getTextNodeValue_j2(@arguments) if scalar(@arguments) == 2;
+    return getTextNodeValue_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getTextNodeValue_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getTextNodeValue takes " . scalar(@arguments) . " arguments";
 }
 
@@ -76,13 +77,14 @@ sub getTextNodesValue {
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $nodeTextNode = $nodeList->item($index);
-            if ($nodeTextNode->getNodeType() == $org::w3c::dom::Node::TEXT_NODE) {
+            if (java::lang::Object::jsame($nodeTextNode->getNodeType(), ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE')))
+            ) {
                 if (defined($nodeTextNode)) {
                     $stringBuffer->append($nodeTextNode->getNodeValue());
                 }
             }
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

@@ -64,13 +64,15 @@ sub _new2 {
 
 sub getTypeId {
     my ($self) = @_;
-        return $views::admin::inventory::InventoryItemView::TYPE_ID;
+    return $self->SUPER::getTypeId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTypeId');
+        return unpack('l', pack('L', ($views::admin::inventory::InventoryItemView::TYPE_ID) & 0xffffffff));
 }
 
 
 # throws Exception
 sub getFormData {
     my ($self) = @_;
+    return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
         $self->setRequestHashMap('org::allbinary::logic::communication::http::request::MultipartRequestParams'->new($self->{request})->toHashMap());
         my $imageFileItemObject = $self->getRequestHashMap()->get($self->{basicItemData}->{IMAGE});
         if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($imageFileItemObject)) {
@@ -81,13 +83,13 @@ sub getFormData {
                 my $pathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
                 $self->{mediaData} = 'org::allbinary::logic::visual::media::MediaData'->get($pathData->getExtension($self->{imageFileName}));
                 $self->{imageFileName} = $pathUtil->getWithoutExtension($self->{imageFileName});
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                     my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
                     $stringBuffer->append("Uploaded File Data: ");
                     $stringBuffer->append($self->{imageFileName});
                     $stringBuffer->append(" Extension: ");
                     $stringBuffer->append($self->{mediaData}->getName());
-                    $self->{logUtil}->putF($stringBuffer->toString(), $self, "getFormData()");
+                    $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getFormData()");
                 }
             }
         }
@@ -97,6 +99,7 @@ sub getFormData {
 
 sub addDomNodeInterfaces {
     my ($self) = @_;
+    return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
         my $vector = 'org::allbinary::util::BasicArrayListD'->new();
         my $downloadableItem = undef;
         my $size = $self->{downloadableItemVector}->size();
@@ -110,6 +113,7 @@ sub addDomNodeInterfaces {
 
 sub getItemInterface {
     my ($self) = @_;
+    return $self->SUPER::getItemInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getItemInterface');
         return $self->{itemInterface};
 }
 
@@ -117,11 +121,12 @@ sub getItemInterface {
 # throws Exception
 sub view {
     my ($self) = @_;
+    return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;
@@ -132,6 +137,7 @@ sub view {
 # throws Exception
 sub processImageFiles {
     my ($self) = @_;
+    return $self->SUPER::processImageFiles(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processImageFiles');
         my $set = $self->getRequestHashMap()->keySet();
         my $fieldNameArray = $set->toArray();
         my $size = scalar(@{$fieldNameArray});
@@ -149,12 +155,14 @@ sub processImageFiles {
 
 sub setRequestHashMap {
     my ($self, $requestHashMap) = @_;
+    return $self->SUPER::setRequestHashMap(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRequestHashMap');
         $self->{requestHashMap} = $requestHashMap;
 }
 
 
 sub getRequestHashMap {
     my ($self) = @_;
+    return $self->SUPER::getRequestHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRequestHashMap');
         return $self->{requestHashMap};
 }
 

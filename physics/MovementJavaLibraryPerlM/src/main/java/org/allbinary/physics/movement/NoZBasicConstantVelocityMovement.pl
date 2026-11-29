@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::physics::movement::Movement','org::allbin
 sub _init_fields {
     my ($self) = @_;
     $self->{velocityProperties} = undef unless exists $self->{velocityProperties};
-    $self->{speedBasicDecimal} = $org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL;
+    $self->{speedBasicDecimal} = ($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL // java::lang::Object::jstatic('org::allbinary::logic::math::BasicDecimal', 'ZERO_BIGDECIMAL'));
     $self->{axisMathVectorUtil} = 'org::allbinary::logic::math::vector::AxisMathVectorUtil'->getInstance();
 }
 
@@ -40,6 +40,7 @@ sub new {
 
 sub init {
     my ($self, $speedBasicDecimal, $angle, $otherAngle) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::math::BasicDecimal'))) && __PACKAGE__->can('SUPER::init');
         $self->{speedBasicDecimal} = $speedBasicDecimal;
         my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
         $self->{velocityProperties}->setVelocityWithBigDecimal($speedBasicDecimal, $angleFactory->getAt($angle), $angleFactory->getAt($otherAngle));
@@ -48,6 +49,7 @@ sub init {
 
 sub moveOutsideRadius {
     my ($self, $layer, $radius, $angle, $otherAngle) = @_;
+    return $self->SUPER::moveOutsideRadius(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::moveOutsideRadius');
         my $scaleFactorValue = $self->{speedBasicDecimal}->getScaledFactorValue();
         my $xVector = int(($self->{axisMathVectorUtil}->calculateX($radius, $angle) / $scaleFactorValue));
         my $yVector = int(($self->{axisMathVectorUtil}->calculateY($radius, $angle) / $scaleFactorValue));
@@ -58,42 +60,49 @@ sub moveOutsideRadius {
 # throws Exception
 sub process {
     my ($self, $layer) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
         $layer->moveDXYZ($self->{velocityProperties}->getVelocityXBasicDecimalP()->getScaled(), $self->{velocityProperties}->getVelocityYBasicDecimalP()->getScaled(), 0);
 }
 
 
 sub toString {
     my ($self) = @_;
-        return $self->{velocityProperties}->toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring($self->{velocityProperties});
 }
 
 
 sub stop {
     my ($self) = @_;
+    return $self->SUPER::stop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stop');
         $self->{velocityProperties}->zero();
 }
 
 
 sub getVelocityProperties {
     my ($self) = @_;
+    return $self->SUPER::getVelocityProperties(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getVelocityProperties');
         return $self->{velocityProperties};
 }
 
 
 sub setVelocityProperties {
     my ($self, $velocityProperties) = @_;
+    return $self->SUPER::setVelocityProperties(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::physics::velocity::BasicVelocityProperties'))) && __PACKAGE__->can('SUPER::setVelocityProperties');
         $self->{velocityProperties} = $velocityProperties;
 }
 
 
 sub setSpeedBasicDecimal {
     my ($self, $speedBasicDecimal) = @_;
+    return $self->SUPER::setSpeedBasicDecimal(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::math::BasicDecimal'))) && __PACKAGE__->can('SUPER::setSpeedBasicDecimal');
         $self->{speedBasicDecimal} = $speedBasicDecimal;
 }
 
 
 sub getSpeedBasicDecimal {
     my ($self) = @_;
+    return $self->SUPER::getSpeedBasicDecimal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSpeedBasicDecimal');
         return $self->{speedBasicDecimal};
 }
 

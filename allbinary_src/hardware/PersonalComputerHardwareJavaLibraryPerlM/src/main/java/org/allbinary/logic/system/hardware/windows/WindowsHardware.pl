@@ -69,20 +69,20 @@ sub new {
 
 sub getComponentType {
     my ($self, $component) = @_;
-        if (index($component, $self->{componentFactory}->{ETHERNET}->toString()) >= 0) {
-            return $self->{componentFactory}->{ETHERNET}->toString();
-        } elsif (index($component, $self->{componentFactory}->{BRIDGE}->toString()) >= 0) {
-            return $self->{componentFactory}->{BRIDGE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{IDE}->toString()) >= 0) {
-            return $self->{componentFactory}->{IDE}->toString();
-        } elsif (index($component, $self->{componentFactory}->{MULTIMEDIA}->toString()) >= 0) {
-            return $self->{componentFactory}->{MULTIMEDIA}->toString();
-        } elsif (index($component, $self->{componentFactory}->{SCSI}->toString()) >= 0) {
-            return $self->{componentFactory}->{SCSI}->toString();
-        } elsif (index($component, $self->{componentFactory}->{USB}->toString()) >= 0) {
-            return $self->{componentFactory}->{USB}->toString();
-        } elsif (index($component, $self->{componentFactory}->{VGA}->toString()) >= 0) {
-            return $self->{componentFactory}->{VGA}->toString();
+        if (index($component, java::lang::Object::jstring($self->{componentFactory}->{ETHERNET})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{ETHERNET});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{BRIDGE})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{BRIDGE});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{IDE})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{IDE});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{MULTIMEDIA})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{MULTIMEDIA});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{SCSI})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{SCSI});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{USB})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{USB});
+        } elsif (index($component, java::lang::Object::jstring($self->{componentFactory}->{VGA})) >= 0) {
+            return java::lang::Object::jstring($self->{componentFactory}->{VGA});
         } else {
             return undef;
         }
@@ -167,10 +167,10 @@ sub toString {
         my $size = $self->{componentInterfaceVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $componentInterface = $self->{componentInterfaceVector}->get($index);
-            $hardwareBuffer->append($componentInterface->toString());
+            $hardwareBuffer->append(java::lang::Object::jstring($componentInterface));
             $hardwareBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         }
-        return $hardwareBuffer->toString();
+        return java::lang::Object::jstring($hardwareBuffer);
 }
 
 

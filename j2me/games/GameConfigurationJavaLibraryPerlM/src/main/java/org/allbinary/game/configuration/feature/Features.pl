@@ -32,7 +32,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::configuration::feature::Features::SINGLETON == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::configuration::feature::Features::SINGLETON, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::configuration::feature::Features::SINGLETON = 'org::allbinary::game::configuration::feature::Features'->new();
         }
         return $org::allbinary::game::configuration::feature::Features::SINGLETON;
@@ -54,7 +55,7 @@ sub new {
 sub addDefault {
     my ($self, $gameFeature) = @_;
         $self->add($gameFeature);
-        if (!$self->{defaultList}->contains($gameFeature)) {
+        if (!($self->{defaultList}->contains($gameFeature))) {
             $self->{defaultList}->add($gameFeature);
         }
 }
@@ -63,10 +64,10 @@ sub addDefault {
 # throws Exception
 sub add {
     my ($self, $gameFeature) = @_;
-        if (!$self->{list}->contains($gameFeature)) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($gameFeature->toString())->toString(), $self, $self->{commonStrings}->{ADD});
+        if (!($self->{list}->contains($gameFeature))) {
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameFeature))), $self, $self->{commonStrings}->{ADD});
             $self->{list}->add($gameFeature);
-            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($gameFeature, $gameFeature->toString()));
+            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($gameFeature, java::lang::Object::jstring($gameFeature)));
         }
 }
 
@@ -74,7 +75,7 @@ sub add {
 # throws Exception
 sub removeDefault {
     my ($self, $gameFeature) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($gameFeature->toString())->toString(), $self, "removeDefault");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameFeature))), $self, "removeDefault");
         $self->remove($gameFeature);
         $self->{defaultList}->remove($gameFeature);
 }
@@ -86,7 +87,7 @@ sub remove {
         if ($self->{list}->contains($gameFeature)) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{REMOVE});
             $self->{list}->remove($gameFeature);
-            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($gameFeature, $gameFeature->toString()));
+            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($gameFeature, java::lang::Object::jstring($gameFeature)));
         }
 }
 

@@ -66,13 +66,13 @@ sub update {
 
 sub getDeltaY {
     my ($self) = @_;
-        return $self->{deltaY};
+        return unpack('l', pack('L', ($self->{deltaY}) & 0xffffffff));
 }
 
 
 sub getBottom {
     my ($self) = @_;
-        return $self->{bottom};
+        return unpack('l', pack('L', ($self->{bottom}) & 0xffffffff));
 }
 
 use java::lang::Object ();

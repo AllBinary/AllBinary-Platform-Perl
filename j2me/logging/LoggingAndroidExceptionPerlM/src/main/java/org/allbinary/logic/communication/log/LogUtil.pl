@@ -71,7 +71,7 @@ sub put {
         my $className = $self->{LABEL};
         $className = ref($anyType);
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-        $org::allbinary::logic::communication::log::android::util->{Log}->i($self->{LABEL}, $self->{LOG_SUCCESS} . $message);
+        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($self->{LABEL}, $self->{LOG_SUCCESS} . $message);
 }
 
 use java::lang::Object ();

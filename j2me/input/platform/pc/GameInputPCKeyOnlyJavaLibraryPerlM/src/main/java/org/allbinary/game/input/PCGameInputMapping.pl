@@ -32,6 +32,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $abeClientInformation) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::init');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
         'org::allbinary::game::input::PCKeyFactory'->getInstance();
         $self->SUPER::init($abeClientInformation);
@@ -44,7 +45,9 @@ sub init {
 
 sub isDelete {
     my ($self, $input) = @_;
-        if ($input == 'org::allbinary::game::input::PCKeyFactory'->getInstance()->{DEL}) {
+    return $self->SUPER::isDelete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isDelete');
+        if (java::lang::Object::jsame($input, 'org::allbinary::game::input::PCKeyFactory'->getInstance()->{DEL})
+            ) {
             return 1;
         } else {
             return 0;
@@ -54,6 +57,7 @@ sub isDelete {
 
 sub isSystemInput {
     my ($self, $input) = @_;
+    return $self->SUPER::isSystemInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isSystemInput');
         return 0;
 }
 

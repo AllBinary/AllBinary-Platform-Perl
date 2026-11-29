@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $stdinput, 'java::lang::LazyStatic', sub { 'java::io::BufferedReader'->new('java::io::InputStreamReader'->new($java::lang::System::in)) };
+tie our $stdinput, 'java::lang::LazyStatic', sub { 'java::io::BufferedReader'->new('java::io::InputStreamReader'->new(($java::lang::System::in // java::lang::Object::jstatic('java::lang::System', 'in')))) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -31,7 +31,7 @@ sub new {
     my ($class, $options) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
         for (my $index = 1; $index < scalar(@{$options}); $index++) {
             $self->{vector}->add($options->[$index]);
         }
@@ -60,7 +60,7 @@ sub createNewLicenseInitInfo {
             my $licenseInitInfo = $self->getLicenseInitInfo();
             print("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php", "\n");
             $licenseInitInfo->clearServers();
-            my $file = 'java::io::File'->new($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH . "licenseservers.txt");
+            my $file = 'java::io::File'->new(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) . "licenseservers.txt");
             my $reader = 'java::io::FileReader'->new($file);
             my $lineNumberReader = 'java::io::LineNumberReader'->new($reader);
             while ($lineNumberReader->ready()) {
@@ -84,8 +84,8 @@ sub main {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::BufferedReader ();
-# use java::io::InputStreamReader ();
+use java::io::BufferedReader ();
+use java::io::InputStreamReader ();
 use org::allbinary::business::init::LicenseInitInfo ();
 use org::allbinary::business::init::LicenseInitInfoUtil ();
 use org::allbinary::logic::io::file::FileFactory ();

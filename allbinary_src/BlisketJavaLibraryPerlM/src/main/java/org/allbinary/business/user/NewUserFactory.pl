@@ -41,8 +41,8 @@ sub getInstance_j1 {
         my $httpTransformInfoInterface = $transformInfoInterface;
         my $httpServletRequest = $httpTransformInfoInterface->getPageContext()->getRequest();
         my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap();
-        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get($org::allbinary::business::user::role::UserRoleData::NAME->toString());
-        $hashMap->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $role);
+        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
+        $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $role);
         return 'org::allbinary::business::user::CreateUserFactory'->getInstance($hashMap);
 }
 
@@ -52,8 +52,8 @@ sub getInstance_j2 {
     my ($class, $httpServletRequest, $propertiesHashMap) = @_;
         if (defined($propertiesHashMap)) {
             my $requestHashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap();
-            my $roleString = $propertiesHashMap->get($org::allbinary::business::user::role::UserRoleData::NAME->toString());
-            $requestHashMap->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $roleString);
+            my $roleString = $propertiesHashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
+            $requestHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $roleString);
             return 'org::allbinary::business::user::CreateUserFactory'->getInstance($requestHashMap);
         } else {
             die ("Null HashMap");
@@ -62,9 +62,9 @@ sub getInstance_j2 {
 
 sub getInstance {
     my ($invocant, @arguments) = @_;
-    return $invocant->getInstance_j0(@arguments) if scalar(@arguments) == 0;
-    return $invocant->getInstance_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->getInstance_j2(@arguments) if scalar(@arguments) == 2;
+    return getInstance_j0($invocant, @arguments) if scalar(@arguments) == 0;
+    return getInstance_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return getInstance_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method getInstance takes " . scalar(@arguments) . " arguments";
 }
 

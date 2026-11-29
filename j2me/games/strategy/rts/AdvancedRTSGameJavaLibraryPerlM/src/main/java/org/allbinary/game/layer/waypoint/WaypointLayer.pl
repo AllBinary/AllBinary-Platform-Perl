@@ -34,6 +34,7 @@ sub new {
 
 sub construct {
     my ($self, $rtsPlayerLayerInterface) = @_;
+    return $self->SUPER::construct(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface'))) && __PACKAGE__->can('SUPER::construct');
         $self->{percentCompleteP} = 100;
         $self->initVisibility($rtsPlayerLayerInterface);
 }
@@ -41,6 +42,7 @@ sub construct {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         if ($self->isVisible()) {
             $self->SUPER::paint($graphics);
         }
@@ -49,6 +51,7 @@ sub paint {
 
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
+    return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         try {
             $self->{indexedButShouldBeRotationAnimationInterface}->nextFrame();
         } catch ($e) {
@@ -59,12 +62,14 @@ sub processTick {
 
 sub damage {
     my ($self, $damage, $damageType) = @_;
+    return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
 }
 
 
 # throws Exception
 sub getDamage {
     my ($self, $damageType) = @_;
+    return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
         return 0;
 }
 
@@ -72,6 +77,7 @@ sub getDamage {
 # throws Exception
 sub setDestroyed {
     my ($self, $destroyed) = @_;
+    return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
             'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->removeLayer($self);
@@ -81,7 +87,8 @@ sub setDestroyed {
 
 sub getType {
     my ($self) = @_;
-        return 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType();
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
+        return unpack('l', pack('L', ('org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType()) & 0xffffffff));
 }
 
 
@@ -93,6 +100,7 @@ sub getStaticType {
 
 sub isSelfUpgradeable {
     my ($self) = @_;
+    return $self->SUPER::isSelfUpgradeable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isSelfUpgradeable');
         return 0;
 }
 

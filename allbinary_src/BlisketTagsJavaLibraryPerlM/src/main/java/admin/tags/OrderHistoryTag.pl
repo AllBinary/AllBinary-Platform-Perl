@@ -39,6 +39,7 @@ sub new {
 
 sub setStatus {
     my ($self, $value) = @_;
+    return $self->SUPER::setStatus(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStatus');
         $self->{status} = $value;
 }
 
@@ -46,6 +47,7 @@ sub setStatus {
 # throws LicensingException
 sub setOrderStatus {
     my ($self) = @_;
+    return $self->SUPER::setOrderStatus(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setOrderStatus');
         try {
             my $request = $self->{pageContext}->getRequest();
             my $anyType = 'admin::taghelpers::OrderHistoryRequestHelperFactory'->new()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
@@ -71,21 +73,22 @@ sub setOrderStatus {
 # throws JspTagException
 sub doStartTag {
     my ($self) = @_;
+    return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    $self->getPropertiesHashMap()->put($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS, $self->{status});
-                    if ($self->getCommand()->compareTo($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS) == 0) {
+                    $self->getPropertiesHashMap()->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')), $self->{status});
+                    if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SETSTATUS'))) == 0) {
                         $self->setOrderStatus();
                     } else {
-                        return $self->SUPER::doStartTag();
+                        return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
                     }
                 }
             }
-            return java::lang::Object::jstatic('admin::tags::OrderHistoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::OrderHistoryTag', 'SKIP_BODY')) & 0xffffffff));
         } catch ($e) {
             'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return java::lang::Object::jstatic('admin::tags::OrderHistoryTag', 'SKIP_BODY');
+            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::OrderHistoryTag', 'SKIP_BODY')) & 0xffffffff));
         }
 }
 

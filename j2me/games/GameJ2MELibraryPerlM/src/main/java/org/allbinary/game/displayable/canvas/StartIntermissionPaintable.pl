@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{color} = undef unless exists $self->{color};
     $self->{lineYOffsetArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
     $self->{hasChanged} = 1;
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{fontHeightP} = 0 unless exists $self->{fontHeightP};
     $self->{BEGIN_LEVEL} = "Begin Level ";
     $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
@@ -60,6 +60,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeightP} = $font->getHeight();
         $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
@@ -68,6 +69,7 @@ sub updateMeasurement {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $existingFont = $graphics->getFont();
         $self->{fontDebugFactory}->setFont($self->{font}, $graphics);
@@ -88,8 +90,9 @@ sub paint {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $level = $self->{gameCanvas}->getLayerManager()->getGameInfo()->getCurrentLevel();
-        $self->{stringArray}->[0] = 'org::allbinary::logic::string::StringMaker'->new()->append($self->{BEGIN_LEVEL})->appendint($level)->toString();
+        $self->{stringArray}->[0] = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{BEGIN_LEVEL})->appendint($level));
         for (my $index = scalar(@{$self->{stringArray}}) - 1; $index >= 1; $index--) {
             $self->{stringArray}->[$index] = $self->{EMPTY_STRING};
         }
@@ -98,12 +101,14 @@ sub update {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
 }
 
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 

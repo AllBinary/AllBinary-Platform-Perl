@@ -31,12 +31,14 @@ sub new {
 
 sub clear {
     my ($self) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
 }
 
 
 # throws Exception
 sub remove {
     my ($self, $key) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $size = $self->{buffers}->size();
         if ($size > 0) {
             return $self->{buffers}->removeAt($size - 1);

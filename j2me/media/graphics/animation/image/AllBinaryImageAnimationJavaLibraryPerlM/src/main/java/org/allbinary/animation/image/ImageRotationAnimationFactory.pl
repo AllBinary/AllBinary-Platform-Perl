@@ -41,6 +41,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             $self->{animationFactoryImageScaleUtil}->processAdjust($self);
             return 'org::allbinary::animation::image::AdjustedImageBaseRotationAnimation'->new($self->getImage(), 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
@@ -52,6 +53,7 @@ sub getInstance {
 
 sub getAngleIncrementP {
     my ($self) = @_;
+    return $self->SUPER::getAngleIncrementP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngleIncrementP');
         return $self->{angleIncrement};
 }
 

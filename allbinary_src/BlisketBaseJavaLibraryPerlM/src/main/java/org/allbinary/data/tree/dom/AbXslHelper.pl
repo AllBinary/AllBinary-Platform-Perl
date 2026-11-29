@@ -53,7 +53,7 @@ sub translate_j2_3 {
     my ($self, $xsltFilePath, $xmlFilePath) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new($xmlFilePath), 'javax::xml::transform::stream::StreamResult'->new($outputStream))->toString();
+            return java::lang::Object::jstring('org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new($xmlFilePath), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
         } catch ($e) {
             die $e;
         }
@@ -61,20 +61,20 @@ sub translate_j2_3 {
 
 sub translate {
     my ($invocant, @arguments) = @_;
-    return $invocant->translate_j2(@arguments) if scalar(@arguments) == 2;
+    return translate_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method translate takes " . scalar(@arguments) . " arguments";
 }
 
 sub translate_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->translate_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->translate_j2_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->translate_j2_3(@arguments);
+    return translate_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::file::AbFile')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::file::AbFile'));
+    return translate_j2_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::logic::io::path::AbPath')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::allbinary::logic::io::path::AbPath'));
+    return translate_j2_3($invocant, @arguments);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
+use java::io::ByteArrayOutputStream ();
 # use javax::xml::transform::stream::StreamResult ();
 # use javax::xml::transform::stream::StreamSource ();
 use org::allbinary::logic::io::file::AbFile ();

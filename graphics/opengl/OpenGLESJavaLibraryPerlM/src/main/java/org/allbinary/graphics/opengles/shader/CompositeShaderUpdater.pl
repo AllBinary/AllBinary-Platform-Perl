@@ -56,11 +56,13 @@ sub new {
 
 sub onSurfaceCreated {
     my ($self, $gl, $eglConfig, $programHandle) = @_;
+    return $self->SUPER::onSurfaceCreated(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::onSurfaceCreated');
 }
 
 
 sub onSurfaceDestroyed {
     my ($self, $gl) = @_;
+    return $self->SUPER::onSurfaceDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onSurfaceDestroyed');
 }
 
 use java::lang::Object ();

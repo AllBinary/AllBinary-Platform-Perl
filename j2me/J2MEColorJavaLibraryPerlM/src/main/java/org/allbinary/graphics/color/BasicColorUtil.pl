@@ -54,25 +54,25 @@ sub getRGB {
         $value = ($red << 16) | $value;
         $value = ($green << 8) | $value;
         $value = $blue | $value;
-        return $value;
+        return unpack('l', pack('L', ($value) & 0xffffffff));
 }
 
 
 sub getARGB {
     my ($self, $alphaValue, $r, $g, $b) = @_;
-        return (($alphaValue << 24) & $self->{ALPHA}) + (($r << 16) & 0x00FF0000) + (($g << 8) & 0x0000FF00) + ($b & 0x000000FF);
+        return unpack('l', pack('L', ((($alphaValue << 24) & $self->{ALPHA}) + (($r << 16) & 0x00FF0000) + (($g << 8) & 0x0000FF00) + ($b & 0x000000FF)) & 0xffffffff));
 }
 
 
 sub get {
     my ($self, $alphaValue, $color) = @_;
-        return (($alphaValue << 24) & $self->{ALPHA}) + $color;
+        return unpack('l', pack('L', ((($alphaValue << 24) & $self->{ALPHA}) + $color) & 0xffffffff));
 }
 
 
 sub invert {
     my ($self, $color) = @_;
-        return (0xFFFFFF - $color) | $self->{ALPHA};
+        return unpack('l', pack('L', ((0xFFFFFF - $color) | $self->{ALPHA}) & 0xffffffff));
 }
 
 use java::lang::Object ();

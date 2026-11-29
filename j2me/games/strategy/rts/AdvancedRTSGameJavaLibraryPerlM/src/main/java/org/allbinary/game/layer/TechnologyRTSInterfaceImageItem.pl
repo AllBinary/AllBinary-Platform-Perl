@@ -53,11 +53,13 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         my $fontHeight = $font->getHeight();
         my $imageHeight = 0;
         my $image = $self->getImage();
-        if ($image != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+        if (!java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
             $imageHeight = $image->getHeight();
         }
         $self->{adjustedCostLabelY} = -$self->{yOffset} + $imageHeight - (3 * $fontHeight);
@@ -71,12 +73,14 @@ sub updateMeasurement {
 
 sub getRtsInterface {
     my ($self) = @_;
+    return $self->SUPER::getRtsInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRtsInterface');
         return $self->{rtsInterface};
 }
 
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->{costString} = $self->{primitiveLongUtil}->getCharArray($self->getRtsInterface()->getUpgradeCost());
         $self->{levelString} = $self->{primitiveLongUtil}->getCharArray($self->getRtsInterface()->getLevel());
 }
@@ -84,6 +88,7 @@ sub update {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         $self->SUPER::paintXY($graphics, $x, $y);
         my $xa = $x + 2;

@@ -63,7 +63,7 @@ sub calculate {
         }
         my $middle = int($max / 2);
         my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $s = 'org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{WIDTH_LABEL})->appendint($self->getWidth())->append($commonLabels->{HEIGHT_LABEL})->appendint($self->getHeight())->append(" max: ")->appendint($max)->append(" middle: ")->appendint($middle)->toString();
+        my $s = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{WIDTH_LABEL})->appendint($self->getWidth())->append($commonLabels->{HEIGHT_LABEL})->appendint($self->getHeight())->append(" max: ")->appendint($max)->append(" middle: ")->appendint($middle));
         $self->{logUtil}->putF($s, $self, $self->{commonStrings}->{GET_INSTANCE});
         my $currentMiddleX = $self->{minX} + int($self->getWidth() / 2);
         my $currentMiddleY = $self->{minY} + int($self->getHeight() / 2);
@@ -76,7 +76,7 @@ sub calculate {
 sub transform {
     my ($self, $hashMap) = @_;
         $self->calculate($hashMap);
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append(" dx: ")->appendint($self->{dx})->append(" dy: ")->appendint($self->{dy})->toString(), $self, $self->{commonStrings}->{GET_INSTANCE});
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(" dx: ")->appendint($self->{dx})->append(" dy: ")->appendint($self->{dy})), $self, $self->{commonStrings}->{GET_INSTANCE});
         my $graphicItemArray = $hashMap->keySet()->toArray();
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
@@ -128,7 +128,7 @@ sub translate {
 
 sub getWidth {
     my ($self) = @_;
-        return $self->{width};
+        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
 }
 
 
@@ -140,7 +140,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return $self->{height};
+        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
 }
 
 

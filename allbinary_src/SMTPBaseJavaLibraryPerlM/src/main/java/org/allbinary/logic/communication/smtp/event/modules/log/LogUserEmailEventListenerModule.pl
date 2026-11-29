@@ -37,8 +37,8 @@ sub new {
 # throws Exception
 sub onEmailSendRequest {
     my ($self, $userEmailInfoEvent) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
-            my $message = "Logging EmailEvent - Temporary Listener for debugging.\n\n" . $userEmailInfoEvent->toString();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+            my $message = "Logging EmailEvent - Temporary Listener for debugging.\n\n" . java::lang::Object::jstring($userEmailInfoEvent);
             $self->{logUtil}->putF($message, $self, "onEmailSendRequest");
         }
 }

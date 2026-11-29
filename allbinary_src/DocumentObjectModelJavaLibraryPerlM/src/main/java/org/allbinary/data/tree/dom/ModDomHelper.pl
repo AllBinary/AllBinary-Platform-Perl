@@ -42,21 +42,21 @@ sub createTextNode {
 # throws Exception
 sub createValueNode {
     my ($class, $document, $text) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::data::tree::dom::DomData::VALUE, $text);
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $text);
 }
 
 
 # throws Exception
 sub createNameNode {
     my ($class, $document, $text) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::data::tree::dom::DomData::NAME, $text);
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::data::tree::dom::DomData::NAME // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'NAME')), $text);
 }
 
 
 # throws Exception
 sub createIndexNode {
     my ($class, $document, $index) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, $org::allbinary::data::tree::dom::DomData::INDEX, $index->toString());
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::data::tree::dom::DomData::INDEX // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'INDEX')), java::lang::Object::jstring($index));
 }
 
 
@@ -137,22 +137,22 @@ sub createNameValueNodes_j4_2 {
 
 sub createNameValueNodes {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNameValueNodes_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->createNameValueNodes_j3(@arguments) if scalar(@arguments) == 3;
+    return createNameValueNodes_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return createNameValueNodes_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method createNameValueNodes takes " . scalar(@arguments) . " arguments";
 }
 
 sub createNameValueNodes_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNameValueNodes_j4_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]) && !ref($arguments[2]) && !ref($arguments[3]);
-    return $invocant->createNameValueNodes_j4_2(@arguments);
+    return createNameValueNodes_j4_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Document')) && !ref($arguments[1]) && !ref($arguments[2]) && !ref($arguments[3]);
+    return createNameValueNodes_j4_2($invocant, @arguments);
 }
 
 sub createNameValueNodes_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNameValueNodes_j3_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]) && !ref($arguments[2]);
-    return $invocant->createNameValueNodes_j3_2(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
-    return $invocant->createNameValueNodes_j3_3(@arguments);
+    return createNameValueNodes_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Document')) && !ref($arguments[1]) && !ref($arguments[2]);
+    return createNameValueNodes_j3_2($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Document')) && !ref($arguments[1]) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
+    return createNameValueNodes_j3_3($invocant, @arguments);
 }
 
 
@@ -171,14 +171,14 @@ sub createNameValueIndexNodes_j4_2 {
 
 sub createNameValueIndexNodes {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNameValueIndexNodes_j4(@arguments) if scalar(@arguments) == 4;
+    return createNameValueIndexNodes_j4($invocant, @arguments) if scalar(@arguments) == 4;
     die "No method createNameValueIndexNodes takes " . scalar(@arguments) . " arguments";
 }
 
 sub createNameValueIndexNodes_j4 {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNameValueIndexNodes_j4_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]) && !ref($arguments[2]) && !ref($arguments[3]);
-    return $invocant->createNameValueIndexNodes_j4_2(@arguments);
+    return createNameValueIndexNodes_j4_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Document')) && !ref($arguments[1]) && !ref($arguments[2]) && !ref($arguments[3]);
+    return createNameValueIndexNodes_j4_2($invocant, @arguments);
 }
 
 
@@ -208,14 +208,14 @@ sub createNodeWithValueNodes_j3_2 {
 
 sub createNodeWithValueNodes {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNodeWithValueNodes_j3(@arguments) if scalar(@arguments) == 3;
+    return createNodeWithValueNodes_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method createNodeWithValueNodes takes " . scalar(@arguments) . " arguments";
 }
 
 sub createNodeWithValueNodes_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->createNodeWithValueNodes_j3_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && !ref($arguments[1]) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
-    return $invocant->createNodeWithValueNodes_j3_2(@arguments);
+    return createNodeWithValueNodes_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::Document')) && !ref($arguments[1]) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
+    return createNodeWithValueNodes_j3_2($invocant, @arguments);
 }
 
 use java::lang::Object ();

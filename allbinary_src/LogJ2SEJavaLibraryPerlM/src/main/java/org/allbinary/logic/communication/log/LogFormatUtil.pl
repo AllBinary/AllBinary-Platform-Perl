@@ -90,13 +90,15 @@ sub getF {
 
 sub getO {
     my ($self, $exception) = @_;
-        if ($exception != $self->{nullUtil}->{NULL_OBJECT}) {
+        if (!java::lang::Object::jsame($exception, $self->{nullUtil}->{NULL_OBJECT})
+            ) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{LOG_ERROR});
             my $exceptionAsString = java::lang::Object::jstring($exception);
             $stringBuffer->append($exceptionAsString);
             $stringBuffer->append($self->{STACK_TRACE});
-            if ($exception != $self->{nullUtil}->{NULL_OBJECT}) {
+            if (!java::lang::Object::jsame($exception, $self->{nullUtil}->{NULL_OBJECT})
+            ) {
                 $stringBuffer->append($self->{exceptionUtil}->getStackTrace($exception));
             } else {
                 $stringBuffer->append($self->{stringUtil}->{NULL_STRING});

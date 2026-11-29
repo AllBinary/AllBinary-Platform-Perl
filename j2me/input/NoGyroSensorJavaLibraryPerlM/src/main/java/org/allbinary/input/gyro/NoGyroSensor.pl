@@ -32,12 +32,14 @@ sub new {
 # throws Exception
 sub getOrientation {
     my ($self) = @_;
-        return $org::allbinary::logic::math::Orientation::NONE;
+    return $self->SUPER::getOrientation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOrientation');
+        return ($org::allbinary::logic::math::Orientation::NONE // java::lang::Object::jstatic('org::allbinary::logic::math::Orientation', 'NONE'));
 }
 
 
 sub onSensorChange {
     my ($self) = @_;
+    return $self->SUPER::onSensorChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onSensorChange');
 }
 
 use java::lang::Object ();

@@ -44,7 +44,7 @@ sub new {
 # throws Exception
 sub generate_j2 {
     my ($self, $abeClientInformation, $transformInfoInterface) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Generating Modified Views For: " . $transformInfoInterface->getName(), $self, "generateModifiedViews()");
         }
         my $customizerUtil = 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance();
@@ -53,7 +53,7 @@ sub generate_j2 {
         for (my $index = 0; $index < $size; $index++) {
             my $nextTransformInfoInterface = $allCustomizedViews->get($index);
             my $allViewsToBeModified = $customizerUtil->getTransformInfoObjectConfigComponentNodesToCustomize($transformInfoInterface, $nextTransformInfoInterface);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("View or component that was modified by a Customizer: " . $nextTransformInfoInterface->getName(), $self, "generateModifiedViews()");
             }
             $self->generate($abeClientInformation, $transformInfoInterface, $allViewsToBeModified);
@@ -70,7 +70,7 @@ sub generate_j3 {
         for (my $index = 0; $index < $size; $index++) {
             my $nextTransformInfoInterface = $allViewsToBeModifiedVector->get($index);
             my $specifiedTransformInfoInterface = $customizerUtil->getTransformInfoInterfaceToCustomize($transformInfoInterface, $nextTransformInfoInterface);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Retrieved: " . $specifiedTransformInfoInterface->getName(), $self, "generateModifiedViews()");
             }
             'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'->getInstance()->generate($abeClientInformation, $nextTransformInfoInterface, $specifiedTransformInfoInterface);
@@ -79,8 +79,8 @@ sub generate_j3 {
 
 sub generate {
     my ($invocant, @arguments) = @_;
-    return $invocant->generate_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->generate_j3(@arguments) if scalar(@arguments) == 3;
+    return generate_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return generate_j3($invocant, @arguments) if scalar(@arguments) == 3;
     die "No method generate takes " . scalar(@arguments) . " arguments";
 }
 

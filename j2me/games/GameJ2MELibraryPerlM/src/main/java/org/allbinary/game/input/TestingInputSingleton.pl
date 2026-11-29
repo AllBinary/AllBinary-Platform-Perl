@@ -36,7 +36,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $org::allbinary::graphics::RectangleFactory::SINGLETON, 'org::allbinary::view::ViewPosition'->getInstanceD());
+    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 'org::allbinary::view::ViewPosition'->getInstanceD());
     _init_fields($self);
         # super(...) made $self above
         'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
@@ -46,84 +46,86 @@ sub new {
 
 sub initInputProcessors {
     my ($self) = @_;
+    return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
 }
 
 
 sub initInputProcessorsForTestInput {
     my ($self, $aTestInputInterface) = @_;
+    return $self->SUPER::initInputProcessorsForTestInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initInputProcessorsForTestInput');
         my $testInputInterface = $aTestInputInterface;
         $self->{testInputPaintable} = $testInputInterface;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::UP] = do {
-            package org::allbinary::game::input::GameInputProcessor::AnonymousN66410 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = do {
+            package org::allbinary::game::input::TestingInputSingleton::AnonymousN66410 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
             # throws Exception
             sub processEvent {
                 my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-                $testInputInterface->up();
+                $self->{jcaptures}->{testInputInterface}->up();
             }
             }
-            'org::allbinary::game::input::GameInputProcessor::AnonymousN66410'->can('new') ? 'org::allbinary::game::input::GameInputProcessor::AnonymousN66410'->new() : bless({}, 'org::allbinary::game::input::GameInputProcessor::AnonymousN66410')
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::DOWN] = do {
-            package org::allbinary::game::input::GameInputProcessor::AnonymousN66558 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = do {
+            package org::allbinary::game::input::TestingInputSingleton::AnonymousN66558 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
             # throws Exception
             sub processEvent {
                 my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-                $testInputInterface->down();
+                $self->{jcaptures}->{testInputInterface}->down();
             }
             }
-            'org::allbinary::game::input::GameInputProcessor::AnonymousN66558'->can('new') ? 'org::allbinary::game::input::GameInputProcessor::AnonymousN66558'->new() : bless({}, 'org::allbinary::game::input::GameInputProcessor::AnonymousN66558')
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::LEFT] = do {
-            package org::allbinary::game::input::GameInputProcessor::AnonymousN66706 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = do {
+            package org::allbinary::game::input::TestingInputSingleton::AnonymousN66706 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
             # throws Exception
             sub processEvent {
                 my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-                $testInputInterface->left();
+                $self->{jcaptures}->{testInputInterface}->left();
             }
             }
-            'org::allbinary::game::input::GameInputProcessor::AnonymousN66706'->can('new') ? 'org::allbinary::game::input::GameInputProcessor::AnonymousN66706'->new() : bless({}, 'org::allbinary::game::input::GameInputProcessor::AnonymousN66706')
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::RIGHT] = do {
-            package org::allbinary::game::input::GameInputProcessor::AnonymousN66854 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = do {
+            package org::allbinary::game::input::TestingInputSingleton::AnonymousN66854 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
             # throws Exception
             sub processEvent {
                 my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-                $testInputInterface->right();
+                $self->{jcaptures}->{testInputInterface}->right();
             }
             }
-            'org::allbinary::game::input::GameInputProcessor::AnonymousN66854'->can('new') ? 'org::allbinary::game::input::GameInputProcessor::AnonymousN66854'->new() : bless({}, 'org::allbinary::game::input::GameInputProcessor::AnonymousN66854')
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM7] = do {
-            package org::allbinary::game::input::GameInputProcessor::AnonymousN67002 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7'))] = do {
+            package org::allbinary::game::input::TestingInputSingleton::AnonymousN67002 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
             # throws Exception
             sub processEvent {
                 my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-                $testInputInterface->strafeLeft();
+                $self->{jcaptures}->{testInputInterface}->strafeLeft();
             }
             }
-            'org::allbinary::game::input::GameInputProcessor::AnonymousN67002'->can('new') ? 'org::allbinary::game::input::GameInputProcessor::AnonymousN67002'->new() : bless({}, 'org::allbinary::game::input::GameInputProcessor::AnonymousN67002')
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM9] = do {
-            package org::allbinary::game::input::GameInputProcessor::AnonymousN67150 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
+        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9'))] = do {
+            package org::allbinary::game::input::TestingInputSingleton::AnonymousN67150 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
             # throws Exception
             sub processEvent {
                 my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-                $testInputInterface->strafeRight();
+                $self->{jcaptures}->{testInputInterface}->strafeRight();
             }
             }
-            'org::allbinary::game::input::GameInputProcessor::AnonymousN67150'->can('new') ? 'org::allbinary::game::input::GameInputProcessor::AnonymousN67150'->new() : bless({}, 'org::allbinary::game::input::GameInputProcessor::AnonymousN67150')
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
         'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
 }
@@ -132,13 +134,14 @@ sub initInputProcessorsForTestInput {
 # throws Exception
 sub processInputList {
     my ($self, $allbinaryLayerManager, $list) = @_;
+    return $self->SUPER::processInputList(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::processInputList');
         my $key = 0;
         my $gameKeyEvent = undef;
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             $gameKeyEvent = ($list->{objectArray}->[$index]);
             $key = $gameKeyEvent->getKey();
-            $self->{inputProcessorArray}->[$key]->processEvent($allbinaryLayerManager, $org::allbinary::game::input::event::GameKeyEvent::NONE);
+            $self->{inputProcessorArray}->[$key]->processEvent($allbinaryLayerManager, ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE')));
         }
 }
 
@@ -146,6 +149,7 @@ sub processInputList {
 # throws Exception
 sub processInput {
     my ($self, $allbinaryLayerManager) = @_;
+    return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
         $self->processInputList($allbinaryLayerManager, $self->getGameKeyEventList());
         $self->getGameKeyEventList()->clear();
 }
@@ -153,12 +157,14 @@ sub processInput {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{testInputPaintable}->paint($graphics);
 }
 
 
 sub implmentsGameInputInterface {
     my ($self) = @_;
+    return $self->SUPER::implmentsGameInputInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::implmentsGameInputInterface');
         return 1;
 }
 

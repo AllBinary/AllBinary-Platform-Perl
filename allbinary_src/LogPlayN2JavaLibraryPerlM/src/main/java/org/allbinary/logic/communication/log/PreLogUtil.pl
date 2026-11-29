@@ -36,7 +36,7 @@ sub put {
         if (!defined($className)) {
             $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
         }
-        $className = 'org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType))->toString();
+        $className = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType)));
         my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->getS($className, $functionName, $specialMessage);
         'playn::core::PlayN'->getInstance()->log()->debug($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message);
 }
@@ -48,7 +48,7 @@ sub putOE {
         if (!defined($className)) {
             $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
         }
-        $className = 'org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType))->toString();
+        $className = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType)));
         my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
         'playn::core::PlayN'->getInstance()->log()->error($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message, $exception);
 }

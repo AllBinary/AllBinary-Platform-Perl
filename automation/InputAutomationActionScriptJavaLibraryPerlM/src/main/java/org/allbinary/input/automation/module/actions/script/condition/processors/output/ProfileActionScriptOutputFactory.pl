@@ -32,7 +32,7 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $profileActionScriptOutputInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME, $node->getChildNodes()))) {
+        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $node->getChildNodes()))) {
             $profileActionScriptOutputInterface = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'->new($node);
         } else {
             die ("No Such ActionScript Output");

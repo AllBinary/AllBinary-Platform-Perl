@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::cache::AutomaticCacheInterfa
 
 sub keySet {
     my ($self) = @_;
+    return $self->SUPER::keySet(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::keySet');
     die "abstract method keySet";
 }
 

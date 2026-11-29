@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::data::tree::dom::DomNodeInterface';
 # throws PaymentException, Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
     die "abstract method process";
 }
 

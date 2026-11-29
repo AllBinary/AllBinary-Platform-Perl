@@ -38,13 +38,13 @@ sub _new3 {
     my $self = $class->SUPER::new($databaseHashMap, $propertiesHashMap, $pageContext);
     _init_fields($self);
         # super(...) made $self above
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append("Database HashMap: ");
-            $stringBuffer->append($databaseHashMap->toString());
+            $stringBuffer->append(java::lang::Object::jstring($databaseHashMap));
             $stringBuffer->append("\nProperties HashMap: ");
-            $stringBuffer->append($propertiesHashMap->toString());
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            $stringBuffer->append(java::lang::Object::jstring($propertiesHashMap));
+            $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         $self->setStoreName('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
     return $self;
@@ -56,8 +56,8 @@ sub _new2 {
     my $self = $class->SUPER::new($propertiesHashMap, $pageContext);
     _init_fields($self);
         # super(...) made $self above
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Properties HashMap: " . $propertiesHashMap->toString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Properties HashMap: " . java::lang::Object::jstring($propertiesHashMap), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         $self->setStoreName('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
     return $self;
@@ -67,19 +67,21 @@ sub _new2 {
 # throws Exception
 sub getPath {
     my ($self) = @_;
+    return $self->SUPER::getPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPath');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
         $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
         $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{INSTALLPATH});
         $stringBuffer->append($self->getStoreName());
         $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 # throws Exception
 sub getTemplateFilePath {
     my ($self) = @_;
+    return $self->SUPER::getTemplateFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTemplateFilePath');
         return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getTemplateFile());
 }
 
@@ -87,6 +89,7 @@ sub getTemplateFilePath {
 # throws Exception
 sub getObjectConfigFilePath {
     my ($self) = @_;
+    return $self->SUPER::getObjectConfigFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getObjectConfigFilePath');
         return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getObjectConfigFile());
 }
 
@@ -94,6 +97,7 @@ sub getObjectConfigFilePath {
 # throws Exception
 sub getDataFilePath {
     my ($self) = @_;
+    return $self->SUPER::getDataFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDataFilePath');
         return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getDataFile());
 }
 

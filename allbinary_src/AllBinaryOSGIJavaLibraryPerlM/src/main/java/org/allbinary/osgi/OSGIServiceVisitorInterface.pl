@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::visitor::VisitorInterface';
 
 sub visit {
     my ($self, $osgiServiceInterface) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
     die "abstract method visit";
 }
 

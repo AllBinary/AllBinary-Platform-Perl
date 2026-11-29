@@ -12,7 +12,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullU
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::game::input::AndroidAPI1KeyFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::game::input::AndroidAPI1KeyFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::game::input::AndroidAPI1KeyFactory::instance = 'org::allbinary::game::input::AndroidAPI1KeyFactory'->new();
         }
         return $org::allbinary::game::input::AndroidAPI1KeyFactory::instance;

@@ -49,7 +49,7 @@ sub process {
             my $context = $self->{aboutCommandProcessor}->getContext();
             my $intent = 'android::content::Intent'->new($context, 'org::allbinary::TsUtil'->getInstance()->getClassClassLoader($self)->loadClass($self->{WEB_VIEW_ACTIVITY}));
             $intent->putExtra($self->{aboutCommandProcessor}->{URL}, $self->{list}->removeAt(0));
-            $intent->setFlags($android::content::Intent::FLAG_ACTIVITY_NEW_TASK);
+            $intent->setFlags(($android::content::Intent::FLAG_ACTIVITY_NEW_TASK // java::lang::Object::jstatic('android::content::Intent', 'FLAG_ACTIVITY_NEW_TASK')));
             $context->startActivity($intent);
         } catch ($e) {
             my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();

@@ -31,18 +31,21 @@ sub new {
 
 sub getSource {
     my ($self) = @_;
+    return $self->SUPER::getSource(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSource');
         return $self->SUPER::getSource();
 }
 
 
 sub toString {
     my ($self) = @_;
-        return $self->SUPER::toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return java::lang::Object::jstring($self);
 }
 
 
 sub getCommand {
     my ($self) = @_;
+    return $self->SUPER::getCommand(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCommand');
         my $myEventSource = $self->getSource();
         return $myEventSource->getCommand();
 }
@@ -50,6 +53,7 @@ sub getCommand {
 
 sub getTreeNode {
     my ($self) = @_;
+    return $self->SUPER::getTreeNode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTreeNode');
         my $myEventSource = $self->getSource();
         return $myEventSource->getTreeNode();
 }
@@ -57,6 +61,7 @@ sub getTreeNode {
 
 sub getAngle {
     my ($self) = @_;
+    return $self->SUPER::getAngle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAngle');
         my $myEventSource = $self->getSource();
         return $myEventSource->getAngle();
 }

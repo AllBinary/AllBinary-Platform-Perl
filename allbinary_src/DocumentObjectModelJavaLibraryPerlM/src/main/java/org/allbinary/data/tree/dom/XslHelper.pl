@@ -72,7 +72,7 @@ sub translateTemplate {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
             my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($outputStream);
             $templates->newTransformer()->transform($xmlStreamSource, $streamResult);
-            return $streamResult->getOutputStream()->toString();
+            return java::lang::Object::jstring($streamResult->getOutputStream());
         } catch ($e) {
             die $e;
         }
@@ -84,7 +84,7 @@ sub translate_j2_1 {
     my ($self, $xsltStreamSource, $xmlDocument) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return $self->translate($xsltStreamSource, 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputStream))->toString();
+            return java::lang::Object::jstring($self->translate($xsltStreamSource, 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
         } catch ($e) {
             die $e;
         }
@@ -96,7 +96,7 @@ sub translate_j2_2 {
     my ($self, $xsltStreamSource, $xmlStreamSource) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return $self->translate($xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream))->toString();
+            return java::lang::Object::jstring($self->translate($xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
         } catch ($e) {
             die $e;
         }
@@ -108,7 +108,7 @@ sub translate_j3_2 {
     my ($self, $resolver, $xsltStreamSource, $xmlStreamSource) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return $self->translate($resolver, $xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream))->toString();
+            return java::lang::Object::jstring($self->translate($resolver, $xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
         } catch ($e) {
             die $e;
         }
@@ -116,22 +116,22 @@ sub translate_j3_2 {
 
 sub translate {
     my ($invocant, @arguments) = @_;
-    return $invocant->translate_j3(@arguments) if scalar(@arguments) == 3;
-    return $invocant->translate_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->translate_j2(@arguments) if scalar(@arguments) == 2;
+    return translate_j3($invocant, @arguments) if scalar(@arguments) == 3;
+    return translate_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return translate_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method translate takes " . scalar(@arguments) . " arguments";
 }
 
 sub translate_j3 {
     my ($invocant, @arguments) = @_;
-    return $invocant->translate_j3_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
-    return $invocant->translate_j3_2(@arguments);
+    return translate_j3_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY')) && (!defined($arguments[2]) || (ref($arguments[2]) && ref($arguments[2]) ne 'ARRAY'));
+    return translate_j3_2($invocant, @arguments);
 }
 
 sub translate_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->translate_j2_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || (ref($arguments[1]) && ref($arguments[1]) ne 'ARRAY'));
-    return $invocant->translate_j2_2(@arguments);
+    return translate_j2_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY')) && (!defined($arguments[1]) || UNIVERSAL::isa($arguments[1], 'org::w3c::dom::Document'));
+    return translate_j2_2($invocant, @arguments);
 }
 
 
@@ -148,7 +148,7 @@ sub export {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
+use java::io::ByteArrayOutputStream ();
 use java::io::File ();
 # use java::io::OutputStream ();
 # use java::io::StringBufferInputStream ();

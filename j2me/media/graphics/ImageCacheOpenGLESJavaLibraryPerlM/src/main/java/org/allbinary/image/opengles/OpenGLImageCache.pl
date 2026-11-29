@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{imageCache} = 'org::allbinary::image::ImageCacheFactory'->getInstance();
     $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-    $self->{gl} = $org::allbinary::device::NullGL10::NULL_GL10;
+    $self->{gl} = ($org::allbinary::device::NullGL10::NULL_GL10 // java::lang::Object::jstatic('org::allbinary::device::NullGL10', 'NULL_GL10'));
     $self->{lock} = 'org::allbinary::thread::SynchObject'->new();
     $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
     $self->{renderer} = 'org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3'->new();
@@ -42,6 +42,7 @@ sub new {
 
 sub addListener {
     my ($self, $renderer) = @_;
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addListener');
         $self->{renderer} = $renderer;
 }
 
@@ -49,11 +50,13 @@ sub addListener {
 # throws Exception
 sub update {
     my ($self, $gl) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->{gl} = $gl;
         {; # synchronized ($self->{lock})
             for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
                 my $openGLESImage = ($self->{list}->{objectArray}->[$index]);
-                if ($openGLESImage != $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE) {
+                if (!java::lang::Object::jsame($openGLESImage, ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE')))
+            ) {
                     $openGLESImage->set($gl);
                 }
             }
@@ -64,6 +67,7 @@ sub update {
 # throws Exception
 sub createImage {
     my ($self, $caller, $width, $height) = @_;
+    return $self->SUPER::createImage(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::createImage');
         my $textureSize = $width;
         if ($height > $width) {
             $textureSize = $height;
@@ -76,7 +80,8 @@ sub createImage {
         my $image2 = $self->{imageCache}->get($caller, $width, $height);
         my $image = $self->{preResourceImageUtil}->encapsulate($image2);
         {; # synchronized ($self->{lock})
-            if ($image != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+            if (!java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
                 $self->{list}->add($image);
             }
         }
@@ -87,10 +92,12 @@ sub createImage {
 # throws Exception
 sub createImageFromInputStream {
     my ($self, $key, $inputStream) = @_;
+    return $self->SUPER::createImageFromInputStream(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::createImageFromInputStream');
         my $cachedImage = $self->{imageCache}->getWithKey($key);
         my $image = $self->{preResourceImageUtil}->encapsulate($cachedImage);
         {; # synchronized ($self->{lock})
-            if ($image != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
+            if (!java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
+            ) {
                 $self->{list}->add($image);
             }
         }
@@ -100,12 +107,14 @@ sub createImageFromInputStream {
 
 sub getGlP {
     my ($self) = @_;
+    return $self->SUPER::getGlP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGlP');
         return $self->{gl};
 }
 
 
 sub init {
     my ($self, $image) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         try {
             {; # synchronized ($self->{lock})
                 if ($self->{list}->contains($image)) {
@@ -120,7 +129,7 @@ sub init {
 }
 
 use java::lang::Object ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 use javax::microedition::khronos::opengles::GL10 ();
 use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();

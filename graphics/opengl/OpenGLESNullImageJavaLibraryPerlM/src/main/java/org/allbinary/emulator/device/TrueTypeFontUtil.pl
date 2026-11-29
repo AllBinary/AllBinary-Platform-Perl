@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::emulator::de
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{fontImage} = $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE;
+    $self->{fontImage} = ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE'));
 }
 
 
@@ -44,35 +44,41 @@ sub new {
 
 sub getAsTextureSize {
     my ($self, $textureSize) = @_;
+    return $self->SUPER::getAsTextureSize(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getAsTextureSize');
         die ("RuntimeException");
 }
 
 
 sub getCellSize {
     my ($self, $cellSize) = @_;
+    return $self->SUPER::getCellSize(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getCellSize');
         die ("RuntimeException");
 }
 
 
 sub getFontBitmap {
     my ($self, $filename, $fontSize, $cellSize, $basicColor) = @_;
+    return $self->SUPER::getFontBitmap(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmap');
         die ("RuntimeException");
 }
 
 
 sub saveFontAtlasAsFile {
     my ($self) = @_;
+    return $self->SUPER::saveFontAtlasAsFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::saveFontAtlasAsFile');
 }
 
 
 sub getFontBitmapGL {
     my ($self, $gl, $filename, $cellSize, $basicColor) = @_;
+    return $self->SUPER::getFontBitmapGL(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmapGL');
         die ("RuntimeException");
 }
 
 
 sub getFontWidths {
     my ($self, $filename, $fontSize) = @_;
+    return $self->SUPER::getFontWidths(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFontWidths');
         die ("RuntimeException");
 }
 

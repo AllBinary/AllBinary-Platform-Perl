@@ -38,6 +38,7 @@ sub new {
 # throws Exception
 sub getStoreName {
     my ($self) = @_;
+    return $self->SUPER::getStoreName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStoreName');
         try {
             my $helperClass = ref($self->getWorkFlowObject());
             my $method = $helperClass->getMethod("getStoreName", undef);
@@ -45,7 +46,7 @@ sub getStoreName {
             return $result;
         } catch ($e) {
             my $error = "Reflection Exception";
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "getStoreName()", $e);
             }

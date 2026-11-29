@@ -80,7 +80,8 @@ sub new {
     my $self = $class->SUPER::new($image, $sequenceArray, $width, $height, $dx, $dy, $animationBehaviorFactory);
     _init_fields($self);
         # super(...) made $self above
-        if ($animationBehaviorFactory == 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance()) {
+        if (java::lang::Object::jsame($animationBehaviorFactory, 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance())
+            ) {
             'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
         }
     return $self;
@@ -89,6 +90,7 @@ sub new {
 
 sub init {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         $self->{animationFactoryInitializationVisitor}->{dx} = $dx;
         $self->{animationFactoryInitializationVisitor}->{dy} = $dy;
 }
@@ -96,6 +98,7 @@ sub init {
 
 sub initWH {
     my ($self, $dx, $dy) = @_;
+    return $self->SUPER::initWH(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::initWH');
         $self->init($dx, $dy);
         $self->{animationFactoryInitializationVisitor}->{dx} += -$self->{animationFactoryInitializationVisitor}->{width} / 5;
         $self->{animationFactoryInitializationVisitor}->{dy} += -$self->{animationFactoryInitializationVisitor}->{height} / 5;
@@ -105,6 +108,7 @@ sub initWH {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
+    return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $sprite = $self->{animationFactorySpriteScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             return 'org::allbinary::animation::image::sprite::AllBinaryAdjustedSpriteRotationAnimation'->new($sprite, $self->getImage(), $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
@@ -117,6 +121,7 @@ sub getInstance {
 # throws Exception
 sub getInstanceAnimation {
     my ($self, $animationInterface) = @_;
+    return $self->SUPER::getInstanceAnimation(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::animation::Animation'))) && __PACKAGE__->can('SUPER::getInstanceAnimation');
         return $self->getInstance(0);
 }
 

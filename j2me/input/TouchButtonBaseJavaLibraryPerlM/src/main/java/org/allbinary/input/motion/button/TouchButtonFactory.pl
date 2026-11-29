@@ -53,14 +53,15 @@ sub defaultList {
 
 sub toggle {
     my ($self, $save, $list) = @_;
-        if ($list != 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance()) {
+        if (!java::lang::Object::jsame($list, 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance())
+            ) {
             $self->{savedList} = $list;
-            if (!$self->{saved}) {
+            if (!($self->{saved})) {
                 $self->{list} = $self->{savedList};
             }
         } else {
             if ($save) {
-                if (!$self->{saved}) {
+                if (!($self->{saved})) {
                     $self->{saved} = 1;
                     $self->{savedList} = $self->{list};
                     $self->{list} = $self->{LIST};

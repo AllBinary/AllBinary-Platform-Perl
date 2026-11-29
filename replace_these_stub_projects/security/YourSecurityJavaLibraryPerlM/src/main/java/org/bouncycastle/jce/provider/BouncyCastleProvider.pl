@@ -21,6 +21,7 @@ sub new {
 
 sub setParameter {
     my ($self, $parameterName, $parameter) = @_;
+    return $self->SUPER::setParameter(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setParameter');
 }
 
 use java::lang::Object ();

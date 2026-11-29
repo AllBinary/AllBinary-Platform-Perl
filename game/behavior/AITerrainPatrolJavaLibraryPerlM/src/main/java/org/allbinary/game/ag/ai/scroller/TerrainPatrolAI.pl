@@ -41,6 +41,7 @@ sub new {
 
 sub update {
     my ($self) = @_;
+    return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::update();
         $self->changeDirectionIfCliffReached();
 }
@@ -48,15 +49,17 @@ sub update {
 
 sub changeDirectionIfCliffReached {
     my ($self) = @_;
+    return $self->SUPER::changeDirectionIfCliffReached(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::changeDirectionIfCliffReached');
         my $list = $self->{terrainEventListener}->getList();
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $terrainEvent = $list->removeAt($index);
             my $basicTerrainInfo = $terrainEvent->getBasicTerrainInfo();
             my $angle = $basicTerrainInfo->getAngle();
-            if ($angle == $self->{DOWN}) {
+            if (java::lang::Object::jsame($angle, $self->{DOWN})
+            ) {
                 $self->nextDirection();
-                if (!$self->{isFollowLimitedByTerrain}) {
+                if (!($self->{isFollowLimitedByTerrain})) {
                     $self->{logUtil}->putF("Following Limited", $self, "onTerrainEvent");
                     $self->{isFollowLimitedByTerrain} = 1;
                 }

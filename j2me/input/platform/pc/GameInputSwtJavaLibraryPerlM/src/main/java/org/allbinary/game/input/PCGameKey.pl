@@ -35,7 +35,8 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        return "PCGameKey: " . $self->SUPER::toString();
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
+        return "PCGameKey: " . java::lang::Object::jstring($self);
 }
 
 

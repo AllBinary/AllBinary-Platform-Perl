@@ -98,33 +98,33 @@ sub getFormData {
     my ($self, $userHashMap) = @_;
         $self->{userName} = 'org::allbinary::business::user::username::UserName'->new($userHashMap)->get();
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $passwordString = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::PASSWORD));
+        my $passwordString = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD'))));
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
         if ($stringValidationUtil->isEmpty($self->{userName}) && $stringValidationUtil->isEmpty($passwordString)) {
-            $self->{userName} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME));
-            $passwordString = $stringUtil->getNonNull($userHashMap->get($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD));
+            $self->{userName} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEUSERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEUSERNAME'))));
+            $passwordString = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::REMOVABLEPASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'REMOVABLEPASSWORD'))));
         }
         my $encryption = $stringUtil->getNonNull($userHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION}));
-        my $secret = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::SECRET));
+        my $secret = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::SECRET // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'SECRET'))));
         $self->{password} = 'org::allbinary::business::user::password::Password'->new($passwordString);
-        $self->{prefixName} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::PREFIXNAME));
-        $self->{firstName} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::FIRSTNAME));
-        $self->{lastName} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::LASTNAME));
-        $self->{middleName} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::MIDDLENAME));
-        $self->{suffixName} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::SUFFIXNAME));
-        $self->{company} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::COMPANY));
-        $self->{positionAtCompany} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::POSITIONATCOMPANY));
-        $self->{mainEmail} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::MAINEMAIL));
-        $self->{secondaryEmail} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::SECONDARYEMAIL));
-        $self->{homePhone} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::HOMEPHONE));
-        $self->{cellPhone} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::CELLPHONE));
-        $self->{workPhone} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::WORKPHONE));
-        $self->{otherContact} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::OTHERCONTACT));
-        $self->{electronicDevice} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::ELECTRONICDEVICE));
-        $self->{fax} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::FAX));
-        $self->{role} = 'org::allbinary::business::user::role::UserRoleB'->getRole($userHashMap->get($org::allbinary::business::user::role::UserRoleData::NAME->toString()));
-        $self->{permissions} = $stringUtil->getNonNull($userHashMap->get($org::allbinary::business::user::UserData::PERMISSIONS));
-        if (!$stringValidationUtil->isEmpty($self->{permissions}) && ($self->{permissions} cmp 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}) == 0) {
+        $self->{prefixName} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::PREFIXNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PREFIXNAME'))));
+        $self->{firstName} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::FIRSTNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'FIRSTNAME'))));
+        $self->{lastName} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::LASTNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'LASTNAME'))));
+        $self->{middleName} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::MIDDLENAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MIDDLENAME'))));
+        $self->{suffixName} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::SUFFIXNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'SUFFIXNAME'))));
+        $self->{company} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::COMPANY // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'COMPANY'))));
+        $self->{positionAtCompany} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::POSITIONATCOMPANY // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'POSITIONATCOMPANY'))));
+        $self->{mainEmail} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::MAINEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAINEMAIL'))));
+        $self->{secondaryEmail} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::SECONDARYEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'SECONDARYEMAIL'))));
+        $self->{homePhone} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::HOMEPHONE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'HOMEPHONE'))));
+        $self->{cellPhone} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::CELLPHONE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'CELLPHONE'))));
+        $self->{workPhone} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::WORKPHONE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'WORKPHONE'))));
+        $self->{otherContact} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::OTHERCONTACT // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'OTHERCONTACT'))));
+        $self->{electronicDevice} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::ELECTRONICDEVICE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'ELECTRONICDEVICE'))));
+        $self->{fax} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::FAX // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'FAX'))));
+        $self->{role} = 'org::allbinary::business::user::role::UserRoleB'->getRole($userHashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')))));
+        $self->{permissions} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::PERMISSIONS // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PERMISSIONS'))));
+        if (!($stringValidationUtil->isEmpty($self->{permissions})) && ($self->{permissions} cmp 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}) == 0) {
             $self->{permissions} = $stringUtil->getNonNull($userHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}));
         } elsif (!defined($self->{permissions})) {
             $self->{permissions} = "No Permissions";
@@ -137,25 +137,25 @@ sub isValid {
     my ($self) = @_;
         try {
             my $valid = 1;
-            if (!'org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName})) {
+            if (!('org::allbinary::business::user::username::UserName'->getInstance()->isValid($self->{userName}))) {
                 $valid = 0;
             }
-            if (!$self->{password}->isValid()) {
+            if (!($self->{password}->isValid())) {
                 $valid = 0;
             }
             my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            if (!$stringValidationUtil->isValidRequired($self->{firstName}, 1, $org::allbinary::business::user::UserData::MAXLEN)) {
+            if (!($stringValidationUtil->isValidRequired($self->{firstName}, 1, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN'))))) {
                 $valid = 0;
             }
-            if (!$stringValidationUtil->isValidRequired($self->{lastName}, 1, $org::allbinary::business::user::UserData::MAXLEN)) {
+            if (!($stringValidationUtil->isValidRequired($self->{lastName}, 1, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN'))))) {
                 $valid = 0;
             }
-            if (!$stringValidationUtil->isValidRequired($self->{mainEmail}, 1, $org::allbinary::business::user::UserData::MAXLEN) || index($self->{mainEmail}, "\@") == -1) {
+            if (!($stringValidationUtil->isValidRequired($self->{mainEmail}, 1, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN')))) || index($self->{mainEmail}, "\@") == -1) {
                 $valid = 0;
             }
             return $valid;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VALIDATIONERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VALIDATIONERROR})) {
                 my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
                 $self->{logUtil}->put("Failed to validate form", $self, $commonStrings->{IS_VALID}, $e);
             }
@@ -171,18 +171,18 @@ sub validationInfo {
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append('org::allbinary::business::user::username::UserName'->getValidationInfo($self->{userName}));
             $stringBuffer->append($self->{password}->getValidationInfo());
-            if (!$stringValidationUtil->isValidRequired($self->{firstName}, 1, $org::allbinary::business::user::UserData::MAXLEN)) {
+            if (!($stringValidationUtil->isValidRequired($self->{firstName}, 1, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN'))))) {
                 $stringBuffer->append("Please enter a valid First Name.<br />");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{lastName}, 1, $org::allbinary::business::user::UserData::MAXLEN)) {
+            if (!($stringValidationUtil->isValidRequired($self->{lastName}, 1, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN'))))) {
                 $stringBuffer->append("Please enter a valid Last Name.<br />");
             }
-            if (!$stringValidationUtil->isValidRequired($self->{mainEmail}, 1, $org::allbinary::business::user::UserData::MAXLEN) || index($self->{mainEmail}, "\@") == -1) {
+            if (!($stringValidationUtil->isValidRequired($self->{mainEmail}, 1, ($org::allbinary::business::user::UserData::MAXLEN // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAXLEN')))) || index($self->{mainEmail}, "\@") == -1) {
                 $stringBuffer->append("Please enter a valid email address.<br />");
             }
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
@@ -480,14 +480,14 @@ sub toVector {
         $values->add($self->{otherContact});
         $values->add($self->{electronicDevice});
         $values->add($self->{fax});
-        $values->add($self->getRole()->toString());
+        $values->add(java::lang::Object::jstring($self->getRole()));
         my $userConfigurationDomDocumentMapping = 'org::allbinary::business::user::modules::configuration::UserConfigurationDomDocumentMapping'->new($self->getUserConfigurationInterface());
         $values->add($userConfigurationDomDocumentMapping->toDomDocumentString());
         $values->add($self->{permissions});
         $values->addAllList($self->{password}->toVector($self->{secret}));
         $values->add($self->{enable});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->add($time);
         $values->add($time);
         return $values;
@@ -498,32 +498,32 @@ sub toVector {
 sub toHashMap {
     my ($self) = @_;
         my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $values->put($org::allbinary::business::user::UserData::USERNAME, $self->{userName});
-        $values->put($org::allbinary::business::user::UserData::PREFIXNAME, $self->{prefixName});
-        $values->put($org::allbinary::business::user::UserData::FIRSTNAME, $self->{firstName});
-        $values->put($org::allbinary::business::user::UserData::LASTNAME, $self->{lastName});
-        $values->put($org::allbinary::business::user::UserData::MIDDLENAME, $self->{middleName});
-        $values->put($org::allbinary::business::user::UserData::SUFFIXNAME, $self->{suffixName});
-        $values->put($org::allbinary::business::user::UserData::COMPANY, $self->{company});
-        $values->put($org::allbinary::business::user::UserData::POSITIONATCOMPANY, $self->{positionAtCompany});
-        $values->put($org::allbinary::business::user::UserData::MAINEMAIL, $self->{mainEmail});
-        $values->put($org::allbinary::business::user::UserData::SECONDARYEMAIL, $self->{secondaryEmail});
-        $values->put($org::allbinary::business::user::UserData::HOMEPHONE, $self->{homePhone});
-        $values->put($org::allbinary::business::user::UserData::CELLPHONE, $self->{cellPhone});
-        $values->put($org::allbinary::business::user::UserData::WORKPHONE, $self->{workPhone});
-        $values->put($org::allbinary::business::user::UserData::OTHERCONTACT, $self->{otherContact});
-        $values->put($org::allbinary::business::user::UserData::ELECTRONICDEVICE, $self->{electronicDevice});
-        $values->put($org::allbinary::business::user::UserData::FAX, $self->{fax});
+        $values->put(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')), $self->{userName});
+        $values->put(($org::allbinary::business::user::UserData::PREFIXNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PREFIXNAME')), $self->{prefixName});
+        $values->put(($org::allbinary::business::user::UserData::FIRSTNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'FIRSTNAME')), $self->{firstName});
+        $values->put(($org::allbinary::business::user::UserData::LASTNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'LASTNAME')), $self->{lastName});
+        $values->put(($org::allbinary::business::user::UserData::MIDDLENAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MIDDLENAME')), $self->{middleName});
+        $values->put(($org::allbinary::business::user::UserData::SUFFIXNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'SUFFIXNAME')), $self->{suffixName});
+        $values->put(($org::allbinary::business::user::UserData::COMPANY // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'COMPANY')), $self->{company});
+        $values->put(($org::allbinary::business::user::UserData::POSITIONATCOMPANY // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'POSITIONATCOMPANY')), $self->{positionAtCompany});
+        $values->put(($org::allbinary::business::user::UserData::MAINEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAINEMAIL')), $self->{mainEmail});
+        $values->put(($org::allbinary::business::user::UserData::SECONDARYEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'SECONDARYEMAIL')), $self->{secondaryEmail});
+        $values->put(($org::allbinary::business::user::UserData::HOMEPHONE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'HOMEPHONE')), $self->{homePhone});
+        $values->put(($org::allbinary::business::user::UserData::CELLPHONE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'CELLPHONE')), $self->{cellPhone});
+        $values->put(($org::allbinary::business::user::UserData::WORKPHONE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'WORKPHONE')), $self->{workPhone});
+        $values->put(($org::allbinary::business::user::UserData::OTHERCONTACT // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'OTHERCONTACT')), $self->{otherContact});
+        $values->put(($org::allbinary::business::user::UserData::ELECTRONICDEVICE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'ELECTRONICDEVICE')), $self->{electronicDevice});
+        $values->put(($org::allbinary::business::user::UserData::FAX // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'FAX')), $self->{fax});
         if (defined($self->getRole())) {
-            $values->put($org::allbinary::business::user::role::UserRoleData::NAME->toString(), $self->getRole()->toString());
+            $values->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), java::lang::Object::jstring($self->getRole()));
         }
         my $userConfigurationDomDocumentMapping = 'org::allbinary::business::user::modules::configuration::UserConfigurationDomDocumentMapping'->new($self->getUserConfigurationInterface());
-        $values->put($org::allbinary::business::user::UserData::CONFIGURATION, $userConfigurationDomDocumentMapping->toDomDocumentString());
-        $values->put($org::allbinary::business::user::UserData::PERMISSIONS, $self->{permissions});
+        $values->put(($org::allbinary::business::user::UserData::CONFIGURATION // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'CONFIGURATION')), $userConfigurationDomDocumentMapping->toDomDocumentString());
+        $values->put(($org::allbinary::business::user::UserData::PERMISSIONS // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PERMISSIONS')), $self->{permissions});
         $values->putAll($self->{password}->toHashMap($self->{secret}));
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enable});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . $calendar->getTimeInMillis()->toString());
+        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
         $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }

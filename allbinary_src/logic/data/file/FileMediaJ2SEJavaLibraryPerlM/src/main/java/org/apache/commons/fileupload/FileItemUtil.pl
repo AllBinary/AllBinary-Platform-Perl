@@ -44,14 +44,14 @@ sub getString_j1_2 {
 
 sub getString {
     my ($invocant, @arguments) = @_;
-    return $invocant->getString_j1(@arguments) if scalar(@arguments) == 1;
+    return getString_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method getString takes " . scalar(@arguments) . " arguments";
 }
 
 sub getString_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->getString_j1_1(@arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
-    return $invocant->getString_j1_2(@arguments);
+    return getString_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || ref($arguments[0]) eq 'ARRAY');
+    return getString_j1_2($invocant, @arguments);
 }
 
 
@@ -72,7 +72,7 @@ sub getBytes {
                 $stringBuffer->append($fileItem->getFieldName());
                 $stringBuffer->append(" name = ");
                 $stringBuffer->append($fileItem->getName());
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, "write()");
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "write()");
             }
             $outputStream = $streamUtil->get($inputStream, $outputStream, [(0) x (16384)]);
             return $outputStream->toByteArray();
@@ -91,8 +91,8 @@ sub write {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-# use java::io::ByteArrayOutputStream ();
-# use java::io::InputStream ();
+use java::io::ByteArrayOutputStream ();
+use java::io::InputStream ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::io::StreamUtil ();
 use org::allbinary::logic::io::file::AbFile ();

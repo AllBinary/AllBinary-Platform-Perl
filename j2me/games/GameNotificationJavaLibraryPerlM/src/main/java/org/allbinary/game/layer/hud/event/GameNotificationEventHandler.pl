@@ -37,13 +37,15 @@ sub new {
 
 sub removeAllListeners {
     my ($self) = @_;
-        my $eventListenerInterface = $org::allbinary::logic::util::event::NullEventListener::NULL_EVENT_LISTENER;
+    return $self->SUPER::removeAllListeners(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllListeners');
+        my $eventListenerInterface = ($org::allbinary::logic::util::event::NullEventListener::NULL_EVENT_LISTENER // java::lang::Object::jstatic('org::allbinary::logic::util::event::NullEventListener', 'NULL_EVENT_LISTENER'));
         my $list = $self->{eventListenerInterfaceList};
         if ($list->size() > 0) {
             $eventListenerInterface = $list->{objectArray}->[0];
         }
         $self->SUPER::removeAllListeners();
-        if ($eventListenerInterface != $org::allbinary::logic::util::event::NullEventListener::NULL_EVENT_LISTENER) {
+        if (!java::lang::Object::jsame($eventListenerInterface, ($org::allbinary::logic::util::event::NullEventListener::NULL_EVENT_LISTENER // java::lang::Object::jstatic('org::allbinary::logic::util::event::NullEventListener', 'NULL_EVENT_LISTENER')))
+            ) {
             $self->addListenerInterface($eventListenerInterface);
         }
 }
@@ -58,7 +60,8 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $eventObject, $eventListenerInterface) = @_;
-        if (!$self->{enabled}) {
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::process');
+        if (!($self->{enabled})) {
             return;
         }
         my $gameNotificationListenerInterface = $eventListenerInterface;

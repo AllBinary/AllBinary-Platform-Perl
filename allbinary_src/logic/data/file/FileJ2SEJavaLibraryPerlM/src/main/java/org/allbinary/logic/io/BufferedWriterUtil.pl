@@ -56,10 +56,10 @@ sub overwrite_j2_1 {
             if ($abFileDirectory->exists()) {
             } else {
                 my $stringBuilder = 'org::allbinary::logic::string::StringMaker'->new();
-                $self->{logUtil}->putF($stringBuilder->append($self->{commonStrings}->{CREATE})->append($self->{commonLabels}->{COLON_SEP})->append($name)->toString(), $self, $self->{commonStrings}->{CREATE});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuilder->append($self->{commonStrings}->{CREATE})->append($self->{commonLabels}->{COLON_SEP})->append($name)), $self, $self->{commonStrings}->{CREATE});
                 my $result = $abFileDirectory->mkdirs();
-                $stringBuilder->delete(0, $stringBuilder->length());
-                $self->{logUtil}->putF($stringBuilder->append($self->{commonLabels}->{RESULT_})->appendboolean($result)->toString(), $self, $self->{commonStrings}->{CREATE});
+                $stringBuilder->delete(0, java::lang::Object::jstring_call($stringBuilder, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuilder->append($self->{commonLabels}->{RESULT_})->appendboolean($result)), $self, $self->{commonStrings}->{CREATE});
             }
         }
         $self->write($abFile, $data);
@@ -78,10 +78,10 @@ sub overwrite_j2_2 {
             if ($abFileDirectory->exists()) {
             } else {
                 my $stringBuilder = 'org::allbinary::logic::string::StringMaker'->new();
-                $self->{logUtil}->putF($stringBuilder->append($self->{commonStrings}->{CREATE})->append($self->{commonLabels}->{COLON_SEP})->append($name)->toString(), $self, $self->{commonStrings}->{CREATE});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuilder->append($self->{commonStrings}->{CREATE})->append($self->{commonLabels}->{COLON_SEP})->append($name)), $self, $self->{commonStrings}->{CREATE});
                 my $result = $abFileDirectory->mkdirs();
-                $stringBuilder->delete(0, $stringBuilder->length());
-                $self->{logUtil}->putF($stringBuilder->append($self->{commonLabels}->{RESULT_})->appendboolean($result)->toString(), $self, $self->{commonStrings}->{CREATE});
+                $stringBuilder->delete(0, java::lang::Object::jstring_call($stringBuilder, 'length'));
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuilder->append($self->{commonLabels}->{RESULT_})->appendboolean($result)), $self, $self->{commonStrings}->{CREATE});
             }
         }
         $self->write($abFile, $data);
@@ -89,14 +89,14 @@ sub overwrite_j2_2 {
 
 sub overwrite {
     my ($invocant, @arguments) = @_;
-    return $invocant->overwrite_j2(@arguments) if scalar(@arguments) == 2;
+    return overwrite_j2($invocant, @arguments) if scalar(@arguments) == 2;
     die "No method overwrite takes " . scalar(@arguments) . " arguments";
 }
 
 sub overwrite_j2 {
     my ($invocant, @arguments) = @_;
-    return $invocant->overwrite_j2_1(@arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]);
-    return $invocant->overwrite_j2_2(@arguments);
+    return overwrite_j2_1($invocant, @arguments) if 1 && !ref($arguments[0]) && !ref($arguments[1]);
+    return overwrite_j2_2($invocant, @arguments);
 }
 
 
@@ -112,7 +112,7 @@ sub write {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::BufferedWriter ();
-# use java::io::FileWriter ();
+use java::io::FileWriter ();
 use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::io::file::AbFileNativeUtil ();

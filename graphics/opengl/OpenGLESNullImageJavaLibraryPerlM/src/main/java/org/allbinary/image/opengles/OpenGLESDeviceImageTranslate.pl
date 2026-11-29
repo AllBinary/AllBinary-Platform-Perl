@@ -38,12 +38,14 @@ sub new {
 
 sub translate {
     my ($self, $gl, $openGLESImage, $x, $y) = @_;
+    return $self->SUPER::translate(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::translate');
         $openGLESImage->{imageProcessor}->translate($gl, $self->{translateX} + ($openGLESImage->{openGLESImageProperties}->{scaleX} * $x), $self->{translateY} + ($openGLESImage->{openGLESImageProperties}->{scaleY} * $y));
 }
 
 
 sub translate2 {
     my ($self, $gl, $openGLESImage) = @_;
+    return $self->SUPER::translate2(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::translate2');
         $openGLESImage->{imageProcessor}->translate($gl, $self->{translateX2}, $self->{translateY2});
 }
 

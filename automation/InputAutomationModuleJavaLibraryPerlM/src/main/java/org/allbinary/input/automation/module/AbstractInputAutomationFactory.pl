@@ -60,18 +60,21 @@ sub _new2 {
 
 sub getName {
     my ($self) = @_;
+    return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
         return $self->{name};
 }
 
 
 sub getConfigurationJPanel {
     my ($self) = @_;
+    return $self->SUPER::getConfigurationJPanel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getConfigurationJPanel');
         return $self->{jPanel};
 }
 
 
 sub getHelpSet {
     my ($self) = @_;
+    return $self->SUPER::getHelpSet(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHelpSet');
         return $self->{helpSet};
 }
 

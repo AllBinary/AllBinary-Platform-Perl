@@ -73,7 +73,7 @@ sub toString {
         $stringBuffer->append(ref($self));
         $stringBuffer->append(" Frame: ");
         $stringBuffer->appendlong($self->getFrame());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();

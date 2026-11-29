@@ -21,8 +21,8 @@ use parent -norequire,'org::allbinary::game::layer::AllBinaryGameLayerManager','
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{geographicMapInterfaceArray} = $org::allbinary::media::graphics::geography::map::BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    $self->{cachedGeographicMapCellTypes} = $org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    $self->{geographicMapInterfaceArray} = ($org::allbinary::media::graphics::geography::map::BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::BasicGeographicMap', 'NULL_BASIC_GEOGRAPHIC_MAP_ARRAY'));
+    $self->{cachedGeographicMapCellTypes} = ($org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'));
 }
 
 
@@ -37,12 +37,14 @@ sub new {
 
 sub getGeographicMapInterface {
     my ($self) = @_;
+    return $self->SUPER::getGeographicMapInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGeographicMapInterface');
         return $self->{geographicMapInterfaceArray};
 }
 
 
 sub setGeographicMapInterface {
     my ($self, $geographicMapInterfaceArray) = @_;
+    return $self->SUPER::setGeographicMapInterface(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setGeographicMapInterface');
         $self->{geographicMapInterfaceArray} = $geographicMapInterfaceArray;
         $self->{cachedGeographicMapCellTypes} = [(undef) x (scalar(@{$self->{geographicMapInterfaceArray}}))];
 }
@@ -50,6 +52,7 @@ sub setGeographicMapInterface {
 
 sub geographicMapCellTypeArray {
     my ($self) = @_;
+    return $self->SUPER::geographicMapCellTypeArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::geographicMapCellTypeArray');
         return $self->{cachedGeographicMapCellTypes};
 }
 

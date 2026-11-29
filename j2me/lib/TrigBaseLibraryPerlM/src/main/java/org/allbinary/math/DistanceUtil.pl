@@ -44,7 +44,7 @@ sub getDistance {
     my ($self, $x1, $y1, $x2, $y2) = @_;
         my $dx = $x1 - $x2;
         my $dy = $y1 - $y2;
-        return int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)));
+        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)))) & 0xffffffff));
 }
 
 use java::lang::Object ();

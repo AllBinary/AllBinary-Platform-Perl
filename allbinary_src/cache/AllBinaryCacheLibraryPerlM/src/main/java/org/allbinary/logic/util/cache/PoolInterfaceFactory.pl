@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $cacheableInterfaceFactoryInterface, $poolType, $cachePolicy) = @_;
-        die ("No Such PoolType: " . $poolType->toString());
+        die ("No Such PoolType: " . java::lang::Object::jstring($poolType));
 }
 
 use java::lang::Object ();

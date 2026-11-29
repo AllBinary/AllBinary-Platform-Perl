@@ -47,13 +47,13 @@ sub new {
     _init_fields($self);
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $SPACE = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-        $self->{CUSTOMIZER_NAME} = $SPACE . $org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME;
+        $self->{CUSTOMIZER_NAME} = $SPACE . ($org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData', 'NAME'));
         $self->{BODY_VIEWNAMEKEY} = $SPACE . 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{VIEWNAMEKEY};
         $self->{TITLE_VIEWNAMEKEY} = $SPACE . 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{VIEWNAMEKEY};
-        $self->{GLOBALS_NEW} = $org::allbinary::globals::GLOBALS2::NEW . $SPACE;
+        $self->{GLOBALS_NEW} = ($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW')) . $SPACE;
         $self->{GLOBALS_INSERT} = $commonStrings->{INSERT} . $SPACE;
         $self->{GLOBALS_DELETE} = $commonStrings->{DELETE} . $SPACE;
-        $self->{GLOBALS_EDIT} = $org::allbinary::globals::GLOBALS2::EDIT . $SPACE;
+        $self->{GLOBALS_EDIT} = ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT')) . $SPACE;
         $self->{GLOBALS_UPDATE} = $commonStrings->{UPDATE} . $SPACE;
     return $self;
 }
@@ -76,7 +76,7 @@ sub getPageNameHack {
         $hashMap->put([$self->{GLOBALS_UPDATE}], $ONE_EMPTY_STRING_ARRAY);
         my $replace = undef;
         my $rootViewName = $replace->all($viewName);
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("RootViewName for ObjectConfig: " . $rootViewName, $self, "getPageNameHack");
         }
         return $rootViewName;

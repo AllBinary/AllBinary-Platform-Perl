@@ -181,7 +181,7 @@ sub lastModified {
 
 sub length {
     my ($self) = @_;
-        return $self->{file}->length();
+        return java::lang::Object::jstring_call($self->{file}, 'length');
 }
 
 
@@ -278,8 +278,8 @@ sub setWritable_j1 {
 
 sub setWritable {
     my ($invocant, @arguments) = @_;
-    return $invocant->setWritable_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->setWritable_j1(@arguments) if scalar(@arguments) == 1;
+    return setWritable_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return setWritable_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method setWritable takes " . scalar(@arguments) . " arguments";
 }
 
@@ -297,8 +297,8 @@ sub setReadable_j1 {
 
 sub setReadable {
     my ($invocant, @arguments) = @_;
-    return $invocant->setReadable_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->setReadable_j1(@arguments) if scalar(@arguments) == 1;
+    return setReadable_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return setReadable_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method setReadable takes " . scalar(@arguments) . " arguments";
 }
 
@@ -316,8 +316,8 @@ sub setExecutable_j1 {
 
 sub setExecutable {
     my ($invocant, @arguments) = @_;
-    return $invocant->setExecutable_j2(@arguments) if scalar(@arguments) == 2;
-    return $invocant->setExecutable_j1(@arguments) if scalar(@arguments) == 1;
+    return setExecutable_j2($invocant, @arguments) if scalar(@arguments) == 2;
+    return setExecutable_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method setExecutable takes " . scalar(@arguments) . " arguments";
 }
 
@@ -348,7 +348,7 @@ sub getUsableSpace {
 
 sub compareTo {
     my ($self, $pathname) = @_;
-        return $self->{file}->compareTo($pathname);
+        return unpack('l', pack('L', ($self->{file}->compareTo($pathname)) & 0xffffffff));
 }
 
 
@@ -360,13 +360,13 @@ sub equals {
 
 sub hashCode {
     my ($self) = @_;
-        return $self->{file}->hashCode();
+        return unpack('l', pack('L', (java::lang::Object::jhash($self->{file})) & 0xffffffff));
 }
 
 
 sub toString {
     my ($self) = @_;
-        return $self->{file}->toString();
+        return java::lang::Object::jstring($self->{file});
 }
 
 use java::lang::Object ();

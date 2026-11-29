@@ -42,6 +42,7 @@ sub new {
 
 sub addUnit {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addUnit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addUnit');
         $self->{unitsList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
 }
@@ -49,6 +50,7 @@ sub addUnit {
 
 sub addWaypoint {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addWaypoint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addWaypoint');
         $self->{waypointsList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
 }
@@ -56,6 +58,7 @@ sub addWaypoint {
 
 sub addBase {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addBase(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addBase');
         $self->{baseList}->add($rtsLayer);
         $self->{buildingList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
@@ -64,6 +67,7 @@ sub addBase {
 
 sub addGarrison {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addGarrison(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addGarrison');
         $self->{garrisonList}->add($rtsLayer);
         $self->{buildingList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
@@ -72,6 +76,7 @@ sub addGarrison {
 
 sub addHouse {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addHouse(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addHouse');
         $self->{houseList}->add($rtsLayer);
         $self->{buildingList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
@@ -80,6 +85,7 @@ sub addHouse {
 
 sub addLab {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addLab(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addLab');
         $self->{labList}->add($rtsLayer);
         $self->{buildingList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
@@ -88,6 +94,7 @@ sub addLab {
 
 sub addFactory {
     my ($self, $rtsLayer) = @_;
+    return $self->SUPER::addFactory(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addFactory');
         $self->{factoryList}->add($rtsLayer);
         $self->{buildingList}->add($rtsLayer);
         $self->{rtsLayerList}->add($rtsLayer);
@@ -96,6 +103,7 @@ sub addFactory {
 
 sub removeUnit {
     my ($self, $gameLayer) = @_;
+    return $self->SUPER::removeUnit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeUnit');
         $self->{unitsList}->remove($gameLayer);
         $self->{rtsLayerList}->remove($gameLayer);
 }
@@ -103,6 +111,7 @@ sub removeUnit {
 
 sub removeWaypoint {
     my ($self, $gameLayer) = @_;
+    return $self->SUPER::removeWaypoint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeWaypoint');
         $self->{waypointsList}->remove($gameLayer);
         $self->{rtsLayerList}->remove($gameLayer);
 }
@@ -110,54 +119,63 @@ sub removeWaypoint {
 
 sub getUnitsList {
     my ($self) = @_;
+    return $self->SUPER::getUnitsList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUnitsList');
         return $self->{unitsList};
 }
 
 
 sub getWaypointsList {
     my ($self) = @_;
+    return $self->SUPER::getWaypointsList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWaypointsList');
         return $self->{waypointsList};
 }
 
 
 sub getBaseList {
     my ($self) = @_;
+    return $self->SUPER::getBaseList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBaseList');
         return $self->{baseList};
 }
 
 
 sub getGarrisonList {
     my ($self) = @_;
+    return $self->SUPER::getGarrisonList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGarrisonList');
         return $self->{garrisonList};
 }
 
 
 sub getHouseList {
     my ($self) = @_;
+    return $self->SUPER::getHouseList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHouseList');
         return $self->{houseList};
 }
 
 
 sub getLabList {
     my ($self) = @_;
+    return $self->SUPER::getLabList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLabList');
         return $self->{labList};
 }
 
 
 sub getFactoryList {
     my ($self) = @_;
+    return $self->SUPER::getFactoryList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFactoryList');
         return $self->{factoryList};
 }
 
 
 sub getTotalBuildings {
     my ($self) = @_;
-        return $self->{baseList}->size() + $self->{garrisonList}->size() + $self->{houseList}->size() + $self->{labList}->size() + $self->{factoryList}->size();
+    return $self->SUPER::getTotalBuildings(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotalBuildings');
+        return unpack('l', pack('L', ($self->{baseList}->size() + $self->{garrisonList}->size() + $self->{houseList}->size() + $self->{labList}->size() + $self->{factoryList}->size()) & 0xffffffff));
 }
 
 
 sub removeBuilding {
     my ($self, $layerInterface) = @_;
+    return $self->SUPER::removeBuilding(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeBuilding');
         $self->{buildingList}->add($layerInterface);
         if ($self->getBaseList()->remove($layerInterface)) {
             $self->{rtsLayerList}->remove($layerInterface);
@@ -175,8 +193,9 @@ sub removeBuilding {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
+        $stringBuffer->append(java::lang::Object::jstring($self));
         $stringBuffer->append(" Bases: ");
         $stringBuffer->appendint($self->getBaseList()->size());
         $stringBuffer->append(" Factory: ");
@@ -191,12 +210,13 @@ sub toString {
         $stringBuffer->appendint($self->getWaypointsList()->size());
         $stringBuffer->append(" Units: ");
         $stringBuffer->appendint($self->getUnitsList()->size());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
 sub getBuildingList {
     my ($self) = @_;
+    return $self->SUPER::getBuildingList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBuildingList');
         return $self->{buildingList};
 }
 

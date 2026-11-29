@@ -58,11 +58,11 @@ sub searchSingleStaticPage {
                 $stringBuffer->append($self->{searchRequest}->getParams()->getEndPage());
                 $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
                 $stringBuffer->append('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{DEFAULT});
-                my $filePath = 'org::allbinary::logic::string::regex::replace::Replace'->new('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, "%20")->all($stringBuffer->toString());
+                my $filePath = 'org::allbinary::logic::string::regex::replace::Replace'->new('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, "%20")->all(java::lang::Object::jstring($stringBuffer));
                 return $filePath;
             }
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "searchSingleStaticPage", $e);
             }
             die ("Failed retrieve Single Product Page Static");
@@ -77,7 +77,7 @@ sub searchSingleDynamicPage {
             my $str = $self->search();
             return $str->[int($self->{searchRequest}->getParams()->getStartPageInt())];
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "searchSingleDynamicPage", $e);
             }
             die ("Failed retrieve Single Product Page Dynamically");

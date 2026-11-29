@@ -61,7 +61,7 @@ sub _init_fields {
     $self->{isCheating} = 0 unless exists $self->{isCheating};
     $self->{hashtable} = $self->{stdUtil}->{NULL_TABLE};
     $self->{isSingleKeyRepeatableProcessing} = 0 unless exists $self->{isSingleKeyRepeatableProcessing};
-    $self->{gameInitializationInterfaceFactoryInterface} = $org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY;
+    $self->{gameInitializationInterfaceFactoryInterface} = ($org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::init::BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY'));
     $self->{touchButtonsPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
     $self->{touchPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
     $self->{cheatProcessor} = 'org::allbinary::game::input::NoPlayerGameInput'->getInstance();
@@ -100,7 +100,7 @@ sub _init_fields {
     $self->{menuBehavior} = undef unless exists $self->{menuBehavior};
     $self->{progressPaintable} = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getLazyInstance();
     $self->{fontHeightP} = 0 unless exists $self->{fontHeightP};
-    $self->{gameCanvasStartListener} = $org::allbinary::game::displayable::canvas::NullDemoPaintable::NULL_DEMO_PAINTABLE;
+    $self->{gameCanvasStartListener} = ($org::allbinary::game::displayable::canvas::NullDemoPaintable::NULL_DEMO_PAINTABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullDemoPaintable', 'NULL_DEMO_PAINTABLE'));
     $self->{rawGameInputProcessor} = 'org::allbinary::game::displayable::canvas::GameCanvasInputProcessor'->new($self);
     $self->{rawInputProcessor} = 'org::allbinary::game::displayable::canvas::FormInputProcessor'->new($self);
     $self->{inputProcessor} = $self->getRawGameInputProcessor();
@@ -117,7 +117,9 @@ sub new {
         $self->{gameInitializationInterfaceFactoryInterface} = $gameInitializationInterfaceFactoryInterface;
         $self->init($gameLayerManager, $buffered);
         $self->{highScoresFactoryInterface} = $highScoresFactoryInterface;
-        if ($self->{gameLayerManager}->getGameInfo()->getGameType() == $self->{gameTypeFactory}->{BOT} || $self->{gameLayerManager}->getGameInfo()->getGameType() == $self->{gameTypeFactory}->{NONE}) {
+        if (java::lang::Object::jsame($self->{gameLayerManager}->getGameInfo()->getGameType(), $self->{gameTypeFactory}->{BOT})
+             || java::lang::Object::jsame($self->{gameLayerManager}->getGameInfo()->getGameType(), $self->{gameTypeFactory}->{NONE})
+            ) {
             $self->{gameBehavior} = 'org::allbinary::game::displayable::canvas::DemoGameBehavior'->getInstance();
             $self->{menuBehavior} = 'org::allbinary::game::displayable::canvas::BaseMenuBehavior'->getInstance();
         } else {
@@ -134,15 +136,17 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         try {
             my $font = $graphics->getFont();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(int('org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font)))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint(int($font->getHeight()))->toString(), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(int('org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font)))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint(int($font->getHeight()))), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
             $self->{fontHeightP} = $font->getHeight();
             $self->{myFormUtil}->updateMeasurement($graphics);
             my $popupMenuRectangle = $self->{myFormUtil}->getPopupMenuRectangle();
             my $basicPopupMenuPaintable = ($self->getOpenMenuPaintable());
             $basicPopupMenuPaintable->init($popupMenuRectangle);
-            if ($self->getPopupMenuInputProcessor() != 'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'->getInstance()) {
+            if (!java::lang::Object::jsame($self->getPopupMenuInputProcessor(), 'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'->getInstance())
+            ) {
                 my $popupMenuInputProcessor = ($self->getPopupMenuInputProcessor());
                 $popupMenuInputProcessor->init($popupMenuRectangle);
             }
@@ -155,12 +159,14 @@ sub updateMeasurement {
 
 sub getInGameMenuBehavior {
     my ($self) = @_;
+    return $self->SUPER::getInGameMenuBehavior(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInGameMenuBehavior');
         return 'org::allbinary::game::displayable::canvas::InGameMenuBehavior'->getInstance();
 }
 
 
 sub setCurrentThread {
     my ($self) = @_;
+    return $self->SUPER::setCurrentThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setCurrentThread');
         if ('org::allbinary::J2MEUtil'->isHTML()) {
             $self->SUPER::setCurrentThreadFake();
         } else {
@@ -171,14 +177,16 @@ sub setCurrentThread {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onDisplayChangeEvent {
     my ($self, $displayChangeEvent) = @_;
+    return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
         try {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->toString())->toString(), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append(java::lang::Object::jstring('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()))), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
             $self->{myFontProcessor} = $self->{updateMyFontProcessor};
             $self->{menuBehavior}->onDisplayChangeEvent($self, $displayChangeEvent);
         } catch ($e) {
@@ -190,10 +198,12 @@ sub onDisplayChangeEvent {
 # throws Exception
 sub updateMenuFromEvent {
     my ($self, $displayChangeEvent) = @_;
+    return $self->SUPER::updateMenuFromEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::updateMenuFromEvent');
         my $formType = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->getFormType();
         my $rectangle = $self->{formUtil}->createFormRectangle();
         $self->{menuForm}->init($rectangle, $formType);
-        if ($self->{currentTouchInputFactory} != 'org::allbinary::input::motion::button::NoButtonsTouchInputFactory'->getInstance()) {
+        if (!java::lang::Object::jsame($self->{currentTouchInputFactory}, 'org::allbinary::input::motion::button::NoButtonsTouchInputFactory'->getInstance())
+            ) {
             $self->{touchButtonFactory}->toggle($self->isPaused(), $self->{currentTouchInputFactory}->getList());
         }
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
@@ -203,9 +213,10 @@ sub updateMenuFromEvent {
 # throws Exception
 sub processSleep {
     my ($self) = @_;
+    return $self->SUPER::processSleep(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processSleep');
         $self->SUPER::processSleep();
         if ('org::allbinary::media::audio::AllBinaryMediaManager'->update()) {
-            if (!$self->{primaryPlayerQueue}->process()) {
+            if (!($self->{primaryPlayerQueue}->process())) {
                 $self->{secondaryPlayerQueue}->process();
             }
         }
@@ -218,7 +229,9 @@ sub processSleep {
 # throws Exception
 sub initPopupMenu {
     my ($self) = @_;
-        if ($self->{popupMenuInputProcessor} == 'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'->getInstance()) {
+    return $self->SUPER::initPopupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initPopupMenu');
+        if (java::lang::Object::jsame($self->{popupMenuInputProcessor}, 'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'->getInstance())
+            ) {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
             my $popupMenuRectangle = $self->{myFormUtil}->getPopupMenuRectangle();
             if ($features->isFeature($self->{touchFeatureFactory}->{TOUCH_ENABLED})) {
@@ -232,6 +245,7 @@ sub initPopupMenu {
 
 sub initMenu {
     my ($self) = @_;
+    return $self->SUPER::initMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMenu');
         try {
             $self->{menuBehavior}->initMenu($self);
         } catch ($e) {
@@ -243,6 +257,7 @@ sub initMenu {
 # throws Exception
 sub initMenu2 {
     my ($self) = @_;
+    return $self->SUPER::initMenu2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMenu2');
         $self->closeMenu();
         my $formType = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->getFormType();
         my $gameLimitedCommandTextItemArrayFactory = 'org::allbinary::game::displayable::canvas::GameLimitedCommandTextItemArrayFactory'->getInstance();
@@ -257,7 +272,8 @@ sub initMenu2 {
         } else {
         }
         $self->setMenuInputProcessor($self->getPopupMenuInputProcessor());
-        if ($scrollSelectionForm != 'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'->getInstance()) {
+        if (!java::lang::Object::jsame($scrollSelectionForm, 'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'->getInstance())
+            ) {
             $self->setFormPaintable('org::allbinary::graphics::form::FormPaintable'->new($scrollSelectionForm));
         } else {
         }
@@ -267,6 +283,7 @@ sub initMenu2 {
 
 sub updateMenu {
     my ($self) = @_;
+    return $self->SUPER::updateMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateMenu');
         try {
             $self->{menuBehavior}->updateMenu($self);
         } catch ($e) {
@@ -278,6 +295,7 @@ sub updateMenu {
 # throws Exception
 sub updateMenu2 {
     my ($self) = @_;
+    return $self->SUPER::updateMenu2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateMenu2');
         my $scrollSelectionForm = $self->getMenuForm();
         $scrollSelectionForm->deleteAll();
         my $gameLimitedCommandTextItemArrayFactory = 'org::allbinary::game::displayable::canvas::GameLimitedCommandTextItemArrayFactory'->getInstance();
@@ -295,6 +313,7 @@ sub updateMenu2 {
 
 sub pause {
     my ($self) = @_;
+    return $self->SUPER::pause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pause');
         $self->{gameBehavior}->pause($self);
         $self->closeMenu();
         $self->SUPER::pause();
@@ -305,6 +324,7 @@ sub pause {
 
 sub unPause {
     my ($self) = @_;
+    return $self->SUPER::unPause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::unPause');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{gameStrings}->{UNPAUSE});
         $self->closeMenu();
         $self->{tsUtil}->gc();
@@ -316,7 +336,9 @@ sub unPause {
 
 sub isPausable {
     my ($self) = @_;
-        if ('org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance()->getUsedRunnable() == 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance()) {
+    return $self->SUPER::isPausable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPausable');
+        if (java::lang::Object::jsame('org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance()->getUsedRunnable(), 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance())
+            ) {
             return 1;
         } else {
             return 0;
@@ -327,6 +349,7 @@ sub isPausable {
 # throws Exception
 sub popupMenu {
     my ($self) = @_;
+    return $self->SUPER::popupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::popupMenu');
         $self->{menuBehavior}->popupMenu($self);
 }
 
@@ -334,6 +357,7 @@ sub popupMenu {
 # throws Exception
 sub popupMenu2 {
     my ($self) = @_;
+    return $self->SUPER::popupMenu2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::popupMenu2');
         $self->{primaryPlayerQueue}->add('org::allbinary::media::audio::SelectSound'->getInstance());
         $self->setMenuPaintable($self->getFormPaintable());
         $self->setMenuInputProcessor($self->{mainMenuInputProcessor});
@@ -345,12 +369,15 @@ sub popupMenu2 {
 # throws Exception
 sub toggleMenu {
     my ($self) = @_;
+    return $self->SUPER::toggleMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toggleMenu');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{gameStrings}->{TOGGLE_MENU});
-        if ($self->getMenuPaintable() == $self->getOpenMenuPaintable()) {
+        if (java::lang::Object::jsame($self->getMenuPaintable(), $self->getOpenMenuPaintable())
+            ) {
             $self->pause();
             $self->updateMenu();
             $self->popupMenu();
-        } elsif ($self->getMenuPaintable() == $self->getFormPaintable()) {
+        } elsif (java::lang::Object::jsame($self->getMenuPaintable(), $self->getFormPaintable())
+            ) {
             $self->{primaryPlayerQueue}->add('org::allbinary::media::audio::SelectSound'->getInstance());
             $self->unPause();
         }
@@ -359,12 +386,14 @@ sub toggleMenu {
 
 sub closeMenu {
     my ($self) = @_;
+    return $self->SUPER::closeMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::closeMenu');
         $self->{menuBehavior}->closeMenu($self);
 }
 
 
 sub closeMenu2 {
     my ($self) = @_;
+    return $self->SUPER::closeMenu2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::closeMenu2');
         $self->setMenuPaintable($self->getOpenMenuPaintable());
         $self->{basicMotionGesturesHandler}->removeListener($self->{mainMenuInputProcessor});
         $self->{gameKeyEventHandler}->removeListener($self->{mainMenuInputProcessor});
@@ -374,6 +403,7 @@ sub closeMenu2 {
 
 sub open {
     my ($self) = @_;
+    return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         $self->{basicMotionGesturesHandler}->addListenerInterface($self->{menuInputProcessor});
         $self->{gameKeyEventHandler}->addListener($self->{menuInputProcessor});
 }
@@ -381,6 +411,7 @@ sub open {
 
 sub close {
     my ($self) = @_;
+    return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->{basicMotionGesturesHandler}->removeListener($self->{menuInputProcessor});
         $self->{gameKeyEventHandler}->removeListener($self->{menuInputProcessor});
         $self->{primaryPlayerQueue}->clear();
@@ -391,6 +422,7 @@ sub close {
 # throws Exception
 sub processorInit {
     my ($self) = @_;
+    return $self->SUPER::processorInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processorInit');
         $self->setMainStateProcessor('org::allbinary::canvas::Processor'->getInstance());
         $self->setProcessGameProcessorInit();
 }
@@ -398,12 +430,14 @@ sub processorInit {
 
 sub setProcessGameProcessorInit {
     my ($self) = @_;
+    return $self->SUPER::setProcessGameProcessorInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setProcessGameProcessorInit');
         $self->setProcessGameProcessor('org::allbinary::game::displayable::canvas::GameProcessor'->new($self));
 }
 
 
 sub initSpecialPaint {
     my ($self) = @_;
+    return $self->SUPER::initSpecialPaint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initSpecialPaint');
         $self->{menuBehavior}->initSpecialPaint($self);
 }
 
@@ -411,10 +445,11 @@ sub initSpecialPaint {
 # throws Exception
 sub init {
     my ($self, $gameLayerManager, $buffered) = @_;
+    return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::init');
         $self->{gameStateTimeHelper}->setStartTimeTNT();
         $self->setHighScoreSubmitted(0);
         $self->setLayerManager($gameLayerManager);
-        if (!$buffered) {
+        if (!($buffered)) {
             my $BUFF_MESSAGE = "XXX Not Buffering Causes Concurrency Issues XXX";
             $self->{logUtil}->putF($BUFF_MESSAGE, $self, $self->{commonStrings}->{CONSTRUCTOR});
         } else {
@@ -443,6 +478,7 @@ sub init {
 
 sub notifyIntermission {
     my ($self, $enable) = @_;
+    return $self->SUPER::notifyIntermission(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::notifyIntermission');
         if ($enable) {
             $self->{startIntermissionProcessor} = $self->{realStartIntermissionProcessor};
         } else {
@@ -459,6 +495,7 @@ sub notifyIntermission {
 # throws Exception
 sub mediaInit {
     my ($self) = @_;
+    return $self->SUPER::mediaInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::mediaInit');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
 }
 
@@ -466,6 +503,7 @@ sub mediaInit {
 # throws Exception
 sub initConfigurable {
     my ($self, $abeClientInformation) = @_;
+    return $self->SUPER::initConfigurable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::initConfigurable');
         my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
         $progressCanvas->addNormalPortion(50, "Setting Configurables");
         'org::allbinary::game::init::GameInitializationUtil'->getInstance()->initGame($abeClientInformation, $self, $self->{gameInitializationInterfaceFactoryInterface});
@@ -473,7 +511,7 @@ sub initConfigurable {
         my $changedGameFeatureListener = 'org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance();
         if ($changedGameFeatureListener->isChangedFeature($gameFeatureFactory->{SOUND})) {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Sound Changing To: ")->appendboolean($features->isFeature($gameFeatureFactory->{SOUND}))->toString(), $self, "initConfigurable");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Sound Changing To: ")->appendboolean($features->isFeature($gameFeatureFactory->{SOUND}))), $self, "initConfigurable");
             $self->mediaInit();
             $changedGameFeatureListener->remove($gameFeatureFactory->{SOUND});
         }
@@ -491,6 +529,7 @@ sub initConfigurable {
 # throws Exception
 sub initApp {
     my ($self, $abeClientInformation) = @_;
+    return $self->SUPER::initApp(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::initApp');
         $self->initConfigurable($abeClientInformation);
         $self->processorInit();
         $self->{sensorGameUpdateProcessor}->process($self->{gameLayerManager});
@@ -502,6 +541,7 @@ sub initApp {
 # throws Exception
 sub initTouch {
     my ($self) = @_;
+    return $self->SUPER::initTouch(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initTouch');
         my $gameInitializedEvent = 'org::allbinary::game::init::GameInitializationUtil'->getInstance()->{EVENT};
         my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
         $gameInitializedEvent->setResourceLoadingLevel($resourceLoadingLevelFactory->{LOAD_TOUCH});
@@ -515,9 +555,11 @@ sub initTouch {
 # throws Exception
 sub updateCurrentTouchInputFactory {
     my ($self, $nextTouchInput) = @_;
-        if ($nextTouchInput != $self->{currentTouchInputFactory}) {
+    return $self->SUPER::updateCurrentTouchInputFactory(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::motion::button::BaseTouchInput'))) && __PACKAGE__->can('SUPER::updateCurrentTouchInputFactory');
+        if (!java::lang::Object::jsame($nextTouchInput, $self->{currentTouchInputFactory})
+            ) {
             $self->{currentTouchInputFactory} = $nextTouchInput;
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{currentTouchInputFactory}->toString(), $self, $self->{gameInputStrings}->{UDPATE_CURRENT_TOUCH_INPUT_FACTORY});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($self->{currentTouchInputFactory}), $self, $self->{gameInputStrings}->{UDPATE_CURRENT_TOUCH_INPUT_FACTORY});
             $self->{touchButtonFactory}->toggle($self->isPaused(), $self->{currentTouchInputFactory}->getList());
         }
 }
@@ -526,6 +568,7 @@ sub updateCurrentTouchInputFactory {
 # throws Exception
 sub updateTouch {
     my ($self) = @_;
+    return $self->SUPER::updateTouch(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTouch');
         $self->{gameBehavior}->updateTouch($self);
 }
 
@@ -533,6 +576,7 @@ sub updateTouch {
 # throws Exception
 sub updateTouch2 {
     my ($self) = @_;
+    return $self->SUPER::updateTouch2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTouch2');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ($features->isFeature($self->{touchFeatureFactory}->{AUTO_HIDE_SHOW_SCREEN_BUTTONS})) {
             if ($self->{gameLayerManager}->getGameInfo()->getCurrentLevel() - $self->getStartLevel() == 1) {
@@ -545,6 +589,7 @@ sub updateTouch2 {
 # throws Exception
 sub postInitTouch {
     my ($self) = @_;
+    return $self->SUPER::postInitTouch(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::postInitTouch');
         $self->setTouchButtonsPaintable('org::allbinary::input::motion::button::TouchButtonsPaintableFactory'->getInstance($self->{gameLayerManager}->getForegroundBasicColor()));
         $self->updateScreenButtonPaintable();
 }
@@ -552,6 +597,7 @@ sub postInitTouch {
 
 sub initCommands {
     my ($self, $cmdListener) = @_;
+    return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
         $self->addCommands();
         $self->setCommandListener($cmdListener);
@@ -560,9 +606,11 @@ sub initCommands {
 
 sub addCommands {
     my ($self) = @_;
+    return $self->SUPER::addCommands(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addCommands');
         my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
         my $myCommandsFactory = 'org::allbinary::graphics::displayable::command::MyCommandsFactory'->getInstance();
-        if ('org::allbinary::debug::DebugFactory'->getInstance() != 'org::allbinary::debug::NoDebug'->getInstance()) {
+        if (!java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+            ) {
             $self->addCommand($gameCommandsFactory->{START_TRACE});
         }
         $self->addCommand($gameCommandsFactory->{RESTART_COMMAND});
@@ -570,10 +618,10 @@ sub addCommands {
         $self->addCommand($gameCommandsFactory->{QUIT_COMMAND});
         my $isOverScan = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance()->isOverScan();
         if ('org::allbinary::J2MEUtil'->isHTML()) {
-        } elsif ($org::allbinary::game::layer::SWTUtil::isSWT) {
-        } elsif (!$isOverScan) {
+        } elsif (($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
+        } elsif (!($isOverScan)) {
             if ('org::allbinary::input::motion::button::TouchScreenFactory'->getInstance()->isTouch() && 'org::allbinary::game::configuration::InGameFeatures'->new()->isAny()) {
-                $self->addCommand($org::allbinary::game::configuration::InGameOptionsForm::DISPLAY);
+                $self->addCommand(($org::allbinary::game::configuration::InGameOptionsForm::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::configuration::InGameOptionsForm', 'DISPLAY')));
             }
             $self->addCommand($gameCommandsFactory->{SAVE});
             $self->addCommand($gameCommandsFactory->{DISPLAY_LOAD_FORM});
@@ -583,9 +631,10 @@ sub addCommands {
 
 sub itemStateChanged {
     my ($self, $item) = @_;
+    return $self->SUPER::itemStateChanged(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::itemStateChanged');
         try {
             my $itemLabel = $item->getLabel();
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{ITEM_LABEL})->append($itemLabel)->toString(), $self, "itemStateChanged");
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{ITEM_LABEL})->append($itemLabel)), $self, "itemStateChanged");
             if ((Scalar::Util::blessed($item) && $item->isa('javax::microedition::lcdui::ChoiceGroup'))) {
                 my $gameFeatureUtil = 'org::allbinary::game::configuration::feature::GameFeatureUtil'->getInstance();
                 if ($gameFeatureUtil->isExclusive($itemLabel)) {
@@ -607,12 +656,14 @@ sub itemStateChanged {
 # throws Exception
 sub updateScreenButtonPaintable {
     my ($self) = @_;
+    return $self->SUPER::updateScreenButtonPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateScreenButtonPaintable');
         $self->{gameBehavior}->updateScreenButtonPaintable($self);
 }
 
 
 sub updateScreenButtonPaintable2 {
     my ($self) = @_;
+    return $self->SUPER::updateScreenButtonPaintable2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateScreenButtonPaintable2');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ($features->isFeature($self->{touchFeatureFactory}->{AUTO_HIDE_SHOW_SCREEN_BUTTONS})) {
             $self->setTouchPaintableP($self->getTouchButtonsPaintable());
@@ -629,24 +680,28 @@ sub updateScreenButtonPaintable2 {
 
 sub getLayerManager {
     my ($self) = @_;
+    return $self->SUPER::getLayerManager(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLayerManager');
         return $self->{gameLayerManager};
 }
 
 
 sub setLayerManager {
     my ($self, $layerManager) = @_;
+    return $self->SUPER::setLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setLayerManager');
         $self->{gameLayerManager} = $layerManager;
 }
 
 
 sub isGameOver {
     my ($self) = @_;
+    return $self->SUPER::isGameOver(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isGameOver');
         return $self->{gameOver};
 }
 
 
 sub setGameOver {
     my ($self, $gameOver) = @_;
+    return $self->SUPER::setGameOver(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setGameOver');
         $self->{gameOver} = $gameOver;
 }
 
@@ -654,6 +709,7 @@ sub setGameOver {
 # throws Exception
 sub processGameOver {
     my ($self) = @_;
+    return $self->SUPER::processGameOver(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processGameOver');
         'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{commonStrings}->{START}, $self, $self->{gameStrings}->{SET_GAME_OVER});
         $self->setGameOver(1);
         $self->removePauseCommand();
@@ -664,6 +720,7 @@ sub processGameOver {
 
 sub isHighScoreSubmitted {
     my ($self) = @_;
+    return $self->SUPER::isHighScoreSubmitted(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isHighScoreSubmitted');
         return $self->{highScoreSubmitted};
 }
 
@@ -671,16 +728,18 @@ sub isHighScoreSubmitted {
 # throws Exception
 sub setHighScoreSubmitted {
     my ($self, $highScoreSubmitted) = @_;
+    return $self->SUPER::setHighScoreSubmitted(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHighScoreSubmitted');
         $self->{highScoreSubmitted} = $highScoreSubmitted;
         if ($highScoreSubmitted) {
             $self->{highScoresHelper}->setSelectedHighScores('org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance());
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("isHighScoreSubmitted: ")->appendboolean($highScoreSubmitted)->toString(), $self, "setHighScoreSubmitted");
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("isHighScoreSubmitted: ")->appendboolean($highScoreSubmitted)), $self, "setHighScoreSubmitted");
 }
 
 
 sub getGameState {
     my ($self) = @_;
+    return $self->SUPER::getGameState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameState');
         return $self->{gameState};
 }
 
@@ -688,7 +747,8 @@ sub getGameState {
 # throws Exception
 sub setGameState {
     my ($self, $gameState) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameStrings}->{GAME_STATE})->append($self->{stringUtil}->toString($gameState))->toString(), $self, $self->{gameStrings}->{SET_GAME_STATE});
+    return $self->SUPER::setGameState(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::state::GameState'))) && __PACKAGE__->can('SUPER::setGameState');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameStrings}->{GAME_STATE})->append($self->{stringUtil}->toString($gameState))), $self, $self->{gameStrings}->{SET_GAME_STATE});
         $self->{gameState} = $gameState;
         $self->{gameStateTimeHelper}->setStartTimeTNT();
         $self->updateEndGameProcessor();
@@ -700,9 +760,11 @@ sub setGameState {
 # throws Exception
 sub updateGameState {
     my ($self) = @_;
+    return $self->SUPER::updateGameState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateGameState');
         my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
         $gameAdState->processAdState($self->{gameState}, $self->{gameLayerManager}->getGameInfo()->getGameType());
-        if ($self->{gameState} != $self->{gameStateFactory}->{PLAYING_GAME_STATE}) {
+        if (!java::lang::Object::jsame($self->{gameState}, $self->{gameStateFactory}->{PLAYING_GAME_STATE})
+            ) {
             $gameAdState->processPageAdState();
         }
 }
@@ -710,7 +772,9 @@ sub updateGameState {
 
 sub updateGameKeyEventProcessor {
     my ($self) = @_;
-        if ($self->getGameState() != $self->{gameStateFactory}->{PLAYING_GAME_STATE} || $self->{isCheating}) {
+    return $self->SUPER::updateGameKeyEventProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateGameKeyEventProcessor');
+        if (!java::lang::Object::jsame($self->getGameState(), $self->{gameStateFactory}->{PLAYING_GAME_STATE})
+             || $self->{isCheating}) {
         } else {
         }
 }
@@ -718,18 +782,21 @@ sub updateGameKeyEventProcessor {
 
 sub removeAllGameKeyInputListenersOnBuild {
     my ($self) = @_;
+    return $self->SUPER::removeAllGameKeyInputListenersOnBuild(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllGameKeyInputListenersOnBuild');
         $self->removeAllGameKeyInputListeners();
 }
 
 
 sub removeAllGameKeyInputListeners {
     my ($self) = @_;
+    return $self->SUPER::removeAllGameKeyInputListeners(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllGameKeyInputListeners');
         $self->{gameBehavior}->removeAllGameKeyInputListeners($self);
 }
 
 
 sub removeAllGameKeyInputListeners2 {
     my ($self) = @_;
+    return $self->SUPER::removeAllGameKeyInputListeners2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllGameKeyInputListeners2');
         $self->{logUtil}->putF("Remove PlayerInput Listeners", $self, "removeAllGameKeyInputListeners");
         for (my $index = $self->{localPlayerGameInputList}->size() - 1; $index >= 0; $index--) {
             my $playerGameInput = $self->{localPlayerGameInputList}->get($index);
@@ -741,6 +808,7 @@ sub removeAllGameKeyInputListeners2 {
 
 sub removeKeyInputListener {
     my ($self, $playerGameInput) = @_;
+    return $self->SUPER::removeKeyInputListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::PlayerGameInput'))) && __PACKAGE__->can('SUPER::removeKeyInputListener');
         $self->{gameKeyEventHandler}->removeListener($playerGameInput);
 }
 
@@ -748,6 +816,7 @@ sub removeKeyInputListener {
 # throws Exception
 sub updateEndGameProcessor {
     my ($self) = @_;
+    return $self->SUPER::updateEndGameProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateEndGameProcessor');
         $self->{gameBehavior}->updateEndGameProcessor($self);
 }
 
@@ -755,7 +824,10 @@ sub updateEndGameProcessor {
 # throws Exception
 sub updateEndGameProcessor2 {
     my ($self) = @_;
-        if ($self->getGameState() == $self->{gameStateFactory}->{SHOW_END_RESULT_GAME_STATE} || $self->getGameState() == $self->{gameStateFactory}->{SHOW_HIGH_SCORE_GAME_STATE}) {
+    return $self->SUPER::updateEndGameProcessor2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateEndGameProcessor2');
+        if (java::lang::Object::jsame($self->getGameState(), $self->{gameStateFactory}->{SHOW_END_RESULT_GAME_STATE})
+             || java::lang::Object::jsame($self->getGameState(), $self->{gameStateFactory}->{SHOW_HIGH_SCORE_GAME_STATE})
+            ) {
             $self->setEndGameProcessor($self->{realEndGameProcessor});
         } else {
             $self->setEndGameProcessor('org::allbinary::canvas::Processor'->getInstance());
@@ -766,12 +838,14 @@ sub updateEndGameProcessor2 {
 # throws Exception
 sub buildGameInit {
     my ($self, $isPortion) = @_;
+    return $self->SUPER::buildGameInit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::buildGameInit');
 }
 
 
 # throws Exception
 sub cleanupGame {
     my ($self) = @_;
+    return $self->SUPER::cleanupGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::cleanupGame');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CLEANUP});
         my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
         $progressCanvas->addNormalPortion(10, "Cleaning Up");
@@ -784,6 +858,7 @@ sub cleanupGame {
 # throws Exception
 sub loadResourceLoadingLevel {
     my ($self, $resourceLoadingLevel) = @_;
+    return $self->SUPER::loadResourceLoadingLevel(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::resource::ResourceLoadingLevel'))) && __PACKAGE__->can('SUPER::loadResourceLoadingLevel');
         my $gameInitializedEvent = 'org::allbinary::game::init::GameInitializationUtil'->getInstance()->{EVENT};
         $gameInitializedEvent->setResourceLoadingLevel($resourceLoadingLevel);
         'org::allbinary::game::configuration::event::GameInitializedEventHandler'->getInstance()->fireEvent($gameInitializedEvent);
@@ -793,6 +868,7 @@ sub loadResourceLoadingLevel {
 # throws Exception
 sub loadResources {
     my ($self, $level) = @_;
+    return $self->SUPER::loadResources(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::loadResources');
         my $gameInitializedEvent = 'org::allbinary::game::init::GameInitializationUtil'->getInstance()->{EVENT};
         $gameInitializedEvent->setLevel($level);
         'org::allbinary::game::configuration::event::GameInitializedEventHandler'->getInstance()->fireEvent($gameInitializedEvent);
@@ -802,12 +878,14 @@ sub loadResources {
 # throws Exception
 sub updateColor {
     my ($self) = @_;
+    return $self->SUPER::updateColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateColor');
 }
 
 
 # throws Exception
 sub buildGame {
     my ($self, $portion) = @_;
+    return $self->SUPER::buildGame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::buildGame');
         $self->{screenCapture}->endRecording();
         $self->{screenCapture}->startRecording();
         my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
@@ -825,11 +903,11 @@ sub buildGame {
         $progressCanvas->addNormalPortion($portion, "Finishing..");
         $self->updateColor();
         $self->getStartIntermissionPaintable()->update();
-        if (!$self->isRunningInAnotherThread()) {
+        if (!($self->isRunningInAnotherThread())) {
             return;
         }
         $progressCanvas->addNormalPortion($portion, "Finishing...");
-        if ($self->isMainCanvas() || !$self->isInitialized()) {
+        if ($self->isMainCanvas() || !($self->isInitialized())) {
             if ($features->isFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{LOAD_ONDEMAND})) {
                 if (defined($self->getCustomCommandListener())) {
                     $progressCanvas->end();
@@ -839,7 +917,8 @@ sub buildGame {
             }
             $self->setInitialized(1);
         }
-        if ($self->getCustomCommandListener() == $javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER) {
+        if (java::lang::Object::jsame($self->getCustomCommandListener(), ($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')))
+            ) {
             $self->{logUtil}->putF("Show Game Paintable in DemoCanvas Thread", $self, $self->{BUILD_GAME});
             $self->{gameCanvasStartListener}->showGamePaintable();
         } else {
@@ -852,11 +931,12 @@ sub buildGame {
 
 sub buildGame2 {
     my ($self) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{ENABLE_PLAYER_GAME_INPUTS})->appendint($self->{localPlayerGameInputList}->size())->toString(), $self, $self->{BUILD_GAME});
+    return $self->SUPER::buildGame2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::buildGame2');
+        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{ENABLE_PLAYER_GAME_INPUTS})->appendint($self->{localPlayerGameInputList}->size())), $self, $self->{BUILD_GAME});
         my $playerGameInput = undef;
         for (my $index = $self->{localPlayerGameInputList}->size() - 1; $index >= 0; $index--) {
             $playerGameInput = $self->{localPlayerGameInputList}->get($index);
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{ENABLE_PLAYER_GAME_INPUT})->append($playerGameInput->toString())->toString(), $self, $self->{BUILD_GAME});
+            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{ENABLE_PLAYER_GAME_INPUT})->append(java::lang::Object::jstring($playerGameInput))), $self, $self->{BUILD_GAME});
             $playerGameInput->removeNonAIInputGameKeyEvents();
             $self->addKeyInputListener($playerGameInput);
         }
@@ -865,12 +945,14 @@ sub buildGame2 {
 
 sub addKeyInputListener {
     my ($self, $playerGameInput) = @_;
+    return $self->SUPER::addKeyInputListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::PlayerGameInput'))) && __PACKAGE__->can('SUPER::addKeyInputListener');
         'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->addListenerForPlayer($playerGameInput, $playerGameInput->getPlayerInputId());
 }
 
 
 sub setGameCanvasStartListener {
     my ($self, $gameCanvasStartListener) = @_;
+    return $self->SUPER::setGameCanvasStartListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setGameCanvasStartListener');
         $self->{gameCanvasStartListener} = $gameCanvasStartListener;
 }
 
@@ -878,10 +960,11 @@ sub setGameCanvasStartListener {
 # throws Exception
 sub loadState {
     my ($self) = @_;
+    return $self->SUPER::loadState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadState');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{LOAD});
         my $hashtable = $self->getLoadStateHashtable();
         if (defined($hashtable) && $hashtable->size() > 0) {
-            my $levelAsString = $hashtable->get($org::allbinary::game::GameInfo::LEVEL_NAME);
+            my $levelAsString = $hashtable->get(($org::allbinary::game::GameInfo::LEVEL_NAME // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'LEVEL_NAME')));
             my $level = int(("" . ($levelAsString)));
             my $gameInfo = $self->{gameLayerManager}->getGameInfo();
             $gameInfo->setCurrentLevel($level);
@@ -892,36 +975,41 @@ sub loadState {
 # throws Exception
 sub getLoadStateHashtable {
     my ($self) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{START_LABEL})->append($self->{stringUtil}->toString($self->{hashtable}))->toString(), $self, "getLoadStateHashtable");
+    return $self->SUPER::getLoadStateHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLoadStateHashtable');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{START_LABEL})->append($self->{stringUtil}->toString($self->{hashtable}))), $self, "getLoadStateHashtable");
         return $self->{hashtable};
 }
 
 
 sub setLoadStateHashtable {
     my ($self, $hashtable) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{START_LABEL})->append($self->{stringUtil}->toString($hashtable))->toString(), $self, "setLoadStateHashtable");
+    return $self->SUPER::setLoadStateHashtable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::setLoadStateHashtable');
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{START_LABEL})->append($self->{stringUtil}->toString($hashtable))), $self, "setLoadStateHashtable");
         $self->{hashtable} = $hashtable;
 }
 
 
 sub getCurrentStateHashtable {
     my ($self) = @_;
+    return $self->SUPER::getCurrentStateHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentStateHashtable');
         my $hashtable = $self->{stdUtil}->createHashtable();
         my $level = $self->{gameLayerManager}->getGameInfo()->getCurrentLevel();
-        $hashtable->put($org::allbinary::game::GameInfo::LEVEL_NAME->toString(), ("" . ($level)));
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("End: ")->append($self->{stringUtil}->toString($hashtable))->toString(), $self, "getCurrentStateHashtable");
+        $hashtable->put(java::lang::Object::jstring(($org::allbinary::game::GameInfo::LEVEL_NAME // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'LEVEL_NAME'))), ("" . ($level)));
+        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("End: ")->append($self->{stringUtil}->toString($hashtable))), $self, "getCurrentStateHashtable");
         return $hashtable;
 }
 
 
 sub paintGameOver {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintGameOver(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintGameOver');
         'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
 }
 
 
 sub draw {
     my ($self, $graphics) = @_;
+    return $self->SUPER::draw(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::draw');
         $self->{colorFillPaintable}->paint($graphics);
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->{gameLayerManager}->getForegroundBasicColor());
         $self->{gameSpecificPaintable}->paint($graphics);
@@ -930,12 +1018,14 @@ sub draw {
 
 sub clear {
     my ($self, $graphics) = @_;
+    return $self->SUPER::clear(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::clear');
         $self->{colorFillPaintable}->paint($graphics);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $self->{baseGameStatistics}->nextRefresh();
         $self->draw($graphics);
@@ -946,17 +1036,20 @@ sub paint {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
 }
 
 
 # throws Exception
 sub processEndLevelIntermissionGameState {
     my ($self) = @_;
+    return $self->SUPER::processEndLevelIntermissionGameState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processEndLevelIntermissionGameState');
 }
 
 
 sub nonBotPaint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::nonBotPaint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::nonBotPaint');
         $self->{endGamePaintable}->paint($graphics);
         $self->{intermissionPaintable}->paint($graphics);
         $self->paintIntermission($graphics);
@@ -966,35 +1059,41 @@ sub nonBotPaint {
 
 sub paintIntermission {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintIntermission(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintIntermission');
 }
 
 
 sub keyPressed {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
         $self->keyPressedByDevice($keyCode, 0);
 }
 
 
 sub keyReleased {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyReleased');
         $self->keyReleasedByDevice($keyCode, 0);
 }
 
 
 sub keyRepeated {
     my ($self, $keyCode) = @_;
+    return $self->SUPER::keyRepeated(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRepeated');
         $self->keyRepeatedByDevice($keyCode, 0);
 }
 
 
 sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
         $self->{inputProcessor}->keyPressedByDevice($keyCode, $deviceId);
 }
 
 
 sub keyRepeatedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyRepeatedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyRepeatedByDevice');
         if ($self->{isSingleKeyRepeatableProcessing}) {
             $self->{inputProcessor}->keyPressedByDevice($keyCode, $deviceId);
         }
@@ -1003,6 +1102,7 @@ sub keyRepeatedByDevice {
 
 sub keyReleasedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
+    return $self->SUPER::keyReleasedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyReleasedByDevice');
         $self->{inputProcessor}->keyReleasedByDevice($self, $keyCode, $deviceId);
 }
 
@@ -1010,11 +1110,13 @@ sub keyReleasedByDevice {
 # throws Exception
 sub handleRawKey {
     my ($self, $keyCode, $deviceId, $repeated) = @_;
+    return $self->SUPER::handleRawKey(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::handleRawKey');
 }
 
 
 sub endProgress {
     my ($self, $isProgress) = @_;
+    return $self->SUPER::endProgress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::endProgress');
         my $portion = 30;
         if ($isProgress && $self->isMainCanvas()) {
             my $myCommandsFactory = 'org::allbinary::graphics::displayable::command::MyCommandsFactory'->getInstance();
@@ -1023,13 +1125,14 @@ sub endProgress {
             $self->getCustomCommandListener()->commandAction($myCommandsFactory->{SET_DISPLAYABLE}, $progressCanvas);
             $portion = 4;
         }
-        return $portion;
+        return unpack('l', pack('L', ($portion) & 0xffffffff));
 }
 
 
 # throws Exception
 sub processPlayingGame {
     my ($self) = @_;
+    return $self->SUPER::processPlayingGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processPlayingGame');
         $self->{cheatProcessor}->update();
         $self->{sensorGameUpdateProcessor}->getInputSensor()->update();
         $self->{gameInputProcessor}->process();
@@ -1041,15 +1144,17 @@ sub processPlayingGame {
 # throws Exception
 sub threadInit {
     my ($self) = @_;
+    return $self->SUPER::threadInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::threadInit');
 }
 
 
 # throws Exception
 sub processGame {
     my ($self) = @_;
+    return $self->SUPER::processGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processGame');
         $self->SUPER::process();
         if ('org::allbinary::media::audio::AllBinaryMediaManager'->update()) {
-            if (!$self->{primaryPlayerQueue}->process()) {
+            if (!($self->{primaryPlayerQueue}->process())) {
                 $self->{secondaryPlayerQueue}->process();
             }
         }
@@ -1062,6 +1167,7 @@ sub processGame {
 
 sub notifyDonePainting {
     my ($self) = @_;
+    return $self->SUPER::notifyDonePainting(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::notifyDonePainting');
         {; # synchronized ($self)
             $self->{threadObjectUtil}->notifyObject($self);
         }
@@ -1071,6 +1177,7 @@ sub notifyDonePainting {
 # throws Exception
 sub shouldWait {
     my ($self) = @_;
+    return $self->SUPER::shouldWait(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::shouldWait');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ('org::allbinary::AndroidUtil'->isAndroid()) {
         } elsif ($features->isFeature($self->{openGLFeatureFactory}->{OPENGL_2D})) {
@@ -1078,7 +1185,7 @@ sub shouldWait {
             if ($features->isDefault($self->{openGLFeatureFactory}->{OPENGL})) {
                 my $openGLImageSpecificFactory = 'org::allbinary::image::opengles::OpenGLImageSpecificFactory'->getInstance();
                 while ($openGLImageSpecificFactory->{updating}) {
-                    Time::HiRes::sleep(($self->{YIELD_SLEEP}) / 1000);
+                    'java::lang::Thread'->sleep($self->{YIELD_SLEEP});
                 }
             }
         }
@@ -1087,19 +1194,22 @@ sub shouldWait {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
             my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
             $progressCanvas->addNormalPortion(50, "Game Thread");
             $self->setCurrentThread();
             $self->setRunning(1);
-            if ($self->getCustomCommandListener() == $javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER) {
-                Time::HiRes::sleep(($self->{YIELD_SLEEP}) / 1000);
+            if (java::lang::Object::jsame($self->getCustomCommandListener(), ($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')))
+            ) {
+                'java::lang::Thread'->sleep($self->{YIELD_SLEEP});
             }
             $self->shouldWait();
             $self->threadInit();
-            if ($self->getCustomCommandListener() == $javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER) {
-                Time::HiRes::sleep(($self->{YIELD_SLEEP}) / 1000);
+            if (java::lang::Object::jsame($self->getCustomCommandListener(), ($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')))
+            ) {
+                'java::lang::Thread'->sleep($self->{YIELD_SLEEP});
             }
             $self->open();
             my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
@@ -1116,6 +1226,7 @@ sub run {
 # throws Exception
 sub run2 {
     my ($self) = @_;
+    return $self->SUPER::run2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run2');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         if ($features->isDefault($self->{openGLFeatureFactory}->{OPENGL_AS_GAME_THREAD}) || 'org::allbinary::J2MEUtil'->isHTML()) {
             if ($features->isDefault($self->{openGLFeatureFactory}->{OPENGL_AS_GAME_THREAD})) {
@@ -1148,6 +1259,7 @@ sub run2 {
 # throws Exception
 sub run3 {
     my ($self) = @_;
+    return $self->SUPER::run3(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run3');
         $self->{loopTimeHelper}->setStartTime($self->{gameTickTimeDelayHelper}->setStartTime());
         $self->{gameTickDisplayInfoSingleton}->update();
         $self->processGame();
@@ -1157,13 +1269,15 @@ sub run3 {
 
 sub setRunning {
     my ($self, $running) = @_;
+    return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->SUPER::setRunning($running);
         try {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
             if ($running) {
             } else {
-                if ($features->isDefault($self->{openGLFeatureFactory}->{OPENGL}) || $org::allbinary::game::layer::SWTUtil::isSWT) {
-                    if ($self->{gameLayerManager}->getGameInfo()->getGameType() != $self->{gameTypeFactory}->{BOT}) {
+                if ($features->isDefault($self->{openGLFeatureFactory}->{OPENGL}) || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
+                    if (!java::lang::Object::jsame($self->{gameLayerManager}->getGameInfo()->getGameType(), $self->{gameTypeFactory}->{BOT})
+            ) {
                         my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
                         $currentDisplayableFactory->clearRunnable();
                     }
@@ -1179,8 +1293,9 @@ sub setRunning {
 # throws Exception
 sub end {
     my ($self) = @_;
+    return $self->SUPER::end(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::end');
         $self->{screenCapture}->endRecording();
-        $self->{baseGameStatistics}->add('org::allbinary::logic::string::StringMaker'->new()->append($self->{baseGameStatistics}->toString())->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE})->toString());
+        $self->{baseGameStatistics}->add(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self->{baseGameStatistics}))->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE})));
         $self->{baseGameStatistics}->init();
         $self->{gameKeyEventHandler}->removeListener($self->{cheatProcessor});
         $self->close();
@@ -1192,6 +1307,7 @@ sub end {
 # throws Exception
 sub endGameThread {
     my ($self) = @_;
+    return $self->SUPER::endGameThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endGameThread');
         'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance()->removeListener($self);
         'org::allbinary::game::displayable::GameLevelDisplayChangeEventListenersFactory'->getInstance()->clear();
         my $gameAdState = $self->{gameAdStateFactory}->getCurrentInstance();
@@ -1201,6 +1317,7 @@ sub endGameThread {
 
 sub createHighScore {
     my ($self, $score) = @_;
+    return $self->SUPER::createHighScore(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createHighScore');
         my $gameInfo = $self->{gameLayerManager}->getGameInfo();
         return 'org::allbinary::game::score::HighScore'->new(0, "NONE", 'org::allbinary::game::GameInfo'->new($gameInfo->getGameType(), $gameInfo->getGameMode(), 'org::allbinary::game::PlayerTypesFactory'->getInstance()->{PLAYER_TYPE_ONE}, 0, 0), $score);
 }
@@ -1209,6 +1326,7 @@ sub createHighScore {
 # throws Exception
 sub setHighScore {
     my ($self, $abeClientInformation, $name, $score, $autoSubmit, $isLast) = @_;
+    return $self->SUPER::setHighScore(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::setHighScore');
         $self->{gameBehavior}->setHighScore($abeClientInformation, $self, $name, $score, $autoSubmit, $isLast);
 }
 
@@ -1216,6 +1334,7 @@ sub setHighScore {
 # throws Exception
 sub setHighScore2 {
     my ($self, $abeClientInformation, $name, $score, $autoSubmit, $isLast) = @_;
+    return $self->SUPER::setHighScore2(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::setHighScore2');
         my $highScore = $self->createHighScore($score);
         my $textBox = 'org::allbinary::game::score::displayable::HighScoreTextBox'->new($self->{highScoresFactoryInterface}, $self->{highScoresHelper}, $abeClientInformation, $self->{gameLayerManager}->getGameInfo(), $self->getCustomCommandListener(), $name, $highScore, $self->{gameLayerManager}->getBackgroundBasicColor(), $self->{gameLayerManager}->getForegroundBasicColor());
         if ($isLast) {
@@ -1229,108 +1348,126 @@ sub setHighScore2 {
 
 sub getGameStateTimeHelper {
     my ($self) = @_;
+    return $self->SUPER::getGameStateTimeHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameStateTimeHelper');
         return $self->{gameStateTimeHelper};
 }
 
 
 sub setInitialized {
     my ($self, $initialized) = @_;
+    return $self->SUPER::setInitialized(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setInitialized');
         $self->{initialized} = $initialized;
 }
 
 
 sub isInitialized {
     my ($self) = @_;
+    return $self->SUPER::isInitialized(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isInitialized');
         return $self->{initialized};
 }
 
 
 sub getSourceId {
     my ($self) = @_;
-        return $org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::id;
+    return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
+        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::id) & 0xffffffff));
 }
 
 
 sub setProgressPaintable {
     my ($self, $paintable) = @_;
+    return $self->SUPER::setProgressPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::PaintableInterface'))) && __PACKAGE__->can('SUPER::setProgressPaintable');
         $self->{progressPaintable} = $paintable;
 }
 
 
 sub getStartIntermissionInterface {
     my ($self) = @_;
+    return $self->SUPER::getStartIntermissionInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartIntermissionInterface');
         return $self->{startIntermissionInterface};
 }
 
 
 sub getEndLevelIntermissionInterface {
     my ($self) = @_;
+    return $self->SUPER::getEndLevelIntermissionInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndLevelIntermissionInterface');
         return $self->{endLevelIntermissionInterface};
 }
 
 
 sub setTouchPaintableP {
     my ($self, $paintable) = @_;
+    return $self->SUPER::setTouchPaintableP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setTouchPaintableP');
         $self->{touchPaintable} = $paintable;
 }
 
 
 sub getTouchPaintableP {
     my ($self) = @_;
+    return $self->SUPER::getTouchPaintableP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTouchPaintableP');
         return $self->{touchPaintable};
 }
 
 
 sub setEndGamePaintable {
     my ($self, $endGamePaintable) = @_;
+    return $self->SUPER::setEndGamePaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setEndGamePaintable');
         $self->{endGamePaintable} = $endGamePaintable;
 }
 
 
 sub getEndGamePaintable {
     my ($self) = @_;
+    return $self->SUPER::getEndGamePaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndGamePaintable');
         return $self->{endGamePaintable};
 }
 
 
 sub setIntermissionPaintable {
     my ($self, $intermissionPaintable) = @_;
+    return $self->SUPER::setIntermissionPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setIntermissionPaintable');
         $self->{intermissionPaintable} = $intermissionPaintable;
 }
 
 
 sub getIntermissionPaintable {
     my ($self) = @_;
+    return $self->SUPER::getIntermissionPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getIntermissionPaintable');
         return $self->{intermissionPaintable};
 }
 
 
 sub getEndGameInfoP {
     my ($self) = @_;
+    return $self->SUPER::getEndGameInfoP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndGameInfoP');
         return $self->{endGameInfo};
 }
 
 
 sub setHighScoresPaintable {
     my ($self, $highScoresPaintable) = @_;
+    return $self->SUPER::setHighScoresPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setHighScoresPaintable');
         $self->{highScoresPaintable} = $highScoresPaintable;
 }
 
 
 sub getHighScoresPaintable {
     my ($self) = @_;
+    return $self->SUPER::getHighScoresPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHighScoresPaintable');
         return $self->{highScoresPaintable};
 }
 
 
 sub getRealHighScoresPaintable {
     my ($self) = @_;
+    return $self->SUPER::getRealHighScoresPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRealHighScoresPaintable');
         return $self->{realHighScoresPaintable};
 }
 
 
 sub clearPlayerGameInputList {
     my ($self) = @_;
+    return $self->SUPER::clearPlayerGameInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clearPlayerGameInputList');
         my $playerGameInput = undef;
         for (my $index = $self->{localPlayerGameInputList}->size() - 1; $index >= 0; $index--) {
             $playerGameInput = $self->{localPlayerGameInputList}->get($index);
@@ -1342,240 +1479,280 @@ sub clearPlayerGameInputList {
 
 sub addPlayerGameInput {
     my ($self, $playerGameInput) = @_;
+    return $self->SUPER::addPlayerGameInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::PlayerGameInput'))) && __PACKAGE__->can('SUPER::addPlayerGameInput');
         $self->{localPlayerGameInputList}->add($playerGameInput);
 }
 
 
 sub setMenuInputProcessor {
     my ($self, $menuInputProcessor) = @_;
+    return $self->SUPER::setMenuInputProcessor(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMenuInputProcessor');
         $self->{menuInputProcessor} = $menuInputProcessor;
 }
 
 
 sub getMenuInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getMenuInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMenuInputProcessor');
         return $self->{menuInputProcessor};
 }
 
 
 sub getMenuForm {
     my ($self) = @_;
+    return $self->SUPER::getMenuForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMenuForm');
         return $self->{menuForm};
 }
 
 
 sub setMenuForm {
     my ($self, $menuForm) = @_;
+    return $self->SUPER::setMenuForm(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::ScrollSelectionForm'))) && __PACKAGE__->can('SUPER::setMenuForm');
         $self->{menuForm} = $menuForm;
 }
 
 
 sub getStartLevel {
     my ($self) = @_;
-        return $self->{startLevel};
+    return $self->SUPER::getStartLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartLevel');
+        return unpack('l', pack('L', ($self->{startLevel}) & 0xffffffff));
 }
 
 
 sub setStartLevel {
     my ($self, $startLevel) = @_;
+    return $self->SUPER::setStartLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setStartLevel');
         $self->{startLevel} = $startLevel;
 }
 
 
 sub setTouchButtonsPaintable {
     my ($self, $touchButtonsPaintable) = @_;
+    return $self->SUPER::setTouchButtonsPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setTouchButtonsPaintable');
         $self->{touchButtonsPaintable} = $touchButtonsPaintable;
 }
 
 
 sub getTouchButtonsPaintable {
     my ($self) = @_;
+    return $self->SUPER::getTouchButtonsPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTouchButtonsPaintable');
         return $self->{touchButtonsPaintable};
 }
 
 
 sub setGameInputProcessor {
     my ($self, $gameInputProcessor) = @_;
+    return $self->SUPER::setGameInputProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::canvas::Processor'))) && __PACKAGE__->can('SUPER::setGameInputProcessor');
         $self->{gameInputProcessor} = $gameInputProcessor;
 }
 
 
 sub getGameInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getGameInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameInputProcessor');
         return $self->{gameInputProcessor};
 }
 
 
 sub setEndGameProcessor {
     my ($self, $endGameProcessor) = @_;
+    return $self->SUPER::setEndGameProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::canvas::Processor'))) && __PACKAGE__->can('SUPER::setEndGameProcessor');
         $self->{endGameProcessor} = $endGameProcessor;
 }
 
 
 sub getEndGameProcessor {
     my ($self) = @_;
+    return $self->SUPER::getEndGameProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndGameProcessor');
         return $self->{endGameProcessor};
 }
 
 
 sub setEndGameStatePaintable {
     my ($self, $endGameStatePaintable) = @_;
+    return $self->SUPER::setEndGameStatePaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setEndGameStatePaintable');
         $self->{endGameStatePaintable} = $endGameStatePaintable;
 }
 
 
 sub getEndGameStatePaintable {
     my ($self) = @_;
+    return $self->SUPER::getEndGameStatePaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndGameStatePaintable');
         return $self->{endGameStatePaintable};
 }
 
 
 sub setNonBotPaintableP {
     my ($self, $nonBotPaintable) = @_;
+    return $self->SUPER::setNonBotPaintableP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setNonBotPaintableP');
         $self->{nonBotPaintable} = $nonBotPaintable;
 }
 
 
 sub getNonBotPaintableP {
     my ($self) = @_;
+    return $self->SUPER::getNonBotPaintableP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNonBotPaintableP');
         return $self->{nonBotPaintable};
 }
 
 
 sub setStartIntermissionPaintable {
     my ($self, $startIntermissionPaintable) = @_;
+    return $self->SUPER::setStartIntermissionPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::InitUpdatePaintable'))) && __PACKAGE__->can('SUPER::setStartIntermissionPaintable');
         $self->{startIntermissionPaintable} = $startIntermissionPaintable;
 }
 
 
 sub getStartIntermissionPaintable {
     my ($self) = @_;
+    return $self->SUPER::getStartIntermissionPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartIntermissionPaintable');
         return $self->{startIntermissionPaintable};
 }
 
 
 sub setMainStateProcessor {
     my ($self, $mainStateProcessor) = @_;
+    return $self->SUPER::setMainStateProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::canvas::Processor'))) && __PACKAGE__->can('SUPER::setMainStateProcessor');
         $self->{mainStateProcessor} = $mainStateProcessor;
 }
 
 
 sub getMainStateProcessor {
     my ($self) = @_;
+    return $self->SUPER::getMainStateProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMainStateProcessor');
         return $self->{mainStateProcessor};
 }
 
 
 sub setProcessGameProcessor {
     my ($self, $processGameProcessor) = @_;
+    return $self->SUPER::setProcessGameProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::canvas::Processor'))) && __PACKAGE__->can('SUPER::setProcessGameProcessor');
         $self->{processGameProcessor} = $processGameProcessor;
 }
 
 
 sub getProcessGameProcessor {
     my ($self) = @_;
+    return $self->SUPER::getProcessGameProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getProcessGameProcessor');
         return $self->{processGameProcessor};
 }
 
 
 sub setOpenMenuPaintable {
     my ($self, $openMenuPaintable) = @_;
+    return $self->SUPER::setOpenMenuPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setOpenMenuPaintable');
         $self->{openMenuPaintable} = $openMenuPaintable;
 }
 
 
 sub getOpenMenuPaintable {
     my ($self) = @_;
+    return $self->SUPER::getOpenMenuPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOpenMenuPaintable');
         return $self->{openMenuPaintable};
 }
 
 
 sub setPopupMenuInputProcessor {
     my ($self, $popupMenuInputProcessor) = @_;
+    return $self->SUPER::setPopupMenuInputProcessor(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPopupMenuInputProcessor');
         $self->{popupMenuInputProcessor} = $popupMenuInputProcessor;
 }
 
 
 sub getPopupMenuInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getPopupMenuInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPopupMenuInputProcessor');
         return $self->{popupMenuInputProcessor};
 }
 
 
 sub getSensorGameUpdateProcessor {
     my ($self) = @_;
+    return $self->SUPER::getSensorGameUpdateProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSensorGameUpdateProcessor');
         return $self->{sensorGameUpdateProcessor};
 }
 
 
 sub getRawGameInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getRawGameInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRawGameInputProcessor');
         return $self->{rawGameInputProcessor};
 }
 
 
 sub getRawInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getRawInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRawInputProcessor');
         return $self->{rawInputProcessor};
 }
 
 
 sub setInputProcessor {
     my ($self, $inputProcessor) = @_;
+    return $self->SUPER::setInputProcessor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::InputProcessor'))) && __PACKAGE__->can('SUPER::setInputProcessor');
         $self->{inputProcessor} = $inputProcessor;
 }
 
 
 sub getInputProcessor {
     my ($self) = @_;
+    return $self->SUPER::getInputProcessor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputProcessor');
         return $self->{inputProcessor};
 }
 
 
 sub setMenuPaintable {
     my ($self, $menuPaintable) = @_;
+    return $self->SUPER::setMenuPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setMenuPaintable');
         $self->{menuPaintable} = $menuPaintable;
 }
 
 
 sub getMenuPaintable {
     my ($self) = @_;
+    return $self->SUPER::getMenuPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMenuPaintable');
         return $self->{menuPaintable};
 }
 
 
 sub setFormPaintable {
     my ($self, $formPaintable) = @_;
+    return $self->SUPER::setFormPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setFormPaintable');
         $self->{formPaintable} = $formPaintable;
 }
 
 
 sub getFormPaintable {
     my ($self) = @_;
+    return $self->SUPER::getFormPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormPaintable');
         return $self->{formPaintable};
 }
 
 
 sub setGameSpecificPaintableP {
     my ($self, $gameSpecificPaintable) = @_;
+    return $self->SUPER::setGameSpecificPaintableP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::paint::Paintable'))) && __PACKAGE__->can('SUPER::setGameSpecificPaintableP');
         $self->{gameSpecificPaintable} = $gameSpecificPaintable;
 }
 
 
 sub getGameSpecificPaintableP {
     my ($self) = @_;
+    return $self->SUPER::getGameSpecificPaintableP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameSpecificPaintableP');
         return $self->{gameSpecificPaintable};
 }
 
 
 sub isSingleThread {
     my ($self) = @_;
-        return 'org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed() || $org::allbinary::game::layer::SWTUtil::isSWT;
+    return $self->SUPER::isSingleThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isSingleThread');
+        return 'org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed() || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'));
 }
 
 
 sub isRunningInAnotherThread {
     my ($self) = @_;
+    return $self->SUPER::isRunningInAnotherThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunningInAnotherThread');
         my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
         my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
         if ($features->isDefault($openGLFeatureFactory->{OPENGL_AS_GAME_THREAD})) {
@@ -1588,18 +1765,21 @@ sub isRunningInAnotherThread {
 
 sub getType {
     my ($self) = @_;
-        return $org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE;
+    return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
+        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE) & 0xffffffff));
 }
 
 
 sub getTitle {
     my ($self) = @_;
+    return $self->SUPER::getTitle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTitle');
         return $self->SUPER::getTitle();
 }
 
 
 sub isPaused {
     my ($self) = @_;
+    return $self->SUPER::isPaused(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPaused');
         return $self->SUPER::isPaused();
 }
 

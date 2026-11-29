@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub createPropertiesSimulated {
     my ($class) = @_;
-        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new($org::allbinary::animation::transition::shake::NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER, $org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION, 0, 'org::allbinary::game::layer::WaypointBehaviorBase'->new());
+        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new(($org::allbinary::animation::transition::shake::NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER // java::lang::Object::jstatic('org::allbinary::animation::transition::shake::NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER')), ($org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION // java::lang::Object::jstatic('org::allbinary::media::AllBinaryNoVibration', 'NO_VIBRATION')), 0, 'org::allbinary::game::layer::WaypointBehaviorBase'->new());
 }
 
 

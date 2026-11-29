@@ -43,7 +43,8 @@ sub new {
 
 sub addListener {
     my ($self, $completeMotionGestureInputEventListener) = @_;
-        if (!$self->{list}->contains($completeMotionGestureInputEventListener)) {
+    return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addListener');
+        if (!($self->{list}->contains($completeMotionGestureInputEventListener))) {
             $self->{list}->add($completeMotionGestureInputEventListener);
         }
 }
@@ -51,6 +52,7 @@ sub addListener {
 
 sub removeAllListeners {
     my ($self) = @_;
+    return $self->SUPER::removeAllListeners(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllListeners');
         $self->{list}->clear();
         $self->SUPER::removeAllListeners();
 }
@@ -58,6 +60,7 @@ sub removeAllListeners {
 
 sub removeListener {
     my ($self, $eventListenerInterface) = @_;
+    return $self->SUPER::removeListener(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::removeListener');
         $self->{list}->remove($eventListenerInterface);
         $self->SUPER::removeListener($eventListenerInterface);
 }
@@ -66,6 +69,7 @@ sub removeListener {
 # throws Exception
 sub fireEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::fireEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::fireEvent');
         for (my $index = $self->{list}->size(); --$index >= 0; ) {
             try {
                 my $completeMotionGestureInputEventListener = $self->{list}->{objectArray}->[$index];
@@ -81,6 +85,7 @@ sub fireEvent {
 # throws Exception
 sub process {
     my ($self, $eventObject, $eventListenerInterface) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::logic::util::event::EventListenerInterface'))) && __PACKAGE__->can('SUPER::process');
         my $completeMotionGestureInputEventListenerInterface = $eventListenerInterface;
         $completeMotionGestureInputEventListenerInterface->onCompleteMotionGestureInputEvent($eventObject);
 }

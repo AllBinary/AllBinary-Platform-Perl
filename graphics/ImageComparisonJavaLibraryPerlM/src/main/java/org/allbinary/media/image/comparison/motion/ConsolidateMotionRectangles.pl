@@ -45,6 +45,7 @@ sub new {
 
 sub consolidateMotionRectangles {
     my ($self) = @_;
+    return $self->SUPER::consolidateMotionRectangles(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::consolidateMotionRectangles');
         my $vector = $self->getVector();
         $self->{logUtil}->putF("Start - Size Before: " . $vector->size(), $self, "consolidateMotionRectangleConstraints");
         my $removeVector = 'org::allbinary::util::BasicArrayListD'->new();
@@ -70,6 +71,7 @@ sub consolidateMotionRectangles {
 
 sub remove {
     my ($self, $removeVector) = @_;
+    return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::remove');
         my $vector = $self->getVector();
         my $size = $removeVector->size();
         for (my $index = 0; $index < $size; $index++) {

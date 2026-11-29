@@ -38,6 +38,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
+    return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             $self->{midletActivity}->onShowProgress(0, $self->{FADE_IN_HALF});
         } catch ($e) {

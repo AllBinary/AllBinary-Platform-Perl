@@ -170,7 +170,7 @@ sub toStringAt {
             $stringBuffer->appendlong(int($self->{totalRefreshes} / $totalTime));
             $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

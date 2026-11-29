@@ -49,10 +49,11 @@ sub new {
 # throws Exception
 sub setValue {
     my ($self, $value) = @_;
-        if ($self->{value} != $value) {
+        if (!java::lang::Object::jsame($self->{value}, $value)
+            ) {
             my $oldValue = $self->{value};
             $self->{value} = $value;
-            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($self, 'org::allbinary::logic::string::StringMaker'->new()->append($self->{name})->append(" value: from: ")->appendint(int(int($oldValue)))->append(" to ")->appendint(int(int($self->{value})))->toString()));
+            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($self, java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{name})->append(" value: from: ")->appendint(int(int($oldValue)))->append(" to ")->appendint(int(int($self->{value}))))));
         }
 }
 
@@ -133,7 +134,7 @@ sub toString {
         $stringBuffer->appendint(int(int($self->getDefaultValue())));
         $stringBuffer->append(" Modifiable: ");
         $stringBuffer->appendboolean($self->isModifiable());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

@@ -17,6 +17,7 @@ sub new {
 
 sub isCollision {
     my ($self, $myLayer, $myLayer2) = @_;
+    return $self->SUPER::isCollision(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::isCollision');
         if ($myLayer2->getXP() >= $myLayer->getX2() || $myLayer2->getYP() >= $myLayer->getY2() || $myLayer2->getX2() <= $myLayer->getXP() || $myLayer2->getY2() <= $myLayer->getYP()) {
             return 0;
         } else {

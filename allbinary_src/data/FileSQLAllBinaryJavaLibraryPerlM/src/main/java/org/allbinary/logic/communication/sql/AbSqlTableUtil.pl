@@ -69,7 +69,7 @@ sub getOutputStream {
     my ($self, $backupPath, $tableName) = @_;
         try {
             my $fileName = $tableName . $self->{EXTENSION};
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{SAVING} . $tableName, $self, $self->{METHOD_GET_OUTPUT_STREAM});
             }
             my $backupFilePath = 'org::allbinary::logic::io::path::AbPath'->new($backupPath, $fileName);
@@ -82,7 +82,7 @@ sub getOutputStream {
             my $outputStream = 'org::allbinary::logic::io::AbFileOutputStream'->new($backupFile);
             return $outputStream;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put("Create File", $self, $self->{METHOD_GET_OUTPUT_STREAM}, $e);
             }
             return undef;
@@ -101,14 +101,14 @@ sub backupFile {
             $stringBuffer->append($backupPath);
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
             $stringBuffer->append($time);
-            my $backupAbPath = 'org::allbinary::logic::io::path::AbPath'->new($stringBuffer->toString());
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $stringBuffer->delete(0, $stringBuffer->length());
+            my $backupAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer));
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($self->{SAVING_BACKUP_PATH});
                 $stringBuffer->append($backupAbPath->toFileSystemString());
                 $stringBuffer->append($self->{FILE_LABEL});
                 $stringBuffer->append($fileName);
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_BACKUP_FILE});
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_BACKUP_FILE});
             }
             'org::allbinary::logic::io::file::directory::Directory'->create($backupAbPath);
             my $backupFileBak = 'org::allbinary::logic::io::file::AbFile'->createAbFile($backupAbPath->toFileSystemString());
@@ -116,7 +116,7 @@ sub backupFile {
             'org::allbinary::logic::io::file::FileUtil'->getInstance()->copy($path, $backupAbPath);
             return 1;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{METHOD_BACKUP_FILE}, $e);
             }
             return 0;
@@ -143,7 +143,7 @@ sub convertNewLines {
         if ($lastIndex < length($value)) {
             $stringBuffer->append(substr($value, $lastIndex, (length($value)) - ($lastIndex)));
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 
@@ -154,19 +154,19 @@ sub backupTable {
             my $count = 0;
             my $sqlStatement = $self->{sqlStrings}->{SELECT_ALL_FROM} . $tableName;
             my $path = 'org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{BACKUP_PATH};
-            if (!'org::allbinary::logic::io::file::directory::Directory'->create('org::allbinary::logic::io::path::AbPath'->new($path))) {
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (!('org::allbinary::logic::io::file::directory::Directory'->create('org::allbinary::logic::io::path::AbPath'->new($path)))) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                     $self->{logUtil}->putF($self->{ERROR_CREATING} . $path, $self, $self->{METHOD_BACKUP_TABLE});
                 }
             }
             my $rset = $abSqlTable->executeSQLStatement($sqlStatement);
             my $rsmd = $rset->getMetaData();
             my $colNum = $rsmd->getColumnCount();
-            my $QUERY_START = ""->append($self->{sqlStrings}->{INSERT_INTO})->append($tableName)->append($self->{sqlStrings}->{VALUES})->toString();
+            my $QUERY_START = java::lang::Object::jstring('java::lang::StringBuilder'->new()->append($self->{sqlStrings}->{INSERT_INTO})->append($tableName)->append($self->{sqlStrings}->{VALUES}));
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             my $outputStream = $self->getOutputStream($path, $tableName);
             while ($rset->next()) {
-                $stringBuffer->delete(0, $stringBuffer->length());
+                $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($QUERY_START);
                 for (my $i = 1; $i < $colNum; $i++) {
                     my $value = $rset->getString($i);
@@ -175,8 +175,8 @@ sub backupTable {
                 }
                 $stringBuffer->append($rset->getString($colNum));
                 $stringBuffer->append($self->{END});
-                my $sqlStatementLine = $stringBuffer->toString();
-                if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+                my $sqlStatementLine = java::lang::Object::jstring($stringBuffer);
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                     $self->{logUtil}->putF($self->{APPENDING} . $sqlStatementLine, $self, $self->{METHOD_BACKUP_TABLE});
                 }
                 $outputStream->write([unpack("C*", $sqlStatementLine)]);
@@ -184,7 +184,7 @@ sub backupTable {
             'org::allbinary::logic::io::StreamUtil'->getInstance()->close($outputStream);
             return $self->{TABLE_LABEL} . $tableName . $self->{BACKUP_SUCCESS};
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put("Backup Table Failed\nSQL Statement", $self, $self->{METHOD_BACKUP_TABLE}, $e);
             }
             return $self->{TABLE_LABEL} . $tableName . " Backup Failed";
@@ -200,7 +200,7 @@ sub restoreTable {
             my $current = int($portion->getCurrent());
             if ($current == 0) {
                 if ('org::allbinary::logic::io::file::directory::Directory'->create('org::allbinary::logic::io::path::AbPath'->new($path))) {
-                    if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                         $self->{logUtil}->putF($self->{ERROR_CREATING} . $path, $self, $self->{METHOD_RESTORE_TABLE});
                     }
                 }
@@ -221,8 +221,8 @@ sub restoreTable {
             $stringBuffer->append($start);
             $stringBuffer->append($self->{DASH});
             $stringBuffer->append($end);
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD_RESTORE_TABLE});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_RESTORE_TABLE});
             }
             $bufferedLineReader->readUpToLines($start);
             my $line = $self->{stringUtil}->{EMPTY_STRING};
@@ -236,21 +236,22 @@ sub restoreTable {
             $stringBuffer->append($self->{TABLE_LABEL});
             $stringBuffer->append($tableName);
             $stringBuffer->append($self->{PORTION_RESTORED});
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->put("Restore Table Failed\nSQL Statement", $self, $self->{METHOD_RESTORE_TABLE}, $e);
             }
             my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
             $stringBuffer->append($self->{TABLE_LABEL});
             $stringBuffer->append($tableName);
             $stringBuffer->append(" Restoration Failed");
-            return $stringBuffer->toString();
+            return java::lang::Object::jstring($stringBuffer);
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
+use java::lang::StringBuilder ();
 use org::allbinary::logic::string::StringMaker ();
 # use java::sql::ResultSet ();
 # use java::sql::ResultSetMetaData ();

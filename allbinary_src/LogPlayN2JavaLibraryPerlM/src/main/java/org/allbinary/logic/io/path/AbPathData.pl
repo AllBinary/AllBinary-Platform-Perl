@@ -49,12 +49,12 @@ sub getExtensionIndex {
         my $indexOfFileExtensionDelmiter = rindex($filePath, $self->{EXTENSION_SEP});
         my $indexOfLatDelimiter = rindex($filePath, $self->{SEPARATORCHAR});
         if ($indexOfFileExtensionDelmiter < 0) {
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         }
         if ($indexOfFileExtensionDelmiter < $indexOfLatDelimiter) {
-            return -1;
+            return unpack('l', pack('L', (-1) & 0xffffffff));
         }
-        return $indexOfFileExtensionDelmiter;
+        return unpack('l', pack('L', ($indexOfFileExtensionDelmiter) & 0xffffffff));
 }
 
 

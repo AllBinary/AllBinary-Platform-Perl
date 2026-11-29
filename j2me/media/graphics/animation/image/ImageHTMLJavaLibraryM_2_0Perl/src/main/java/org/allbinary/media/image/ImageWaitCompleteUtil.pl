@@ -39,6 +39,7 @@ sub new {
 # throws Exception
 sub waitForImage {
     my ($self, $image, $name) = @_;
+    return $self->SUPER::waitForImage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::waitForImage');
         $self->{timeDelayHelper}->setStartTimeTNT();
         $self->waitForATime($image, $name, $self->{timeDelayHelper});
 }
@@ -47,6 +48,7 @@ sub waitForImage {
 # throws Exception
 sub handleTimeout {
     my ($self, $name) = @_;
+    return $self->SUPER::handleTimeout(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::handleTimeout');
         if ($self->{timeDelayHelper}->isTimeTNT()) {
             die ("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
         }
@@ -56,14 +58,15 @@ sub handleTimeout {
 # throws Exception
 sub waitForATime {
     my ($self, $image, $name, $timeDelayHelper) = @_;
+    return $self->SUPER::waitForATime(@_[1..$#_]) if (@_ != 4 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::time::TimeDelayHelper'))) && __PACKAGE__->can('SUPER::waitForATime');
         my $playnImage = $image;
         my $playnCoreImage = $playnImage->getImage();
-        while (!$playnCoreImage->isReady() || $playnCoreImage->width() + $playnCoreImage->height() <= 0) {
+        while (!($playnCoreImage->isReady()) || $playnCoreImage->width() + $playnCoreImage->height() <= 0) {
             if ($timeDelayHelper->isTimeTNT()) {
                 die ("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
             }
         }
-        if (!$image->isReady()) {
+        if (!($image->isReady())) {
             $image->init($image->getImage());
         }
 }
@@ -72,6 +75,7 @@ sub waitForATime {
 # throws Exception
 sub waitForAll {
     my ($self) = @_;
+    return $self->SUPER::waitForAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::waitForAll');
         $self->{allTimeDelayHelper}->setStartTimeTNT();
         my $hashtable = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->getHashtableP();
         my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);

@@ -33,7 +33,7 @@ sub _init_fields {
     $self->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE} = undef unless exists $self->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE};
     $self->{START_LINE_ROAD_CELL_TYPE} = undef unless exists $self->{START_LINE_ROAD_CELL_TYPE};
     $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE} = undef unless exists $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE};
-    $self->{FINISH_LINE_ROAD_CELL_TYPE} = $org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+    $self->{FINISH_LINE_ROAD_CELL_TYPE} = ($org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'));
 }
 
 
@@ -62,25 +62,31 @@ sub new {
 
 sub getStartType {
     my ($self) = @_;
-        return $self->{START_LINE_ROAD_CELL_TYPE}->getType();
+    return $self->SUPER::getStartType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartType');
+        return unpack('l', pack('L', ($self->{START_LINE_ROAD_CELL_TYPE}->getType()) & 0xffffffff));
 }
 
 
 sub getEndType {
     my ($self) = @_;
-        return $self->{FINISH_LINE_ROAD_CELL_TYPE}->getType();
+    return $self->SUPER::getEndType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndType');
+        return unpack('l', pack('L', ($self->{FINISH_LINE_ROAD_CELL_TYPE}->getType()) & 0xffffffff));
 }
 
 
 sub getEmptyType {
     my ($self) = @_;
-        return $self->{EMPTY_CELL_TYPE}->getType();
+    return $self->SUPER::getEmptyType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmptyType');
+        return unpack('l', pack('L', ($self->{EMPTY_CELL_TYPE}->getType()) & 0xffffffff));
 }
 
 
 sub isPath {
     my ($self, $cellType) = @_;
-        if ($cellType != $self->{EMPTY_CELL_TYPE} && $cellType != $self->{EASY_CELL_TYPE}) {
+    return $self->SUPER::isPath(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellType'))) && __PACKAGE__->can('SUPER::isPath');
+        if (!java::lang::Object::jsame($cellType, $self->{EMPTY_CELL_TYPE})
+             && !java::lang::Object::jsame($cellType, $self->{EASY_CELL_TYPE})
+            ) {
             return 1;
         }
         return 0;

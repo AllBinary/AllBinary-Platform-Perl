@@ -71,7 +71,7 @@ sub update {
         $stringBuffer->appendint(int(int($gameConfiguration->getValue())));
         $stringBuffer->append($self->{TO});
         $stringBuffer->appendint(int(int($value)));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{UPDATE});
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{UPDATE});
         $gameConfiguration->setValue($value);
 }
 
@@ -86,7 +86,7 @@ sub setDefault {
         $stringBuffer->append($gameConfiguration->getName());
         $stringBuffer->append($self->{TO});
         $stringBuffer->appendint(int(int($gameConfiguration->getDefaultValue())));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "setDefault");
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "setDefault");
         $gauge->setValue(int($gameConfiguration->getDefaultValue()) - int($gameConfiguration->getMinValue()));
         $gameConfiguration->setValue($gameConfiguration->getDefaultValue());
 }
@@ -97,7 +97,8 @@ sub updateChallange {
     my ($self, $gameOptionsForm, $gameConfiguration) = @_;
         my $gameConfigurationSingleton = 'org::allbinary::game::configuration::GameConfigurationSingleton'->getInstance();
         my $gameConfigurationCentral = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance();
-        if ($gameConfiguration == $gameConfigurationCentral->{CHALLENGE_LEVEL}) {
+        if (java::lang::Object::jsame($gameConfiguration, $gameConfigurationCentral->{CHALLENGE_LEVEL})
+            ) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateChallange");
             $gameConfigurationCentral->{COLLIDE_DAMAGE}->setValue($gameConfiguration->getValue());
             $gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->setValue($gameConfiguration->getValue());
@@ -110,13 +111,17 @@ sub updateChallange {
                     my $gauge = $item;
                     my $name = $item->getLabel();
                     my $nextGameConfiguration = $gameConfigurationSingleton->getInstanceByName($name);
-                    if ($nextGameConfiguration == $gameConfigurationCentral->{COLLIDE_DAMAGE}) {
+                    if (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{COLLIDE_DAMAGE})
+            ) {
                         $gauge->setValue(int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue()) - int($gameConfiguration->getMinValue()));
-                    } elsif ($nextGameConfiguration == $gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}) {
+                    } elsif (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL})
+            ) {
                         $gauge->setValue(int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue()) - int($gameConfiguration->getMinValue()));
-                    } elsif ($nextGameConfiguration == $gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}) {
+                    } elsif (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL})
+            ) {
                         $gauge->setValue(int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue()) - int($gameConfiguration->getMinValue()));
-                    } elsif ($nextGameConfiguration == $gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}) {
+                    } elsif (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL})
+            ) {
                         $gauge->setValue(int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue()) - int($gameConfiguration->getMinValue()));
                     }
                 }
@@ -136,7 +141,7 @@ sub updateCompetitionValue {
 
 sub getCompetitionValue {
     my ($self) = @_;
-        return $self->{COMPETITION_VALUE};
+        return unpack('l', pack('L', ($self->{COMPETITION_VALUE}) & 0xffffffff));
 }
 
 use java::lang::Object ();

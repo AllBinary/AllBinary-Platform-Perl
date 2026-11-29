@@ -70,6 +70,7 @@ sub new {
 
 sub addRow {
     my ($self, $htmlRow) = @_;
+    return $self->SUPER::addRow(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addRow');
         if ($self->{numberOfColumns} < $htmlRow->getNumberOfColumns()) {
             $self->{numberOfColumns} = $htmlRow->getNumberOfColumns();
         }
@@ -79,6 +80,7 @@ sub addRow {
 
 sub toString {
     my ($self) = @_;
+    return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
@@ -98,7 +100,7 @@ sub toString {
         $result .= $self->{END};
         my $size = $self->{htmlRowsVector}->size();
         for (my $i = 0; $i < $size; $i++) {
-            $result .= $self->{htmlRowsVector}->get($i)->toString();
+            $result .= java::lang::Object::jstring($self->{htmlRowsVector}->get($i));
             $result .= " ";
         }
         $result .= $self->{ENDTAG};

@@ -37,6 +37,7 @@ sub new {
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         for (my $index = scalar(@{$self->{paintableArray}}) - 1; $index >= 0; $index--) {
             $self->{paintableArray}->[$index]->paint($graphics);
         }
@@ -45,6 +46,7 @@ sub paint {
 
 sub paintThreed {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
         for (my $index = scalar(@{$self->{paintableArray}}) - 1; $index >= 0; $index--) {
             $self->{paintableArray}->[$index]->paintThreed($graphics);
         }

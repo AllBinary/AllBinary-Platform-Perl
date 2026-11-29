@@ -21,7 +21,8 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if ($org::allbinary::configuration::ApplicationConfiguration::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
+        if (java::lang::Object::jsame($org::allbinary::configuration::ApplicationConfiguration::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+            ) {
             $org::allbinary::configuration::ApplicationConfiguration::instance = 'org::allbinary::configuration::ApplicationConfiguration'->new();
         }
         return $org::allbinary::configuration::ApplicationConfiguration::instance;
@@ -76,16 +77,16 @@ sub read {
         } else {
             die ("Invalid ShowTitleBar ActivityConfiguration");
         }
-        $self->{logUtil}->putF("Read Configuration: " . $self->toString(), $self, "read");
+        $self->{logUtil}->putF("Read Configuration: " . java::lang::Object::jstring($self), $self, "read");
 }
 
 
 # throws Exception
 sub write {
     my ($self) = @_;
-        my $closeable = $org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE;
+        my $closeable = ($org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE // java::lang::Object::jstatic('org::allbinary::logic::io::NullCloseable', 'NULL_CLOSEABLE'));
         try {
-            $self->{logUtil}->putF("Write Configuration: " . $self->toString(), $self, "write");
+            $self->{logUtil}->putF("Write Configuration: " . java::lang::Object::jstring($self), $self, "write");
             my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
             my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
             my $dataOutputStream = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
@@ -117,10 +118,11 @@ sub write {
 # throws Exception
 sub update {
     my ($self, $gameFeature) = @_;
-        if ($gameFeature == 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN}) {
+        if (java::lang::Object::jsame($gameFeature, 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN})
+            ) {
             my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
             if ($features->isFeature($gameFeature)) {
-                if (!$self->isFullscreen()) {
+                if (!($self->isFullscreen())) {
                     $self->setFullscreen(1);
                     $self->write();
                 }
@@ -179,13 +181,13 @@ sub toString {
         $stringBuffer->appendboolean($self->isProgressBarView());
         $stringBuffer->append(" isShowTitleBar: ");
         $stringBuffer->appendboolean($self->isShowTitleBar());
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::Closeable ();
-# use java::io::InputStream ();
+use java::io::InputStream ();
 # use java::io::OutputStream ();
 use org::allbinary::game::configuration::feature::Feature ();
 use org::allbinary::game::configuration::feature::Features ();

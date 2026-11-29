@@ -37,7 +37,7 @@ sub new {
 
 sub _new1 {
     my ($class, @arguments) = @_;
-    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return _new1_1($class, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::user::commerce::money::Money'));
     return _new1_2($class, @arguments) if 1 && !ref($arguments[0]);
     return _new1_3($class, @arguments);
 }
@@ -93,7 +93,7 @@ sub isValid {
 
 sub add_j1_1 {
     my ($self, $moreMoney) = @_;
-        $self->add($moreMoney->toString());
+        $self->add(java::lang::Object::jstring($moreMoney));
 }
 
 
@@ -104,14 +104,14 @@ sub add_j1_2 {
 
 sub add {
     my ($invocant, @arguments) = @_;
-    return $invocant->add_j1(@arguments) if scalar(@arguments) == 1;
+    return add_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method add takes " . scalar(@arguments) . " arguments";
 }
 
 sub add_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->add_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->add_j1_2(@arguments);
+    return add_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::allbinary::business::user::commerce::money::Money'));
+    return add_j1_2($invocant, @arguments);
 }
 
 
@@ -134,14 +134,14 @@ sub multiply_j1_2 {
 
 sub multiply {
     my ($invocant, @arguments) = @_;
-    return $invocant->multiply_j1(@arguments) if scalar(@arguments) == 1;
+    return multiply_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method multiply takes " . scalar(@arguments) . " arguments";
 }
 
 sub multiply_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->multiply_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->multiply_j1_2(@arguments);
+    return multiply_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
+    return multiply_j1_2($invocant, @arguments);
 }
 
 
@@ -151,14 +151,14 @@ sub convertUnitsTo {
         if (($currency cmp $self->{DEFAULT_CURRENCY}) == 0) {
             my $dollar = int($self->{units}) / 100;
             my $cents = int($self->{units}) - ($dollar * 100);
-            $stringBuffer->append($dollar->toString());
+            $stringBuffer->append(java::lang::Object::jstring($dollar));
             $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
             if ($cents < 10) {
                 $stringBuffer->append('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
             }
-            $stringBuffer->append($cents->toString());
+            $stringBuffer->append(java::lang::Object::jstring($cents));
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

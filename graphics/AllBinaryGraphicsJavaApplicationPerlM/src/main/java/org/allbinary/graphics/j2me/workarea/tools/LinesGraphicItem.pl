@@ -181,21 +181,21 @@ sub addPoint_j1_1 {
 sub addPoint_j1_2 {
     my ($self, $point) = @_;
         $self->{points}->getPoints()->add($point);
-        $self->{logUtil}->putF($point->toString(), $self, "addPoint");
-        $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new($point->toString()));
+        $self->{logUtil}->putF(java::lang::Object::jstring($point), $self, "addPoint");
+        $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new(java::lang::Object::jstring($point)));
         $self->{treeNode}->add($self->{pointTreeNodeVector}->get($self->{pointTreeNodeVector}->size() - 1));
 }
 
 sub addPoint {
     my ($invocant, @arguments) = @_;
-    return $invocant->addPoint_j1(@arguments) if scalar(@arguments) == 1;
+    return addPoint_j1($invocant, @arguments) if scalar(@arguments) == 1;
     die "No method addPoint takes " . scalar(@arguments) . " arguments";
 }
 
 sub addPoint_j1 {
     my ($invocant, @arguments) = @_;
-    return $invocant->addPoint_j1_1(@arguments) if 1 && (!defined($arguments[0]) || (ref($arguments[0]) && ref($arguments[0]) ne 'ARRAY'));
-    return $invocant->addPoint_j1_2(@arguments);
+    return addPoint_j1_1($invocant, @arguments) if 1 && (!defined($arguments[0]) || UNIVERSAL::isa($arguments[0], 'org::w3c::dom::NodeList'));
+    return addPoint_j1_2($invocant, @arguments);
 }
 
 
@@ -241,7 +241,7 @@ sub duplicatePoints {
             my $point = $list->get($index);
             if (defined($point)) {
                 $self->{points}->getPoints()->add('org::allbinary::graphics::PointFactory'->getInstance()->createXY($point->getX(), $point->getY()));
-                $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new($point->toString()));
+                $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new(java::lang::Object::jstring($point)));
                 $self->{treeNode}->add($self->{pointTreeNodeVector}->get($self->{pointTreeNodeVector}->size() - 1));
             }
         }
@@ -340,11 +340,13 @@ sub mouseClicked {
     my ($self, $mouseEvent, $x, $y) = @_;
         try {
             my $mousePoint = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
-            if (($mouseEvent->getModifiers() & $mouseEvent->{BUTTON1_MASK}) == $mouseEvent->{BUTTON1_MASK}) {
+            if (java::lang::Object::jsame(($mouseEvent->getModifiers() & $mouseEvent->{BUTTON1_MASK}), $mouseEvent->{BUTTON1_MASK})
+            ) {
                 my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mousePoint->getX() / $x, $mousePoint->getY() / $y);
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Added: " . $point->toString());
+                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Added: " . java::lang::Object::jstring($point));
                 $self->addPoint($point);
-            } elsif (($mouseEvent->getModifiers() & $mouseEvent->{BUTTON3_MASK}) == $mouseEvent->{BUTTON3_MASK}) {
+            } elsif (java::lang::Object::jsame(($mouseEvent->getModifiers() & $mouseEvent->{BUTTON3_MASK}), $mouseEvent->{BUTTON3_MASK})
+            ) {
                 'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Removed");
                 $self->removePoint();
             }

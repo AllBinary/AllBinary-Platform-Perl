@@ -31,6 +31,7 @@ sub new {
 
 sub fetchHighScores {
     my ($self, $gameInfo, $highScoresResultsListener) = @_;
+    return $self->SUPER::fetchHighScores(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::GameInfo'))) && __PACKAGE__->can('SUPER::fetchHighScores');
         $self->{logUtil}->putF("Getting Local HighScores", $self, $self->{FETCH});
         $self->fetchHighScoresPreload($gameInfo, $highScoresResultsListener, 1);
 }
@@ -38,6 +39,7 @@ sub fetchHighScores {
 
 sub fetchHighScoresPreload {
     my ($self, $gameInfo, $highScoresResultsListener, $preload) = @_;
+    return $self->SUPER::fetchHighScoresPreload(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::GameInfo'))) && __PACKAGE__->can('SUPER::fetchHighScoresPreload');
         try {
             $self->{highScoresArray}->[0] = 'org::allbinary::game::score::RecordStoreHighScores'->getInstance($self->{abeClientInformation}, $gameInfo, $self->{TOP}, $self->{PERSONAL_HIGH_SCORES}, $self->{SCORES}, 'org::allbinary::game::score::ScoreComparator'->new(1));
             $highScoresResultsListener->setHighScoresArray($self->{highScoresArray});
@@ -49,6 +51,7 @@ sub fetchHighScoresPreload {
 
 sub createHighScoresHelper {
     my ($self) = @_;
+    return $self->SUPER::createHighScoresHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHighScoresHelper');
         return 'org::allbinary::game::score::HighScoresHelper2'->new();
 }
 

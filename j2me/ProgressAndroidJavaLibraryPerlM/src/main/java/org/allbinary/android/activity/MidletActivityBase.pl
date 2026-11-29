@@ -29,56 +29,66 @@ sub new {
 
 sub onGameFeatureChange {
     my ($self, $gameFeatureEvent) = @_;
+    return $self->SUPER::onGameFeatureChange(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::configuration::event::GameFeatureEvent'))) && __PACKAGE__->can('SUPER::onGameFeatureChange');
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
+    return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
 }
 
 
 sub onGameInitialized {
     my ($self, $gameInitializedEvent) = @_;
+    return $self->SUPER::onGameInitialized(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::configuration::event::GameInitializedEvent'))) && __PACKAGE__->can('SUPER::onGameInitialized');
 }
 
 
 # throws Exception
 sub onSetProgress {
     my ($self, $value, $text) = @_;
+    return $self->SUPER::onSetProgress(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::onSetProgress');
 }
 
 
 # throws Exception
 sub onDismissProgress {
     my ($self, $animationSequence) = @_;
+    return $self->SUPER::onDismissProgress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDismissProgress');
 }
 
 
 # throws Exception
 sub onShowProgress {
     my ($self, $indeterminate, $animationSequence) = @_;
+    return $self->SUPER::onShowProgress(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::onShowProgress');
 }
 
 
 sub getRootView {
     my ($self) = @_;
+    return $self->SUPER::getRootView(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRootView');
         die ("RuntimeException");
 }
 
 
 sub getView {
     my ($self) = @_;
+    return $self->SUPER::getView(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getView');
         die ("RuntimeException");
 }
 
 
 sub setKeyInputView {
     my ($self, $keyInputView) = @_;
+    return $self->SUPER::setKeyInputView(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setKeyInputView');
 }
 
 
 sub onGenericMotionEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onGenericMotionEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onGenericMotionEvent');
         die ("RuntimeException");
 }
 

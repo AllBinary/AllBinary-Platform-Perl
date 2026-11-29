@@ -31,6 +31,7 @@ sub new {
 # throws Exception
 sub getInstanceWeaponLayer {
     my ($self, $sourceLayerInterface, $x, $y, $z, $angle, $otherAngle, $weaponProperties, $scoreable) = @_;
+    return $self->SUPER::getInstanceWeaponLayer(@_[1..$#_]) if (@_ != 9 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[7]) && !UNIVERSAL::isa($_[7], 'org::allbinary::game::combat::weapon::WeaponProperties')) || (defined($_[8]) && !UNIVERSAL::isa($_[8], 'org::allbinary::game::score::ScoreableInterface'))) && __PACKAGE__->can('SUPER::getInstanceWeaponLayer');
         my $weaponLayer = $self->SUPER::getNextInstance();
         $weaponLayer->initXYZ($x, $y, $z);
         $weaponLayer->init($sourceLayerInterface, $angle, $otherAngle, $weaponProperties, $scoreable);

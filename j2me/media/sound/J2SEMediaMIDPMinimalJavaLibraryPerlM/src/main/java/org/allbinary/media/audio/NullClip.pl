@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_CONTROL, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::NullJ2SEControl'->new($javax::sound::sampled::BooleanControl::Type->{MUTE}) };
+tie our $NULL_CONTROL, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::NullJ2SEControl'->new(($javax::sound::sampled::BooleanControl::Type // java::lang::Object::jstatic('javax::sound::sampled::BooleanControl', 'Type'))->{MUTE}) };
 
 sub new {
     my ($class) = @_;
@@ -106,7 +106,7 @@ sub isActive {
 
 sub getFormat {
     my ($self) = @_;
-        return $org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT;
+        return ($org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT // java::lang::Object::jstatic('org::allbinary::media::audio::NullAudioFormat', 'NULL_AUDIO_FORMAT'));
 }
 
 
@@ -148,7 +148,7 @@ sub getLevel {
 
 sub getLineInfo {
     my ($self) = @_;
-        return 'javax::sound::sampled::DataLine::Info'->new(ref($self), $org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT);
+        return 'javax::sound::sampled::DataLine::Info'->new(ref($self), ($org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT // java::lang::Object::jstatic('org::allbinary::media::audio::NullAudioFormat', 'NULL_AUDIO_FORMAT')));
 }
 
 
@@ -159,9 +159,9 @@ sub open_j0 {
 
 sub open {
     my ($invocant, @arguments) = @_;
-    return $invocant->open_j4(@arguments) if scalar(@arguments) == 4;
-    return $invocant->open_j1(@arguments) if scalar(@arguments) == 1;
-    return $invocant->open_j0(@arguments) if scalar(@arguments) == 0;
+    return open_j4($invocant, @arguments) if scalar(@arguments) == 4;
+    return open_j1($invocant, @arguments) if scalar(@arguments) == 1;
+    return open_j0($invocant, @arguments) if scalar(@arguments) == 0;
     die "No method open takes " . scalar(@arguments) . " arguments";
 }
 
@@ -207,10 +207,10 @@ sub removeLineListener {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::IOException ();
-# use javax::sound::sampled::AudioFormat ();
-# use javax::sound::sampled::AudioInputStream ();
+use javax::sound::sampled::AudioFormat ();
+use javax::sound::sampled::AudioInputStream ();
 # use javax::sound::sampled::BooleanControl ();
-# use javax::sound::sampled::Clip ();
+use javax::sound::sampled::Clip ();
 # use javax::sound::sampled::Control ();
 # use javax::sound::sampled::Control ();
 # use javax::sound::sampled::DataLine ();

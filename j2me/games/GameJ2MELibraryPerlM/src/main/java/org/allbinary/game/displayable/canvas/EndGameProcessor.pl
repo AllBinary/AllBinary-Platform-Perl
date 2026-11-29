@@ -40,18 +40,22 @@ sub new {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         if ($self->{gameCanvas}->isHighScoreSubmitted()) {
             if ($self->{gameCanvas}->getGameStateTimeHelper()->isElapsedTNT($self->{WAIT})) {
-                if ($self->{gameCanvas}->getGameState() == $self->{gameStateFactory}->{SHOW_END_RESULT_GAME_STATE}) {
+                if (java::lang::Object::jsame($self->{gameCanvas}->getGameState(), $self->{gameStateFactory}->{SHOW_END_RESULT_GAME_STATE})
+            ) {
                     my $highScoresBase = $self->{gameCanvas}->{highScoresHelper};
                     my $highScores = $highScoresBase->getSelectedHighScores();
-                    if ($highScores != 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance()) {
+                    if (!java::lang::Object::jsame($highScores, 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance())
+            ) {
                         $highScoresBase->selectHighScores();
                         $self->{gameCanvas}->getRealHighScoresPaintable()->setHighScores($highScores);
                         $self->{gameCanvas}->setGameState($self->{gameStateFactory}->{SHOW_HIGH_SCORE_GAME_STATE});
                         $self->{gameCanvas}->setHighScoresPaintable($self->{gameCanvas}->getRealHighScoresPaintable());
                     }
-                } elsif ($self->{gameCanvas}->getGameState() == $self->{gameStateFactory}->{SHOW_HIGH_SCORE_GAME_STATE}) {
+                } elsif (java::lang::Object::jsame($self->{gameCanvas}->getGameState(), $self->{gameStateFactory}->{SHOW_HIGH_SCORE_GAME_STATE})
+            ) {
                     $self->{gameCanvas}->setGameState($self->{gameStateFactory}->{SHOW_END_RESULT_GAME_STATE});
                     $self->{gameCanvas}->setHighScoresPaintable('org::allbinary::graphics::paint::NullPaintable'->getInstance());
                 }

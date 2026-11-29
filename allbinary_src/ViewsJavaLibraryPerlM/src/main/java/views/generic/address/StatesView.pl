@@ -38,16 +38,16 @@ sub new {
 sub toXmlNode {
     my ($self, $document) = @_;
         try {
-            my $node = $document->createElement($org::allbinary::business::user::address::StreetAddressData::STATES);
+            my $node = $document->createElement(($org::allbinary::business::user::address::StreetAddressData::STATES // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STATES')));
             my $statesFile = 'org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{LINEDATAPATH} . "states.txt";
             my $lineReader = 'org::allbinary::logic::io::LineReader'->new($statesFile);
             while ($lineReader->hasNext()) {
                 my $option = $lineReader->next();
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $org::allbinary::business::user::address::StreetAddressData::STATE, $option));
+                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::address::StreetAddressData::STATE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STATE')), $option));
             }
             return $node;
         } catch ($e) {
-            if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             return undef;

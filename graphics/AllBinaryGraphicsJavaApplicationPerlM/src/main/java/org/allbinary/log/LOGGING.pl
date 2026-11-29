@@ -58,7 +58,7 @@ sub new {
 
 sub contains {
     my ($class, $logType) = @_;
-        return $org::allbinary::log::LOGGING::logging->contains($logType->toString());
+        return $org::allbinary::log::LOGGING::logging->contains(java::lang::Object::jstring($logType));
 }
 
 

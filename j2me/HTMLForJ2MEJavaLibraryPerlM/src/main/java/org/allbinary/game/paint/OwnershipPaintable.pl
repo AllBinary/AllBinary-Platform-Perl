@@ -29,7 +29,7 @@ sub _init_fields {
     $self->{COPYRIGHT} = "AllBinary Copyright (c) 2011";
     $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
     $self->{color} = int($self->{basicColor});
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{COPYRIGHT_Y} = 0 unless exists $self->{COPYRIGHT_Y};
     $self->{beginWidth} = 0 unless exists $self->{beginWidth};
 }
@@ -51,6 +51,7 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
+    return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{COPYRIGHT_Y} = 2 * $font->getHeight();
         $self->{beginWidth} = (POSIX::floor(($font->stringWidth($self->{COPYRIGHT})) / (2 ** (1))));
@@ -60,6 +61,7 @@ sub updateMeasurement {
 
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
+    return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
         $self->{color} = int($basicColor);
 }
@@ -67,12 +69,14 @@ sub setBasicColorP {
 
 sub getBasicColorP {
     my ($self) = @_;
+    return $self->SUPER::getBasicColorP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBasicColorP');
         return $self->{basicColor};
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
+    return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         $graphics->setColor($self->{color});
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();

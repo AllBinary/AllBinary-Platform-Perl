@@ -25,6 +25,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onMoveEvent {
     my ($self, $layerManagerEvent) = @_;
+    return $self->SUPER::onMoveEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onMoveEvent');
     die "abstract method onMoveEvent";
 }
 

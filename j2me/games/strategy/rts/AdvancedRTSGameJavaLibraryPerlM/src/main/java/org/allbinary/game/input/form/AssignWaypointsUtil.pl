@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input:
 sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{WAYPOINT_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER);
+    $self->{WAYPOINT_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new(($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')));
 }
 
 sub new {
@@ -52,7 +52,8 @@ sub set {
                 $unitWaypointBehavior->onWaypointEvent($self->{WAYPOINT_EVENT});
             }
             my $waypointLayer = 'org::allbinary::game::input::form::PrimaryWaypointHelper'->getInstance()->getWaypointLayer();
-            if ($waypointLayer != $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER) {
+            if (!java::lang::Object::jsame($waypointLayer, ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')))
+            ) {
                 $self->{WAYPOINT_EVENT}->setRtsLayer($waypointLayer);
                 $unitWaypointBehavior->onWaypointEvent($self->{WAYPOINT_EVENT});
             }

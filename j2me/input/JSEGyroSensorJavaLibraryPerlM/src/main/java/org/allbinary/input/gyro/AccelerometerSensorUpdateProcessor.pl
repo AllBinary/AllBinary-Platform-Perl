@@ -30,6 +30,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         my $sensorFeatureFactory = 'org::allbinary::game::configuration::feature::SensorFeatureFactory'->getInstance();
         if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($sensorFeatureFactory->{ORIENTATION_SENSORS})) {
             'org::allbinary::input::accelerometer::AccelerometerSensorFactory'->getInstance()->setCompleteMotionGestureInputEventListener('org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'->new());

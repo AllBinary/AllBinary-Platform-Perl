@@ -43,7 +43,7 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        if ($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toXmlNode");
         }
         my $hashMap = $self->{itemInterface}->toHashMap();
@@ -60,7 +60,7 @@ sub toXmlNode {
             $value = $stringUtil->getNonNull($value);
             $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
         }
-        my $totalNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $self->{basicItemData}->{TOTAL}, $self->{itemInterface}->getTotal()->toString());
+        my $totalNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $self->{basicItemData}->{TOTAL}, java::lang::Object::jstring($self->{itemInterface}->getTotal()));
         $node->appendChild($totalNode);
         my $size = $self->{vector}->size();
         for (my $index = 0; $index < $size; $index++) {

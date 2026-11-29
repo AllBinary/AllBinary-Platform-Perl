@@ -96,7 +96,7 @@ sub getServers {
 sub isValid {
     my ($self) = @_;
         my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!$stringValidationUtil->isEmpty($self->getKey('org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance()->{KEY}))) {
+        if (!($stringValidationUtil->isEmpty($self->getKey('org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance()->{KEY})))) {
             return 1;
         }
         return 0;
@@ -114,7 +114,7 @@ sub toString {
         $stringBuffer->appendboolean($self->isValid());
         $stringBuffer->append($BREAK);
         $stringBuffer->append("Keys: ");
-        $stringBuffer->append($self->{hashtable}->toString());
+        $stringBuffer->append(java::lang::Object::jstring($self->{hashtable}));
         $stringBuffer->append($BREAK);
         my $serverVector = $self->getServers();
         my $size = $serverVector->size();
@@ -124,7 +124,7 @@ sub toString {
             $stringBuffer->append($nextServerString);
             $stringBuffer->append($BREAK);
         }
-        return $stringBuffer->toString();
+        return java::lang::Object::jstring($stringBuffer);
 }
 
 

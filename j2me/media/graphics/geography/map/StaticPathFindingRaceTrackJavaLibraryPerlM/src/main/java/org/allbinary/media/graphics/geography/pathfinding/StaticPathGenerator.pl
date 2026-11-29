@@ -66,7 +66,8 @@ sub createList {
             my $pathCacheFactory = 'org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory'->getInstance();
             my $mapIdInteger = $geographicMapInterface->getAllBinaryTiledLayer()->getDataId();
             my $list = $pathCacheFactory->getOrCreate($mapIdInteger);
-            if ($list == $self->{basicArrayListUtil}->getImmutableInstance()) {
+            if (java::lang::Object::jsame($list, $self->{basicArrayListUtil}->getImmutableInstance())
+            ) {
                 $list = 'org::allbinary::util::BasicArrayListD'->new();
                 my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
                 my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
@@ -81,7 +82,7 @@ sub createList {
                 $pathCacheFactory->add($mapIdInteger, $list);
                 $pathCacheFactory->remove($smallIntegerSingletonFactory->getAt($id));
             }
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Using Cached Path(s): ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($list))->toString(), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Using Cached Path(s): ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($list))), $self, $commonStrings->{GET_INSTANCE});
             return $list;
         } catch ($e) {
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);

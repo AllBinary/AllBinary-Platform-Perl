@@ -36,6 +36,7 @@ sub new {
 
 sub visit {
     my ($self, $lastMap, $mapData) = @_;
+    return $self->SUPER::visit(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::mapeditor::core::TiledMap'))) && __PACKAGE__->can('SUPER::visit');
         my $layerIndex = 0;
         my $tileLayer = ($lastMap->getLayer($layerIndex));
         my $mapArray = $tileLayer->getMapArray();
@@ -89,6 +90,7 @@ sub visit {
 
 sub visit2 {
     my ($self, $mapArray, $mapData, $index, $index2) = @_;
+    return $self->SUPER::visit2(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::visit2');
         my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
         my $countX = 0;
         my $countY = 0;

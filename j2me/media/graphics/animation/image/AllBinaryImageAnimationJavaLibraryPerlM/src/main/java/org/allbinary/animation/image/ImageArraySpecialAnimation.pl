@@ -41,18 +41,21 @@ sub new {
 
 sub getLoopCount {
     my ($self) = @_;
-        return $self->{loopCount};
+    return $self->SUPER::getLoopCount(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLoopCount');
+        return unpack('l', pack('L', ($self->{loopCount}) & 0xffffffff));
 }
 
 
 sub setLastFrame {
     my ($self) = @_;
+    return $self->SUPER::setLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setLastFrame');
         $self->{circularIndexUtil}->setIndex($self->{circularIndexUtil}->getSize() - 1);
 }
 
 
 sub reset {
     my ($self) = @_;
+    return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
         $self->setFrame($self->getSize() - 1);
         $self->{loopCount} = 0;
 }
@@ -60,6 +63,7 @@ sub reset {
 
 sub nextFrame {
     my ($self) = @_;
+    return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         if ($self->getFrame() > 0) {
             if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
                 $self->previousFrame();
@@ -73,6 +77,7 @@ sub nextFrame {
 
 sub isComplete {
     my ($self) = @_;
+    return $self->SUPER::isComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isComplete');
         if ($self->{loopCount} < $self->{loopCountTotal} || $self->getFrame() != 0) {
             return 0;
         } else {
@@ -83,6 +88,7 @@ sub isComplete {
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
+    return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $x = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHalfWidth() - (POSIX::floor(($self->getImage($self->{circularIndexUtil}->getIndex())->getWidth()) / (2 ** (1))));
         $y = 5;
         $self->SUPER::paintXY($graphics, $x, $y);

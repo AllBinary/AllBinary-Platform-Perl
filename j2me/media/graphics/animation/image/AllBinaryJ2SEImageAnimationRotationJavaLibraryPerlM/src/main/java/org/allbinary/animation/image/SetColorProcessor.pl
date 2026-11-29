@@ -36,6 +36,7 @@ sub getInstance {
 
 sub updateColor {
     my ($self, $imageModifierUtil, $originalImage, $imageToShow, $index, $basicColor) = @_;
+    return $self->SUPER::updateColor(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::ImageModifierUtil')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::updateColor');
         $imageModifierUtil->setColor($originalImage, $imageToShow, $index, $basicColor);
 }
 

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactory','org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryInterface';
 
-tie our $NULL_COUNTED_PICKUP_LAYER_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory'->new('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance()->{NONE}, $org::allbinary::game::layer::pickup::IconLayer::NULL_ICON_LAYER, 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0)) };
+tie our $NULL_COUNTED_PICKUP_LAYER_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory'->new('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance()->{NONE}, ($org::allbinary::game::layer::pickup::IconLayer::NULL_ICON_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::IconLayer', 'NULL_ICON_LAYER')), 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0)) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -42,19 +42,22 @@ sub new {
 # throws Exception
 sub getNextInstance {
     my ($self, $hashtable, $x, $y, $z) = @_;
+    return $self->SUPER::getNextInstance(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::getNextInstance');
         die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
 }
 
 
 sub getTotal {
     my ($self) = @_;
-        return -1;
+    return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
+        return unpack('l', pack('L', (-1) & 0xffffffff));
 }
 
 
 sub getId {
     my ($self) = @_;
-        return $self->{id};
+    return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
+        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
 }
 
 use java::lang::Object ();

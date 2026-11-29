@@ -24,6 +24,7 @@ use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterfac
 # throws Exception
 sub onCapitalChangeEvent {
     my ($self, $event) = @_;
+    return $self->SUPER::onCapitalChangeEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onCapitalChangeEvent');
     die "abstract method onCapitalChangeEvent";
 }
 

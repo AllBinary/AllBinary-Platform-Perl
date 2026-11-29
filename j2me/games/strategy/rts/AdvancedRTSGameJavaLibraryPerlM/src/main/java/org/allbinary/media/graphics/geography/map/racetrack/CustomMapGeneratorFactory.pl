@@ -30,6 +30,7 @@ sub new {
 # throws Exception
 sub create {
     my ($self, $raceTrackGeographicMap) = @_;
+    return $self->SUPER::create(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::create');
         return 'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator'->new($raceTrackGeographicMap);
 }
 

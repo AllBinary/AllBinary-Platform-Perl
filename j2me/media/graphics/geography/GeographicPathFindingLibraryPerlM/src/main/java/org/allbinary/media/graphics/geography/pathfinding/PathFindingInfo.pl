@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::pathfinding::PathFindingInfoInterface';
 
-tie our $NULL_PATH_FINDING_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new($org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance(), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance()) };
+tie our $NULL_PATH_FINDING_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new(($org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase', 'NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE')), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance(), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance()) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{pathFinder} = $org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase::NULL_GEOGRAPHIC_PATH_FINDER_BASE;
+    $self->{pathFinder} = ($org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase::NULL_GEOGRAPHIC_PATH_FINDER_BASE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase', 'NULL_GEOGRAPHIC_PATH_FINDER_BASE'));
     $self->{startPathFindingNodeList} = undef unless exists $self->{startPathFindingNodeList};
     $self->{endPathFindingNodeList} = undef unless exists $self->{endPathFindingNodeList};
     $self->{pathFindingNodeCostInfoFactoryInterface} = undef unless exists $self->{pathFindingNodeCostInfoFactoryInterface};

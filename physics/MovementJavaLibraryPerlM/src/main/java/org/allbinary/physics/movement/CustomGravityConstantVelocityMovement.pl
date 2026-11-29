@@ -40,6 +40,7 @@ sub new {
 # throws Exception
 sub process {
     my ($self, $layer) = @_;
+    return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
         $self->SUPER::process($layer);
         $self->{gravityUtil}->process($self->getVelocityProperties(), $self->{customGravity});
         my $velocityProperties = $self->getVelocityProperties();
