@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFacto
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{angleIncrement} = undef unless exists $self->{angleIncrement};
+    $self->{angleIncrement} = 0 unless exists $self->{angleIncrement};
 }
 
 

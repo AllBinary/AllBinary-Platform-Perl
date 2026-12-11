@@ -33,7 +33,7 @@ sub new {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("GameKey ")->append(java::lang::Object::jstring($self)));
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("GameKey ")->append($self->SUPER::toString()));
 }
 
 use java::lang::Object ();

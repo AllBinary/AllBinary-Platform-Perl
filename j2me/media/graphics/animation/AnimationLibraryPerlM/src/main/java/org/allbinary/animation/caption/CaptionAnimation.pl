@@ -24,10 +24,10 @@ sub _init_fields {
     my ($self) = @_;
     $self->{animationInterface} = undef unless exists $self->{animationInterface};
     $self->{overlayAnimationInterface} = undef unless exists $self->{overlayAnimationInterface};
-    $self->{captionDx} = undef unless exists $self->{captionDx};
-    $self->{captionDy} = undef unless exists $self->{captionDy};
-    $self->{dx} = undef unless exists $self->{dx};
-    $self->{dy} = undef unless exists $self->{dy};
+    $self->{captionDx} = 0 unless exists $self->{captionDx};
+    $self->{captionDy} = 0 unless exists $self->{captionDy};
+    $self->{dx} = 0 unless exists $self->{dx};
+    $self->{dy} = 0 unless exists $self->{dy};
 }
 
 

@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{x} = 0 unless exists $self->{x};
     $self->{y} = 0 unless exists $self->{y};
     $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
-    $self->{color} = undef unless exists $self->{color};
+    $self->{color} = 0 unless exists $self->{color};
     $self->{updateMaxWidth} = 0 unless exists $self->{updateMaxWidth};
     $self->{updateMaxHeight} = 0 unless exists $self->{updateMaxHeight};
     $self->{offsetY} = 0 unless exists $self->{offsetY};

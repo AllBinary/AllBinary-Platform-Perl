@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
     $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
     $self->{text} = undef unless exists $self->{text};
-    $self->{initScaleHeight} = undef unless exists $self->{initScaleHeight};
+    $self->{initScaleHeight} = 0 unless exists $self->{initScaleHeight};
     $self->{dx} = 0;
     $self->{dy} = 0;
     $self->{font} = undef unless exists $self->{font};

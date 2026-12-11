@@ -30,7 +30,7 @@ sub _init_fields {
     $self->{gameMode} = undef unless exists $self->{gameMode};
     $self->{playerType} = undef unless exists $self->{playerType};
     $self->{highestLevel} = 0 unless exists $self->{highestLevel};
-    $self->{currentLevel} = undef unless exists $self->{currentLevel};
+    $self->{currentLevel} = 0 unless exists $self->{currentLevel};
     $self->{NEW_LEVEL} = "New Level: ";
     $self->{SET_CURRENT_LEVEL} = "setCurrentLevel";
     $self->{NEXT_GAME_LEVEL} = "nextGameLevel";

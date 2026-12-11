@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
     $self->{scaleProperties} = undef unless exists $self->{scaleProperties};
-    $self->{maxLength} = undef unless exists $self->{maxLength};
+    $self->{maxLength} = 0 unless exists $self->{maxLength};
 }
 
 

@@ -27,13 +27,13 @@ sub _init_fields {
     $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
     $self->{gameCanvas} = undef unless exists $self->{gameCanvas};
     $self->{stringArray} = undef unless exists $self->{stringArray};
-    $self->{fontSize} = undef unless exists $self->{fontSize};
+    $self->{fontSize} = 0 unless exists $self->{fontSize};
     $self->{font} = undef unless exists $self->{font};
     $self->{lastWidth} = undef unless exists $self->{lastWidth};
     $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
     $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
-    $self->{color} = undef unless exists $self->{color};
+    $self->{color} = 0 unless exists $self->{color};
     $self->{lineYOffsetArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
     $self->{hasChanged} = 1;
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));

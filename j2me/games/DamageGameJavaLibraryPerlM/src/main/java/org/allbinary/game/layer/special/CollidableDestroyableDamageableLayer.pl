@@ -26,8 +26,8 @@ sub _init_fields {
     my ($self) = @_;
     $self->{groupInterface} = undef unless exists $self->{groupInterface};
     $self->{readyForExplosion} = 0 unless exists $self->{readyForExplosion};
-    $self->{initWidth} = undef unless exists $self->{initWidth};
-    $self->{initHeight} = undef unless exists $self->{initHeight};
+    $self->{initWidth} = 0 unless exists $self->{initWidth};
+    $self->{initHeight} = 0 unless exists $self->{initHeight};
     $self->{initX} = 0 unless exists $self->{initX};
     $self->{initY} = 0 unless exists $self->{initY};
     $self->{initZ} = 0 unless exists $self->{initZ};

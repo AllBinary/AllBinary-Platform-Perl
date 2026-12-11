@@ -35,8 +35,8 @@ sub _init_fields {
     $self->{repaintBehavior} = undef unless exists $self->{repaintBehavior};
     $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{foregroundColor} = undef unless exists $self->{foregroundColor};
-    $self->{backgroundColor} = undef unless exists $self->{backgroundColor};
+    $self->{foregroundColor} = 0 unless exists $self->{foregroundColor};
+    $self->{backgroundColor} = 0 unless exists $self->{backgroundColor};
     $self->{menuInputProcessor} = 'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'->getInstance();
     $self->{menuPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
     $self->{menuForm} = 'org::allbinary::graphics::form::PaintableForm'->getNullPaintableForm();

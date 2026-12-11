@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{id} = undef unless exists $self->{id};
+    $self->{id} = 0 unless exists $self->{id};
     $self->{name} = undef unless exists $self->{name};
     $self->{gameInfo} = undef unless exists $self->{gameInfo};
-    $self->{score} = undef unless exists $self->{score};
+    $self->{score} = 0 unless exists $self->{score};
     $self->{scoreString} = undef unless exists $self->{scoreString};
 }
 

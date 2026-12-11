@@ -23,7 +23,7 @@ our $INCREMENT = "Inc: ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{angleIncrement} = undef unless exists $self->{angleIncrement};
+    $self->{angleIncrement} = 0 unless exists $self->{angleIncrement};
     $self->{DOWN_FRAME} = undef unless exists $self->{DOWN_FRAME};
     $self->{UP_FRAME} = undef unless exists $self->{UP_FRAME};
     $self->{LEFT_FRAME} = undef unless exists $self->{LEFT_FRAME};

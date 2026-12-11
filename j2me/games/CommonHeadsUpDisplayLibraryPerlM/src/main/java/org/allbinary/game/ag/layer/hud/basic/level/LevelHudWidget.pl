@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::graphics::hud::BasicHud','org::allb
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{level} = undef unless exists $self->{level};
-    $self->{maxlevel} = undef unless exists $self->{maxlevel};
+    $self->{level} = 0 unless exists $self->{level};
+    $self->{maxlevel} = 0 unless exists $self->{maxlevel};
     $self->{levelString} = undef unless exists $self->{levelString};
     $self->{levelNumberCharArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
     $self->{levelNumberTotalDigits} = 0 unless exists $self->{levelNumberTotalDigits};

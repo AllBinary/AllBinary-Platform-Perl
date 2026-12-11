@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::graphics::hud::BasicHud','org::allb
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{healthScale} = undef unless exists $self->{healthScale};
+    $self->{healthScale} = 0 unless exists $self->{healthScale};
     $self->{animationInterface} = undef unless exists $self->{animationInterface};
     $self->{healthInterface} = undef unless exists $self->{healthInterface};
     $self->{max} = 0 unless exists $self->{max};

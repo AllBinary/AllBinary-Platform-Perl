@@ -99,7 +99,7 @@ sub toString {
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
         my $size = $self->{list}->size();
-        $stringBuffer->append(java::lang::Object::jstring($self));
+        $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append($org::allbinary::game::input::event::UpGameKeyEventHandlerBase::TOTAL_LISTENERS);
         $stringBuffer->appendint($size);
         for (my $index = 0; $index < $size; $index++) {

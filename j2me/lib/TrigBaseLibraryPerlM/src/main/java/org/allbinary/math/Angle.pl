@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{value} = undef unless exists $self->{value};
+    $self->{value} = 0 unless exists $self->{value};
 }
 
 

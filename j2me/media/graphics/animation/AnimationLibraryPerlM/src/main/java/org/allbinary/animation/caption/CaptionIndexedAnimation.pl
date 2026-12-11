@@ -24,11 +24,11 @@ sub _init_fields {
     my ($self) = @_;
     $self->{animationInterface} = undef unless exists $self->{animationInterface};
     $self->{movieIndexedAnimationInterface} = undef unless exists $self->{movieIndexedAnimationInterface};
-    $self->{captionDx} = undef unless exists $self->{captionDx};
-    $self->{captionDy} = undef unless exists $self->{captionDy};
-    $self->{dx} = undef unless exists $self->{dx};
-    $self->{dy} = undef unless exists $self->{dy};
-    $self->{time} = undef unless exists $self->{time};
+    $self->{captionDx} = 0 unless exists $self->{captionDx};
+    $self->{captionDy} = 0 unless exists $self->{captionDy};
+    $self->{dx} = 0 unless exists $self->{dx};
+    $self->{dy} = 0 unless exists $self->{dy};
+    $self->{time} = 0 unless exists $self->{time};
     $self->{END_EVENT} = undef unless exists $self->{END_EVENT};
     $self->{timeDelayHelper} = undef unless exists $self->{timeDelayHelper};
     $self->{player} = undef unless exists $self->{player};

@@ -25,8 +25,8 @@ sub _init_fields {
     my ($self) = @_;
     $self->{LOAD_SHADER} = "loadShader";
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{GL_VERTEX_SHADER} = undef unless exists $self->{GL_VERTEX_SHADER};
-    $self->{GL_FRAGMENT_SHADER} = undef unless exists $self->{GL_FRAGMENT_SHADER};
+    $self->{GL_VERTEX_SHADER} = 0 unless exists $self->{GL_VERTEX_SHADER};
+    $self->{GL_FRAGMENT_SHADER} = 0 unless exists $self->{GL_FRAGMENT_SHADER};
 }
 
 

@@ -25,12 +25,12 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{totalColumns} = undef unless exists $self->{totalColumns};
-    $self->{totalRows} = undef unless exists $self->{totalRows};
-    $self->{columnsRemainder} = undef unless exists $self->{columnsRemainder};
-    $self->{rowsRemainder} = undef unless exists $self->{rowsRemainder};
-    $self->{columnsRemainderHalf} = undef unless exists $self->{columnsRemainderHalf};
-    $self->{rowsRemainderHalf} = undef unless exists $self->{rowsRemainderHalf};
+    $self->{totalColumns} = 0 unless exists $self->{totalColumns};
+    $self->{totalRows} = 0 unless exists $self->{totalRows};
+    $self->{columnsRemainder} = 0 unless exists $self->{columnsRemainder};
+    $self->{rowsRemainder} = 0 unless exists $self->{rowsRemainder};
+    $self->{columnsRemainderHalf} = 0 unless exists $self->{columnsRemainderHalf};
+    $self->{rowsRemainderHalf} = 0 unless exists $self->{rowsRemainderHalf};
 }
 
 

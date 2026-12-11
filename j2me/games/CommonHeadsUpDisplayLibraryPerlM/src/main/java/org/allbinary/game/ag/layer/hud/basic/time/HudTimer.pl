@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{startTime} = -1;
     $self->{hundredthTime} = 0 unless exists $self->{hundredthTime};
-    $self->{maxTime} = undef unless exists $self->{maxTime};
+    $self->{maxTime} = 0 unless exists $self->{maxTime};
     $self->{modifier} = 0 unless exists $self->{modifier};
     $self->{hundrethsString} = 'org::allbinary::logic::math::PrimitiveLongSingleton'->getInstance()->{ZERO};
     $self->{totalDigits} = 1;

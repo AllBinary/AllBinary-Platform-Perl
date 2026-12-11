@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{width} = undef unless exists $self->{width};
-    $self->{height} = undef unless exists $self->{height};
+    $self->{width} = 0 unless exists $self->{width};
+    $self->{height} = 0 unless exists $self->{height};
     $self->{points} = undef unless exists $self->{points};
-    $self->{totalFrames} = undef unless exists $self->{totalFrames};
+    $self->{totalFrames} = 0 unless exists $self->{totalFrames};
 }
 
 

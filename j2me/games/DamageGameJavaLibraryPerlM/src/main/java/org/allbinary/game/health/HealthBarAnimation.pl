@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{basicColorFactory} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
     $self->{x2} = 0 unless exists $self->{x2};
     $self->{thickness} = 0 unless exists $self->{thickness};
-    $self->{location} = undef unless exists $self->{location};
+    $self->{location} = 0 unless exists $self->{location};
     $self->{allbinaryLayer} = undef unless exists $self->{allbinaryLayer};
 }
 

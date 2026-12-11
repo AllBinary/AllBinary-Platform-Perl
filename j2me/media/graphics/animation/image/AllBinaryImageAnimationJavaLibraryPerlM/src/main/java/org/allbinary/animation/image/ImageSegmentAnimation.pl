@@ -22,10 +22,10 @@ use parent -norequire,'org::allbinary::animation::image::ImageAnimation';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{startX} = undef unless exists $self->{startX};
-    $self->{startY} = undef unless exists $self->{startY};
-    $self->{drawWidth} = undef unless exists $self->{drawWidth};
-    $self->{drawHeight} = undef unless exists $self->{drawHeight};
+    $self->{startX} = 0 unless exists $self->{startX};
+    $self->{startY} = 0 unless exists $self->{startY};
+    $self->{drawWidth} = 0 unless exists $self->{drawWidth};
+    $self->{drawHeight} = 0 unless exists $self->{drawHeight};
     $self->{circularIndexUtil} = undef unless exists $self->{circularIndexUtil};
     $self->{sequenceArray} = undef unless exists $self->{sequenceArray};
 }

@@ -26,8 +26,8 @@ sub _init_fields {
     $self->{layerInterface} = undef unless exists $self->{layerInterface};
     $self->{animationInterfaceArray} = undef unless exists $self->{animationInterfaceArray};
     $self->{circularIndexUtil} = undef unless exists $self->{circularIndexUtil};
-    $self->{dx} = undef unless exists $self->{dx};
-    $self->{dy} = undef unless exists $self->{dy};
+    $self->{dx} = 0 unless exists $self->{dx};
+    $self->{dy} = 0 unless exists $self->{dy};
 }
 
 

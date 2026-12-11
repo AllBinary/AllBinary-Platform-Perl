@@ -355,7 +355,7 @@ sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(java::lang::Object::jstring($self));
+        $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append(" LastDirection: ");
         $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getLastDirection()));
         return java::lang::Object::jstring($stringBuffer);

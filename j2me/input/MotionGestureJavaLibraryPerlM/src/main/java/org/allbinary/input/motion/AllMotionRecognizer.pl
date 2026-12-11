@@ -28,7 +28,7 @@ sub _init_fields {
     $self->{motionGestureRecognizer} = undef unless exists $self->{motionGestureRecognizer};
     $self->{touchButtonProcessing} = 0;
     $self->{touchButtonRecognizer} = undef unless exists $self->{touchButtonRecognizer};
-    $self->{id} = undef unless exists $self->{id};
+    $self->{id} = 0 unless exists $self->{id};
     $self->{lastX} = 0 unless exists $self->{lastX};
     $self->{lastY} = 0 unless exists $self->{lastY};
 }

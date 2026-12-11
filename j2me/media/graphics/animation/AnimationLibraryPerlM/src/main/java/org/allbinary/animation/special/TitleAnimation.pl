@@ -30,11 +30,11 @@ sub _init_fields {
     $self->{basicColorArray} = undef unless exists $self->{basicColorArray};
     $self->{dxArray} = undef unless exists $self->{dxArray};
     $self->{dyArray} = undef unless exists $self->{dyArray};
-    $self->{widthP} = undef unless exists $self->{widthP};
+    $self->{widthP} = 0 unless exists $self->{widthP};
     $self->{animationInterfaceArray} = undef unless exists $self->{animationInterfaceArray};
-    $self->{sizeP} = undef unless exists $self->{sizeP};
-    $self->{y} = undef unless exists $self->{y};
-    $self->{lastFrameStartTime} = undef unless exists $self->{lastFrameStartTime};
+    $self->{sizeP} = 0 unless exists $self->{sizeP};
+    $self->{y} = 0 unless exists $self->{y};
+    $self->{lastFrameStartTime} = 0 unless exists $self->{lastFrameStartTime};
     $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
     $self->{CLEAR_COLOR} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{CLEAR_COLOR};
 }

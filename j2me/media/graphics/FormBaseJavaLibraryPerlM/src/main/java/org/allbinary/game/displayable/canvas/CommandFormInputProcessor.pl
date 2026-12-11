@@ -174,7 +174,7 @@ sub processMotionInput {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append($self->{NAME_LABEL})->append(java::lang::Object::jstring($self->{form})));
+        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append($self->{NAME_LABEL})->append(java::lang::Object::jstring($self->{form})));
 }
 
 use java::lang::Object ();

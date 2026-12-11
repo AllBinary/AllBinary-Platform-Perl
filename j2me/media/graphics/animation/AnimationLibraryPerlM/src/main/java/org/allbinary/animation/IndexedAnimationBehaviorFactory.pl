@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::animation::AnimationBehaviorFactory';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{frameDelayTime} = undef unless exists $self->{frameDelayTime};
-    $self->{loopTotal} = undef unless exists $self->{loopTotal};
+    $self->{frameDelayTime} = 0 unless exists $self->{frameDelayTime};
+    $self->{loopTotal} = 0 unless exists $self->{loopTotal};
 }
 
 

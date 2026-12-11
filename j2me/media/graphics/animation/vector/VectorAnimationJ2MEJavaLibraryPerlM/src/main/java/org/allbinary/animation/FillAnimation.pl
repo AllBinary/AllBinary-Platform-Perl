@@ -11,8 +11,8 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimation';
 sub _init_fields {
     my ($self) = @_;
     $self->{pixelBuffer} = undef unless exists $self->{pixelBuffer};
-    $self->{width} = undef unless exists $self->{width};
-    $self->{height} = undef unless exists $self->{height};
+    $self->{width} = 0 unless exists $self->{width};
+    $self->{height} = 0 unless exists $self->{height};
 }
 
 

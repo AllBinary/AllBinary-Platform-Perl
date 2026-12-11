@@ -31,13 +31,13 @@ sub _init_fields {
     $self->{size} = length($self->{pattern});
     $self->{lastCapIndex} = index($self->{pattern}, "Z");
     $self->{currentFont} = 'javax::microedition::lcdui::Font'->getDefaultFont();
-    $self->{scale} = undef unless exists $self->{scale};
-    $self->{CELLS_PER_ROW} = undef unless exists $self->{CELLS_PER_ROW};
-    $self->{fontSize} = undef unless exists $self->{fontSize};
-    $self->{baseCharWidth} = undef unless exists $self->{baseCharWidth};
-    $self->{cellSize} = undef unless exists $self->{cellSize};
-    $self->{textureSize} = undef unless exists $self->{textureSize};
-    $self->{actualCellsPerRow} = undef unless exists $self->{actualCellsPerRow};
+    $self->{scale} = 0 unless exists $self->{scale};
+    $self->{CELLS_PER_ROW} = 0 unless exists $self->{CELLS_PER_ROW};
+    $self->{fontSize} = 0 unless exists $self->{fontSize};
+    $self->{baseCharWidth} = 0 unless exists $self->{baseCharWidth};
+    $self->{cellSize} = 0 unless exists $self->{cellSize};
+    $self->{textureSize} = 0 unless exists $self->{textureSize};
+    $self->{actualCellsPerRow} = 0 unless exists $self->{actualCellsPerRow};
 }
 
 

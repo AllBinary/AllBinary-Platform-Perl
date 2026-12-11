@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::graphics::form::ScrollSelectionForm','org
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{moveForSmallScreen} = undef unless exists $self->{moveForSmallScreen};
+    $self->{moveForSmallScreen} = 0 unless exists $self->{moveForSmallScreen};
     $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
     $self->{processor} = 'org::allbinary::canvas::Processor'->getInstance();

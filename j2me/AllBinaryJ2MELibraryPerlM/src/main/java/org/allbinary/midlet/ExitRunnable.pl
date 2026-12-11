@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
     $self->{midlet} = undef unless exists $self->{midlet};
     $self->{processor} = undef unless exists $self->{processor};
-    $self->{isProgress} = undef unless exists $self->{isProgress};
+    $self->{isProgress} = 0 unless exists $self->{isProgress};
 }
 
 

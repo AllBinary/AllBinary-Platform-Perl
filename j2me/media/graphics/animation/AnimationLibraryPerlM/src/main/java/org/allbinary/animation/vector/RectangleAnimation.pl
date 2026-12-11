@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::gr
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{width} = undef unless exists $self->{width};
-    $self->{height} = undef unless exists $self->{height};
+    $self->{width} = 0 unless exists $self->{width};
+    $self->{height} = 0 unless exists $self->{height};
 }
 
 

@@ -22,11 +22,11 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{m_int_RoleId} = undef unless exists $self->{m_int_RoleId};
+    $self->{m_int_RoleId} = 0 unless exists $self->{m_int_RoleId};
     $self->{role} = undef unless exists $self->{role};
     $self->{displayValue} = undef unless exists $self->{displayValue};
-    $self->{sessionTimeout} = undef unless exists $self->{sessionTimeout};
-    $self->{sessionInactivityTimeout} = undef unless exists $self->{sessionInactivityTimeout};
+    $self->{sessionTimeout} = 0 unless exists $self->{sessionTimeout};
+    $self->{sessionInactivityTimeout} = 0 unless exists $self->{sessionInactivityTimeout};
 }
 
 sub new {

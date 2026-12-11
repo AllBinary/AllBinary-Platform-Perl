@@ -23,9 +23,9 @@ use parent -norequire,'org::allbinary::logic::control::validate::ValidatorBase';
 sub _init_fields {
     my ($self) = @_;
     $self->{textFieldItem} = undef unless exists $self->{textFieldItem};
-    $self->{min} = undef unless exists $self->{min};
-    $self->{max} = undef unless exists $self->{max};
-    $self->{allowOnEmpty} = undef unless exists $self->{allowOnEmpty};
+    $self->{min} = 0 unless exists $self->{min};
+    $self->{max} = 0 unless exists $self->{max};
+    $self->{allowOnEmpty} = 0 unless exists $self->{allowOnEmpty};
 }
 
 

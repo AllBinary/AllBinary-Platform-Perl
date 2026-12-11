@@ -32,7 +32,7 @@ sub _init_fields {
     $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
     $self->{movement} = undef unless exists $self->{movement};
     $self->{weaponProperties} = ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES'));
-    $self->{multiPlayerType} = undef unless exists $self->{multiPlayerType};
+    $self->{multiPlayerType} = 0 unless exists $self->{multiPlayerType};
     $self->{collidableWeaponBehavior} = 'org::allbinary::game::layer::weapon::CollidableWeaponBehavior'->getNullInstance();
 }
 

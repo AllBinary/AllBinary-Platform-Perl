@@ -25,10 +25,10 @@ sub _init_fields {
     my ($self) = @_;
     $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
     $self->{partInterfaceArray} = undef unless exists $self->{partInterfaceArray};
-    $self->{countedTotalStringColor} = undef unless exists $self->{countedTotalStringColor};
-    $self->{countedPartsBorder} = undef unless exists $self->{countedPartsBorder};
-    $self->{startIndex} = undef unless exists $self->{startIndex};
-    $self->{dropSize} = undef unless exists $self->{dropSize};
+    $self->{countedTotalStringColor} = 0 unless exists $self->{countedTotalStringColor};
+    $self->{countedPartsBorder} = 0 unless exists $self->{countedPartsBorder};
+    $self->{startIndex} = 0 unless exists $self->{startIndex};
+    $self->{dropSize} = 0 unless exists $self->{dropSize};
     $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
     $self->{height} = 0 unless exists $self->{height};
 }

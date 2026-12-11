@@ -25,15 +25,15 @@ use overload 'int' => sub { $_[0]->intValue() }, fallback => 1;
 sub _init_fields {
     my ($self) = @_;
     $self->{name} = undef unless exists $self->{name};
-    $self->{value} = undef unless exists $self->{value};
-    $self->{redComponent} = undef unless exists $self->{redComponent};
-    $self->{greenComponent} = undef unless exists $self->{greenComponent};
-    $self->{blueComponent} = undef unless exists $self->{blueComponent};
-    $self->{alphaComponent} = undef unless exists $self->{alphaComponent};
-    $self->{red} = undef unless exists $self->{red};
-    $self->{green} = undef unless exists $self->{green};
-    $self->{blue} = undef unless exists $self->{blue};
-    $self->{alpha} = undef unless exists $self->{alpha};
+    $self->{value} = 0 unless exists $self->{value};
+    $self->{redComponent} = 0.0 unless exists $self->{redComponent};
+    $self->{greenComponent} = 0.0 unless exists $self->{greenComponent};
+    $self->{blueComponent} = 0.0 unless exists $self->{blueComponent};
+    $self->{alphaComponent} = 0.0 unless exists $self->{alphaComponent};
+    $self->{red} = 0 unless exists $self->{red};
+    $self->{green} = 0 unless exists $self->{green};
+    $self->{blue} = 0 unless exists $self->{blue};
+    $self->{alpha} = 0 unless exists $self->{alpha};
 }
 
 

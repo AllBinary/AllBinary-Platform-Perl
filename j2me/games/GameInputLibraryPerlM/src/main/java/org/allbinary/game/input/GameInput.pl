@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
     $self->{gameKeyEventList} = undef unless exists $self->{gameKeyEventList};
     $self->{removalGameKeyEventList} = undef unless exists $self->{removalGameKeyEventList};
-    $self->{isRemoveDuplicateKeyPresses} = undef unless exists $self->{isRemoveDuplicateKeyPresses};
+    $self->{isRemoveDuplicateKeyPresses} = 0 unless exists $self->{isRemoveDuplicateKeyPresses};
 }
 
 

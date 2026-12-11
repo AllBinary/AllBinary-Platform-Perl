@@ -101,7 +101,7 @@ sub toString {
         my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
         my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
         my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(java::lang::Object::jstring($self));
+        $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
         $stringBuffer->appendint(int($self->{image}->getHeight()));
         $stringBuffer->append($commonSeps->{SPACE});

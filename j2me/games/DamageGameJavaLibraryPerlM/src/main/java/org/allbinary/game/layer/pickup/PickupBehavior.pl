@@ -24,7 +24,7 @@ tie our $NULL_PICKUP_BEHAVIOR, 'java::lang::LazyStatic', sub { 'org::allbinary::
 sub _init_fields {
     my ($self) = @_;
     $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{countedIndex} = undef unless exists $self->{countedIndex};
+    $self->{countedIndex} = 0 unless exists $self->{countedIndex};
     $self->{ownerLayerInterface} = undef unless exists $self->{ownerLayerInterface};
 }
 

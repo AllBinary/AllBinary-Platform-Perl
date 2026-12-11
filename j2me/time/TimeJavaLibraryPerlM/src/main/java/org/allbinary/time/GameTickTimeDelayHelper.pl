@@ -24,8 +24,8 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{timeDelta} = 0 unless exists $self->{timeDelta};
-    $self->{startTime} = undef unless exists $self->{startTime};
-    $self->{lastStartTime} = undef unless exists $self->{lastStartTime};
+    $self->{startTime} = 0 unless exists $self->{startTime};
+    $self->{lastStartTime} = 0 unless exists $self->{lastStartTime};
 }
 
 

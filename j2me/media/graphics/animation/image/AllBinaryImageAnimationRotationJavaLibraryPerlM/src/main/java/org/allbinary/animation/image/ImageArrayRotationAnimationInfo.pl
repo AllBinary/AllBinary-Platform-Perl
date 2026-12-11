@@ -23,10 +23,10 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{imageArray} = undef unless exists $self->{imageArray};
-    $self->{angleIncrement} = undef unless exists $self->{angleIncrement};
-    $self->{totalAngle} = undef unless exists $self->{totalAngle};
-    $self->{dx} = undef unless exists $self->{dx};
-    $self->{dy} = undef unless exists $self->{dy};
+    $self->{angleIncrement} = 0 unless exists $self->{angleIncrement};
+    $self->{totalAngle} = 0 unless exists $self->{totalAngle};
+    $self->{dx} = 0 unless exists $self->{dx};
+    $self->{dy} = 0 unless exists $self->{dy};
 }
 
 

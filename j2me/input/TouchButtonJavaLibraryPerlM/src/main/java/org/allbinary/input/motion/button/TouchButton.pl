@@ -28,8 +28,8 @@ sub _init_fields {
     $self->{animationInterface} = undef unless exists $self->{animationInterface};
     $self->{hintAnimationInterface} = undef unless exists $self->{hintAnimationInterface};
     $self->{rawRectangle} = undef unless exists $self->{rawRectangle};
-    $self->{xBorder} = undef unless exists $self->{xBorder};
-    $self->{yBorder} = undef unless exists $self->{yBorder};
+    $self->{xBorder} = 0 unless exists $self->{xBorder};
+    $self->{yBorder} = 0 unless exists $self->{yBorder};
     $self->{rectangleP} = ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON'));
     $self->{cellPositionP} = undef unless exists $self->{cellPositionP};
     $self->{animationX} = 0 unless exists $self->{animationX};

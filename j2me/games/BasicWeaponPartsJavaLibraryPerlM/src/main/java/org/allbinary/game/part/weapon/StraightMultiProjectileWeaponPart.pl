@@ -24,7 +24,7 @@ use parent -norequire,'org::allbinary::game::part::weapon::BasicWeaponPart';
 sub _init_fields {
     my ($self) = @_;
     $self->{weaponLayerCircularStaticPool} = undef unless exists $self->{weaponLayerCircularStaticPool};
-    $self->{total} = undef unless exists $self->{total};
+    $self->{total} = 0 unless exists $self->{total};
     $self->{noDecimalTrigTable} = 'org::allbinary::math::NoDecimalTrigTable'->getInstance();
 }
 

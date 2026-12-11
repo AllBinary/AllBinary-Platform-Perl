@@ -27,8 +27,8 @@ sub _init_fields {
     $self->{touchButtonInput} = undef unless exists $self->{touchButtonInput};
     $self->{animationInterface} = undef unless exists $self->{animationInterface};
     $self->{rawRectangle} = undef unless exists $self->{rawRectangle};
-    $self->{xBorder} = undef unless exists $self->{xBorder};
-    $self->{yBorder} = undef unless exists $self->{yBorder};
+    $self->{xBorder} = 0 unless exists $self->{xBorder};
+    $self->{yBorder} = 0 unless exists $self->{yBorder};
     $self->{rectangle} = ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON'));
     $self->{cellPosition} = undef unless exists $self->{cellPosition};
     $self->{animationX} = 0 unless exists $self->{animationX};
