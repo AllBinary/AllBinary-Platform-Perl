@@ -40,7 +40,7 @@ sub onEvent {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::game::input::mapping::event::InputMappingEventListenerInterface ();
 
 1;

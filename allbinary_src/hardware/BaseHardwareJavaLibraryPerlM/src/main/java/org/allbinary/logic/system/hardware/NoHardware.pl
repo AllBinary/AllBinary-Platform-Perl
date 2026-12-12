@@ -36,7 +36,7 @@ sub getInstance {
 
 sub getComponent {
     my ($self, $index) = @_;
-        return 'org::allbinary::logic::system::hardware::components::interfaces::NoHardwareComponent'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::interfaces::NoHardwareComponent'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::interfaces::NoHardwareComponent'))->getInstance();
 }
 
 
@@ -54,15 +54,15 @@ sub compareTo {
 
 sub difference {
     my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::NoHardwareComponent ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::NoHardwareComponent ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::logic::system::hardware::HardwareInterface ();
 
 1;

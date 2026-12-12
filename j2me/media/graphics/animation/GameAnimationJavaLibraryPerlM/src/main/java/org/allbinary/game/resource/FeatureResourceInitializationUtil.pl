@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::resour
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -43,19 +43,19 @@ sub getInstance {
 # throws Exception
 sub init {
     my ($self, $level) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{INIT});
-        my $featuredResourceFactory = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance();
+        my $featuredResourceFactory = ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance();
         $featuredResourceFactory->init($level);
-        'org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory'->getInstance()->init($level);
+        ($java::lang::Object::jloaded{'org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory'} // java::lang::Object::jload('org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory'))->getInstance()->init($level);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory ();
 
 1;
 

@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $image, $width, $height, $dx, $dy, $angleIncrement, $animationBehaviorFactory) = @_;
-    my $self = $class->SUPER::new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
+    my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
     _init_fields($self);
         # super(...) made $self above
         $self->{angleIncrement} = $angleIncrement;
@@ -44,9 +44,9 @@ sub getInstance {
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             $self->{animationFactoryImageScaleUtil}->processAdjust($self);
-            return 'org::allbinary::animation::image::AdjustedImageBaseRotationAnimation'->new($self->getImage(), 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::AdjustedImageBaseRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::AdjustedImageBaseRotationAnimation'))->new($self->getImage(), ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance($self->{angleIncrement}), ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
-            return 'org::allbinary::animation::image::ImageBaseRotationAnimation'->new($self->getImage(), 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageBaseRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::ImageBaseRotationAnimation'))->new($self->getImage(), ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance($self->{angleIncrement}), ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         }
 }
 
@@ -58,16 +58,16 @@ sub getAngleIncrementP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
 use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::ImageBaseRotationAnimation ();
-use org::allbinary::animation::image::AdjustedImageBaseRotationAnimation ();
+# lazy: use org::allbinary::animation::image::ImageBaseRotationAnimation ();
+# lazy: use org::allbinary::animation::image::AdjustedImageBaseRotationAnimation ();
 
 1;
 

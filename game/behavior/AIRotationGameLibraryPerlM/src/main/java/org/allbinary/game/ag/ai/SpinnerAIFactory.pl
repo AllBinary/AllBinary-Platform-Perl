@@ -30,17 +30,17 @@ sub new {
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
         my $direction = [($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))];
-        return 'org::allbinary::game::ag::ai::SpinnerAI'->new($direction, $ownerLayerInterface, $gameInput);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::SpinnerAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::SpinnerAI'))->new($direction, $ownerLayerInterface, $gameInput);
 }
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::SpinnerAI ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::SpinnerAI ();
 
 1;
 

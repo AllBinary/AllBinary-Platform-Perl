@@ -20,21 +20,21 @@ no warnings 'experimental::try';
 use POSIX ();
 use parent -norequire,'org::allbinary::graphics::form::PaintableForm';
 
-tie our $NULL_SCROLL_SELECTION_FORM, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-tie our $NULL_SCROLL_SELECTION_HORIZONTAL_FORM, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $NULL_SCROLL_SELECTION_FORM, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
+tie our $NULL_SCROLL_SELECTION_HORIZONTAL_FORM, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 our $INSIDE_FORM = " inside form";
 our $IS_IN_FORM = "isInForm";
 our $GET_SELECTED_INDEX = "getSelectedIndexForPoint";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{rectangleCollisionUtil} = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
+    $self->{rectangleCollisionUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
     $self->{border} = 0 unless exists $self->{border};
     $self->{halfBorder} = 0 unless exists $self->{halfBorder};
     $self->{buttonBasicColor} = undef unless exists $self->{buttonBasicColor};
-    $self->{scrollSelectionFormFormTypeItemIndexPaintable} = 'org::allbinary::graphics::form::ItemIndexPaintable'->getInstance();
-    $self->{formTypeItemIndexDx} = 'org::allbinary::graphics::form::ItemIndexDx'->getInstance();
-    $self->{paintable} = 'org::allbinary::graphics::form::ItemPaintableFactory'->getInstance();
+    $self->{scrollSelectionFormFormTypeItemIndexPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemIndexPaintable'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemIndexPaintable'))->getInstance();
+    $self->{formTypeItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemIndexDx'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemIndexDx'))->getInstance();
+    $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemPaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemPaintableFactory'))->getInstance();
     $self->{adjustedExtraBorder} = 0 unless exists $self->{adjustedExtraBorder};
 }
 
@@ -42,18 +42,18 @@ sub _init_fields {
 sub createForm {
     my ($class, $title, $items, $formPaintableFactory, $border, $backgroundBasicColor, $foregroundBasicColor) = @_;
         try {
-            if (java::lang::Object::jsame($formPaintableFactory, 'org::allbinary::graphics::form::ItemPaintableFactory'->getInstance())
+            if (java::lang::Object::jsame($formPaintableFactory, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemPaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemPaintableFactory'))->getInstance())
             ) {
                 return 'org::allbinary::graphics::form::ScrollSelectionForm'->new($title, $items, $formPaintableFactory, $border, -3, $backgroundBasicColor, $foregroundBasicColor);
             } else {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 $logUtil->putF($commonStrings->{EXCEPTION}, $logUtil, $commonStrings->{EXCEPTION});
                 return 'org::allbinary::graphics::form::PaintableForm'->getNullPaintableForm();
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $logUtil, $commonStrings->{EXCEPTION}, $e);
             return 'org::allbinary::graphics::form::PaintableForm'->getNullPaintableForm();
         }
@@ -62,9 +62,9 @@ sub createForm {
 
 sub getNullScrollSelectionForm {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM = 'org::allbinary::graphics::form::ScrollSelectionForm'->createForm('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, [(undef) x (0)], 'org::allbinary::graphics::form::ItemPaintableFactory'->getInstance(), 0, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+            $org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM = 'org::allbinary::graphics::form::ScrollSelectionForm'->createForm(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, [(undef) x (0)], ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemPaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemPaintableFactory'))->getInstance(), 0, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM;
 }
@@ -72,9 +72,9 @@ sub getNullScrollSelectionForm {
 
 sub getNullScrollSelectionFormHorizontal {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM = 'org::allbinary::graphics::form::ScrollSelectionForm'->createForm('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, [(undef) x (0)], 'org::allbinary::graphics::form::ItemPaintableFactory'->getInstance(), 0, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+            $org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM = 'org::allbinary::graphics::form::ScrollSelectionForm'->createForm(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, [(undef) x (0)], ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemPaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemPaintableFactory'))->getInstance(), 0, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::form::ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM;
 }
@@ -99,19 +99,19 @@ sub init {
     my ($self, $rectangle, $formType) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::init($rectangle, $formType);
-        my $formTypeFactory = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance();
+        my $formTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance();
         if (java::lang::Object::jsame($formType, $formTypeFactory->{HORIZONTAL_FORM})
             ) {
-            $self->{scrollSelectionFormFormTypeItemIndexPaintable} = 'org::allbinary::graphics::form::ScrollSelectionFormHorizontalPaintable'->new($self);
-            $self->{formTypeItemIndexDx} = 'org::allbinary::graphics::form::ScrollSelectionFormHorizontalDx'->new($self);
+            $self->{scrollSelectionFormFormTypeItemIndexPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormHorizontalPaintable'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormHorizontalPaintable'))->new($self);
+            $self->{formTypeItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormHorizontalDx'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormHorizontalDx'))->new($self);
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{VERTICAL_CENTER_FORM})
             ) {
-            $self->{scrollSelectionFormFormTypeItemIndexPaintable} = 'org::allbinary::graphics::form::ScrollSelectionFormVerticalPaintable'->new($self);
-            $self->{formTypeItemIndexDx} = 'org::allbinary::graphics::form::ScrollSelectionFormVericalDx'->new($self);
+            $self->{scrollSelectionFormFormTypeItemIndexPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormVerticalPaintable'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormVerticalPaintable'))->new($self);
+            $self->{formTypeItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormVericalDx'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormVericalDx'))->new($self);
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{TEMP_HORIZONTAL_FORM})
             ) {
-            $self->{scrollSelectionFormFormTypeItemIndexPaintable} = 'org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalPaintable'->new($self);
-            $self->{formTypeItemIndexDx} = 'org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalDx'->new($self);
+            $self->{scrollSelectionFormFormTypeItemIndexPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalPaintable'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalPaintable'))->new($self);
+            $self->{formTypeItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalDx'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalDx'))->new($self);
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{NULL_FORM_TYPE})
             ) {
         } else {
@@ -179,7 +179,7 @@ sub getSelectedItem {
         if ($index != -1) {
             return $self->get($index);
         } else {
-            return 'org::allbinary::graphics::form::item::ABCustomItem'->getNullInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABCustomItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABCustomItem'))->getNullInstance();
         }
 }
 
@@ -216,12 +216,12 @@ sub getSelectedIndexForPoint {
         my $size = $self->size();
         my $dx = $self->getDx();
         my $dy = $self->getDy();
-        my $formTypeFactory = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance();
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $formTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($commonLabels->{START_LABEL});
         $stringBuffer->appendint($start);
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($commonLabels->{TOTAL_LABEL});
         $stringBuffer->appendint($size);
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $org::allbinary::graphics::form::ScrollSelectionForm::GET_SELECTED_INDEX);
@@ -238,7 +238,7 @@ sub getSelectedIndexForPoint {
                 $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($commonLabels->{ITEM_LABEL});
                 $stringBuffer->append($item->getLabel());
-                $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
                 $stringBuffer->append($commonLabels->{INDEX_LABEL});
                 $stringBuffer->appendint($index);
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $org::allbinary::graphics::form::ScrollSelectionForm::GET_SELECTED_INDEX);
@@ -270,7 +270,7 @@ sub getSelectedIndexForPoint {
 sub processInputKey {
     my ($self, $gameKeyCode) = @_;
     return $self->SUPER::processInputKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInputKey');
-        my $formTypeFactory = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance();
+        my $formTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance();
         if ($self->size() == 0) {
             return unpack('l', pack('L', (-1) & 0xffffffff));
         }
@@ -311,7 +311,7 @@ sub isInForm {
     my ($self, $point) = @_;
     return $self->SUPER::isInForm(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::isInForm');
         if ($self->{rectangleCollisionUtil}->isInside($self->{x}, $self->{y} - $self->{halfBorder}, $self->{rectangle}->getMaxX() + $self->{border}, $self->{rectangle}->getMaxY() + $self->{border}, $point->getX(), $point->getY())) {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))->append($org::allbinary::graphics::form::ScrollSelectionForm::INSIDE_FORM)), $self, $org::allbinary::graphics::form::ScrollSelectionForm::IS_IN_FORM);
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($point))->append($org::allbinary::graphics::form::ScrollSelectionForm::INSIDE_FORM)), $self, $org::allbinary::graphics::form::ScrollSelectionForm::IS_IN_FORM);
             return 1;
         }
         return 0;
@@ -379,31 +379,31 @@ sub getButtonBasicColor {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::RectangleCollisionUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::RectangleCollisionUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::graphics::form::PaintableForm ();
-use org::allbinary::graphics::form::ItemPaintableFactory ();
-use org::allbinary::graphics::form::ItemIndexPaintable ();
-use org::allbinary::graphics::form::ItemIndexDx ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalPaintable ();
-use org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalDx ();
-use org::allbinary::graphics::form::ScrollSelectionFormVerticalPaintable ();
-use org::allbinary::graphics::form::ScrollSelectionFormVericalDx ();
-use org::allbinary::graphics::form::ScrollSelectionFormHorizontalPaintable ();
-use org::allbinary::graphics::form::ScrollSelectionFormHorizontalDx ();
+# lazy: use org::allbinary::graphics::form::ItemPaintableFactory ();
+# lazy: use org::allbinary::graphics::form::ItemIndexPaintable ();
+# lazy: use org::allbinary::graphics::form::ItemIndexDx ();
+# lazy: use org::allbinary::graphics::form::FormTypeFactory ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalPaintable ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormTempHorizontalDx ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormVerticalPaintable ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormVericalDx ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormHorizontalPaintable ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormHorizontalDx ();
 
 1;
 

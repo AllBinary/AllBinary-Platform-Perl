@@ -31,7 +31,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{motionEventCircularPool} = 'org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'->createPool(2147483647);
+        $self->{motionEventCircularPool} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'))->createPool(2147483647);
     return $self;
 }
 
@@ -42,7 +42,7 @@ sub mirrorVerticle {
         my $event = $self->{motionEventCircularPool}->getInstance($motionGestureEvent->getMotionGesture());
         my $previousNewX = $self->getNewX($motionGestureEvent->getPreviousPoint()->getX(), $halfWidth);
         my $currentNewX = $self->getNewX($motionGestureEvent->getCurrentPoint()->getX(), $halfWidth);
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $mirroredPreviousPoint = $pointFactory->createXY($previousNewX, $motionGestureEvent->getPreviousPoint()->getY());
         my $mirroredCurrentPoint = $pointFactory->createXY($currentNewX, $motionGestureEvent->getCurrentPoint()->getY());
         $event->setPreviousPoint($mirroredPreviousPoint);
@@ -70,10 +70,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::input::motion::gesture::observer::MotionEventCircularPool ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionEventCircularPool ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
 
 1;
 

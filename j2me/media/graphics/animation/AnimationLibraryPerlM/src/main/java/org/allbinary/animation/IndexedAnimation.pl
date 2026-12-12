@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::an
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{animationBehaviorP} = undef unless exists $self->{animationBehaviorP};
 }
 
@@ -106,7 +106,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -133,9 +133,9 @@ sub getHeight {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::animation::Animation ();
 use org::allbinary::animation::IndexedAnimationInterface ();
 

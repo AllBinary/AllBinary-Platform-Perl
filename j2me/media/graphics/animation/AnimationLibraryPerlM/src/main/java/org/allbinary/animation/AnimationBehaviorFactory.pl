@@ -36,12 +36,12 @@ sub getInstance {
 
 sub getOrCreateInstance {
     my ($self) = @_;
-        return 'org::allbinary::animation::AnimationBehavior'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 
 1;
 

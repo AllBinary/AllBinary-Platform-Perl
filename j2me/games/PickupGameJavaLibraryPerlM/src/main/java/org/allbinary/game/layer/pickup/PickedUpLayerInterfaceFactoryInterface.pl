@@ -38,8 +38,8 @@ sub getAnimationInterface {
     die "abstract method getAnimationInterface";
 }
 
-use org::allbinary::animation::Animation ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

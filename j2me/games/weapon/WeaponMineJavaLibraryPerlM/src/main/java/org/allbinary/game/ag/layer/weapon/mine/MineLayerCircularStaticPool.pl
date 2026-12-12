@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $WEAPON_LAYER_CIRCULAR_STATIC_POOL, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::weapon::WeaponLayerCircularPool'->new() };
+tie our $WEAPON_LAYER_CIRCULAR_STATIC_POOL, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::layer::weapon::WeaponLayerCircularPool'} // java::lang::Object::jload('org::allbinary::game::layer::weapon::WeaponLayerCircularPool'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -31,8 +31,8 @@ sub new {
 # throws Exception
 sub init {
     my ($class, $viewPositionFactoryInterface) = @_;
-        'org::allbinary::game::ag::layer::weapon::mine::MineCountedPickedUpLayerInterfaceFactory'->init();
-        $org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool::WEAPON_LAYER_CIRCULAR_STATIC_POOL->initAllBinaryLayerCircularPool('org::allbinary::game::ag::layer::weapon::mine::MineLayerFactory'->new($viewPositionFactoryInterface), 20);
+        ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineCountedPickedUpLayerInterfaceFactory'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineCountedPickedUpLayerInterfaceFactory'))->init();
+        $org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool::WEAPON_LAYER_CIRCULAR_STATIC_POOL->initAllBinaryLayerCircularPool(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineLayerFactory'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineLayerFactory'))->new($viewPositionFactoryInterface), 20);
 }
 
 
@@ -43,10 +43,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
-use org::allbinary::view::ViewPositionFactoryInterface ();
-use org::allbinary::game::ag::layer::weapon::mine::MineCountedPickedUpLayerInterfaceFactory ();
-use org::allbinary::game::ag::layer::weapon::mine::MineLayerFactory ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
+# lazy: use org::allbinary::view::ViewPositionFactoryInterface ();
+# lazy: use org::allbinary::game::ag::layer::weapon::mine::MineCountedPickedUpLayerInterfaceFactory ();
+# lazy: use org::allbinary::game::ag::layer::weapon::mine::MineLayerFactory ();
 
 1;
 

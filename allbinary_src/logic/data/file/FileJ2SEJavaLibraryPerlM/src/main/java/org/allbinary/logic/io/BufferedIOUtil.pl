@@ -30,9 +30,9 @@ sub new {
 # throws Exception
 sub copy {
     my ($class, $backupFile, $backupFileBak) = @_;
-        my $line = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        my $tmpOut = 'java::io::BufferedWriter'->new('java::io::FileWriter'->new('org::allbinary::logic::io::file::AbFileNativeUtil'->get($backupFileBak)));
-        my $tmpIn = 'java::io::BufferedReader'->new('java::io::FileReader'->new('org::allbinary::logic::io::file::AbFileNativeUtil'->get($backupFile)));
+        my $line = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+        my $tmpOut = 'java::io::BufferedWriter'->new('java::io::FileWriter'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($backupFileBak)));
+        my $tmpIn = 'java::io::BufferedReader'->new('java::io::FileReader'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($backupFile)));
         while ($tmpIn->ready()) {
             $line = $tmpIn->readLine();
             $tmpOut->write($line, 0, length($line));
@@ -46,9 +46,9 @@ use java::io::BufferedReader ();
 # use java::io::BufferedWriter ();
 # use java::io::FileReader ();
 use java::io::FileWriter ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

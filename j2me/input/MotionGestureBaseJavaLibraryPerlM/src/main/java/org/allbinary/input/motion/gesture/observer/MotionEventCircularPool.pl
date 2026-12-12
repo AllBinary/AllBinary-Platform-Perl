@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{MIN} = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{LAST_MOTION}->getId();
-    $self->{eventPool} = 'org::allbinary::logic::util::event::AllBinaryEventCircularPool'->new(('org::allbinary::game::input::InputFactory'->getInstance()->{MAX} - 1) - $self->{MIN});
+    $self->{MIN} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{LAST_MOTION}->getId();
+    $self->{eventPool} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventCircularPool'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventCircularPool'))->new((($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX} - 1) - $self->{MIN});
 }
 
 
@@ -37,7 +37,7 @@ sub new {
     my ($class, $id) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{eventPool}->initAllBinaryEventCircularPool('org::allbinary::input::motion::gesture::observer::MotionEventFactory'->new($self->{eventPool}, $id));
+        $self->{eventPool}->initAllBinaryEventCircularPool(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionEventFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionEventFactory'))->new($self->{eventPool}, $id));
     return $self;
 }
 
@@ -49,11 +49,11 @@ sub getInstance {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
-use org::allbinary::input::motion::gesture::observer::MotionEventFactory ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionEventFactory ();
 
 1;
 

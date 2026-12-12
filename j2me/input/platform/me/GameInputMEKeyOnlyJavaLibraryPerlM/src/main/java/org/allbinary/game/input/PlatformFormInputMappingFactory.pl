@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->getNullInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->getNullInstance();
 }
 
 sub new {
@@ -37,7 +37,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformFormInputMappingFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformFormInputMappingFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::PlatformFormInputMappingFactory::instance = 'org::allbinary::game::input::PlatformFormInputMappingFactory'->new();
         }
@@ -48,10 +48,10 @@ sub getInstance {
 sub getOrCreate {
     my ($self) = @_;
         try {
-            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->getNullInstance())
+            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->getNullInstance())
             ) {
-                my $inputToGameKeyMapping = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->new();
-                my $gameKeyFactory = 'org::allbinary::game::input::GameKeyFactory'->getInstance();
+                my $inputToGameKeyMapping = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->new();
+                my $gameKeyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance();
                 $inputToGameKeyMapping->add($gameKeyFactory->{UP}, $gameKeyFactory->{UP});
                 $inputToGameKeyMapping->add($gameKeyFactory->{DOWN}, $gameKeyFactory->{DOWN});
                 $inputToGameKeyMapping->add($gameKeyFactory->{LEFT}, $gameKeyFactory->{LEFT});
@@ -60,7 +60,7 @@ sub getOrCreate {
                 $self->{inputToGameKeyMapping} = $inputToGameKeyMapping;
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
         }
         return $self->{inputToGameKeyMapping};
@@ -68,11 +68,11 @@ sub getOrCreate {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
 
 1;
 

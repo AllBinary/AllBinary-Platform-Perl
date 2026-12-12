@@ -24,7 +24,7 @@ tie our $FORM, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::displa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{meUtil} = 'org::allbinary::MIDPUtil'->getInstance();
+    $self->{meUtil} = ($java::lang::Object::jloaded{'org::allbinary::MIDPUtil'} // java::lang::Object::jload('org::allbinary::MIDPUtil'))->getInstance();
 }
 
 
@@ -48,7 +48,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $timeString = ("" . ('org::allbinary::logic::ABSystemWrapper'->getInstance()->currentTimeMillis()));
+        my $timeString = ("" . (($java::lang::Object::jloaded{'org::allbinary::logic::ABSystemWrapper'} // java::lang::Object::jload('org::allbinary::logic::ABSystemWrapper'))->getInstance()->currentTimeMillis()));
         $self->{meUtil}->appendItem($self, 'javax::microedition::lcdui::TextField'->new("Name: ", $timeString, 30, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY'))));
         $self->initCommands($commandListener);
     return $self;
@@ -58,7 +58,7 @@ sub new {
 sub initCommands {
     my ($self, $cmdListener) = @_;
     return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
         $self->removeAllCommands();
         $self->addCommand($gameCommandsFactory->{SAVE});
         $self->addCommand($gameCommandsFactory->{CLOSE_AND_SHOW_GAME_CANVAS});
@@ -67,13 +67,13 @@ sub initCommands {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
 use javax::microedition::lcdui::TextField ();
-use org::allbinary::MIDPUtil ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::MIDPUtil ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::displayable::screen::CommandForm ();
-use org::allbinary::logic::ABSystemWrapper ();
+# lazy: use org::allbinary::logic::ABSystemWrapper ();
 
 1;
 

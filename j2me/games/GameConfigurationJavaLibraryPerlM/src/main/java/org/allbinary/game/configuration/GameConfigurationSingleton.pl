@@ -38,8 +38,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+        $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
     return $self;
 }
 
@@ -69,10 +69,10 @@ sub getHashtable {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

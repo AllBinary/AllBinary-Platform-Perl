@@ -34,15 +34,15 @@ sub getInstance {
         my $imageArray = [(undef) x ($size)];
         for (my $index = 0; $index < $size; $index++) {
             $sequentialAnimationInterface->setFrame($index);
-            $imageArray->[$index] = 'org::allbinary::image::AnimationFrameToImageUtil'->getInstance()->getInstanceWH($width, $height, $sequentialAnimationInterface);
+            $imageArray->[$index] = ($java::lang::Object::jloaded{'org::allbinary::image::AnimationFrameToImageUtil'} // java::lang::Object::jload('org::allbinary::image::AnimationFrameToImageUtil'))->getInstance()->getInstanceWH($width, $height, $sequentialAnimationInterface);
         }
         return $imageArray;
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::image::AnimationFrameToImageUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::image::AnimationFrameToImageUtil ();
 
 1;
 

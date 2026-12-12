@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::collision::Col
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{layerCollisionUtil} = 'org::allbinary::game::collision::LayerCollisionUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{layerCollisionUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::LayerCollisionUtil'} // java::lang::Object::jload('org::allbinary::game::collision::LayerCollisionUtil'))->getInstance();
     $self->{collidable} = 1;
 }
 
@@ -64,7 +64,7 @@ sub isCollidable {
 # throws Exception
 sub collide {
     my ($self, $ownerLayer, $allbinaryCollidableLayer) = @_;
-        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{NOT_IMPLEMENTED})->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->append(ref($self))));
+        die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{NOT_IMPLEMENTED})->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP})->append(ref($self))));
 }
 
 
@@ -94,20 +94,20 @@ sub paint {
 
 sub getCollisionTypeWith {
     my ($self, $layerInterface) = @_;
-        return 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance()->{NONE};
+        return ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionTypeFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionTypeFactory'))->getInstance()->{NONE};
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::collision::CollidableInterface ();
-use org::allbinary::game::collision::LayerCollisionUtil ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
+# lazy: use org::allbinary::game::collision::LayerCollisionUtil ();
+# lazy: use org::allbinary::game::collision::CollisionTypeFactory ();
 
 1;
 

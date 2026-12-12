@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{adConfigurationP} = undef unless exists $self->{adConfigurationP};
-    $self->{advertisementsP} = 'org::allbinary::business::advertisement::Advertisements'->new();
+    $self->{advertisementsP} = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::Advertisements'} // java::lang::Object::jload('org::allbinary::business::advertisement::Advertisements'))->new();
     $self->{okayToShowAdsP} = 0 unless exists $self->{okayToShowAdsP};
 }
 
@@ -77,7 +77,7 @@ sub hide {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -156,12 +156,12 @@ sub isEnabled {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::GameType ();
-use org::allbinary::game::state::GameState ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::business::advertisement::Advertisements ();
+# lazy: use org::allbinary::game::GameType ();
+# lazy: use org::allbinary::game::state::GameState ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::business::advertisement::Advertisements ();
 
 1;
 

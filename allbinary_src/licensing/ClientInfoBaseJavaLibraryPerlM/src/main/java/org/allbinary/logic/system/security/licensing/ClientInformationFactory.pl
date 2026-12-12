@@ -29,18 +29,18 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $logUtil->putF($commonStrings->{NOT_IMPLEMENTED}, $self, $commonStrings->{GET_INSTANCE});
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        return 'org::allbinary::logic::system::security::licensing::ClientInformation'->new($stringUtil->{NULL_STRING}, $stringUtil->{NULL_STRING}, $stringUtil->{NULL_STRING}, $stringUtil->{NULL_STRING});
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::ClientInformation'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::ClientInformation'))->new($stringUtil->{NULL_STRING}, $stringUtil->{NULL_STRING}, $stringUtil->{NULL_STRING}, $stringUtil->{NULL_STRING});
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::licensing::ClientInformation ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::security::licensing::ClientInformation ();
 
 1;
 

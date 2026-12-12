@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::resour
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,7 +44,7 @@ sub new {
 
 sub setLoadingPaths {
     my ($self, $path, $ext) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
+        $self->{logUtil}->putF(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
 }
 
 
@@ -57,7 +57,7 @@ sub getResourceAsStream {
             if (!defined($inputStream)) {
                 $inputStream = $self->getResourceAsStreamAtStart($resource, 1);
                 if (!defined($inputStream)) {
-                    my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+                    my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     my $index = rindex($resource, "/");
                     my $resourcePath = substr($resource, $index + 1);
                     $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
@@ -72,7 +72,7 @@ sub getResourceAsStream {
                                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                                 $resourcePath = java::lang::Object::jstring($stringMaker->append("/")->append($RES)->append(substr($resource, $index)));
                                 $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
-                                my $COLON = 'org::allbinary::string::CommonSeps'->getInstance()->{COLON};
+                                my $COLON = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON};
                                 if (!defined($inputStream)) {
                                     $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                                     $resourcePath = java::lang::Object::jstring($stringMaker->append($RES)->append($COLON)->append(substr($resource, $index)));
@@ -111,8 +111,8 @@ sub getResourceAsStream {
 # throws Exception
 sub getResourceAsStreamAtStart {
     my ($self, $resource, $startIndex) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $index = index($resource, 'org::allbinary::string::CommonSeps'->getInstance()->{COLON});
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $index = index($resource, ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON});
         my $resourcePath = substr($resource, $index + $startIndex);
         my $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
         if (defined($inputStream)) {
@@ -129,10 +129,10 @@ sub addResource {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::InputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

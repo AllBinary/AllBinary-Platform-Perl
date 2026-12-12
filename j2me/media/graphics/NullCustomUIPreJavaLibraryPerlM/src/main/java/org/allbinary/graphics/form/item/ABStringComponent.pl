@@ -7,12 +7,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_STRING_COMPONENT, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::form::item::ABStringComponent'->new('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}) };
+tie our $NULL_STRING_COMPONENT, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::form::item::ABStringComponent'->new(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}) };
 
 
 sub getBackgroundBasicColor {
     my ($self) = @_;
-        return 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
 }
 
 
@@ -25,7 +25,7 @@ sub new {
 
 sub getForegroundBasicColor {
     my ($self) = @_;
-        return 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
 }
 
 
@@ -35,8 +35,8 @@ sub setForegroundBasicColor {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

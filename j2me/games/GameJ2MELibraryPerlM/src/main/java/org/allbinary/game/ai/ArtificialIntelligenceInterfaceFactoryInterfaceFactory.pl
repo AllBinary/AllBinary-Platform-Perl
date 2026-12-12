@@ -23,7 +23,7 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::ai::A
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
 }
 
 sub new {
@@ -36,7 +36,7 @@ sub new {
 
 sub clear {
     my ($self) = @_;
-        $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -62,10 +62,10 @@ sub add {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::game::ai::BasicAI ();
 
 1;

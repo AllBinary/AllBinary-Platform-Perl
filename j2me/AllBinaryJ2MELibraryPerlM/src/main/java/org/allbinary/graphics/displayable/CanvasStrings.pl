@@ -34,7 +34,7 @@ sub _init_fields {
     $self->{UPDATE_MEASUREMENT} = "updateMeasurement";
     $self->{FD_WIDTH} = " font/display width: ";
     $self->{FD_HEIGHT} = " font/display height: ";
-    $self->{EMPTY_CHILD_NAME_LIST} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{EMPTY_CHILD_NAME_LIST} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
     $self->{ABOUT} = "About";
     $self->{OPTIONS} = "Options";
     $self->{FONT_ATLAS} = "/font.png";
@@ -58,8 +58,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 
 1;
 

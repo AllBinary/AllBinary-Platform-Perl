@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::layer::CollidableCompositeLayer','org::allbinary::game::combat::destroy::DestroyableInterface','org::allbinary::game::combat::damage::DamageableInterface','org::allbinary::game::layer::pickup::PickupCompositeInterface','org::allbinary::game::layer::special::SpecialGameInputInterface';
 
-tie our $NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 our $READYFOREXPLOSION = "ReadyForExplosion: ";
 
 sub _init_fields {
@@ -31,9 +31,9 @@ sub _init_fields {
     $self->{initX} = 0 unless exists $self->{initX};
     $self->{initY} = 0 unless exists $self->{initY};
     $self->{initZ} = 0 unless exists $self->{initZ};
-    $self->{partInterfaceArrayP} = 'org::allbinary::game::part::PartInterfaceUtil'->getZeroArray();
+    $self->{partInterfaceArrayP} = ($java::lang::Object::jloaded{'org::allbinary::game::part::PartInterfaceUtil'} // java::lang::Object::jload('org::allbinary::game::part::PartInterfaceUtil'))->getZeroArray();
     $self->{pickupBehavior} = undef unless exists $self->{pickupBehavior};
-    $self->{allBinaryGameLayerManagerP} = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance();
+    $self->{allBinaryGameLayerManagerP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryGameLayerManager'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryGameLayerManager'))->getNullInstance();
     $self->{isDraggable} = 0;
     $self->{isDragged} = 0;
     $self->{isDropped} = 0;
@@ -42,9 +42,9 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->new('org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), ($org::allbinary::view::ViewPositionBase::NULL_VIEW_POSITION // java::lang::Object::jstatic('org::allbinary::view::ViewPositionBase', 'NULL_VIEW_POSITION')));
+            $org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->new(($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), ($org::allbinary::view::ViewPositionBase::NULL_VIEW_POSITION // java::lang::Object::jstatic('org::allbinary::view::ViewPositionBase', 'NULL_VIEW_POSITION')));
         }
         return $org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER;
 }
@@ -52,13 +52,13 @@ sub getNullInstance {
 
 sub new {
     my ($class, $groupInterface, $name, $layerInfo, $viewPosition) = @_;
-    my $self = $class->SUPER::new($name, $layerInfo, $viewPosition, 'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'->getInstance());
+    my $self = $class->SUPER::new($name, $layerInfo, $viewPosition, ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'))->getInstance());
     _init_fields($self);
         # super(...) made $self above
         $self->{initWidth} = $layerInfo->getWidth();
         $self->{initHeight} = $layerInfo->getHeight();
         $self->{groupInterface} = $groupInterface;
-        $self->{pickupBehavior} = 'org::allbinary::game::layer::pickup::PickupBehavior'->getNullInstance();
+        $self->{pickupBehavior} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickupBehavior'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickupBehavior'))->getNullInstance();
     return $self;
 }
 
@@ -349,8 +349,8 @@ sub getPartInterfaceArray {
 sub toStringAppend {
     my ($self, $stringBuffer) = @_;
     return $self->SUPER::toStringAppend(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::string::StringMaker'))) && __PACKAGE__->can('SUPER::toStringAppend');
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $positionStrings = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
         $self->SUPER::toStringAppend($stringBuffer);
         $stringBuffer->append($commonSeps->{NEW_LINE});
         my $groupInterfaceArray = $self->getGroupInterface();
@@ -382,36 +382,36 @@ sub toStringAppend {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $self->toStringAppend($stringBuffer);
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory ();
 use org::allbinary::game::combat::damage::DamageableInterface ();
 use org::allbinary::game::combat::destroy::DestroyableInterface ();
-use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
 use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
-use org::allbinary::game::layer::pickup::PickupBehavior ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
+# lazy: use org::allbinary::game::layer::pickup::PickupBehavior ();
 use org::allbinary::game::layer::pickup::PickupCompositeInterface ();
-use org::allbinary::game::part::PartInterface ();
-use org::allbinary::game::part::PartInterfaceUtil ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::game::part::PartInterface ();
+# lazy: use org::allbinary::game::part::PartInterfaceUtil ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::layer::special::SpecialGameInputInterface ();
 

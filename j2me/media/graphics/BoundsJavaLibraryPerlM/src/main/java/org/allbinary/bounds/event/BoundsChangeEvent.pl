@@ -36,7 +36,7 @@ sub getRectangle {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;

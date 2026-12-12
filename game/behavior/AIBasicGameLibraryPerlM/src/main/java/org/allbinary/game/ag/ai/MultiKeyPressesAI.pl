@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::ag::ai::KeyPressesAI';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{toggleTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(600);
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
+    $self->{toggleTimeHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(600);
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
 }
 
 
@@ -102,13 +102,13 @@ sub enable {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::game::ag::ai::KeyPressesAI ();
 
 1;

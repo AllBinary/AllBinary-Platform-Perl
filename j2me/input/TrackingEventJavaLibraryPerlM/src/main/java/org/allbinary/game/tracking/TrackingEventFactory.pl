@@ -30,14 +30,14 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::tracking::TrackingEvent'->new('org::allbinary::game::tracking::TrackingEventHandler'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEvent'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::AllBinaryEventObjectFactoryInterface ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
+# lazy: use org::allbinary::game::tracking::TrackingEvent ();
+# lazy: use org::allbinary::game::tracking::TrackingEventHandler ();
 
 1;
 

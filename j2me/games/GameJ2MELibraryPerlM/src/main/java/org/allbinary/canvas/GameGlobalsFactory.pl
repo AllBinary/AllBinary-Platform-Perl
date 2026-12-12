@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{newCanvas} = 1;
     $self->{newDisplaybleTime} = int((-2147483648));
-    $self->{point} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+    $self->{point} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
 }
 
 sub new {
@@ -43,8 +43,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
 
 1;
 

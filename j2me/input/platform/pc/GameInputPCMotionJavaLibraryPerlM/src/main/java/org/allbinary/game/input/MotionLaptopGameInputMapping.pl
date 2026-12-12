@@ -30,13 +30,13 @@ sub new {
 sub getDefault {
     my ($self) = @_;
     return $self->SUPER::getDefault(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDefault');
-        return 'org::allbinary::game::input::MotionLaptopDefaultGameInputMapping'->new()->getInputMapping();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::MotionLaptopDefaultGameInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::MotionLaptopDefaultGameInputMapping'))->new()->getInputMapping();
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
 use org::allbinary::game::input::PCGameInputMapping ();
-use org::allbinary::game::input::MotionLaptopDefaultGameInputMapping ();
+# lazy: use org::allbinary::game::input::MotionLaptopDefaultGameInputMapping ();
 
 1;
 

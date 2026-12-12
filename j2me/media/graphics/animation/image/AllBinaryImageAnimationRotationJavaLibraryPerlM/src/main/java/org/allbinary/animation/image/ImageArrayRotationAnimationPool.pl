@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::logic::util::cache::BasicArrayListResetablePool';
 
-tie our $IMAGE_ROTATION_ANIMATION_POOL, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::image::ImageArrayRotationAnimationPool'->new('org::allbinary::animation::image::ImageArrayRotationAnimationCacheableInterfaceFactory'->new()) };
+tie our $IMAGE_ROTATION_ANIMATION_POOL, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::image::ImageArrayRotationAnimationPool'->new(($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageArrayRotationAnimationCacheableInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::image::ImageArrayRotationAnimationCacheableInterfaceFactory'))->new()) };
 
 
 sub new {
@@ -50,10 +50,10 @@ sub remove {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::logic::util::cache::BasicArrayListResetablePool ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::logic::util::cache::PoolInterface ();
-use org::allbinary::animation::image::ImageArrayRotationAnimationCacheableInterfaceFactory ();
+# lazy: use org::allbinary::logic::util::cache::CacheableInterface ();
+# lazy: use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
+# lazy: use org::allbinary::logic::util::cache::PoolInterface ();
+# lazy: use org::allbinary::animation::image::ImageArrayRotationAnimationCacheableInterfaceFactory ();
 
 1;
 

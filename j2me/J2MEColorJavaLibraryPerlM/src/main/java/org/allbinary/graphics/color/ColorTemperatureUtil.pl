@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::co
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicColorFactory} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
+    $self->{basicColorFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
 }
 
 sub new {
@@ -63,7 +63,7 @@ sub getBasicColor {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

@@ -51,7 +51,7 @@ sub getInstance {
 
 sub getOrCreate {
     my ($self, $animationInterfaceArray) = @_;
-        return 'org::allbinary::animation::compound::SimultaneousCompoundIndexAnimation'->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::compound::SimultaneousCompoundIndexAnimation'} // java::lang::Object::jload('org::allbinary::animation::compound::SimultaneousCompoundIndexAnimation'))->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 
@@ -66,13 +66,13 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::compound::SimultaneousCompoundIndexAnimation ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::compound::SimultaneousCompoundIndexAnimation ();
 
 1;
 

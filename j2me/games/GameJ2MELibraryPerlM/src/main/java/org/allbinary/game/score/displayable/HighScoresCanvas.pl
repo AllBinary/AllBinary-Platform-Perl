@@ -23,13 +23,13 @@ our $NAME = "HighScoresCanvas";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
-    $self->{highScoreCommandsFactory} = 'org::allbinary::game::score::HighScoreCommandsFactory'->getInstance();
-    $self->{waitPaintable} = 'org::allbinary::graphics::paint::SimpleTextPaintable'->new($self->{commonStrings}->{PLEASE_WAIT_FOR_SERVER}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+    $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
+    $self->{highScoreCommandsFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoreCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::score::HighScoreCommandsFactory'))->getInstance();
+    $self->{waitPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::SimpleTextPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::SimpleTextPaintable'))->new($self->{commonStrings}->{PLEASE_WAIT_FOR_SERVER}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
     $self->{highScoresPaintable} = undef unless exists $self->{highScoresPaintable};
     $self->{highScoresFactoryInterface} = undef unless exists $self->{highScoresFactoryInterface};
     $self->{colorFillPaintable} = undef unless exists $self->{colorFillPaintable};
-    $self->{highScoresHelper} = 'org::allbinary::game::score::HighScoresHelperBase'->new();
+    $self->{highScoresHelper} = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoresHelperBase'} // java::lang::Object::jload('org::allbinary::game::score::HighScoresHelperBase'))->new();
     $self->{gameInfo} = undef unless exists $self->{gameInfo};
     $self->{highScoresCanvasInputProcessor} = undef unless exists $self->{highScoresCanvasInputProcessor};
     $self->{currentCommand} = $self->{highScoreCommandsFactory}->{HIGH_SCORE_COMMANDS}->[0];
@@ -49,15 +49,15 @@ sub new {
         $self->{gameInfo} = $gameInfo;
         $self->{waitPaintable}->setBasicColorP($allBinaryGameLayerManager->getForegroundBasicColor());
         $self->getHighScoresPaintable()->setBasicColorP($allBinaryGameLayerManager->getForegroundBasicColor());
-        $self->{colorFillPaintable} = 'org::allbinary::game::paint::ColorFillPaintableFactory'->getInstance()->getInstance($allBinaryGameLayerManager->getBackgroundBasicColor(), 0);
-        if (scalar(@{$self->{highScoresHelper}->getHighScoresArray()}) == scalar(@{'org::allbinary::game::score::NoHighScoresFactory'->getInstance()->{NO_HIGH_SCORES}})) {
+        $self->{colorFillPaintable} = ($java::lang::Object::jloaded{'org::allbinary::game::paint::ColorFillPaintableFactory'} // java::lang::Object::jload('org::allbinary::game::paint::ColorFillPaintableFactory'))->getInstance()->getInstance($allBinaryGameLayerManager->getBackgroundBasicColor(), 0);
+        if (scalar(@{$self->{highScoresHelper}->getHighScoresArray()}) == scalar(@{($java::lang::Object::jloaded{'org::allbinary::game::score::NoHighScoresFactory'} // java::lang::Object::jload('org::allbinary::game::score::NoHighScoresFactory'))->getInstance()->{NO_HIGH_SCORES}})) {
             $self->setPaintable($self->{waitPaintable});
         } else {
             $self->{logUtil}->putF("Show HighScores that are already loaded", $self, $self->{commonStrings}->{CONSTRUCTOR});
             $self->updateCommand($self->{currentCommand});
             $self->setPaintable($self->getHighScoresPaintable());
         }
-        'org::allbinary::thread::SecondaryThreadPool'->getInstance()->runTask('org::allbinary::game::score::displayable::HighScoreRunnable'->new($self));
+        ($java::lang::Object::jloaded{'org::allbinary::thread::SecondaryThreadPool'} // java::lang::Object::jload('org::allbinary::thread::SecondaryThreadPool'))->getInstance()->runTask(($java::lang::Object::jloaded{'org::allbinary::game::score::displayable::HighScoreRunnable'} // java::lang::Object::jload('org::allbinary::game::score::displayable::HighScoreRunnable'))->new($self));
     return $self;
 }
 
@@ -66,7 +66,7 @@ sub initCommands {
     my ($self, $cmdListener) = @_;
     return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
-        $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
+        $self->addCommand(($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->setCommandListener($cmdListener);
 }
 
@@ -125,7 +125,7 @@ sub setHighScoresArray {
     return $self->SUPER::setHighScoresArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHighScoresArray');
         try {
             if (defined($highScoresArray)) {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->appendint(scalar(@{$highScoresArray}))), $self, "setHighScoresArray");
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->appendint(scalar(@{$highScoresArray}))), $self, "setHighScoresArray");
             } else {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "setHighScoresArray");
             }
@@ -142,8 +142,8 @@ sub setHighScoresArray {
 sub updateCommand {
     my ($self, $command) = @_;
     return $self->SUPER::updateCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateCommand');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append($self->{stringUtil}->toString($command))), $self, $self->{commonStrings}->{UPDATE});
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append($self->{stringUtil}->toString($command))), $self, $self->{commonStrings}->{UPDATE});
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
         if ($self->{highScoreCommandsFactory}->isHighScoreCommand($command)) {
             my $index = $self->{highScoreCommandsFactory}->getIndex($command);
             my $nextIndex = $index + 1;
@@ -154,7 +154,7 @@ sub updateCommand {
             if (scalar(@{$highScoresArray}) > 0) {
                 $self->getHighScoresPaintable()->setHighScores($highScoresArray->[$index]);
             } else {
-                $self->getHighScoresPaintable()->setHighScores('org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance());
+                $self->getHighScoresPaintable()->setHighScores(($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance());
             }
             if ($index != $nextIndex) {
                 $self->removeAllCommands();
@@ -185,34 +185,34 @@ sub setPaintable {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
 use org::allbinary::game::displayable::canvas::GameCommandCanvas ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::paint::ColorFillBasePaintable ();
-use org::allbinary::game::paint::ColorFillPaintableFactory ();
-use org::allbinary::game::score::HighScoreCommandsFactory ();
-use org::allbinary::game::score::HighScores ();
-use org::allbinary::game::score::HighScoresCanvasInputProcessor ();
-use org::allbinary::game::score::HighScoresCanvasInputProcessorFactoryInterface ();
-use org::allbinary::game::score::HighScoresFactoryInterface ();
-use org::allbinary::game::score::HighScoresHelperBase ();
-use org::allbinary::game::score::HighScoresPaintable ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::paint::ColorFillBasePaintable ();
+# lazy: use org::allbinary::game::paint::ColorFillPaintableFactory ();
+# lazy: use org::allbinary::game::score::HighScoreCommandsFactory ();
+# lazy: use org::allbinary::game::score::HighScores ();
+# lazy: use org::allbinary::game::score::HighScoresCanvasInputProcessor ();
+# lazy: use org::allbinary::game::score::HighScoresCanvasInputProcessorFactoryInterface ();
+# lazy: use org::allbinary::game::score::HighScoresFactoryInterface ();
+# lazy: use org::allbinary::game::score::HighScoresHelperBase ();
+# lazy: use org::allbinary::game::score::HighScoresPaintable ();
 use org::allbinary::game::score::HighScoresResultsListener ();
-use org::allbinary::game::score::NoHighScoresFactory ();
-use org::allbinary::game::score::NullHighScoresSingletonFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::graphics::paint::SimpleTextPaintable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::SecondaryThreadPool ();
-use org::allbinary::game::score::displayable::HighScoreRunnable ();
+# lazy: use org::allbinary::game::score::NoHighScoresFactory ();
+# lazy: use org::allbinary::game::score::NullHighScoresSingletonFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::graphics::paint::SimpleTextPaintable ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::thread::SecondaryThreadPool ();
+# lazy: use org::allbinary::game::score::displayable::HighScoreRunnable ();
 
 1;
 

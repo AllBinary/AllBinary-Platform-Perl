@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::ag::la
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{gameNotificationHud} = ($org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud::NULL_GAME_NOTIFICATION // java::lang::Object::jstatic('org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud', 'NULL_GAME_NOTIFICATION'));
 }
 
@@ -39,10 +39,10 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         try {
-            my $basicHudFactory = 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance();
-            $self->{gameNotificationHud} = 'org::allbinary::game::ag::layer::hud::basic::notification::NoGameGameNotificationHud'->new();
+            my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
+            $self->{gameNotificationHud} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::notification::NoGameGameNotificationHud'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::notification::NoGameGameNotificationHud'))->new();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
         }
     return $self;
@@ -56,12 +56,12 @@ sub getGameNotificationHud {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::graphics::hud::BasicHudFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud ();
-use org::allbinary::game::ag::layer::hud::basic::notification::NoGameGameNotificationHud ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::notification::NoGameGameNotificationHud ();
 
 1;
 

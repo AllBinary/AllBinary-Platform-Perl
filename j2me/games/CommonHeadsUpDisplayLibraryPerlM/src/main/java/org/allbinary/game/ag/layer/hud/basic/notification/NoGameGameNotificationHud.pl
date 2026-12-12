@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::notification
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance()->{TOPCENTER}, 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance()->{HORIZONTAL}, 2, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance()->{TOPCENTER}, ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance()->{HORIZONTAL}, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED});
         # super(...) made $self above
         $self->{updateMaxWidth} = 40;
         $self->{updateMaxHeight} = 14;
@@ -31,8 +31,8 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::game::graphics::hud::BasicHudFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud ();
 
 1;

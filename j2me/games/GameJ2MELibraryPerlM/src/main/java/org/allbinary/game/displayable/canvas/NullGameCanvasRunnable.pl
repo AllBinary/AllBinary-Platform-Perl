@@ -23,7 +23,7 @@ tie our $NULL_GAME_CANVAS_RUNNABLE, 'java::lang::LazyStatic', sub { 'org::allbin
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameStateFactory} = 'org::allbinary::game::state::GameStateFactory'->getInstance();
+    $self->{gameStateFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance();
 }
 
 sub new {
@@ -36,7 +36,7 @@ sub new {
 
 sub getTitle {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -94,14 +94,14 @@ sub initCommands {
 # throws Exception
 sub getCurrentStateHashtable {
     my ($self) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 
 # throws Exception
 sub getLoadStateHashtable {
     my ($self) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 
@@ -167,14 +167,14 @@ sub run {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Item ();
-use org::allbinary::game::state::GameState ();
-use org::allbinary::game::state::GameStateFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Item ();
+# lazy: use org::allbinary::game::state::GameState ();
+# lazy: use org::allbinary::game::state::GameStateFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::game::displayable::canvas::GameCanvasRunnableInterface ();
 
 1;

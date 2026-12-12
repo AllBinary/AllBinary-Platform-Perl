@@ -25,7 +25,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::rand::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{mathUtil} = 'org::allbinary::logic::math::MathUtil'->getInstance();
+    $self->{mathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
     $self->{rand} = undef unless exists $self->{rand};
 }
 
@@ -125,8 +125,8 @@ sub shuffle2Total {
 sub main {
     my ($class, $args) = @_;
         my $randomFactory = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
-        my $stringBuilder = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuilder = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $size2 = 100;
         for (my $index = 0; $index < $size2; $index++) {
             $stringBuilder->appendint(int($randomFactory->getAbsoluteNextInt(3)))->append($commonSeps->{COMMA});
@@ -170,9 +170,9 @@ use java::util::Random ();
 # use jsinterop::annotations::JsType ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use java::lang::System ();
 
 1;

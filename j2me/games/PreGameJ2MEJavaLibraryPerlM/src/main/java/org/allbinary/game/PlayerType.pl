@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{id} = 0 unless exists $self->{id};
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -55,7 +55,7 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

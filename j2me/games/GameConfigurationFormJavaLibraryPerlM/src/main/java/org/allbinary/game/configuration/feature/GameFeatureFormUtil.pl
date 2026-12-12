@@ -24,8 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{meUtil} = 'org::allbinary::MIDPUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{meUtil} = ($java::lang::Object::jloaded{'org::allbinary::MIDPUtil'} // java::lang::Object::jload('org::allbinary::MIDPUtil'))->getInstance();
 }
 
 sub new {
@@ -44,10 +44,10 @@ sub getInstance {
 
 sub getChoiceGroup {
     my ($self, $hashtable, $name, $option) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $choiceGroup = 'javax::microedition::lcdui::ChoiceGroup'->new($name, $option, 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance(), ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY')));
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $choiceGroup = ($java::lang::Object::jloaded{'javax::microedition::lcdui::ChoiceGroup'} // java::lang::Object::jload('javax::microedition::lcdui::ChoiceGroup'))->new($name, $option, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getArrayInstance(), ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY')));
         my $list = $hashtable->get($name);
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         my $ADD_CHOICE = ": Adding Choice: ";
         my $GET_CHOICE_GROUP = "getChoiceGroup";
         my $size = $list->size();
@@ -66,11 +66,11 @@ sub getChoiceGroup {
 
 sub addChoiceGroup {
     my ($self, $form, $hashtable, $option) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $ADDING_CHOICE_GROUP = "Adding Choice Group: ";
         my $ADD_CHOICE_GROUP = "addChoiceGroup";
         my $size = $hashtable->size();
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);
+        my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($hashtable);
         my $name = undef;
         for (my $index = 0; $index < $size; $index++) {
             $name = $objectArray->[$index];
@@ -88,30 +88,30 @@ sub setDefault {
         for (my $index = 0; $index < $size; $index++) {
             my $item = $form->get($index);
             if ((Scalar::Util::blessed($item) && $item->isa('org::allbinary::game::configuration::GameConfigurationGauge'))) {
-                'org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->setDefault($item);
+                ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->setDefault($item);
             } elsif ((Scalar::Util::blessed($item) && $item->isa('javax::microedition::lcdui::ChoiceGroup'))) {
-                'org::allbinary::game::configuration::feature::GameFeatureUtil'->getInstance()->setDefault($item);
+                ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureUtil'))->getInstance()->setDefault($item);
             }
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::ChoiceGroup ();
-use javax::microedition::lcdui::Item ();
+# lazy: use javax::microedition::lcdui::ChoiceGroup ();
+# lazy: use javax::microedition::lcdui::Item ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::MIDPUtil ();
-use org::allbinary::game::configuration::GameConfigurationGauge ();
-use org::allbinary::game::configuration::GameConfigurationUtil ();
-use org::allbinary::graphics::displayable::screen::CommandForm ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::HashtableUtil ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureUtil ();
+# lazy: use org::allbinary::MIDPUtil ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationGauge ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationUtil ();
+# lazy: use org::allbinary::graphics::displayable::screen::CommandForm ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::HashtableUtil ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureUtil ();
 
 1;
 

@@ -54,7 +54,7 @@ sub _new5 {
         $self->{displayValue} = $aDisplayValue;
         $self->{sessionTimeout} = $aSessionTimeout;
         $self->{sessionInactivityTimeout} = $aSessionInactivityTimeout;
-        'org::allbinary::business::user::role::BasicUserRoles'->getInstance()->{roleVector}->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::business::user::role::BasicUserRoles'} // java::lang::Object::jload('org::allbinary::business::user::role::BasicUserRoles'))->getInstance()->{roleVector}->add($self);
     return $self;
 }
 
@@ -99,7 +99,7 @@ sub toString {
 
 use java::lang::Object ();
 # use java::io::Serializable ();
-use org::allbinary::business::user::role::BasicUserRoles ();
+# lazy: use org::allbinary::business::user::role::BasicUserRoles ();
 
 1;
 

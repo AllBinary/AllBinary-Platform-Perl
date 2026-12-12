@@ -19,22 +19,22 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'javax::microedition::lcdui::Form','org::allbinary::graphics::displayable::command::MyCommandInterface','org::allbinary::game::displayable::canvas::MenuListener';
 
-tie our $NULL_COMMAND_FORM, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $NULL_COMMAND_FORM, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{repaintProcessor} = 'org::allbinary::graphics::displayable::screen::ScreenRepaintProcessorFactory'->getInstance()->create($self);
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{repaintProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::ScreenRepaintProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::ScreenRepaintProcessorFactory'))->getInstance()->create($self);
     $self->{commandStack} = undef unless exists $self->{commandStack};
 }
 
 
 sub getNullCommandForm {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM = 'org::allbinary::graphics::displayable::screen::CommandForm'->new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+            $org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM = 'org::allbinary::graphics::displayable::screen::CommandForm'->new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::displayable::screen::CommandForm::NULL_COMMAND_FORM;
 }
@@ -45,7 +45,7 @@ sub new {
     my $self = $class->SUPER::new($formTitle);
     _init_fields($self);
         # super(...) made $self above
-        $self->{commandStack} = 'org::allbinary::logic::StdUtil'->getInstance()->createStack();
+        $self->{commandStack} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createStack();
         try {
             $self->{repaintProcessor}->process();
         } catch ($e) {
@@ -110,22 +110,22 @@ sub removeAllCommands {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
 use javax::microedition::lcdui::Form ();
 use javax::microedition::lcdui::NullCommandListener ();
-use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::canvas::Processor ();
 use org::allbinary::game::displayable::canvas::MenuListener ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::displayable::command::MyCommandInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABStack ();
-use org::allbinary::graphics::displayable::screen::ScreenRepaintProcessorFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABStack ();
+# lazy: use org::allbinary::graphics::displayable::screen::ScreenRepaintProcessorFactory ();
 
 1;
 

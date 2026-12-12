@@ -29,19 +29,19 @@ sub new {
 
 sub add {
     my ($class, $canvas) = @_;
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
-        if ('org::allbinary::AppletUtil'->isAppletLoader($canvas)) {
-        } elsif ('org::allbinary::J2MEUtil'->isHTML()) {
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::AppletUtil'} // java::lang::Object::jload('org::allbinary::AppletUtil'))->isAppletLoader($canvas)) {
+        } elsif (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
         } else {
             $canvas->addCommand($gameCommandsFactory->{EXIT_COMMAND});
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::AppletUtil ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::AppletUtil ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
 
 1;
 

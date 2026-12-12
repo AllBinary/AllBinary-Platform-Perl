@@ -38,8 +38,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
-        my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
+        my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
+        my $directionFactory = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance();
         $self->{directionArray}->[$directionFactory->{LEFT}->getValue()] = $angleFactory->{LEFT};
         $self->{directionArray}->[$directionFactory->{RIGHT}->getValue()] = $angleFactory->{RIGHT};
         $self->{directionArray}->[$directionFactory->{UP}->getValue()] = $angleFactory->{UP};
@@ -65,9 +65,9 @@ sub getFrameAngle {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
 
 1;
 

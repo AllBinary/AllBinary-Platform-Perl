@@ -23,15 +23,15 @@ use parent -norequire,'org::allbinary::logic::io::AbFileInputStream';
 
 sub new {
     my ($class, $file) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file)->getPath());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file)->getPath());
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
 # use java::io::FileNotFoundException ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
 use org::allbinary::logic::io::AbFileInputStream ();
 
 1;

@@ -19,19 +19,19 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
     $self->{ORIENTATION_SENSOR_INPUT} = "Orientation Sensor Input";
     $self->{ORIENTATION_TYPE} = "Orientation Type";
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::input::AllBinarySensorManager::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::input::AllBinarySensorManager::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::input::AllBinarySensorManager::instance = 'org::allbinary::input::AllBinarySensorManager'->new();
         }
@@ -64,9 +64,9 @@ sub shutdown {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

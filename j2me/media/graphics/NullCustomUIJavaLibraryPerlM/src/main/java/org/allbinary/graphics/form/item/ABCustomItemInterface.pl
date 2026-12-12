@@ -38,7 +38,7 @@ sub paintUnselected {
     die "abstract method paintUnselected";
 }
 
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 
 1;
 

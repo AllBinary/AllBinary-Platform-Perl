@@ -25,15 +25,15 @@ sub new {
 
 sub addCommands {
     my ($self, $anyType) = @_;
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
         my $canvas = $anyType;
         $canvas->addCommand($gameCommandsFactory->{QUIT_COMMAND});
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
 
 1;
 

@@ -30,14 +30,14 @@ sub new {
 
 sub getSpeed {
     my ($self) = @_;
-        my $speedGameConfiguration = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SPEED};
+        my $speedGameConfiguration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SPEED};
         return unpack('l', pack('L', ((int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()) + 1)) & 0xffffffff));
 }
 
 
 sub getDelay {
     my ($self) = @_;
-        my $speedGameConfiguration = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SPEED};
+        my $speedGameConfiguration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SPEED};
         return unpack('l', pack('L', (19 * (int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()))) & 0xffffffff));
 }
 
@@ -49,7 +49,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
 
 1;
 

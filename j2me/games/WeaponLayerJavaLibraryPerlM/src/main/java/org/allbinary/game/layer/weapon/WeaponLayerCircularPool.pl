@@ -39,9 +39,9 @@ sub getInstanceWeaponLayer {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::score::ScoreableInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::combat::weapon::WeaponProperties ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerCircularPool ();
 
 1;

@@ -29,28 +29,28 @@ sub new {
 
 sub init {
     my ($self) = @_;
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($openGLFeatureFactory->{OPENGL_OPTIONS})) {
-            my $openGLMultipleList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature($openGLFeatureFactory->{OPENGL_OPTIONS})) {
+            my $openGLMultipleList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $openGLMultipleList->add($openGLFeatureFactory->{OPENGL});
-            'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getMultipleInstance()->add("OpenGL (Complete Restart)", $openGLMultipleList);
-            my $openGLVersionSelectorMultipleList = 'org::allbinary::util::BasicArrayListD'->new();
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'))->getMultipleInstance()->add("OpenGL (Complete Restart)", $openGLMultipleList);
+            my $openGLVersionSelectorMultipleList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $openGLVersionSelectorMultipleList->add($openGLFeatureFactory->{OPENGL_AUTO_SELECT});
             $openGLVersionSelectorMultipleList->add($openGLFeatureFactory->{OPENGL_MINIMUM});
-            'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getExclusiveInstance()->add("OpenGL Version Selector", $openGLVersionSelectorMultipleList);
-            my $openGLImageColorMultipleList = 'org::allbinary::util::BasicArrayListD'->new();
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'))->getExclusiveInstance()->add("OpenGL Version Selector", $openGLVersionSelectorMultipleList);
+            my $openGLImageColorMultipleList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $openGLImageColorMultipleList->add($openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444});
             $openGLImageColorMultipleList->add($openGLFeatureFactory->{IMAGE_COLOR_DEPTH_8888});
-            'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getExclusiveInstance()->add("OpenGL Image Color RGBA", $openGLImageColorMultipleList);
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'))->getExclusiveInstance()->add("OpenGL Image Color RGBA", $openGLImageColorMultipleList);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureChoiceGroups ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureChoiceGroups ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
 
 1;
 

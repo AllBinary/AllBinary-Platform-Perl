@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 sub _init_fields {
     my ($self) = @_;
     $self->{currentPoints} = undef unless exists $self->{currentPoints};
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
 }
 
@@ -42,7 +42,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::VectorAnimation'->new($self->{currentPoints}, $self->getBasicColorP(), $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorAnimation'} // java::lang::Object::jload('org::allbinary::animation::VectorAnimation'))->new($self->{currentPoints}, $self->getBasicColorP(), $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 
@@ -63,11 +63,11 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::VectorAnimation ();
+# lazy: use org::allbinary::animation::VectorAnimation ();
 
 1;
 

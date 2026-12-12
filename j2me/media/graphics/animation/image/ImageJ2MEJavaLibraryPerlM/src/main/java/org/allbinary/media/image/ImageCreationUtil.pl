@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub createImageWH {
     my ($self, $width, $height) = @_;
-        my $image = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->get(ref($self), $width, $height);
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($self), $width, $height);
         return $image;
 }
 
@@ -46,14 +46,14 @@ sub createImageWH {
 # throws Exception
 sub createImage {
     my ($self, $width, $height, $maxScaleX, $maxScaleY) = @_;
-        my $image = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->get(ref($self), int(($width * $maxScaleX)) + 1, int(($height * $maxScaleY)) + 1);
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($self), int(($width * $maxScaleX)) + 1, int(($height * $maxScaleY)) + 1);
         return $image;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
 
 1;
 

@@ -50,7 +50,7 @@ sub getFrameAngle {
 
 sub adjustAngleToFrameAngle {
     my ($self, $currentAngle) = @_;
-        my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
+        my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
         if ($currentAngle > 359) {
             $currentAngle = ($currentAngle - $angleFactory->{TOTAL_ANGLE});
             while ($currentAngle > 359) {
@@ -71,7 +71,7 @@ use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
-use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleFactory ();
 
 1;
 

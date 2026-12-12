@@ -37,35 +37,35 @@ sub new {
 
 sub isValid {
     my ($self) = @_;
-        return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
 }
 
 
 sub validationInfo {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
 sub toHashtable {
     my ($self) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 
 sub toList {
     my ($self) = @_;
-        return 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::logic::control::validate::ValidatorBaseInterface ();
 
 1;

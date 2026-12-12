@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_EVENT, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::util::event::AllBinaryEventObject'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) };
+tie our $NULL_EVENT, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::util::event::AllBinaryEventObject'->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -50,7 +50,7 @@ sub setSource {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 # use jsinterop::annotations::JsProperty ();

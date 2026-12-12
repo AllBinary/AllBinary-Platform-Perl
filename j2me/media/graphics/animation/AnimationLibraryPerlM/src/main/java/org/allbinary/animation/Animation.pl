@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+    $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
     $self->{colorP} = 0 unless exists $self->{colorP};
-    $self->{changeBasicColorP} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR};
+    $self->{changeBasicColorP} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{NULL_COLOR};
     $self->{changeColorP} = 0 unless exists $self->{changeColorP};
     $self->{alphaP} = 0 unless exists $self->{alphaP};
 }
@@ -149,11 +149,11 @@ sub getDy {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
 use org::allbinary::image::opengles::OpenGLSurfaceChangedInterface ();
 use org::allbinary::animation::AnimationInterface ();
 

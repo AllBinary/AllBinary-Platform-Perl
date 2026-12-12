@@ -29,14 +29,14 @@ sub new {
 
 sub getInstance {
     my ($self, $points, $basicColor) = @_;
-        return 'org::allbinary::animation::VectorAnimation'->new($points, $basicColor, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorAnimation'} // java::lang::Object::jload('org::allbinary::animation::VectorAnimation'))->new($points, $basicColor, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::animation::VectorAnimationFactoryInterface ();
-use org::allbinary::animation::VectorAnimation ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::VectorAnimation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 
 1;
 

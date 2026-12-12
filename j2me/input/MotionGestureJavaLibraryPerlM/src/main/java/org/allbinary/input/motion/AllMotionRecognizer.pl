@@ -20,11 +20,11 @@ no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::input::motion::MotionRecognizer';
 
 our $index = 0;
-tie our $pointCircularPool, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::GPointCircularPool'->new(40) };
+tie our $pointCircularPool, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::graphics::GPointCircularPool'} // java::lang::Object::jload('org::allbinary::graphics::GPointCircularPool'))->new(40) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{motionGestureRecognizer} = undef unless exists $self->{motionGestureRecognizer};
     $self->{touchButtonProcessing} = 0;
     $self->{touchButtonRecognizer} = undef unless exists $self->{touchButtonRecognizer};
@@ -39,8 +39,8 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{id} = $org::allbinary::input::motion::AllMotionRecognizer::index++;
-        $self->{motionGestureRecognizer} = 'org::allbinary::input::motion::gesture::MotionGestureRecognizer'->new($self->{id});
-        $self->{touchButtonRecognizer} = 'org::allbinary::input::motion::button::TouchButtonRecognizer'->new();
+        $self->{motionGestureRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureRecognizer'))->new($self->{id});
+        $self->{touchButtonRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonRecognizer'))->new();
     return $self;
 }
 
@@ -129,11 +129,11 @@ sub getMotionGestureRecognizer {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::CustomGPoint ();
-use org::allbinary::graphics::GPointCircularPool ();
-use org::allbinary::input::motion::button::TouchButtonRecognizer ();
-use org::allbinary::input::motion::gesture::MotionGestureRecognizer ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::graphics::CustomGPoint ();
+# lazy: use org::allbinary::graphics::GPointCircularPool ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonRecognizer ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureRecognizer ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::input::motion::MotionRecognizer ();
 
 1;

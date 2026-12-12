@@ -24,11 +24,11 @@ tie our $NULL_COUNTED_LAYER_INTERFACE_FACTORY, 'java::lang::LazyStatic', sub { '
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+    $self->{animationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
     $self->{total} = 0 unless exists $self->{total};
-    $self->{totalString} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
+    $self->{totalString} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_CHAR_ARRAY};
     $self->{xOffset} = 0 unless exists $self->{xOffset};
     $self->{countedPickedUpLayerInterfaceFactory} = ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'));
     $self->{primitiveLongUtil} = undef unless exists $self->{primitiveLongUtil};
@@ -39,7 +39,7 @@ sub new {
     my ($class, $total, $countedPickedUpLayerInterfaceFactory) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(1000);
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(1000);
         $self->init($total, $countedPickedUpLayerInterfaceFactory);
     return $self;
 }
@@ -49,7 +49,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $font = $graphics->getFont();
         $self->setXOffset($font->charsWidth($self->{totalString}, 0, $self->{primitiveLongUtil}->getCurrentTotalDigits()) + (POSIX::floor(($font->getSize()) / (2 ** (1)))));
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -140,18 +140,18 @@ sub setCountedPickedUpLayerInterfaceFactory {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
 use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::game::part::PartInterface ();
 
 1;

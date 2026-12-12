@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::init::Init';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -41,7 +41,7 @@ sub init {
 
 use java::lang::Object ();
 use org::allbinary::init::Init ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

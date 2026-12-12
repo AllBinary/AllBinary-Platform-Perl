@@ -43,7 +43,7 @@ sub processAI {
         my $layerInterface = $self->getOwnerLayerInterface();
         my $index = $self->getIndex();
         if (scalar(@{$self->{numberOnSameTeam}}) > $index) {
-            my $size = 'org::allbinary::game::layer::identification::GroupLayerManagerListener'->getInstance()->getGroupSizeFromInterface($layerInterface);
+            my $size = ($java::lang::Object::jloaded{'org::allbinary::game::layer::identification::GroupLayerManagerListener'} // java::lang::Object::jload('org::allbinary::game::layer::identification::GroupLayerManagerListener'))->getInstance()->getGroupSizeFromInterface($layerInterface);
             if (int($self->{numberOnSameTeam}->[$index]) > $size) {
                 $self->next();
             }
@@ -52,12 +52,12 @@ sub processAI {
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
 use org::allbinary::game::ag::ai::sequence::SequenceAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::layer::identification::GroupLayerManagerListener ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::layer::identification::GroupLayerManagerListener ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

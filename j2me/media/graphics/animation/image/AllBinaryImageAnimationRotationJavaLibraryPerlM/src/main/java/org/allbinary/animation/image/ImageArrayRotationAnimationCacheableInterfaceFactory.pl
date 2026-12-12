@@ -30,14 +30,14 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $key) = @_;
-        return 'org::allbinary::animation::image::ImageArrayRotationAnimationCacheable'->new($key, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageArrayRotationAnimationCacheable'} // java::lang::Object::jload('org::allbinary::animation::image::ImageArrayRotationAnimationCacheable'))->new($key, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::logic::util::cache::CacheableInterface ();
 use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::animation::image::ImageArrayRotationAnimationCacheable ();
+# lazy: use org::allbinary::animation::image::ImageArrayRotationAnimationCacheable ();
 
 1;
 

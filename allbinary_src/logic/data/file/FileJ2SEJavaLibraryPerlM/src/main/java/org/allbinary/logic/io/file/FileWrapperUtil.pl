@@ -36,7 +36,7 @@ sub wrapFiles {
             }
             return $abFileArray;
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", $e);
             return [(undef) x (0)];
         }
 }
@@ -47,14 +47,14 @@ sub wrapFile {
         try {
             return 'org::allbinary::logic::io::file::AbFile'->new($file);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", $e);
             return ($org::allbinary::logic::io::file::AbFile::NULL_FILE // java::lang::Object::jstatic('org::allbinary::logic::io::file::AbFile', 'NULL_FILE'));
         }
 }
 
 use java::lang::Object ();
 use java::io::File ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 use org::allbinary::logic::io::file::AbFile ();
 
 1;

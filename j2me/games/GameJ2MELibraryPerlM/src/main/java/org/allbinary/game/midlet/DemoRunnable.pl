@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{demoGameMidlet} = undef unless exists $self->{demoGameMidlet};
     $self->{startDemoGameMidletEvent} = undef unless exists $self->{startDemoGameMidletEvent};
 }
@@ -34,7 +34,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{demoGameMidlet} = $demoGameMidlet;
-        $self->{startDemoGameMidletEvent} = 'org::allbinary::game::midlet::DemoGameMidletEvent'->new($self->{demoGameMidlet}, 'org::allbinary::game::midlet::DemoGameMidletStateFactory'->getInstance()->{START_DEMO});
+        $self->{startDemoGameMidletEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletEvent'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletEvent'))->new($self->{demoGameMidlet}, ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletStateFactory'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletStateFactory'))->getInstance()->{START_DEMO});
     return $self;
 }
 
@@ -42,11 +42,11 @@ sub new {
 sub run {
     my ($self) = @_;
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("GameCanvasRunnableInterface")), $self, $self->{commonStrings}->{RUN});
-            $self->{demoGameMidlet}->commandAction('org::allbinary::graphics::displayable::command::MyCommandsFactory'->getInstance()->{SET_DISPLAYABLE}, 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance());
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append("GameCanvasRunnableInterface")), $self, $self->{commonStrings}->{RUN});
+            $self->{demoGameMidlet}->commandAction(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::command::MyCommandsFactory'} // java::lang::Object::jload('org::allbinary::graphics::displayable::command::MyCommandsFactory'))->getInstance()->{SET_DISPLAYABLE}, ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance());
             $self->{demoGameMidlet}->setGameCanvasRunnableInterface($self->{demoGameMidlet}->createDemoGameCanvasRunnableInterface());
             $self->{demoGameMidlet}->demoSetup();
-            'org::allbinary::game::midlet::DemoGameMidletEventHandler'->getInstance()->fireEvent($self->{startDemoGameMidletEvent});
+            ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletEventHandler'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletEventHandler'))->getInstance()->fireEvent($self->{startDemoGameMidletEvent});
             $self->{demoGameMidlet}->startGameCanvasRunnableInterface();
             $self->{demoGameMidlet}->postDemoSetup();
             $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
@@ -56,15 +56,15 @@ sub run {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::graphics::displayable::command::MyCommandsFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::midlet::DemoGameMidletEvent ();
-use org::allbinary::game::midlet::DemoGameMidletStateFactory ();
-use org::allbinary::game::midlet::DemoGameMidletEventHandler ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::graphics::displayable::command::MyCommandsFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::midlet::DemoGameMidletEvent ();
+# lazy: use org::allbinary::game::midlet::DemoGameMidletStateFactory ();
+# lazy: use org::allbinary::game::midlet::DemoGameMidletEventHandler ();
 
 1;
 

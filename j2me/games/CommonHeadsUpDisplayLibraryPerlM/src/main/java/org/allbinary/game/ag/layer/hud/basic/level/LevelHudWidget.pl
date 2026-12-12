@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{level} = 0 unless exists $self->{level};
     $self->{maxlevel} = 0 unless exists $self->{maxlevel};
     $self->{levelString} = undef unless exists $self->{levelString};
-    $self->{levelNumberCharArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
+    $self->{levelNumberCharArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_CHAR_ARRAY};
     $self->{levelNumberTotalDigits} = 0 unless exists $self->{levelNumberTotalDigits};
     $self->{offset} = 0 unless exists $self->{offset};
     $self->{primitiveLongUtil} = undef unless exists $self->{primitiveLongUtil};
@@ -41,10 +41,10 @@ sub createHud {
 
 sub new {
     my ($class, $maxlevel, $location, $direction) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREY});
+    my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
     _init_fields($self);
         # super(...) made $self above
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(1000);
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(1000);
         my $LEVEL = "Lv ";
         $self->{levelString} = [split(//, $LEVEL)];
         $self->{maxlevel} = $maxlevel;
@@ -124,13 +124,13 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
 
 1;
 

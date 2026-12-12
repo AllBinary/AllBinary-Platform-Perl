@@ -42,7 +42,7 @@ sub processAI {
         my $y2 = $ownerLayerInterface->getY2();
         my $width = $ownerLayerInterface->getWidth();
         my $height = $ownerLayerInterface->getHeight();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         if ($x2 + $velocityProperties->getVelocityXBasicDecimalP()->getScaled() > $displayInfo->getLastWidth()) {
             $ownerLayerInterface->setPosition($displayInfo->getLastWidth() - $width, $y, $ownerLayerInterface->getZP());
             $velocityProperties->getVelocityYBasicDecimalP()->setint(0);
@@ -63,12 +63,12 @@ sub processAI {
 
 use java::lang::Object ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
-use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

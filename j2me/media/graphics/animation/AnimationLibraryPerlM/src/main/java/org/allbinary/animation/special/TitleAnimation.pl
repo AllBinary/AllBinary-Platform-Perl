@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::special::SpecialAnimation';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{systemWrapper} = 'org::allbinary::logic::ABSystemWrapper'->getInstance();
+    $self->{systemWrapper} = ($java::lang::Object::jloaded{'org::allbinary::logic::ABSystemWrapper'} // java::lang::Object::jload('org::allbinary::logic::ABSystemWrapper'))->getInstance();
     $self->{deltaX} = 0.0 unless exists $self->{deltaX};
     $self->{deltaY} = 0.0 unless exists $self->{deltaY};
     $self->{deltaZ} = 0.0 unless exists $self->{deltaZ};
@@ -35,14 +35,14 @@ sub _init_fields {
     $self->{sizeP} = 0 unless exists $self->{sizeP};
     $self->{y} = 0 unless exists $self->{y};
     $self->{lastFrameStartTime} = 0 unless exists $self->{lastFrameStartTime};
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{CLEAR_COLOR} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{CLEAR_COLOR};
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+    $self->{CLEAR_COLOR} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{CLEAR_COLOR};
 }
 
 
 sub createAnimation {
     my ($class, $animationInterfaceArray, $basicColorArray, $dxArray, $dyArray, $y, $width) = @_;
-        return 'org::allbinary::animation::special::TitleAnimation'->new($animationInterfaceArray, $basicColorArray, $dxArray, $dyArray, $y, $width, 'org::allbinary::animation::IndexedAnimationBehavior'->new(1, 250));
+        return 'org::allbinary::animation::special::TitleAnimation'->new($animationInterfaceArray, $basicColorArray, $dxArray, $dyArray, $y, $width, ($java::lang::Object::jloaded{'org::allbinary::animation::IndexedAnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::IndexedAnimationBehavior'))->new(1, 250));
 }
 
 
@@ -101,7 +101,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -182,15 +182,15 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::IndexedAnimationBehavior ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::logic::ABSystemWrapper ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::animation::IndexedAnimationBehavior ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::logic::ABSystemWrapper ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
 use org::allbinary::animation::special::SpecialAnimation ();
 
 1;

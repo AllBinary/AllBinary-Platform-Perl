@@ -163,11 +163,11 @@ sub toStringAt {
     my ($self, $currentTime) = @_;
         my $elapsed = $self->getElapsed($currentTime);
         if ($elapsed > 0) {
-            my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
+            my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
             my $elapsedAsString = ("" . ($elapsed));
-            return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString));
+            return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString));
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
@@ -177,18 +177,18 @@ sub toString {
         my $currentTime = int(Time::HiRes::time() * 1000);
         my $elapsed = $self->getElapsed($currentTime);
         if ($elapsed > 0) {
-            my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
+            my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
             my $elapsedAsString = ("" . ($elapsed));
-            return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString));
+            return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonLabels->{START})->appendlong($self->{startTime})->append($commonLabels->{CURRENT})->appendlong($currentTime)->append($commonLabels->{ELAPSED})->append($elapsedAsString));
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
 use java::lang::System ();
 
 1;

@@ -35,20 +35,20 @@ sub showProgress {
 
 sub showProgressOptionallyInTheBackground {
     my ($class, $demoCanvas, $background) = @_;
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
+        my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
         $progressCanvas->startBackground($background);
         my $paintableArray = [(undef) x (2)];
         $paintableArray->[0] = $progressCanvas;
         $paintableArray->[1] = $demoCanvas->getDefaultPaintableInterface();
-        $demoCanvas->setDefaultPaintableInterface('org::allbinary::graphics::paint::PaintableComposite'->new($paintableArray));
+        $demoCanvas->setDefaultPaintableInterface(($java::lang::Object::jloaded{'org::allbinary::graphics::paint::PaintableComposite'} // java::lang::Object::jload('org::allbinary::graphics::paint::PaintableComposite'))->new($paintableArray));
         $demoCanvas->setPaintableInterface($demoCanvas->getDefaultPaintableInterface());
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::graphics::paint::PaintableComposite ();
-use org::allbinary::graphics::paint::PaintableInterface ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::graphics::paint::PaintableComposite ();
+# lazy: use org::allbinary::graphics::paint::PaintableInterface ();
 
 1;
 

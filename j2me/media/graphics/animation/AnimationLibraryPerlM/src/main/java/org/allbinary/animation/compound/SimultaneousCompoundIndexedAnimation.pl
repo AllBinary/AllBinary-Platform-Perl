@@ -83,7 +83,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -131,11 +131,11 @@ sub setAnimationInterfaceArray {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
 
 1;
 

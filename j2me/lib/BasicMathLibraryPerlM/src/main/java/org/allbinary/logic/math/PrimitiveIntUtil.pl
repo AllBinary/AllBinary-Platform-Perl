@@ -30,17 +30,17 @@ sub new {
 
 sub getArrayInstance {
     my ($class) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY};
 }
 
 
 sub getTwoDimensionalArrayInstance {
     my ($class) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY};
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

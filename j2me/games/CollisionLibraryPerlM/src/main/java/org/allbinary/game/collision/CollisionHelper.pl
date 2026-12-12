@@ -53,8 +53,8 @@ sub setOwnerLayerInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

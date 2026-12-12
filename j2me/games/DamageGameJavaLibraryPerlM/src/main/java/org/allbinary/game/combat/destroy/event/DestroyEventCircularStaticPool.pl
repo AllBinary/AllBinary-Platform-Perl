@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::combat
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EVENT_POOL} = 'org::allbinary::logic::util::event::AllBinaryEventCircularPool'->new(20);
+    $self->{EVENT_POOL} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventCircularPool'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventCircularPool'))->new(20);
 }
 
 
@@ -43,7 +43,7 @@ sub new {
 
 sub init {
     my ($self, $combatGameCanvas) = @_;
-        $self->{EVENT_POOL}->initAllBinaryEventCircularPool('org::allbinary::game::combat::destroy::event::DestroyEventFactory'->new($combatGameCanvas));
+        $self->{EVENT_POOL}->initAllBinaryEventCircularPool(($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyEventFactory'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyEventFactory'))->new($combatGameCanvas));
 }
 
 
@@ -57,10 +57,10 @@ sub getInstanceForLayer {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
-use org::allbinary::game::combat::destroy::event::DestroyEventFactory ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyEventFactory ();
 
 1;
 

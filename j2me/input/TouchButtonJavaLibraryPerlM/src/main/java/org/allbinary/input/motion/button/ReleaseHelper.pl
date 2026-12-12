@@ -50,7 +50,7 @@ sub release {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
 
 1;
 

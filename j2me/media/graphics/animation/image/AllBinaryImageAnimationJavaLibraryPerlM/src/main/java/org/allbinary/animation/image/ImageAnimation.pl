@@ -86,7 +86,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -108,7 +108,7 @@ sub getImage {
 sub close {
     my ($self) = @_;
     return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
-        'org::allbinary::DisposalUtil'->getInstance()->disposeImage($self->{image});
+        ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance()->disposeImage($self->{image});
 }
 
 
@@ -116,17 +116,17 @@ sub close {
 sub finalize {
     my ($self) = @_;
     return $self->SUPER::finalize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finalize');
-        'org::allbinary::DisposalUtil'->getInstance()->disposeImage($self->{image});
+        ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance()->disposeImage($self->{image});
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::DisposalUtil ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::DisposalUtil ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::IndexedAnimation ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
 
 1;
 

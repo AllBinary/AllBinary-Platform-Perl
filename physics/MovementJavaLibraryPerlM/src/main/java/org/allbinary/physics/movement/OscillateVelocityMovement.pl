@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $speedBasicDecimal, $oscillateMin, $oscillateMax) = @_;
-    my $self = $class->SUPER::new($speedBasicDecimal, 'org::allbinary::game::physics::velocity::VelocityProperties'->new(int($speedBasicDecimal->getUnscaled()), int($speedBasicDecimal->getUnscaled())));
+    my $self = $class->SUPER::new($speedBasicDecimal, ($java::lang::Object::jloaded{'org::allbinary::game::physics::velocity::VelocityProperties'} // java::lang::Object::jload('org::allbinary::game::physics::velocity::VelocityProperties'))->new(int($speedBasicDecimal->getUnscaled()), int($speedBasicDecimal->getUnscaled())));
     _init_fields($self);
         # super(...) made $self above
         $self->{oscillateMin} = $oscillateMin;
@@ -60,9 +60,9 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::physics::movement::BasicConstantVelocityMovement ();
 
 1;

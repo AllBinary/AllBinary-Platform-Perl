@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{PNG} = "png";
     $self->{JPG} = "jpg";
     $self->{GIF} = "gif";
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -61,8 +61,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{list} = undef unless exists $self->{list};
     $self->{defaultList} = undef unless exists $self->{defaultList};
 }
@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::configuration::feature::Features::SINGLETON, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::configuration::feature::Features::SINGLETON, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::configuration::feature::Features::SINGLETON = 'org::allbinary::game::configuration::feature::Features'->new();
         }
@@ -44,8 +44,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{defaultList} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{defaultList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->init();
     return $self;
 }
@@ -65,9 +65,9 @@ sub addDefault {
 sub add {
     my ($self, $gameFeature) = @_;
         if (!($self->{list}->contains($gameFeature))) {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameFeature))), $self, $self->{commonStrings}->{ADD});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameFeature))), $self, $self->{commonStrings}->{ADD});
             $self->{list}->add($gameFeature);
-            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($gameFeature, java::lang::Object::jstring($gameFeature)));
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEventHandler'))->getInstance()->fireEvent(($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEvent'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEvent'))->new($gameFeature, java::lang::Object::jstring($gameFeature)));
         }
 }
 
@@ -75,7 +75,7 @@ sub add {
 # throws Exception
 sub removeDefault {
     my ($self, $gameFeature) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameFeature))), $self, "removeDefault");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameFeature))), $self, "removeDefault");
         $self->remove($gameFeature);
         $self->{defaultList}->remove($gameFeature);
 }
@@ -87,7 +87,7 @@ sub remove {
         if ($self->{list}->contains($gameFeature)) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{REMOVE});
             $self->{list}->remove($gameFeature);
-            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($gameFeature, java::lang::Object::jstring($gameFeature)));
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEventHandler'))->getInstance()->fireEvent(($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEvent'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEvent'))->new($gameFeature, java::lang::Object::jstring($gameFeature)));
         }
 }
 
@@ -95,10 +95,10 @@ sub remove {
 sub init {
     my ($self) = @_;
         try {
-            my $gameFeatureFactory = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-            my $inputFeatureFactory = 'org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance();
-            my $sensorFeatureFactory = 'org::allbinary::game::configuration::feature::SensorFeatureFactory'->getInstance();
-            my $touchFeatureFactory = 'org::allbinary::game::configuration::feature::TouchFeatureFactory'->getInstance();
+            my $gameFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
+            my $inputFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance();
+            my $sensorFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::SensorFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::SensorFeatureFactory'))->getInstance();
+            my $touchFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::TouchFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::TouchFeatureFactory'))->getInstance();
             $self->addDefault($gameFeatureFactory->{ARTIFICIAL_INTELLEGENCE_PROCESSOR});
             $self->addDefault($gameFeatureFactory->{COLLIDABLE_INTERFACE_LAYER_PROCESSOR});
             $self->addDefault($gameFeatureFactory->{GAME_INPUT_LAYER_PROCESSOR});
@@ -107,7 +107,7 @@ sub init {
             $self->addDefault($inputFeatureFactory->{REMOVE_DUPLICATE_KEY_PRESSES});
             $self->addDefault($gameFeatureFactory->{SCREEN_SHAKE});
             $self->addDefault($gameFeatureFactory->{POST_IMAGE_LOADING_MODIFICATION});
-            my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
+            my $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
             if ($operatingSystemInterface->isOverScan()) {
                 $self->addDefault($sensorFeatureFactory->{NO_ORIENTATION});
                 $self->addDefault($touchFeatureFactory->{HIDE_SCREEN_BUTTONS});
@@ -116,10 +116,10 @@ sub init {
                 $self->addDefault($touchFeatureFactory->{AUTO_HIDE_SHOW_SCREEN_BUTTONS});
             }
             $self->addDefault($touchFeatureFactory->{TOUCH_ENABLED});
-            $self->addDefault('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN});
-            $self->addDefault('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{LOAD_ONDEMAND});
+            $self->addDefault(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{FULL_SCREEN});
+            $self->addDefault(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{LOAD_ONDEMAND});
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
         }
 }
 
@@ -148,23 +148,23 @@ sub toggle {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::event::GameFeatureEvent ();
-use org::allbinary::game::configuration::event::GameFeatureEventHandler ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::configuration::feature::SensorFeatureFactory ();
-use org::allbinary::game::configuration::feature::TouchFeatureFactory ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::event::GameFeatureEvent ();
+# lazy: use org::allbinary::game::configuration::event::GameFeatureEventHandler ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::SensorFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::TouchFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
 
 1;
 

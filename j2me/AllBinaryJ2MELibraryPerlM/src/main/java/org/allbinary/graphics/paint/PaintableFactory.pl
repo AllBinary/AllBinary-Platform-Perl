@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
 
 1;
 

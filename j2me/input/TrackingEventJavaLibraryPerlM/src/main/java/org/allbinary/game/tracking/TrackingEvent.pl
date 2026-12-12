@@ -31,7 +31,7 @@ sub new {
     my $self = $class->SUPER::new($allBinaryLayerInterface);
     _init_fields($self);
         # super(...) made $self above
-        if (!java::lang::Object::jsame($allBinaryLayerInterface, 'org::allbinary::game::tracking::TrackingEventHandler'->getInstance())
+        if (!java::lang::Object::jsame($allBinaryLayerInterface, ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance())
             ) {
             $self->setLayerInterface($allBinaryLayerInterface);
         }
@@ -70,7 +70,7 @@ sub setLayerInterfaceForCircularStaticPool {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("TrackingEvent: \n");
         $stringBuffer->append("LayerInterface: ");
         $stringBuffer->append(java::lang::Object::jstring($self->{layerInterface}));
@@ -79,9 +79,9 @@ sub toString {
 
 use java::lang::Object ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
+# lazy: use org::allbinary::game::tracking::TrackingEventHandler ();
 
 1;
 

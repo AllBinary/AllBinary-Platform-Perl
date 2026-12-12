@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::displa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -43,13 +43,13 @@ sub getInstance {
 sub add {
     my ($self, $displayChangeEventListener) = @_;
         $self->{list}->add($displayChangeEventListener);
-        'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance()->addListenerInterface($displayChangeEventListener);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance()->addListenerInterface($displayChangeEventListener);
 }
 
 
 sub clear {
     my ($self) = @_;
-        my $displayChangeEventHandler = 'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance();
+        my $displayChangeEventHandler = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance();
         my $displayChangeEventListener = undef;
         for (my $index = $self->{list}->size(); --$index >= 0; ) {
             $displayChangeEventListener = $self->{list}->{objectArray}->[$index];
@@ -60,11 +60,11 @@ sub clear {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEventListener ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEventListener ();
+# lazy: use org::allbinary::logic::util::event::handler::BasicEventHandler ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::time::StupidTimer'->new() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::time::StupidTimer'} // java::lang::Object::jload('org::allbinary::time::StupidTimer'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::time::StupidTimer ();
+# lazy: use org::allbinary::time::StupidTimer ();
 
 1;
 

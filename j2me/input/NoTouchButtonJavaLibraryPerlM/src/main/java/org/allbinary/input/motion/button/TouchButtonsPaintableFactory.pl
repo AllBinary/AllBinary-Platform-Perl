@@ -29,12 +29,12 @@ sub new {
 
 sub getInstance {
     my ($class, $basicColor) = @_;
-        return 'org::allbinary::graphics::paint::Paintable'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::Paintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::Paintable'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
 
 1;
 

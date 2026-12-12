@@ -23,7 +23,7 @@ tie our $INSTANCE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::resour
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
 }
 
 
@@ -57,7 +57,7 @@ sub getRelativeRelationshipList {
                 }
             }
         }
-        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Not available for current feature selection or Resource: ")->append($resource)));
+        die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Not available for current feature selection or Resource: ")->append($resource)));
 }
 
 
@@ -65,26 +65,26 @@ sub getRelativeRelationshipList {
 sub duplicate {
     my ($self, $list, $layer) = @_;
     return $self->SUPER::duplicate(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::duplicate');
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
-        my $newList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
+        my $newList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $relativeRelationship = $list->{objectArray}->[$index];
-            $newList->add('org::allbinary::layer::relationship::RelativeLayerRelationship'->new($layer, $pointFactory->createXY($relativeRelationship->getX(), $relativeRelationship->getY()), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance()));
+            $newList->add(($java::lang::Object::jloaded{'org::allbinary::layer::relationship::RelativeLayerRelationship'} // java::lang::Object::jload('org::allbinary::layer::relationship::RelativeLayerRelationship'))->new($layer, $pointFactory->createXY($relativeRelationship->getX(), $relativeRelationship->getY()), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance()));
         }
         return $newList;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::RelativeRelationship ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::relationship::RelativeLayerRelationship ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::RelativeRelationship ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::relationship::RelativeLayerRelationship ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::game::resource::FeaturedResourceFactory ();
 
 1;

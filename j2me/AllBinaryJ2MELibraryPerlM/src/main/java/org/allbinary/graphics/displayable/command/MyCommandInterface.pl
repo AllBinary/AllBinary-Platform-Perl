@@ -32,7 +32,7 @@ sub removeAllCommands {
     die "abstract method removeAllCommands";
 }
 
-use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Command ();
 
 1;
 

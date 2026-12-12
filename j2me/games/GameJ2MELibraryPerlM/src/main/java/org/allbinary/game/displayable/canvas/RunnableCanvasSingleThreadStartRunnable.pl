@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::displayable::canvas::GameRunnable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{runnableCanvas} = undef unless exists $self->{runnableCanvas};
 }
 
@@ -42,7 +42,7 @@ sub run {
         try {
             $self->{runnableCanvas}->run();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
         }
 }
@@ -56,9 +56,9 @@ sub processLoopSleep {
 }
 
 use java::lang::Object ();
-use org::allbinary::canvas::RunnableCanvas ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::canvas::RunnableCanvas ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::displayable::canvas::GameRunnable ();
 
 1;

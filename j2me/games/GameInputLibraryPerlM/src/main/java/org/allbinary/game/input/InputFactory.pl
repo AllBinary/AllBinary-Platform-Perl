@@ -19,23 +19,23 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{KEY_CODE_LABEL} = "KeyCode: ";
     $self->{DEVICE_ID_LABEL} = "DeviceId: ";
-    $self->{MAX} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getMin();
+    $self->{MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getMin();
     $self->{inputIntegerArray} = [(undef) x ($self->{MAX})];
-    $self->{NO_INPUT} = 'org::allbinary::game::input::Input'->new(0, $self->{commonStrings}->{UNKNOWN});
+    $self->{NO_INPUT} = ($java::lang::Object::jloaded{'org::allbinary::game::input::Input'} // java::lang::Object::jload('org::allbinary::game::input::Input'))->new(0, $self->{commonStrings}->{UNKNOWN});
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::InputFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::input::InputFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::InputFactory::instance = 'org::allbinary::game::input::InputFactory'->new();
         }
@@ -67,7 +67,7 @@ sub getInstanceById {
             $id = -$id;
         }
         if ($id > scalar(@{$self->{inputIntegerArray}})) {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Warning id: ")->appendint($id)), $self, $self->{commonStrings}->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Warning id: ")->appendint($id)), $self, $self->{commonStrings}->{GET_INSTANCE});
             return $self->{NO_INPUT};
         }
         return $self->{inputIntegerArray}->[$id];
@@ -75,12 +75,12 @@ sub getInstanceById {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::Input ();
 
 1;
 

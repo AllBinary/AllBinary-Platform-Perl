@@ -42,7 +42,7 @@ sub getDx {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
 
 1;
 

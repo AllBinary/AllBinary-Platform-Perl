@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_COMBAT_BEHAVIOR, 'java::lang::LazyStatic', sub { 'org::allbinary::game::combat::CombatBaseBehavior'->new('org::allbinary::game::combat::damage::DamageableBaseBehavior'->getInstance(), 'org::allbinary::game::combat::destroy::DestroyableBaseBehavior'->getInstance()) };
+tie our $NULL_COMBAT_BEHAVIOR, 'java::lang::LazyStatic', sub { 'org::allbinary::game::combat::CombatBaseBehavior'->new(($java::lang::Object::jloaded{'org::allbinary::game::combat::damage::DamageableBaseBehavior'} // java::lang::Object::jload('org::allbinary::game::combat::damage::DamageableBaseBehavior'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyableBaseBehavior'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyableBaseBehavior'))->getInstance()) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -64,8 +64,8 @@ sub setReadyForExplosion {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::combat::damage::DamageableBaseBehavior ();
-use org::allbinary::game::combat::destroy::DestroyableBaseBehavior ();
+# lazy: use org::allbinary::game::combat::damage::DamageableBaseBehavior ();
+# lazy: use org::allbinary::game::combat::destroy::DestroyableBaseBehavior ();
 
 1;
 

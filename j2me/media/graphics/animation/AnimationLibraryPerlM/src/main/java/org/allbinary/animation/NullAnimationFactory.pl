@@ -71,8 +71,8 @@ sub setInitialScale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::Animation ();

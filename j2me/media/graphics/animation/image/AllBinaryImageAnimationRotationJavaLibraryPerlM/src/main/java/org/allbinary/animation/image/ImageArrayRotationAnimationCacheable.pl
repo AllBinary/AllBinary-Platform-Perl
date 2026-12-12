@@ -32,20 +32,20 @@ sub new {
 sub getKey {
     my ($self) = @_;
     return $self->SUPER::getKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKey');
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::util::cache::CacheableInterface ();
 use org::allbinary::animation::image::AdjustedImageArrayRotationAnimation ();
 

@@ -50,7 +50,7 @@ sub getCurrentAnimation {
 }
 
 use org::allbinary::animation::AnimationInterface ();
-use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
 
 1;
 

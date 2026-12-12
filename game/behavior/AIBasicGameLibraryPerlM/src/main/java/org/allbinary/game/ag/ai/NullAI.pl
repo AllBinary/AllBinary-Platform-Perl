@@ -36,7 +36,7 @@ sub processAI {
 
 use java::lang::Object ();
 use org::allbinary::ai::ArtificialIntelligence ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

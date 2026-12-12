@@ -23,7 +23,7 @@ tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub {
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{pool} = 'org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'->new('org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'->new('org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->getCompetitionValue() * 30000), 1);
+    $self->{pool} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'))->new(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'))->new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->getCompetitionValue() * 30000), 1);
 }
 
 
@@ -36,7 +36,7 @@ sub init {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance()->{POINTS}, 'org::allbinary::game::layer::pickup::IconLayerFactory'->getInstance('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::pickup::points::PointsResources'->getInstance()->{RESOURCE_3})->getInstance(0), 10, 10), 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::pickup::points::PointsResources'->getInstance()->{RESOURCE_3})->getInstance(0));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'))->getInstance()->{POINTS}, ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::IconLayerFactory'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::IconLayerFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsResources'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsResources'))->getInstance()->{RESOURCE_3})->getInstance(0), 10, 10), ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsResources'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsResources'))->getInstance()->{RESOURCE_3})->getInstance(0));
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -65,18 +65,18 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::game::configuration::GameConfigurationUtil ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationUtil ();
 use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
-use org::allbinary::game::layer::pickup::IconLayerFactory ();
+# lazy: use org::allbinary::game::layer::pickup::IconLayerFactory ();
 use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactory ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
-use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
 use org::allbinary::game::layer::pickup::PickupProcessorInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool ();
-use org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory ();
-use org::allbinary::game::ag::layer::pickup::points::PointsResources ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool ();
+# lazy: use org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory ();
+# lazy: use org::allbinary::game::ag::layer::pickup::points::PointsResources ();
 
 1;
 

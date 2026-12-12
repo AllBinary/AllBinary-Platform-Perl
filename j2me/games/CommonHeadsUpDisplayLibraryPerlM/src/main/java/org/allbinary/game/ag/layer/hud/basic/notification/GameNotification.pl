@@ -19,13 +19,13 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_GAME_NOTIFICATION_EVENT, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 0, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE}) };
+tie our $NULL_GAME_NOTIFICATION_EVENT, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::layer::hud::event::GameNotificationEvent'} // java::lang::Object::jload('org::allbinary::game::layer::hud::event::GameNotificationEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, 0, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}, ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE}) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{stringList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{timeList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{colorList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{stringList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{timeList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{colorList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -61,14 +61,14 @@ sub getSize {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

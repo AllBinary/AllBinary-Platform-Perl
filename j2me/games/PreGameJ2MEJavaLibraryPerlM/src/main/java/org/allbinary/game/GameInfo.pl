@@ -19,13 +19,13 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameInfo'->new('org::allbinary::game::GameTypeFactory'->getInstance()->{NONE}, ($org::allbinary::game::GameMode::NONE // java::lang::Object::jstatic('org::allbinary::game::GameMode', 'NONE')), 'org::allbinary::game::PlayerTypesFactory'->getInstance()->{PLAYER_TYPE_ONE}, -1, -1) };
+tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameInfo'->new(($java::lang::Object::jloaded{'org::allbinary::game::GameTypeFactory'} // java::lang::Object::jload('org::allbinary::game::GameTypeFactory'))->getInstance()->{NONE}, ($org::allbinary::game::GameMode::NONE // java::lang::Object::jstatic('org::allbinary::game::GameMode', 'NONE')), ($java::lang::Object::jloaded{'org::allbinary::game::PlayerTypesFactory'} // java::lang::Object::jload('org::allbinary::game::PlayerTypesFactory'))->getInstance()->{PLAYER_TYPE_ONE}, -1, -1) };
 our $LEVEL_NAME = "LEVEL";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{gameInfoData} = 'org::allbinary::game::GameInfoData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{gameInfoData} = ($java::lang::Object::jloaded{'org::allbinary::game::GameInfoData'} // java::lang::Object::jload('org::allbinary::game::GameInfoData'))->getInstance();
     $self->{gameType} = undef unless exists $self->{gameType};
     $self->{gameMode} = undef unless exists $self->{gameMode};
     $self->{playerType} = undef unless exists $self->{playerType};
@@ -89,7 +89,7 @@ sub getCurrentLevel {
 sub setCurrentLevel {
     my ($self, $currentLevel) = @_;
         $self->{currentLevel} = $currentLevel;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{SET_CURRENT_LEVEL});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{SET_CURRENT_LEVEL});
 }
 
 
@@ -98,7 +98,7 @@ sub nextGameLevel {
         if ($self->getCurrentLevel() < $self->getHighestLevel()) {
             $self->{currentLevel}++;
         }
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{NEXT})->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{NEXT_GAME_LEVEL});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{NEXT})->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{NEXT_GAME_LEVEL});
 }
 
 
@@ -122,7 +122,7 @@ sub isLastLevel {
 
 sub toHashtable {
     my ($self) = @_;
-        my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
         $hashtable->put($self->{gameInfoData}->{GAME_TYPE}, java::lang::Object::jstring($self->getGameType()));
         $hashtable->put($self->{gameInfoData}->{GAME_MODE}, java::lang::Object::jstring($self->{gameMode}));
         $hashtable->put($self->{gameInfoData}->{PLAYER_TYPE}, java::lang::Object::jstring($self->{playerType}));
@@ -134,8 +134,8 @@ sub toHashtable {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $stringBuffer->append($self->{gameInfoData}->{GAME_TYPE});
         $stringBuffer->append($commonSeps->{EQUALS});
         $stringBuffer->append(java::lang::Object::jstring($self->getGameType()));
@@ -146,7 +146,7 @@ sub toString {
         $stringBuffer->append($commonSeps->{COMMA_SEP});
         $stringBuffer->append($self->{gameInfoData}->{PLAYER_TYPE});
         $stringBuffer->append($commonSeps->{EQUALS});
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{playerType}));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->{playerType}));
         $stringBuffer->append($commonSeps->{COMMA_SEP});
         $stringBuffer->append($self->{gameInfoData}->{HIGHEST_LEVEL});
         $stringBuffer->append($commonSeps->{EQUALS});
@@ -160,17 +160,17 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::GameTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::GameTypeFactory ();
 use org::allbinary::game::GameMode ();
-use org::allbinary::game::PlayerTypesFactory ();
-use org::allbinary::game::GameInfoData ();
+# lazy: use org::allbinary::game::PlayerTypesFactory ();
+# lazy: use org::allbinary::game::GameInfoData ();
 
 1;
 

@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::displa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{popupMenuRectangle} = ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON'));
 }
 
@@ -45,16 +45,16 @@ sub getInstance {
 sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $font = $graphics->getFont();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $isOpenGL = $features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL});
-        my $TOTAL_CHAR_WIDTH = ('org::allbinary::graphics::threed::SWTJOGLProcessor'->getInstance()->isJOGL() && $isOpenGL ? 2 : 3);
-        my $width = 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, $TOTAL_CHAR_WIDTH);
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $isOpenGL = $features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL});
+        my $TOTAL_CHAR_WIDTH = (($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->isJOGL() && $isOpenGL ? 2 : 3);
+        my $width = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultStringWidth($font, $TOTAL_CHAR_WIDTH);
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         if ($displayInfo->getLastHeight() < 320) {
-            $self->{popupMenuRectangle} = 'org::allbinary::graphics::Rectangle'->new($pointFactory->createXY(0, 25), $width, ($font->getHeight() * 4) + 2);
+            $self->{popupMenuRectangle} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(0, 25), $width, ($font->getHeight() * 4) + 2);
         } else {
-            $self->{popupMenuRectangle} = 'org::allbinary::graphics::Rectangle'->new($pointFactory->createXY(0, $displayInfo->getLastHalfHeight() - 70), $width, ($font->getHeight() * 5));
+            $self->{popupMenuRectangle} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(0, $displayInfo->getLastHalfHeight() - 70), $width, ($font->getHeight() * 5));
         }
 }
 
@@ -66,18 +66,18 @@ sub getPopupMenuRectangle {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::graphics::threed::SWTJOGLProcessor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::graphics::threed::SWTJOGLProcessor ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

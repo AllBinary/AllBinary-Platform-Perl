@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::configuration:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{gameFeatureUtil} = 'org::allbinary::game::configuration::feature::GameFeatureUtil'->getInstance();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{gameFeatureUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureUtil'))->getInstance();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{changed} = 1;
 }
 
@@ -38,13 +38,13 @@ sub new {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED}, $self);
 }
 
 
 sub onGameFeatureChange {
     my ($self, $gameFeatureEvent) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameFeatureUtil}->{GAME_FEATURE_CHANGED})->append($gameFeatureEvent->getWhatChanged())), $self, $self->{gameFeatureUtil}->{ON_GAME_FEATURE_CHANGE});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameFeatureUtil}->{GAME_FEATURE_CHANGED})->append($gameFeatureEvent->getWhatChanged())), $self, $self->{gameFeatureUtil}->{ON_GAME_FEATURE_CHANGE});
         $self->{list}->add($gameFeatureEvent->getGameOption());
         $self->setChanged(1);
 }
@@ -74,11 +74,11 @@ sub setChanged {
 sub isChangedFeature {
     my ($self, $gameFeature) = @_;
         my $isChanged = $self->{list}->contains($gameFeature);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("GameFeature: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($gameFeature));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($gameFeature));
         $stringBuffer->append(" isFeature: ");
-        $stringBuffer->appendboolean('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($gameFeature));
+        $stringBuffer->appendboolean(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature($gameFeature));
         $stringBuffer->append(" isChanged: ");
         $stringBuffer->appendboolean($isChanged);
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "isChanged");
@@ -92,17 +92,17 @@ sub isChanged {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::feature::Feature ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::configuration::feature::Feature ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::configuration::event::GameFeatureListenerInterface ();
 
 1;

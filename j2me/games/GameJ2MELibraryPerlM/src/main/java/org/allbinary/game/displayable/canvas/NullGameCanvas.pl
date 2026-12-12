@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::displayable::canvas::AllBinaryGameCanvas';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 our $NO_GAME = "No Background Game";
 our $TYPE = 1;
 
@@ -32,9 +32,9 @@ sub _init_fields {
 sub createNull {
     my ($class) = @_;
         try {
-            return 'org::allbinary::game::displayable::canvas::NullGameCanvas'->new('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance());
+            return 'org::allbinary::game::displayable::canvas::NullGameCanvas'->new(($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryGameLayerManager'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryGameLayerManager'))->getNullInstance());
         } catch ($e) {
-            'org::allbinary::logic::communication::log::LogUtil'->getInstance()->put('org::allbinary::string::CommonStrings'->getInstance()->{EXCEPTION}, "NullGameCanvas", 'org::allbinary::string::CommonStrings'->getInstance()->{GET_INSTANCE}, $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance()->put(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EXCEPTION}, "NullGameCanvas", ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{GET_INSTANCE}, $e);
             die ("RuntimeException");
         }
 }
@@ -42,7 +42,7 @@ sub createNull {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::displayable::canvas::NullGameCanvas::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::displayable::canvas::NullGameCanvas::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::displayable::canvas::NullGameCanvas::instance = 'org::allbinary::game::displayable::canvas::NullGameCanvas'->createNull();
         }
@@ -62,7 +62,7 @@ sub createCanvas {
 
 sub new {
     my ($class, $gameLayerManager) = @_;
-    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), $gameLayerManager, 'org::allbinary::game::score::NoHighScoresFactory'->getInstance(), ($org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::init::BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY')), 0);
+    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), $gameLayerManager, ($java::lang::Object::jloaded{'org::allbinary::game::score::NoHighScoresFactory'} // java::lang::Object::jload('org::allbinary::game::score::NoHighScoresFactory'))->getInstance(), ($org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::init::BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY')), 0);
     _init_fields($self);
         # super(...) made $self above
         $self->SUPER::setWait(1200);
@@ -146,15 +146,15 @@ sub getType {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use javax::microedition::lcdui::NullCommandListener ();
 use org::allbinary::game::init::BasicBuildGameInitializerFactory ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::score::NoHighScoresFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::score::NoHighScoresFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
 
 1;

@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::Interm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{START_LEVEL_INTERMISSION_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("START_LEVEL_INTERMISSION_GAME_STATE");
-    $self->{WAIT_LEVEL_INTERMISSION_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("WAIT_LEVEL_INTERMISSION_GAME_STATE");
-    $self->{SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE");
-    $self->{SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE");
+    $self->{START_LEVEL_INTERMISSION_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("START_LEVEL_INTERMISSION_GAME_STATE");
+    $self->{WAIT_LEVEL_INTERMISSION_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("WAIT_LEVEL_INTERMISSION_GAME_STATE");
+    $self->{SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE");
+    $self->{SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE");
 }
 
 sub new {
@@ -44,8 +44,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::state::GameState ();
-use org::allbinary::game::state::GameStateFactory ();
+# lazy: use org::allbinary::game::state::GameState ();
+# lazy: use org::allbinary::game::state::GameStateFactory ();
 
 1;
 

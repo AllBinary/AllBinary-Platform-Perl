@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{FULL_SCREEN} = 'org::allbinary::game::configuration::feature::Feature'->new("Full Screen");
-    $self->{TITLE_BAR} = 'org::allbinary::game::configuration::feature::Feature'->new("Title Bar");
-    $self->{STATIC} = 'org::allbinary::game::configuration::feature::Feature'->new("Static Dependent Feature");
-    $self->{LOAD_ONDEMAND} = 'org::allbinary::game::configuration::feature::Feature'->new("Load OnDemand");
-    $self->{LOAD_ALL} = 'org::allbinary::game::configuration::feature::Feature'->new("Load All");
+    $self->{FULL_SCREEN} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->new("Full Screen");
+    $self->{TITLE_BAR} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->new("Title Bar");
+    $self->{STATIC} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->new("Static Dependent Feature");
+    $self->{LOAD_ONDEMAND} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->new("Load OnDemand");
+    $self->{LOAD_ALL} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->new("Load All");
 }
 
 sub new {
@@ -45,7 +45,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Feature ();
+# lazy: use org::allbinary::game::configuration::feature::Feature ();
 
 1;
 

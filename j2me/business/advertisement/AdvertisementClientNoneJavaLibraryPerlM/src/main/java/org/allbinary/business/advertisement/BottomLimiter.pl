@@ -53,8 +53,8 @@ sub init {
 
 sub update {
     my ($self) = @_;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $gameAdState = 'org::allbinary::business::advertisement::GameAdStateFactory'->getInstance()->getCurrentInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        my $gameAdState = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::GameAdStateFactory'} // java::lang::Object::jload('org::allbinary::business::advertisement::GameAdStateFactory'))->getInstance()->getCurrentInstance();
         if ($gameAdState->isShowingAt()) {
             $self->{deltaY} = $self->{higher};
         } else {
@@ -77,9 +77,9 @@ sub getBottom {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::GameAdState ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::business::advertisement::GameAdStateFactory ();
+# lazy: use org::allbinary::game::GameAdState ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::business::advertisement::GameAdStateFactory ();
 
 1;
 

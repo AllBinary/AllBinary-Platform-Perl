@@ -33,7 +33,7 @@ sub new {
 sub release {
     my ($self, $touchButtonInput, $deviceId) = @_;
     return $self->SUPER::release(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::release');
-        my $cancelTouchButtonInput = 'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'->getInstance()->getCancel($touchButtonInput);
+        my $cancelTouchButtonInput = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::CancelTouchButtonInputFactory'))->getInstance()->getCancel($touchButtonInput);
         my $nextTouchButtonInput = undef;
         my $gameKeyEvent = undef;
         for (my $index = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->size() - 1; $index >= 0; $index--) {
@@ -49,9 +49,9 @@ sub release {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
 use org::allbinary::input::motion::button::ReleaseHelper ();
-use org::allbinary::input::motion::button::CancelTouchButtonInputFactory ();
+# lazy: use org::allbinary::input::motion::button::CancelTouchButtonInputFactory ();
 
 1;
 

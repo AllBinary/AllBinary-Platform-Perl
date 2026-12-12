@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::canvas::Processor';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameStateFactory} = 'org::allbinary::game::state::GameStateFactory'->getInstance();
+    $self->{gameStateFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance();
     $self->{gameCanvas} = undef unless exists $self->{gameCanvas};
     $self->{WAIT} = 5000;
 }
@@ -47,7 +47,7 @@ sub process {
             ) {
                     my $highScoresBase = $self->{gameCanvas}->{highScoresHelper};
                     my $highScores = $highScoresBase->getSelectedHighScores();
-                    if (!java::lang::Object::jsame($highScores, 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance())
+                    if (!java::lang::Object::jsame($highScores, ($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance())
             ) {
                         $highScoresBase->selectHighScores();
                         $self->{gameCanvas}->getRealHighScoresPaintable()->setHighScores($highScores);
@@ -57,7 +57,7 @@ sub process {
                 } elsif (java::lang::Object::jsame($self->{gameCanvas}->getGameState(), $self->{gameStateFactory}->{SHOW_HIGH_SCORE_GAME_STATE})
             ) {
                     $self->{gameCanvas}->setGameState($self->{gameStateFactory}->{SHOW_END_RESULT_GAME_STATE});
-                    $self->{gameCanvas}->setHighScoresPaintable('org::allbinary::graphics::paint::NullPaintable'->getInstance());
+                    $self->{gameCanvas}->setHighScoresPaintable(($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance());
                 }
             }
         }
@@ -65,11 +65,11 @@ sub process {
 
 use java::lang::Object ();
 use org::allbinary::canvas::Processor ();
-use org::allbinary::game::score::HighScores ();
-use org::allbinary::game::score::HighScoresHelperBase ();
-use org::allbinary::game::score::NullHighScoresSingletonFactory ();
-use org::allbinary::game::state::GameStateFactory ();
-use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::game::score::HighScores ();
+# lazy: use org::allbinary::game::score::HighScoresHelperBase ();
+# lazy: use org::allbinary::game::score::NullHighScoresSingletonFactory ();
+# lazy: use org::allbinary::game::state::GameStateFactory ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
 
 1;
 

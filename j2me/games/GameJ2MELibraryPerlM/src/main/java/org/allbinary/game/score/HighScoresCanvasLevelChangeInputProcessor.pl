@@ -23,9 +23,9 @@ use parent -norequire,'org::allbinary::game::score::HighScoresCanvasInputProcess
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
     $self->{INSTRUCTIONS} = "(Right = Next Track, Left = Previous Track)";
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{fontHeight} = 0;
 }
@@ -45,21 +45,21 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
 sub open {
     my ($self) = @_;
     return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
-        'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->addListener($self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventHandler'))->getInstance()->addListener($self);
 }
 
 
 sub close {
     my ($self) = @_;
     return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
-        'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeListener($self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventHandler'))->getInstance()->removeListener($self);
 }
 
 
@@ -70,7 +70,7 @@ sub update {
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->{objectArray}->[$index];
-            my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
+            my $key = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventUtil'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventUtil'))->getKey($anyType);
             if ($key == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))) {
                 $self->getHighScoresCanvas()->getGameInfo()->nextGameLevel();
             } elsif ($key == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))) {
@@ -93,17 +93,17 @@ sub paint {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::event::GameKeyEventHandler ();
-use org::allbinary::game::input::event::GameKeyEventUtil ();
-use org::allbinary::game::score::displayable::HighScoresCanvas ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventUtil ();
+# lazy: use org::allbinary::game::score::displayable::HighScoresCanvas ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::score::HighScoresCanvasInputProcessor ();
 
 1;

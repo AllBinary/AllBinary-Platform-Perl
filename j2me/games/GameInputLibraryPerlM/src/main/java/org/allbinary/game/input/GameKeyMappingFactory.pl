@@ -19,17 +19,17 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{intKeyToGameKey} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
+    $self->{intKeyToGameKey} = [(undef) x (($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX})];
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::GameKeyMappingFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::input::GameKeyMappingFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::GameKeyMappingFactory::instance = 'org::allbinary::game::input::GameKeyMappingFactory'->new();
         }
@@ -41,7 +41,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $gameKeyFactory = 'org::allbinary::game::input::GameKeyFactory'->getInstance();
+        my $gameKeyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance();
         $self->setGameKey($gameKeyFactory->{NONE});
         $self->setGameKey($gameKeyFactory->{UP});
         $self->setGameKey($gameKeyFactory->{DOWN});
@@ -83,9 +83,9 @@ sub setGameKey {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
 
 1;
 

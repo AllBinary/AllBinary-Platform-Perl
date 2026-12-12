@@ -24,8 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 sub _init_fields {
     my ($self) = @_;
     $self->{NO_DESCRIPTION} = "No Description";
-    $self->{OS} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Operating System", $self->{NO_DESCRIPTION});
-    $self->{FACTORYERROR} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Factory Error", $self->{NO_DESCRIPTION});
+    $self->{OS} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Operating System", $self->{NO_DESCRIPTION});
+    $self->{FACTORYERROR} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Factory Error", $self->{NO_DESCRIPTION});
 }
 
 
@@ -46,7 +46,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::config::type::LogConfigType ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigType ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

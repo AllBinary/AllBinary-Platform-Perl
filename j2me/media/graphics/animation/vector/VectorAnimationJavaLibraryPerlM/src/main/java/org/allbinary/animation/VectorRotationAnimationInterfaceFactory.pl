@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{currentPoints} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+    $self->{currentPoints} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
 }
 
@@ -42,7 +42,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::VectorRotationAnimation'->new($self->{currentPoints}, $self->getBasicColorP(), $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::VectorRotationAnimation'))->new($self->{currentPoints}, $self->getBasicColorP(), $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 
@@ -63,12 +63,12 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::VectorRotationAnimation ();
+# lazy: use org::allbinary::animation::VectorRotationAnimation ();
 
 1;
 

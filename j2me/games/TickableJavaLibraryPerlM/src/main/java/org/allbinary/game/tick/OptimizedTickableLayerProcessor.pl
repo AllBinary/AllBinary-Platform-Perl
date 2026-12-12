@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::layer::LayerProcessor';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::tick::OptimizedTickableLayerManager'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::tick::OptimizedTickableLayerManager'} // java::lang::Object::jload('org::allbinary::game::tick::OptimizedTickableLayerManager'))->new());
         # super(...) made $self above
     return $self;
 }
@@ -49,11 +49,11 @@ sub isProcessorLayer {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::layer::LayerProcessor ();
-use org::allbinary::game::tick::OptimizedTickableLayerManager ();
+# lazy: use org::allbinary::game::tick::OptimizedTickableLayerManager ();
 
 1;
 

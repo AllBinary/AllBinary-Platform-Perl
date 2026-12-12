@@ -24,8 +24,8 @@ our $CONTROL_TYPE = "ToneControl";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{listenersList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{listenersList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{stateP} = 0 unless exists $self->{stateP};
     $self->{loopCountP} = 0 unless exists $self->{loopCountP};
 }
@@ -43,13 +43,13 @@ sub new {
 
 sub getContentType {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
 sub getControl {
     my ($self, $controlType) = @_;
-        return 'org::allbinary::media::audio::NullControl'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::media::audio::NullControl'} // java::lang::Object::jload('org::allbinary::media::audio::NullControl'))->new();
 }
 
 
@@ -157,16 +157,16 @@ sub setVolume {
 }
 
 use java::lang::Object ();
-use javax::microedition::media::Control ();
-use javax::microedition::media::MediaException ();
+# lazy: use javax::microedition::media::Control ();
+# lazy: use javax::microedition::media::MediaException ();
 use javax::microedition::media::Player ();
-use javax::microedition::media::PlayerListener ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use javax::microedition::media::PlayerListener ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::media::audio::Controllable2 ();
-use org::allbinary::media::audio::NullControl ();
+# lazy: use org::allbinary::media::audio::NullControl ();
 
 1;
 

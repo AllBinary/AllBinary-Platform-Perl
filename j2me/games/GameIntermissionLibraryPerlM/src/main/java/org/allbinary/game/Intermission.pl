@@ -23,8 +23,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::IntermissionIn
 sub _init_fields {
     my ($self) = @_;
     $self->{enabled} = 0 unless exists $self->{enabled};
-    $self->{timeElapsedHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
-    $self->{intermissionEnableListener} = 'org::allbinary::game::NullIntermissionEnableListener'->getInstance();
+    $self->{timeElapsedHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
+    $self->{intermissionEnableListener} = ($java::lang::Object::jloaded{'org::allbinary::game::NullIntermissionEnableListener'} // java::lang::Object::jload('org::allbinary::game::NullIntermissionEnableListener'))->getInstance();
 }
 
 
@@ -64,9 +64,9 @@ sub isEnabled {
 }
 
 use java::lang::Object ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 use org::allbinary::game::IntermissionInterface ();
-use org::allbinary::game::NullIntermissionEnableListener ();
+# lazy: use org::allbinary::game::NullIntermissionEnableListener ();
 
 1;
 

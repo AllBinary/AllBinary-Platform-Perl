@@ -54,10 +54,10 @@ sub getArtificialIntelligenceInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::game::ai::BasicAI ();
 
 1;

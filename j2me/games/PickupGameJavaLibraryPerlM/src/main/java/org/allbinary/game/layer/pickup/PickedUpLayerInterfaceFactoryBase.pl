@@ -47,8 +47,8 @@ sub getPickedUpLayerType {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
 
 1;

@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{mainDemoStatePaintable} = undef unless exists $self->{mainDemoStatePaintable};
     $self->{ownershipPaintable} = undef unless exists $self->{ownershipPaintable};
     $self->{helpPaintableInterface} = undef unless exists $self->{helpPaintableInterface};
-    $self->{currentStatePaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+    $self->{currentStatePaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 
@@ -34,7 +34,7 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{mainDemoStatePaintable} = $mainDemoStatePaintable;
-        $self->setCurrentStatePaintable('org::allbinary::graphics::paint::NullPaintable'->getInstance());
+        $self->setCurrentStatePaintable(($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance());
         $self->{ownershipPaintable} = $ownershipPaintable;
         $self->{helpPaintableInterface} = $helpPaintableInterface;
     return $self;
@@ -89,9 +89,9 @@ sub getMainDemoStatePaintable {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
 use org::allbinary::graphics::paint::StatePaintable ();
 
 1;

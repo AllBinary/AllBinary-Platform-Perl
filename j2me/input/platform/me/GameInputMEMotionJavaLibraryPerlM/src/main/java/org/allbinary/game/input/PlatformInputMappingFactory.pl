@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::mapping::PersistentInputMapping'->getNullInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::PersistentInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::PersistentInputMapping'))->getNullInstance();
 }
 
 sub new {
@@ -44,12 +44,12 @@ sub getInstance {
 sub getPersistentInputMappingInstance {
     my ($self) = @_;
         try {
-            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, 'org::allbinary::game::input::mapping::PersistentInputMapping'->getNullInstance())
+            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::PersistentInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::PersistentInputMapping'))->getNullInstance())
             ) {
-                $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::MotionJ2MEGameInputMapping'->new();
+                $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::MotionJ2MEGameInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::MotionJ2MEGameInputMapping'))->new();
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
         }
         return $self->{inputToGameKeyMapping};
@@ -57,10 +57,10 @@ sub getPersistentInputMappingInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::mapping::PersistentInputMapping ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::input::MotionJ2MEGameInputMapping ();
+# lazy: use org::allbinary::game::input::mapping::PersistentInputMapping ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::MotionJ2MEGameInputMapping ();
 
 1;
 

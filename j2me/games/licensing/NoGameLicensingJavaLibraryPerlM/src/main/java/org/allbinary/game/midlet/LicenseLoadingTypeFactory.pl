@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::midlet
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{INITIAL_LOADING} = 'org::allbinary::game::midlet::LicenseLoadingType'->new("Initial Loading");
-    $self->{GAME_START} = 'org::allbinary::game::midlet::LicenseLoadingType'->new("Game Start");
-    $self->{LOGIN} = 'org::allbinary::game::midlet::LicenseLoadingType'->new("Login");
-    $self->{OTHER} = 'org::allbinary::game::midlet::LicenseLoadingType'->new("Other/Usually The First Non Demo Level");
+    $self->{INITIAL_LOADING} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::LicenseLoadingType'} // java::lang::Object::jload('org::allbinary::game::midlet::LicenseLoadingType'))->new("Initial Loading");
+    $self->{GAME_START} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::LicenseLoadingType'} // java::lang::Object::jload('org::allbinary::game::midlet::LicenseLoadingType'))->new("Game Start");
+    $self->{LOGIN} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::LicenseLoadingType'} // java::lang::Object::jload('org::allbinary::game::midlet::LicenseLoadingType'))->new("Login");
+    $self->{OTHER} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::LicenseLoadingType'} // java::lang::Object::jload('org::allbinary::game::midlet::LicenseLoadingType'))->new("Other/Usually The First Non Demo Level");
 }
 
 sub new {
@@ -44,7 +44,7 @@ sub getIntance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::midlet::LicenseLoadingType ();
+# lazy: use org::allbinary::game::midlet::LicenseLoadingType ();
 
 1;
 

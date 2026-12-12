@@ -46,7 +46,7 @@ sub getNext {
     my ($self, $data) = @_;
         my $length = scalar(@{$data});
         my $i = $length - 1;
-        my $tsUtil = 'org::allbinary::TsUtil'->getInstance();
+        my $tsUtil = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
         while ($tsUtil->hashCode($data->[$i - 1]) >= $tsUtil->hashCode($data->[$i])) {
             $i = $i - 1;
         }
@@ -103,10 +103,10 @@ sub main {
         my $TOTAL = 7;
         my $data = [(undef) x ($TOTAL)];
         for (my $i = 0; $i < $TOTAL; $i++) {
-            $data->[$i] = 'org::allbinary::logic::math::permutations::ComparableObject'->new();
+            $data->[$i] = ($java::lang::Object::jloaded{'org::allbinary::logic::math::permutations::ComparableObject'} // java::lang::Object::jload('org::allbinary::logic::math::permutations::ComparableObject'))->new();
         }
         'java::util::Arrays'->sort($data);
-        my $permutationVisitor = 'org::allbinary::logic::math::permutations::ObjectPermutationVisitor'->new($data);
+        my $permutationVisitor = ($java::lang::Object::jloaded{'org::allbinary::logic::math::permutations::ObjectPermutationVisitor'} // java::lang::Object::jload('org::allbinary::logic::math::permutations::ObjectPermutationVisitor'))->new($data);
         my $ORIGINAL_DATA_LABEL = "Original Data: ";
         print($ORIGINAL_DATA_LABEL);
         $permutationVisitor->visit($data);
@@ -116,11 +116,11 @@ sub main {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::util::Arrays ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
 use java::lang::System ();
-use org::allbinary::logic::math::permutations::ComparableObject ();
-use org::allbinary::logic::math::permutations::ObjectPermutationVisitor ();
+# lazy: use org::allbinary::logic::math::permutations::ComparableObject ();
+# lazy: use org::allbinary::logic::math::permutations::ObjectPermutationVisitor ();
 
 1;
 

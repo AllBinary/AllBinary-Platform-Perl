@@ -52,9 +52,9 @@ sub removeListener {
 }
 
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 # use jsinterop::annotations::JsMethod ();
 
 1;

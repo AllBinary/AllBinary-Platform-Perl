@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::ai::BasicAI','org::allbinary::ai::A
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstanceAt(10, 2147483647);
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstanceAt(10, 2147483647);
     $self->{currentSpeedDivisor} = 5;
     $self->{rotationAnimationInterface} = undef unless exists $self->{rotationAnimationInterface};
     $self->{baseVelocityInterface} = undef unless exists $self->{baseVelocityInterface};
@@ -71,7 +71,7 @@ sub processAI {
             $self->reverse();
             $self->drop();
         }
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         if ($ownerLayerInterface->getX2() + $ownerLayerInterface->getWidth() > $displayInfo->getLastWidth() && $frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
             $self->reverse();
             $self->accelerate();
@@ -121,7 +121,7 @@ sub accelerate {
 sub drop {
     my ($self) = @_;
     return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $y = $ownerLayerInterface->getYP();
         if ($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight() > $displayInfo->getLastHeight()) {
@@ -143,19 +143,19 @@ use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::ai::ArtificialIntelligence ();
 use org::allbinary::ai::ArtificialIntelligenceTransitionInterface ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::RotationAnimationInterface ();
-use org::allbinary::animation::RotationAnimationInterfaceCompositeInterface ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::animation::RotationAnimationInterface ();
+# lazy: use org::allbinary::animation::RotationAnimationInterfaceCompositeInterface ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
-use org::allbinary::game::physics::velocity::VelocityInterface ();
-use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::math::AngleIncrementInfo ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterface ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::math::AngleIncrementInfo ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

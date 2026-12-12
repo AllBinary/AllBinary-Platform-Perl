@@ -104,19 +104,19 @@ sub main {
         for (my $i = 0; $i < $TOTAL; $i++) {
             $data->[$i] = $i;
         }
-        my $permutationVisitor = 'org::allbinary::logic::math::permutations::IntPermutationVisitor'->new($data);
+        my $permutationVisitor = ($java::lang::Object::jloaded{'org::allbinary::logic::math::permutations::IntPermutationVisitor'} // java::lang::Object::jload('org::allbinary::logic::math::permutations::IntPermutationVisitor'))->new($data);
         my $ORIGINAL_DATA_LABEL = "Original Data: ";
         print($ORIGINAL_DATA_LABEL);
-        $permutationVisitor->print($data, 'org::allbinary::logic::string::StringMaker'->new());
+        $permutationVisitor->print($data, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new());
         'org::allbinary::logic::math::permutations::OrderedIntArrayPermutationUtil'->getInstance()->generate($data, $permutationVisitor);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use java::lang::System ();
-use org::allbinary::logic::math::permutations::IntPermutationVisitor ();
+# lazy: use org::allbinary::logic::math::permutations::IntPermutationVisitor ();
 
 1;
 

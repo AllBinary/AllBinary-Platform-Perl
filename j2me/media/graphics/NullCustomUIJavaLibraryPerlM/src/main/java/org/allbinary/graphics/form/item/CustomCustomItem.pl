@@ -10,7 +10,7 @@ use parent -norequire,'org::allbinary::graphics::form::item::ABCustomItem','org:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
 
@@ -30,11 +30,11 @@ sub updateMeasurement {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 use org::allbinary::graphics::form::item::ABCustomItem ();
 
 1;

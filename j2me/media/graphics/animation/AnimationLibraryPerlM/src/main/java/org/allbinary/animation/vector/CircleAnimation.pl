@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::gr
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{TOTAL_ANGLE} = int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE});
+    $self->{TOTAL_ANGLE} = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
     $self->{width} = 0 unless exists $self->{width};
     $self->{height} = 0 unless exists $self->{height};
 }
@@ -67,11 +67,11 @@ sub setBasicColorP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::color::ColorCompositeInterface ();
-use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleFactory ();
 
 1;
 

@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        return 'org::allbinary::debug::NoDebug'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::debug::NoDebug'} // java::lang::Object::jload('org::allbinary::debug::NoDebug'))->getInstance();
 }
 
 use java::lang::Object ();
-use org::allbinary::debug::NoDebug ();
+# lazy: use org::allbinary::debug::NoDebug ();
 
 1;
 

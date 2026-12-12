@@ -29,19 +29,19 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        my $configuration = 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'->getInstance();
+        my $configuration = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'))->getInstance();
         if (!($configuration->isExecutingActionsAllowed())) {
-            return 'org::allbinary::input::motion::gesture::observer::NullCompleteMotionGestureReceiver'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::NullCompleteMotionGestureReceiver'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::NullCompleteMotionGestureReceiver'))->new();
         } else {
-            return 'org::allbinary::input::motion::gesture::observer::ResolveCompleteMotionGestureListener'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::ResolveCompleteMotionGestureListener'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::ResolveCompleteMotionGestureListener'))->new();
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
-use org::allbinary::input::motion::gesture::observer::ResolveCompleteMotionGestureListener ();
-use org::allbinary::input::motion::gesture::observer::NullCompleteMotionGestureReceiver ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
+# lazy: use org::allbinary::input::motion::gesture::observer::ResolveCompleteMotionGestureListener ();
+# lazy: use org::allbinary::input::motion::gesture::observer::NullCompleteMotionGestureReceiver ();
 
 1;
 

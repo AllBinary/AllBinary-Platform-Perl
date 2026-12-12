@@ -38,14 +38,14 @@ sub getFactoryInstance {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::special::SpecialAnimation'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::special::SpecialAnimation'} // java::lang::Object::jload('org::allbinary::animation::special::SpecialAnimation'))->getInstance();
 }
 
 
 # throws Exception
 sub getInstanceAnimation {
     my ($self, $animationInterface) = @_;
-        return 'org::allbinary::animation::special::SpecialAnimation'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::special::SpecialAnimation'} // java::lang::Object::jload('org::allbinary::animation::special::SpecialAnimation'))->getInstance();
 }
 
 
@@ -55,8 +55,8 @@ sub setInitialScale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::special::SpecialAnimation ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::special::SpecialAnimation ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
 

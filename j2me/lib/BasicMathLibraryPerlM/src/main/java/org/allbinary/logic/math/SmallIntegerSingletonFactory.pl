@@ -43,19 +43,19 @@ sub getMin {
     my ($self) = @_;
         my $minAllowed = $self->getMinAllowed();
         if ($self->{MIN} <= $minAllowed) {
-            if ('org::allbinary::J2MEUtil'->isJ2ME()) {
-            } elsif ('org::allbinary::AndroidUtil'->isAndroid()) {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Android InputFactory was initialized before GameMidlet: ")->appendint($self->{MIN})), $self, "getMin");
+            if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME()) {
+            } elsif (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                $logUtil->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Android InputFactory was initialized before GameMidlet: ")->appendint($self->{MIN})), $self, "getMin");
                 $self->initWithRange(0x291, 6);
             } else {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ")->appendint($self->{MIN})), $self, "getMin");
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                $logUtil->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ")->appendint($self->{MIN})), $self, "getMin");
                 $self->initWithRange(0x2D0, 6);
             }
         }
         if ($self->{MIN} <= $minAllowed) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
             $logUtil->put("This means you loaded the InputFactory before determining the platform input size requirements.", $self, "getMin", ("Exception"));
         }
         return unpack('l', pack('L', ($self->{MIN}) & 0xffffffff));
@@ -64,10 +64,10 @@ sub getMin {
 
 sub getMinAllowed {
     my ($self) = @_;
-        if ('org::allbinary::J2MEUtil'->isJ2ME()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME()) {
             return 0;
         } else {
-            if ('org::allbinary::AndroidUtil'->isAndroid()) {
+            if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
                 return 0x101;
             } else {
                 return 23;
@@ -155,10 +155,10 @@ sub getString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::AndroidUtil ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

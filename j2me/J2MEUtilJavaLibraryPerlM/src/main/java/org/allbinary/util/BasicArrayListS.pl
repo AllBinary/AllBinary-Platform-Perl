@@ -23,10 +23,10 @@ use parent -norequire,'org::allbinary::util::BasicArrayList';
 
 sub new {
     my ($class, $size) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT_ARRAY});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT_ARRAY});
         # super(...) made $self above
         if ($size < 0) {
-            die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Init Size Exception: ")->appendint($size)));
+            die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Init Size Exception: ")->appendint($size)));
         }
         $self->{objectArray} = [(undef) x ($size)];
     return $self;
@@ -34,8 +34,8 @@ sub new {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 # use jsinterop::annotations::JsConstructor ();
 use org::allbinary::util::BasicArrayList ();
 

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{TOP_RIGHT} = undef unless exists $self->{TOP_RIGHT};
     $self->{TOP_LEFT} = undef unless exists $self->{TOP_LEFT};
     $self->{SECOND_FROM_TOP_LEFT} = undef unless exists $self->{SECOND_FROM_TOP_LEFT};
@@ -53,8 +53,8 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
-        my $cellPositionFactory = 'org::allbinary::graphics::CellPositionFactory'->getInstance();
+        my $touchButtonLocationHelper = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonLocationHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonLocationHelper'))->new();
+        my $cellPositionFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPositionFactory'} // java::lang::Object::jload('org::allbinary::graphics::CellPositionFactory'))->getInstance();
         $cellPositionFactory->init($touchButtonLocationHelper->getTotalColumns(), $touchButtonLocationHelper->getTotalRows());
         $self->{TOP_LEFT} = $cellPositionFactory->getInstanceColRow(0, 0);
         $self->{TOP_RIGHT} = $cellPositionFactory->getInstanceColRow($touchButtonLocationHelper->getTotalColumns() - 1, 0);
@@ -101,11 +101,11 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
+# lazy: use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::graphics::CellPositionFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
 
 1;
 

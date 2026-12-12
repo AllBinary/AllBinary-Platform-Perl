@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,22 +44,22 @@ sub getInstance {
 sub init {
     my ($self, $commandListener, $title, $backgrounBasicColor, $foregroundBasicColor) = @_;
         try {
-            return 'org::allbinary::game::configuration::GameOptionsForm'->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameOptionsForm'} // java::lang::Object::jload('org::allbinary::game::configuration::GameOptionsForm'))->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
-            return 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm();
+            return ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::CommandForm'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::CommandForm'))->getNullCommandForm();
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::screen::CommandForm ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::configuration::GameOptionsForm ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::screen::CommandForm ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::configuration::GameOptionsForm ();
 
 1;
 

@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $sprite, $image, $angleInfo, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($angleInfo, 'org::allbinary::util::CircularIndexUtil'->createInstance(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{sprite} = $sprite;
@@ -113,18 +113,18 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

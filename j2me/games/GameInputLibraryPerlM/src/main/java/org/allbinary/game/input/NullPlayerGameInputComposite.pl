@@ -30,7 +30,7 @@ sub new {
 
 sub getName {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -47,15 +47,15 @@ sub initInputProcessors {
 
 sub getPlayerGameInput {
     my ($self) = @_;
-        return 'org::allbinary::game::input::NoPlayerGameInput'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::NoPlayerGameInput'} // java::lang::Object::jload('org::allbinary::game::input::NoPlayerGameInput'))->getInstance();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
-use org::allbinary::game::input::NoPlayerGameInput ();
+# lazy: use org::allbinary::game::input::NoPlayerGameInput ();
 
 1;
 

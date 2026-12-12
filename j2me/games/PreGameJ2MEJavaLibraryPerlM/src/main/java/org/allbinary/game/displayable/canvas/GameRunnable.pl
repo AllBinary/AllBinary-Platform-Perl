@@ -39,7 +39,7 @@ sub new {
 
 sub run {
     my ($self) = @_;
-        'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->process();
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->process();
 }
 
 
@@ -50,7 +50,7 @@ sub processLoopSleep {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 use java::lang::Thread ();
 
 1;

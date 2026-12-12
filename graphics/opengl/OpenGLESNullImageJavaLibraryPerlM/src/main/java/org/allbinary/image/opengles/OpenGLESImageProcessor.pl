@@ -55,7 +55,7 @@ sub colorMask {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
 
 1;
 

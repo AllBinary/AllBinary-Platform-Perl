@@ -24,13 +24,13 @@ sub _init_fields {
     my ($self) = @_;
     $self->{hasPainted} = 0 unless exists $self->{hasPainted};
     $self->{backgroundBasicColor} = undef unless exists $self->{backgroundBasicColor};
-    $self->{GAUGE_PAINTABLE} = 'org::allbinary::graphics::canvas::transition::progress::ProgressPaintable'->new($self);
+    $self->{GAUGE_PAINTABLE} = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressPaintable'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressPaintable'))->new($self);
     $self->{maxValue} = 100.0;
     $self->{gauge} = undef unless exists $self->{gauge};
     $self->{TEXT} = $self->{commonStrings}->{LOADING};
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{allbinaryMidlet} = 'org::allbinary::midlet::AllBinaryMidlet'->getNullInstance();
+    $self->{allbinaryMidlet} = ($java::lang::Object::jloaded{'org::allbinary::midlet::AllBinaryMidlet'} // java::lang::Object::jload('org::allbinary::midlet::AllBinaryMidlet'))->getNullInstance();
     $self->{value} = 0.0 unless exists $self->{value};
     $self->{text} = $self->{TEXT};
     $self->{background} = 1;
@@ -47,7 +47,7 @@ sub _init_fields {
         }
         sub _init_anonymous_fields {
             my ($self) = @_;
-            $self->{pathFindingThreadPool} = 'org::allbinary::thread::PathFindingThreadPool'->getInstance();
+            $self->{pathFindingThreadPool} = ($java::lang::Object::jloaded{'org::allbinary::thread::PathFindingThreadPool'} // java::lang::Object::jload('org::allbinary::thread::PathFindingThreadPool'))->getInstance();
         }
         }
         my $anonymous = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->can('new') ? 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->new() : bless({}, 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'); $anonymous->{jouter} = $self; $anonymous->_init_anonymous_fields(); $anonymous
@@ -63,11 +63,11 @@ sub _init_fields {
 
 sub new {
     my ($class, $title, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{EMPTY_CHILD_NAME_LIST}, 0);
+    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{EMPTY_CHILD_NAME_LIST}, 0);
     _init_fields($self);
         # super(...) made $self above
         $self->{backgroundBasicColor} = $backgroundBasicColor;
-        $self->{gauge} = 'org::allbinary::graphics::form::item::ABCustomGaugeItem'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, int($self->{maxValue}), 0, $backgroundBasicColor, $foregroundBasicColor);
+        $self->{gauge} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABCustomGaugeItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABCustomGaugeItem'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, int($self->{maxValue}), 0, $backgroundBasicColor, $foregroundBasicColor);
     return $self;
 }
 
@@ -77,7 +77,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{gauge}->setHeight($font->getHeight() + 2);
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -140,7 +140,7 @@ sub startBackground {
 sub endActual {
     my ($self) = @_;
     return $self->SUPER::endActual(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endActual');
-        $self->{allbinaryMidlet}->commandAction('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{SHOW_GAME_CANVAS}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+        $self->{allbinaryMidlet}->commandAction(($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{SHOW_GAME_CANVAS}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
         $self->{inProgress} = 0;
         $self->inGame();
 }
@@ -160,7 +160,7 @@ sub end {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
         $self->{gauge}->setValue($self->getMaxValue());
         $self->endActual();
-        $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 
@@ -193,7 +193,7 @@ sub endIfPaintedSinceStart {
 sub addEarlyPortion {
     my ($self, $value, $text, $index) = @_;
     return $self->SUPER::addEarlyPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addEarlyPortion');
-        $self->setText(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($text)->append(java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index)))));
+        $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index)))));
         $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
 }
 
@@ -201,8 +201,8 @@ sub addEarlyPortion {
 sub addPortion {
     my ($self, $value, $text, $index) = @_;
     return $self->SUPER::addPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addPortion');
-        $self->setText(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($text)->append(java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($index)))));
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{text}, $self, $self->{ADD_PORTION});
+        $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index)))));
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{text}, $self, $self->{ADD_PORTION});
         $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
 }
 
@@ -211,7 +211,7 @@ sub addNormalPortion {
     my ($self, $value, $text) = @_;
     return $self->SUPER::addNormalPortion(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addNormalPortion');
         if ($self->{text} ne $text) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($text, $self, $self->{ADD_PORTION});
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($text, $self, $self->{ADD_PORTION});
         }
         $self->setText($text);
         $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
@@ -285,31 +285,31 @@ sub isBackground {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use javax::microedition::lcdui::NullCanvas ();
 use javax::microedition::lcdui::NullCommandListener ();
 use org::allbinary::canvas::Processor ();
 use org::allbinary::canvas::RunnableCanvas ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::form::item::ABCustomGaugeItem ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomGaugeItem ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
 use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::midlet::AllBinaryMidlet ();
-use org::allbinary::thread::PathFindingThreadPool ();
-use org::allbinary::thread::ThreadPool ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressPaintable ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::midlet::AllBinaryMidlet ();
+# lazy: use org::allbinary::thread::PathFindingThreadPool ();
+# lazy: use org::allbinary::thread::ThreadPool ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressPaintable ();
 use org::allbinary::graphics::canvas::transition::progress::ProgressEndListener ();
 
 1;

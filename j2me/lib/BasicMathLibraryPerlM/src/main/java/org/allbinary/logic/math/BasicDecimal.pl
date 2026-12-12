@@ -25,8 +25,8 @@ sub _init_fields {
     my ($self) = @_;
     $self->{units} = 0 unless exists $self->{units};
     $self->{scaled} = 0 unless exists $self->{scaled};
-    $self->{factor} = 'org::allbinary::logic::math::ScaleFactorFactory'->getInstance()->{DEFAULT_SCALE_FACTOR};
-    $self->{factorValue} = 'org::allbinary::logic::math::ScaleFactorFactory'->getInstance()->{DEFAULT_SCALE_VALUE};
+    $self->{factor} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::ScaleFactorFactory'} // java::lang::Object::jload('org::allbinary::logic::math::ScaleFactorFactory'))->getInstance()->{DEFAULT_SCALE_FACTOR};
+    $self->{factorValue} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::ScaleFactorFactory'} // java::lang::Object::jload('org::allbinary::logic::math::ScaleFactorFactory'))->getInstance()->{DEFAULT_SCALE_VALUE};
 }
 
 
@@ -188,7 +188,7 @@ sub getScaledFactorValue {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::math::ScaleFactorFactory ();
+# lazy: use org::allbinary::logic::math::ScaleFactorFactory ();
 
 1;
 

@@ -38,7 +38,7 @@ sub processAI {
         my $y = $ownerLayerInterface->getYP();
         my $halfWidth = $ownerLayerInterface->getHalfWidth();
         my $halfHeight = $ownerLayerInterface->getHalfHeight();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         if ($x > $displayInfo->getLastWidth() - $halfWidth) {
             $ownerLayerInterface->setPosition($halfWidth + 1, $y, $ownerLayerInterface->getZP());
         }
@@ -55,10 +55,10 @@ sub processAI {
 
 use java::lang::Object ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

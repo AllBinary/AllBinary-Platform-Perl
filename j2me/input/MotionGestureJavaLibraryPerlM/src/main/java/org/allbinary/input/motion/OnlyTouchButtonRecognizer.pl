@@ -31,7 +31,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{touchButtonRecognizer} = 'org::allbinary::input::motion::button::TouchButtonRecognizer'->new();
+        $self->{touchButtonRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonRecognizer'))->new();
     return $self;
 }
 
@@ -69,7 +69,7 @@ sub processDraggedMotionEvent {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::motion::button::TouchButtonRecognizer ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonRecognizer ();
 use org::allbinary::input::motion::MotionRecognizer ();
 
 1;

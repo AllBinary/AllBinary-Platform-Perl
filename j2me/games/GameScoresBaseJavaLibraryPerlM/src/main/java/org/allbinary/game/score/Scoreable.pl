@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::game::score::ScoreableInterface';
 
-tie our $ID, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(3) };
+tie our $ID, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(3) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -61,7 +61,7 @@ sub getPoints {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
 use org::allbinary::game::score::ScoreableInterface ();
 
 1;

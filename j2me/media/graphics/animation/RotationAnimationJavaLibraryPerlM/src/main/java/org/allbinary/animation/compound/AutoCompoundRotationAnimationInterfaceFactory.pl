@@ -39,16 +39,16 @@ sub createArray {
 sub createAnimation {
     my ($self, $animationInterfaceArray) = @_;
     return $self->SUPER::createAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createAnimation');
-        return 'org::allbinary::animation::compound::AutoCompoundRotationAnimation'->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::compound::AutoCompoundRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::compound::AutoCompoundRotationAnimation'))->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::RotationAnimation ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::RotationAnimation ();
 use org::allbinary::animation::compound::CompoundAnimationInterfaceFactory ();
-use org::allbinary::animation::compound::AutoCompoundRotationAnimation ();
+# lazy: use org::allbinary::animation::compound::AutoCompoundRotationAnimation ();
 
 1;
 

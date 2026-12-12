@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::bounds::BoundsVisito
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{velocityInterface} = undef unless exists $self->{velocityInterface};
     $self->{layerInterface} = undef unless exists $self->{layerInterface};
 }
@@ -84,10 +84,10 @@ sub maxY {
 
 use java::lang::Object ();
 use org::allbinary::bounds::BoundsVisitorInterface ();
-use org::allbinary::game::physics::velocity::VelocityInterface ();
-use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
-use org::allbinary::layer::LayerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterface ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
+# lazy: use org::allbinary::layer::LayerInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

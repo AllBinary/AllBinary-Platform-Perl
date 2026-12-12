@@ -30,17 +30,17 @@ sub new {
 
 sub getInstance {
     my ($class, $value) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("PropertyInitUtil: ")->appendint($value)), $logUtil, $commonStrings->{CONSTRUCTOR});
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        $logUtil->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("PropertyInitUtil: ")->appendint($value)), $logUtil, $commonStrings->{CONSTRUCTOR});
         return $org::allbinary::logic::PropertyInitUtil::instance;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

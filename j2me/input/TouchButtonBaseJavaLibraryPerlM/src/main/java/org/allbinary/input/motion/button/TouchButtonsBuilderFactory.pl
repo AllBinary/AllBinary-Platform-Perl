@@ -30,12 +30,12 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::input::motion::button::NoButtonsTouchInputFactory'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::NoButtonsTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::NoButtonsTouchInputFactory'))->getInstance();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::button::NoButtonsTouchInputFactory ();
+# lazy: use org::allbinary::input::motion::button::NoButtonsTouchInputFactory ();
 
 1;
 

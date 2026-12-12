@@ -25,7 +25,7 @@ sub new {
     my ($class, $adConfiguration) = @_;
     my $self = $class->SUPER::new($adConfiguration);
         # super(...) made $self above
-        'org::allbinary::input::event::VirtualKeyboardEventHandler'->getInstance()->addListenerInterface($self);
+        ($java::lang::Object::jloaded{'org::allbinary::input::event::VirtualKeyboardEventHandler'} // java::lang::Object::jload('org::allbinary::input::event::VirtualKeyboardEventHandler'))->getInstance()->addListenerInterface($self);
     return $self;
 }
 
@@ -45,11 +45,11 @@ sub onEvent {
 
 use java::lang::Object ();
 use org::allbinary::business::advertisement::GameAdStateBase ();
-use org::allbinary::business::advertisement::AdConfiguration ();
-use org::allbinary::input::event::VirtualKeyboardEvent ();
-use org::allbinary::input::event::VirtualKeyboardEventHandler ();
+# lazy: use org::allbinary::business::advertisement::AdConfiguration ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEvent ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEventHandler ();
 use org::allbinary::input::event::VirtualKeyboardEventListenerInterface ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;
 

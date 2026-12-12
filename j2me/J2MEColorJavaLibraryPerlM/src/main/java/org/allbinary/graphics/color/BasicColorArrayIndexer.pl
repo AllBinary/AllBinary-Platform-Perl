@@ -32,7 +32,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{basicColorArray} = $basicColorArray;
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(scalar(@{$self->{basicColorArray}}));
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(scalar(@{$self->{basicColorArray}}));
     return $self;
 }
 
@@ -56,7 +56,7 @@ sub getBasicColorArray {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 

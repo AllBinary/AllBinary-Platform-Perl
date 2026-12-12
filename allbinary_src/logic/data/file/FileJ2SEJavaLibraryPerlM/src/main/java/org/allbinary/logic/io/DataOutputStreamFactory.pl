@@ -37,8 +37,8 @@ sub getInstance_j0 {
 # throws Exception
 sub getInstanceForAbFile {
     my ($self, $file) = @_;
-        my $idFileOutputStream = 'org::allbinary::logic::io::AbFileOutputStream'->createFromAbFile($file);
-        my $idOutData = 'org::allbinary::logic::io::AbDataOutputStream'->new($idFileOutputStream);
+        my $idFileOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->createFromAbFile($file);
+        my $idOutData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataOutputStream'))->new($idFileOutputStream);
         return $idOutData;
 }
 
@@ -46,9 +46,9 @@ sub getInstanceForAbFile {
 # throws Exception
 sub getInstance_j2 {
     my ($self, $filePath, $fileName) = @_;
-        my $fileStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
+        my $fileStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
         my $fileOutputStream = $fileStreamFactory->getFileOutputStreamInstance($filePath, $fileName);
-        my $idOutData = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
+        my $idOutData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataOutputStream'))->new($fileOutputStream);
         return $idOutData;
 }
 
@@ -61,10 +61,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::FileStreamFactory ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::AbFileOutputStream ();
+# lazy: use org::allbinary::logic::io::AbDataOutputStream ();
+# lazy: use org::allbinary::logic::io::FileStreamFactory ();
 
 1;
 

@@ -30,7 +30,7 @@ sub new {
 
 sub isOnScreen {
     my ($class, $layer) = @_;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $viewPosition = $layer->getViewPosition();
         return 'org::allbinary::game::layer::GameLayerUtil'->isInside($viewPosition->getX(), $viewPosition->getY(), $viewPosition->getX2(), $viewPosition->getY2(), 0, 0, $displayInfo->getLastWidth(), $displayInfo->getLastHeight());
 }
@@ -46,9 +46,9 @@ sub isInside {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 
 1;
 

@@ -23,8 +23,8 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -38,7 +38,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        'org::allbinary::layer::event::LayerManagerEventHandler'->getInstance()->addListener($self);
+        ($java::lang::Object::jloaded{'org::allbinary::layer::event::LayerManagerEventHandler'} // java::lang::Object::jload('org::allbinary::layer::event::LayerManagerEventHandler'))->getInstance()->addListener($self);
     return $self;
 }
 
@@ -105,7 +105,7 @@ sub areAllOtherGroupsEmpty {
             if ($id != $index) {
                 my $groupSize = $self->getGroupSizeById($index);
                 if ($groupSize != 0) {
-                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Group Size: ")->appendint($groupSize)), $self, "areAllOtherGroupsEmpty");
+                    $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Group Size: ")->appendint($groupSize)), $self, "areAllOtherGroupsEmpty");
                     return 0;
                 }
             }
@@ -156,7 +156,7 @@ sub init {
     my ($self, $total) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         while ($self->{list}->size() <= $total + 1) {
-            $self->{list}->add('org::allbinary::util::BasicArrayListD'->new());
+            $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
         }
 }
 
@@ -164,7 +164,7 @@ sub init {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -181,7 +181,7 @@ sub onCreateLayerManagerEvent {
             $id = int($groupInterfaceArray->[$index]->getGroupId());
             $groupList = $self->{list}->{objectArray}->[$id];
             if (!defined($groupList)) {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("id: ")->appendint($id)), $self, "onCreateLayerManagerEvent");
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("id: ")->appendint($id)), $self, "onCreateLayerManagerEvent");
             }
             if (!($groupList->contains($layerInterface))) {
                 $groupList->add($layerInterface);
@@ -211,10 +211,10 @@ sub onDeleteLayerManagerEvent {
 sub log {
     my ($self) = @_;
     return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $GROUP = "Group: ";
-        my $SPACE = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-        my $TOTAL_LABEL = 'org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL};
+        my $SPACE = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE};
+        my $TOTAL_LABEL = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL};
         my $size = $self->{list}->size();
         for (my $index = $size - 1; $index >= 0; $index--) {
             my $groupList = $self->{list}->{objectArray}->[$index];
@@ -230,21 +230,21 @@ sub log {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::identification::GroupInterfaceCompositeInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::event::LayerManagerEvent ();
-use org::allbinary::layer::event::LayerManagerEventHandler ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::identification::GroupInterfaceCompositeInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::event::LayerManagerEvent ();
+# lazy: use org::allbinary::layer::event::LayerManagerEventHandler ();
 use org::allbinary::layer::event::LayerManagerEventListener ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

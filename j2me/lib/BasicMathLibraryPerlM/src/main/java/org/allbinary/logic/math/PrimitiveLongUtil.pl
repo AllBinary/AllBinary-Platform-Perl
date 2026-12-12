@@ -22,22 +22,22 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{powerOfTen} = 0 unless exists $self->{powerOfTen};
     $self->{maxValue} = 0 unless exists $self->{maxValue};
     $self->{maxDigits} = 0 unless exists $self->{maxDigits};
     $self->{charArray} = undef unless exists $self->{charArray};
     $self->{currentTotalDigits} = 0 unless exists $self->{currentTotalDigits};
-    $self->{primitiveLongSingleton} = 'org::allbinary::logic::math::PrimitiveLongSingleton'->getInstance();
+    $self->{primitiveLongSingleton} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongSingleton'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongSingleton'))->getInstance();
 }
 
 
 sub createPowerOfTen {
     my ($class, $powerOfTen) = @_;
-        my $primitiveLongUtil = 'org::allbinary::logic::math::PrimitiveLongUtil'->new($powerOfTen, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+        my $primitiveLongUtil = 'org::allbinary::logic::math::PrimitiveLongUtil'->new($powerOfTen, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
         if ($powerOfTen % 10 != 0) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $primitiveLongUtil, $commonStrings->{CONSTRUCTOR}, ("Max must be power of 10"));
         }
         return $primitiveLongUtil;
@@ -48,7 +48,7 @@ sub new {
     my ($class, $powerOfTen, $unused) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{maxDigits} = 'org::allbinary::logic::math::MathUtil'->getInstance()->getTotalDigits($powerOfTen);
+        $self->{maxDigits} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance()->getTotalDigits($powerOfTen);
         $self->{powerOfTen} = $powerOfTen;
         $self->{maxValue} = ($powerOfTen * 10) - 1;
         $self->{charArray} = [("\0") x ($self->{maxDigits})];
@@ -103,11 +103,11 @@ sub getMaxDigits {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::math::PrimitiveLongSingleton ();
-use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongSingleton ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
 
 1;
 

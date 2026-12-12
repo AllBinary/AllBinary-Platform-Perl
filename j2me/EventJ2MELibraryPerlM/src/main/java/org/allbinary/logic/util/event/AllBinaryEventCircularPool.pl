@@ -25,7 +25,7 @@ sub new {
     my ($class, $max) = @_;
     my $self = $class->SUPER::new();
         $self->{OBJECT_ARRAY} = [(undef) x ($max)];
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($max);
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($max);
     return $self;
 }
 
@@ -42,7 +42,7 @@ sub initAllBinaryEventCircularPool {
 
 use java::lang::Object ();
 use org::allbinary::logic::util::cache::BaseCircularPool ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

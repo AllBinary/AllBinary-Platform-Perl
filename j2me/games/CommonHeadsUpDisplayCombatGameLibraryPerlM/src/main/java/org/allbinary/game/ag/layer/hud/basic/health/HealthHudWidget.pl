@@ -27,17 +27,17 @@ sub _init_fields {
     $self->{healthInterface} = undef unless exists $self->{healthInterface};
     $self->{max} = 0 unless exists $self->{max};
     $self->{xArray} = undef unless exists $self->{xArray};
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
     $self->{timeDelayHelper} = ($org::allbinary::time::NoTimeDelayHelper::SINGLETON // java::lang::Object::jstatic('org::allbinary::time::NoTimeDelayHelper', 'SINGLETON'));
-    $self->{slowBeatTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(1280);
-    $self->{mediumBeatTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(640);
-    $self->{fastBeatTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(320);
+    $self->{slowBeatTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1280);
+    $self->{mediumBeatTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(640);
+    $self->{fastBeatTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(320);
 }
 
 
 sub new {
     my ($class, $animationInterface, $healthInterface, $location, $direction) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+    my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
     _init_fields($self);
         # super(...) made $self above
         $self->{animationInterface} = $animationInterface;
@@ -108,17 +108,17 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::game::health::Health ();
+# lazy: use org::allbinary::game::health::Health ();
 use org::allbinary::game::health::HealthListenerInterface ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
 use org::allbinary::time::NoTimeDelayHelper ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 
 1;
 

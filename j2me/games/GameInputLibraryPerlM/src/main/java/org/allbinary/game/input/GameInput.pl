@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{gameKeyEventList} = undef unless exists $self->{gameKeyEventList};
     $self->{removalGameKeyEventList} = undef unless exists $self->{removalGameKeyEventList};
     $self->{isRemoveDuplicateKeyPresses} = 0 unless exists $self->{isRemoveDuplicateKeyPresses};
@@ -36,7 +36,7 @@ sub new {
     _init_fields($self);
         $self->{gameKeyEventList} = $gameKeyEventList;
         $self->{removalGameKeyEventList} = $removalGameKeyEventList;
-        $self->{isRemoveDuplicateKeyPresses} = 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{REMOVE_DUPLICATE_KEY_PRESSES});
+        $self->{isRemoveDuplicateKeyPresses} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->{REMOVE_DUPLICATE_KEY_PRESSES});
     return $self;
 }
 
@@ -115,12 +115,12 @@ sub getGameKeyEventList {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeatureFactory ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

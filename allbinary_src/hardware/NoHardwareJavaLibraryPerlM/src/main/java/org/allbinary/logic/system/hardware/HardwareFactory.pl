@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{SINGLETON} = 'org::allbinary::logic::system::hardware::NoHardware'->getInstance();
+    $self->{SINGLETON} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::NoHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::NoHardware'))->getInstance();
 }
 
 
@@ -60,8 +60,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::system::os::OperatingSystemInterface ();
-use org::allbinary::logic::system::hardware::NoHardware ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemInterface ();
+# lazy: use org::allbinary::logic::system::hardware::NoHardware ();
 
 1;
 

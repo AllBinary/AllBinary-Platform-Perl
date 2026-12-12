@@ -30,9 +30,9 @@ sub new {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Font ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::form::item::CustomTextBox ();
 
 1;

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::math::NoDeci
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{mathUtil} = 'org::allbinary::logic::math::MathUtil'->getInstance();
+    $self->{mathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
     $self->{noDecimalSin} = undef unless exists $self->{noDecimalSin};
     $self->{noDecimalCos} = undef unless exists $self->{noDecimalCos};
     $self->{noDecimalTan} = undef unless exists $self->{noDecimalTan};
@@ -41,7 +41,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $TOTAL_ANGLE = int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE});
+        my $TOTAL_ANGLE = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
         my $MAX_VALUE = (int(2147483647));
         $self->{noDecimalSin} = [(0) x ($TOTAL_ANGLE)];
         $self->{noDecimalCos} = [(0) x ($TOTAL_ANGLE)];
@@ -1195,14 +1195,14 @@ sub antiTan {
                 }
             }
         }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Invalid Ratio: ");
         $stringBuffer->appendlong($ratio);
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{DX_LABEL});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{DX_LABEL});
         $stringBuffer->appendint($dx);
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{DX_LABEL});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{DX_LABEL});
         $stringBuffer->appendint($dy);
         die (java::lang::Object::jstring($stringBuffer));
 }
@@ -1213,8 +1213,8 @@ sub antiTanDebug {
     my ($self, $screenX, $screenY, $targetX, $targetY) = @_;
         my $METHOD_NAME = "antiTanDebug";
         my $TARGET_ANGLE = " Targeting angle: ";
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append("screenX: ")->appendint($screenX)->append(" screenY: ")->appendint($screenY)->append(" targetX: ")->appendint($targetX)->append(" targetY: ")->appendint($targetY)), $self, $METHOD_NAME);
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($stringMaker->append("screenX: ")->appendint($screenX)->append(" screenY: ")->appendint($screenY)->append(" targetX: ")->appendint($targetX)->append(" targetY: ")->appendint($targetY)), $self, $METHOD_NAME);
         my $targetX2 = -$targetX;
         my $targetY2 = -$targetY;
         my $screenX2 = -$screenX;
@@ -1230,14 +1230,14 @@ sub antiTanDebug {
         $dy->[2] = ($screenY2 - $targetY);
         $dy->[3] = ($screenY2 - $targetY2);
         my $angleOfTarget = 0;
-        my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
+        my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
         my $angle = undef;
         for (my $index = 0; $index < scalar(@{$dx}); $index++) {
             for (my $index2 = 0; $index2 < scalar(@{$dy}); $index2++) {
                 $angleOfTarget = $self->antiTan($dx->[$index], $dy->[$index2]);
                 $angle = $angleFactory->getAt($angleOfTarget);
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
-                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL})->appendint($index)->append(" index2: ")->appendint($index2)->append('org::allbinary::math::PositionStrings'->getInstance()->{DX_LABEL})->appendint($dx->[$index])->append('org::allbinary::math::PositionStrings'->getInstance()->{DY_LABEL})->appendint($dy->[$index2])->append($TARGET_ANGLE)->appendshort($angleOfTarget)->append('org::allbinary::string::CommonSeps'->getInstance()->{EQUALS})->appendshort(((int($angle->getValue()) + 32768) % 65536 - 32768))), $self, $METHOD_NAME);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($stringMaker->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{INDEX_LABEL})->appendint($index)->append(" index2: ")->appendint($index2)->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{DX_LABEL})->appendint($dx->[$index])->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{DY_LABEL})->appendint($dy->[$index2])->append($TARGET_ANGLE)->appendshort($angleOfTarget)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{EQUALS})->appendshort(((int($angle->getValue()) + 32768) % 65536 - 32768))), $self, $METHOD_NAME);
             }
         }
         $angleOfTarget = $self->antiTan($dx->[0], $dy->[0]);
@@ -1247,16 +1247,16 @@ sub antiTanDebug {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 # use jsinterop::annotations::JsProperty ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::PositionStrings ();
 
 1;
 

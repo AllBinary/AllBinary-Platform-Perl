@@ -24,7 +24,7 @@ tie our $NULL_PLATFORM_BITMAP_BASE, 'java::lang::LazyStatic', sub { 'org::allbin
 sub _init_fields {
     my ($self) = @_;
     $self->{alpha} = 255;
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{NULL_COLOR};
 }
 
 sub new {
@@ -54,10 +54,10 @@ sub getImage {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

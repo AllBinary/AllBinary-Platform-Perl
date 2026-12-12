@@ -36,18 +36,18 @@ sub getInstance {
 
 sub createFormRectangle {
     my ($self) = @_;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
-        my $rectangle = 'org::allbinary::graphics::Rectangle'->new($pointFactory->createXY(30, 10), $displayInfo->getLastWidth() - 30, $displayInfo->getLastHeight() - 35);
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
+        my $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(30, 10), $displayInfo->getLastWidth() - 30, $displayInfo->getLastHeight() - 35);
         return $rectangle;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

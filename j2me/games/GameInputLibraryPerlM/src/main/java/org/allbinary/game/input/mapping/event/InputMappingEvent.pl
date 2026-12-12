@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->getNullInstance();
+    $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->getNullInstance();
 }
 
 
@@ -49,7 +49,7 @@ sub getInputToGameKeyMapping {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;

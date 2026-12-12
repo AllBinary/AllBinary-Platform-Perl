@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{id} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{serverVector} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{id} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{serverVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -61,7 +61,7 @@ sub setLicenseId {
 
 sub clearServers {
     my ($self) = @_;
-        $self->{serverVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{serverVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -85,18 +85,18 @@ sub getServerList {
 
 sub setServerList {
     my ($self, $servers) = @_;
-        if (java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+        if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::debug::DebugFactory'} // java::lang::Object::jload('org::allbinary::debug::DebugFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::debug::NoDebug'} // java::lang::Object::jload('org::allbinary::debug::NoDebug'))->getInstance())
             ) {
             $self->{serverVector} = $servers;
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::debug::DebugFactory ();
-use org::allbinary::debug::NoDebug ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::debug::DebugFactory ();
+# lazy: use org::allbinary::debug::NoDebug ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

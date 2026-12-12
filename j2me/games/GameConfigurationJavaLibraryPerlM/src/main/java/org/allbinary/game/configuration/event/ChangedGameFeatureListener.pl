@@ -42,7 +42,7 @@ sub isChangedGameConfiguration {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::GameConfiguration ();
+# lazy: use org::allbinary::game::configuration::GameConfiguration ();
 use org::allbinary::game::configuration::event::BaseChangedGameFeatureListener ();
 
 1;

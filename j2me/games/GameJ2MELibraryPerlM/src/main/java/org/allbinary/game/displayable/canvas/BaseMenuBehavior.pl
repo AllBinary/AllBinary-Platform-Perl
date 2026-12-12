@@ -42,7 +42,7 @@ sub onDisplayChangeEvent {
 
 sub initSpecialPaint {
     my ($self, $allBinaryGameCanvas) = @_;
-        $allBinaryGameCanvas->setNonBotPaintableP('org::allbinary::graphics::paint::NullPaintable'->getInstance());
+        $allBinaryGameCanvas->setNonBotPaintableP(($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance());
 }
 
 
@@ -70,8 +70,8 @@ sub closeMenu {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
-use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
 
 1;
 

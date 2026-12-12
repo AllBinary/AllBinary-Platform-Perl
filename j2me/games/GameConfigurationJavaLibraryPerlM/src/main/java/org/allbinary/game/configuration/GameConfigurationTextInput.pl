@@ -19,14 +19,14 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $hashtable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
+tie our $hashtable, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable() };
 tie our $SIMULATOR_IP, 'java::lang::LazyStatic', sub { 'org::allbinary::game::configuration::GameConfigurationTextInput'->new("IP: ", "192.168.1.3") };
 tie our $SIMULATOR_PORT, 'java::lang::LazyStatic', sub { 'org::allbinary::game::configuration::GameConfigurationTextInput'->new("Port: ", "8010") };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{label} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{text} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{label} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{text} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -80,10 +80,10 @@ sub getHashtable {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::TextField ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use javax::microedition::lcdui::TextField ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

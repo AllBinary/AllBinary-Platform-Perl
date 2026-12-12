@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::score::HighSco
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{highScoresArrayP} = 'org::allbinary::game::score::LastFetchHighScoresFactory'->getInstance()->{highScoresArray};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{highScoresArrayP} = ($java::lang::Object::jloaded{'org::allbinary::game::score::LastFetchHighScoresFactory'} // java::lang::Object::jload('org::allbinary::game::score::LastFetchHighScoresFactory'))->getInstance()->{highScoresArray};
 }
 
 sub new {
@@ -37,10 +37,10 @@ sub new {
 sub setHighScoresArray {
     my ($self, $highScoresArrayP) = @_;
         if (defined($highScoresArrayP)) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonStrings->{START})->appendint(scalar(@{$highScoresArrayP}))), $self, "setHighScoresArray");
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonStrings->{START})->appendint(scalar(@{$highScoresArrayP}))), $self, "setHighScoresArray");
         } else {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->putF($commonStrings->{START}, $self, "setHighScoresArray");
         }
         $self->{highScoresArrayP} = $highScoresArrayP;
@@ -49,7 +49,7 @@ sub setHighScoresArray {
 
 sub getNextHighScores {
     my ($self) = @_;
-        return 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance();
 }
 
 
@@ -66,7 +66,7 @@ sub setSelectedHighScores {
 
 sub getSelectedHighScores {
     my ($self) = @_;
-        return 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance();
 }
 
 
@@ -81,12 +81,12 @@ sub selectHighScores {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::score::HighScoresHelperBaseInterface ();
-use org::allbinary::game::score::LastFetchHighScoresFactory ();
-use org::allbinary::game::score::NullHighScoresSingletonFactory ();
+# lazy: use org::allbinary::game::score::LastFetchHighScoresFactory ();
+# lazy: use org::allbinary::game::score::NullHighScoresSingletonFactory ();
 
 1;
 

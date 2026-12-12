@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{noDecimalTrigTable} = 'org::allbinary::math::NoDecimalTrigTable'->getInstance();
+    $self->{noDecimalTrigTable} = ($java::lang::Object::jloaded{'org::allbinary::math::NoDecimalTrigTable'} // java::lang::Object::jload('org::allbinary::math::NoDecimalTrigTable'))->getInstance();
 }
 
 sub new {
@@ -59,7 +59,7 @@ sub calculateZ {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::math::NoDecimalTrigTable ();
+# lazy: use org::allbinary::math::NoDecimalTrigTable ();
 
 1;
 

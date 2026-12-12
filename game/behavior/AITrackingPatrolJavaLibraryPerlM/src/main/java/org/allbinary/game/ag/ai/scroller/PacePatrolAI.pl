@@ -35,8 +35,8 @@ sub new {
     my $self = $class->SUPER::new($hashtable, $ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
-        'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->addListenerInterface($self);
-        $self->{trackingList} = 'org::allbinary::util::BasicArrayListD'->new();
+        ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance()->addListenerInterface($self);
+        $self->{trackingList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -47,7 +47,7 @@ sub processAI {
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         $self->update();
         my $direction = $self->setFiringDirectionForTargetIfInRange();
-        my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
+        my $directionFactory = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance();
         if (java::lang::Object::jsame($direction, $directionFactory->{LEFT})
             ) {
             if (!java::lang::Object::jsame($self->{lastKeyDirection}, $self->{keyDirection})
@@ -77,7 +77,7 @@ sub processAI {
 sub setFiringDirectionForTargetIfInRange {
     my ($self) = @_;
     return $self->SUPER::setFiringDirectionForTargetIfInRange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setFiringDirectionForTargetIfInRange');
-        my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
+        my $directionFactory = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $direction = $directionFactory->{NOT_BORDERED_WITH};
         my $lastTrackingEvent = undef;
@@ -119,7 +119,7 @@ sub disable {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -146,22 +146,22 @@ sub setFiringDistance {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionCompositeInterface ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionCompositeInterface ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::tracking::TrackingEvent ();
+# lazy: use org::allbinary::game::tracking::TrackingEventHandler ();
 use org::allbinary::game::tracking::TrackingEventListenerInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::LayerInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::LayerInterface ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::ag::ai::scroller::BasePatrolAI ();
 
 1;

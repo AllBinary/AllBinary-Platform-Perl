@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{bannerList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{pageList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+    $self->{bannerList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{pageList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{myRandomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
 }
 
 sub new {
@@ -56,7 +56,7 @@ sub startRandomPage {
 
 sub processRandomPage {
     my ($self) = @_;
-        if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LockedUtil'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LockedUtil'))->getInstance()->isLocked()) {
             my $size = $self->{pageList}->size();
             if ($size > 0) {
                 my $random = $self->{myRandomFactory}->getAbsoluteNextInt($size);
@@ -116,10 +116,10 @@ sub stopAll {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::logic::system::security::licensing::LockedUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::LockedUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

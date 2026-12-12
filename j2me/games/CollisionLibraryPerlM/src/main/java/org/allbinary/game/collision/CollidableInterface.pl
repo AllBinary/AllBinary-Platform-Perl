@@ -52,8 +52,8 @@ sub getCollisionTypeWith {
     die "abstract method getCollisionTypeWith";
 }
 
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::NamedInterface ();
 
 1;

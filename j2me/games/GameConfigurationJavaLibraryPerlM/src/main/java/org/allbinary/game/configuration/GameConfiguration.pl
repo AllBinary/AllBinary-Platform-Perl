@@ -23,12 +23,12 @@ tie our $MIN_VALUE, 'java::lang::LazyStatic', sub { (-2147483648) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{defaultValue} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{defaultValue} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0);
     $self->{value} = $org::allbinary::game::configuration::GameConfiguration::MIN_VALUE;
     $self->{minValue} = $self->{defaultValue};
     $self->{maxValue} = $self->{defaultValue};
-    $self->{modifiable} = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+    $self->{modifiable} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
 }
 
 
@@ -41,7 +41,7 @@ sub new {
         $self->{value} = $self->getDefaultValue();
         $self->setMinValue($minValue);
         $self->setMaxValue($maxValue);
-        'org::allbinary::game::configuration::GameConfigurationSingleton'->getInstance()->getHashtable()->put($self->getName(), $self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationSingleton'))->getInstance()->getHashtable()->put($self->getName(), $self);
     return $self;
 }
 
@@ -53,7 +53,7 @@ sub setValue {
             ) {
             my $oldValue = $self->{value};
             $self->{value} = $value;
-            'org::allbinary::game::configuration::event::GameFeatureEventHandler'->getInstance()->fireEvent('org::allbinary::game::configuration::event::GameFeatureEvent'->new($self, java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{name})->append(" value: from: ")->appendint(int(int($oldValue)))->append(" to ")->appendint(int(int($self->{value}))))));
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEventHandler'))->getInstance()->fireEvent(($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEvent'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEvent'))->new($self, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{name})->append(" value: from: ")->appendint(int(int($oldValue)))->append(" to ")->appendint(int(int($self->{value}))))));
         }
 }
 
@@ -121,7 +121,7 @@ sub setDefault {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Name: ");
         $stringBuffer->append($self->{name});
         $stringBuffer->append(" Min: ");
@@ -151,13 +151,13 @@ sub isModifiable {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::event::GameFeatureEvent ();
-use org::allbinary::game::configuration::event::GameFeatureEventHandler ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::configuration::GameConfigurationSingleton ();
+# lazy: use org::allbinary::game::configuration::event::GameFeatureEvent ();
+# lazy: use org::allbinary::game::configuration::event::GameFeatureEventHandler ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationSingleton ();
 
 1;
 

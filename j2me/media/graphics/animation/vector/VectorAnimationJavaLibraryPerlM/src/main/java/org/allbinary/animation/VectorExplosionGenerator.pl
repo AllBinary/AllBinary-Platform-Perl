@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::V
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{RANDOM} = 'org::allbinary::animation::VectorExplosionType'->new();
-    $self->{ROTATION} = 'org::allbinary::animation::VectorExplosionType'->new();
-    $self->{vectorAnimationUtil} = 'org::allbinary::animation::VectorAnimationUtil'->getInstance();
-    $self->{randomRotationFactory} = 'org::allbinary::graphics::pipeline::RandomRotationFactory'->getInstance();
+    $self->{RANDOM} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorExplosionType'} // java::lang::Object::jload('org::allbinary::animation::VectorExplosionType'))->new();
+    $self->{ROTATION} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorExplosionType'} // java::lang::Object::jload('org::allbinary::animation::VectorExplosionType'))->new();
+    $self->{vectorAnimationUtil} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorAnimationUtil'} // java::lang::Object::jload('org::allbinary::animation::VectorAnimationUtil'))->getInstance();
+    $self->{randomRotationFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::RandomRotationFactory'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::RandomRotationFactory'))->getInstance();
 }
 
 
@@ -80,7 +80,7 @@ sub getInstance {
 sub getInstanceStartFrame {
     my ($self, $points, $howMuch, $type, $startFrame) = @_;
         try {
-            my $pointsBasicArrayList = 'org::allbinary::util::BasicArrayListS'->new($howMuch);
+            my $pointsBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($howMuch);
             $pointsBasicArrayList->add($self->createPointsBasicArrayList($points));
             my $frameIndex = 0;
             my $tempBasicArrayList = undef;
@@ -105,10 +105,10 @@ sub getInstanceStartFrame {
 sub createListFromPoints {
     my ($self, $tempBasicArrayList, $points, $howMuch, $type) = @_;
         my $index = 0;
-        my $pointBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $pointBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $sectionBasicArrayList = undef;
         while ($index < scalar(@{$points})) {
-            $sectionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+            $sectionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             while ($points->[$index]->[0] != 1000) {
                 $sectionBasicArrayList->add($tempBasicArrayList->{objectArray}->[$index]);
                 $index++;
@@ -116,7 +116,7 @@ sub createListFromPoints {
                     last;
                 }
             }
-            $sectionBasicArrayList = 'org::allbinary::graphics::pipeline::RandomTranslation'->getInstance($sectionBasicArrayList, $howMuch);
+            $sectionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::RandomTranslation'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::RandomTranslation'))->getInstance($sectionBasicArrayList, $howMuch);
             if (java::lang::Object::jsame($type, $self->{ROTATION})
             ) {
                 $sectionBasicArrayList = $self->{randomRotationFactory}->getInstanceList($sectionBasicArrayList, $howMuch);
@@ -142,8 +142,8 @@ sub createPointsBasicArrayList {
         if (scalar(@{$points}) == 0) {
             die ("Not Points Provided");
         }
-        my $firstPointBasicArrayList = 'org::allbinary::util::BasicArrayListS'->new(scalar(@{$points}));
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $firstPointBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(scalar(@{$points}));
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         for (my $index = 0; $index < scalar(@{$points}); $index++) {
             $firstPointBasicArrayList->add($pointFactory->createXY($points->[$index]->[0], $points->[$index]->[1]));
         }
@@ -152,15 +152,15 @@ sub createPointsBasicArrayList {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::pipeline::RandomRotationFactory ();
-use org::allbinary::graphics::pipeline::RandomTranslation ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::animation::VectorExplosionType ();
-use org::allbinary::animation::VectorAnimationUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::pipeline::RandomRotationFactory ();
+# lazy: use org::allbinary::graphics::pipeline::RandomTranslation ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::animation::VectorExplosionType ();
+# lazy: use org::allbinary::animation::VectorAnimationUtil ();
 
 1;
 

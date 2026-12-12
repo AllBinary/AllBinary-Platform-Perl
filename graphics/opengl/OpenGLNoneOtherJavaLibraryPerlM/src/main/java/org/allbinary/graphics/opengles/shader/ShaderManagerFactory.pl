@@ -36,12 +36,12 @@ sub getInstance {
 
 sub create {
     my ($self) = @_;
-        return 'org::allbinary::graphics::opengles::shader::ShaderManager'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::ShaderManager'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::ShaderManager'))->getInstance();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::opengles::shader::ShaderManager ();
+# lazy: use org::allbinary::graphics::opengles::shader::ShaderManager ();
 
 1;
 

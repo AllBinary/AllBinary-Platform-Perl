@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::Anima
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageScaleUtil} = 'org::allbinary::media::image::ImageJ2MEScaleUtil'->getInstance();
+    $self->{imageScaleUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageJ2MEScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageJ2MEScaleUtil'))->getInstance();
 }
 
 sub new {
@@ -80,15 +80,15 @@ sub processAdjust {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::image::AnimationFactoryInitializationVisitor ();
-use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::media::image::ImageJ2MEScaleUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::image::AnimationFactoryInitializationVisitor ();
+# lazy: use org::allbinary::animation::image::BaseImageAnimationFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::media::image::ImageJ2MEScaleUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

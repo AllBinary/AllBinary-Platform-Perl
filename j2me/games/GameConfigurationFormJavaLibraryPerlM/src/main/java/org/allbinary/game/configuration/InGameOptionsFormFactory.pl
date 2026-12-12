@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{SINGLETON} = 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{SINGLETON} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::CommandForm'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::CommandForm'))->getNullCommandForm();
 }
 
 sub new {
@@ -37,7 +37,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::configuration::InGameOptionsFormFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::configuration::InGameOptionsFormFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::configuration::InGameOptionsFormFactory::instance = 'org::allbinary::game::configuration::InGameOptionsFormFactory'->new();
         }
@@ -48,13 +48,13 @@ sub getInstance {
 sub init {
     my ($self, $commandListener, $initInterface, $title, $backgrounBasicColor, $foregroundBasicColor) = @_;
         try {
-            if (java::lang::Object::jsame($self->{SINGLETON}, 'org::allbinary::graphics::displayable::screen::CommandForm'->getNullCommandForm())
+            if (java::lang::Object::jsame($self->{SINGLETON}, ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::CommandForm'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::CommandForm'))->getNullCommandForm())
             ) {
                 $initInterface->init();
-                $self->{SINGLETON} = 'org::allbinary::game::configuration::InGameOptionsForm'->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
+                $self->{SINGLETON} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::InGameOptionsForm'} // java::lang::Object::jload('org::allbinary::game::configuration::InGameOptionsForm'))->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
         }
 }
@@ -67,14 +67,14 @@ sub get {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::screen::CommandForm ();
-use org::allbinary::init::Init ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::configuration::InGameOptionsForm ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::screen::CommandForm ();
+# lazy: use org::allbinary::init::Init ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::configuration::InGameOptionsForm ();
 
 1;
 

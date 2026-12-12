@@ -30,7 +30,7 @@ sub new {
 
 sub getKeyName {
     my ($class, $key) = @_;
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
+        my $commonPhoneStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
         if ($key == ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))) {
             return $commonPhoneStrings->{UP};
         } elsif ($key == ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))) {
@@ -47,7 +47,7 @@ sub getKeyName {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 
 1;
 

@@ -20,8 +20,8 @@ no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::displayable::canvas::GameCommandCanvas','org::allbinary::game::input::mapping::InputMappingInterface';
 
 our $NAME = "GameInputMappingCanvas";
-tie our $DISPLAY, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Controls", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2) };
-tie our $DEFAULT, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Default", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2) };
+tie our $DISPLAY, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Controls", ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2) };
+tie our $DEFAULT, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Default", ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 2) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -29,11 +29,11 @@ sub _init_fields {
     $self->{helpPaintable} = undef unless exists $self->{helpPaintable};
     $self->{colorFillPaintable} = undef unless exists $self->{colorFillPaintable};
     $self->{inputMapping} = undef unless exists $self->{inputMapping};
-    $self->{NONE} = 'org::allbinary::game::input::GameKeyFactory'->getInstance()->{NONE};
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance()->{NONE};
     $self->{abeClientInformation} = undef unless exists $self->{abeClientInformation};
     $self->{selectedGameKey} = $self->{NONE};
     $self->{selectedInput} = $self->{NONE};
-    $self->{inputFactory} = 'org::allbinary::game::input::InputFactory'->getInstance();
+    $self->{inputFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance();
 }
 
 
@@ -48,9 +48,9 @@ sub new {
         }
         $self->{abeClientInformation} = $abeClientInformation;
         $self->{helpPaintable} = $helpPaintable;
-        $self->{inputMapping} = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance();
-        $self->{paintable} = 'org::allbinary::graphics::paint::ProcessPaintable'->new();
-        $self->{colorFillPaintable} = 'org::allbinary::game::paint::ColorFillPaintableFactory'->getInstance()->getInstance($allBinaryGameLayerManager->getBackgroundBasicColor(), 0);
+        $self->{inputMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance();
+        $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::ProcessPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::ProcessPaintable'))->new();
+        $self->{colorFillPaintable} = ($java::lang::Object::jloaded{'org::allbinary::game::paint::ColorFillPaintableFactory'} // java::lang::Object::jload('org::allbinary::game::paint::ColorFillPaintableFactory'))->getInstance()->getInstance($allBinaryGameLayerManager->getBackgroundBasicColor(), 0);
     return $self;
 }
 
@@ -71,7 +71,7 @@ sub initCommands {
     my ($self, $cmdListener) = @_;
     return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
-        $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
+        $self->addCommand(($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->addCommand($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DEFAULT);
         $self->addCommand(($org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas', 'DISPLAY')));
         $self->setCommandListener($cmdListener);
@@ -111,7 +111,7 @@ sub addGameKey {
     my ($self, $keyCode, $repeated) = @_;
     return $self->SUPER::addGameKey(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addGameKey');
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Raw Device Key Code: ")->append(sprintf("%x", $keyCode))), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Raw Device Key Code: ")->append(sprintf("%x", $keyCode))), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($self, $keyCode);
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             $self->processInputMapping($gameKey, $input);
@@ -125,7 +125,7 @@ sub addGameKey {
 sub processInputMapping {
     my ($self, $gameKey, $input) = @_;
     return $self->SUPER::processInputMapping(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::processInputMapping');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Start Passed GameKey: ");
         $stringBuffer->append($self->{stringUtil}->toString($gameKey));
         $stringBuffer->append(" Input: ");
@@ -143,7 +143,7 @@ sub processInputMapping {
 sub setSelectedAction {
     my ($self, $gameKey) = @_;
     return $self->SUPER::setSelectedAction(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey'))) && __PACKAGE__->can('SUPER::setSelectedAction');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Selected GameKey: ")->append($self->{stringUtil}->toString($gameKey))), $self, "setSelectedAction");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Selected GameKey: ")->append($self->{stringUtil}->toString($gameKey))), $self, "setSelectedAction");
         $self->{selectedGameKey} = $gameKey;
         $self->{selectedInput} = $self->{NONE};
         $self->{helpPaintable}->update($self->{selectedGameKey}, $self->{selectedInput});
@@ -155,7 +155,7 @@ sub setSelectedAction {
 sub gameActionCrud {
     my ($self, $gameKey, $input) = @_;
     return $self->SUPER::gameActionCrud(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::gameActionCrud');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Start GameKey: ");
         $stringBuffer->append($self->{stringUtil}->toString($self->{selectedGameKey}));
         $stringBuffer->append(" Input: ");
@@ -166,7 +166,7 @@ sub gameActionCrud {
             my $list = $self->{inputMapping}->getInputMapping()->getMappedInput($self->{selectedGameKey});
             my $isInputAlreadyMappedToSelectedAction = $list->contains($input);
             if ($isInputAlreadyMappedToSelectedAction) {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Already Mapped Input: ")->append($self->{stringUtil}->toString($input))), $self, "gameActionCrud");
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Already Mapped Input: ")->append($self->{stringUtil}->toString($input))), $self, "gameActionCrud");
                 $self->{selectedInput} = $input;
                 $self->{helpPaintable}->update($self->{selectedGameKey}, $self->{selectedInput});
                 $self->{repaintBehavior}->onChangeRepaint($self);
@@ -189,7 +189,7 @@ sub addNewMapping {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $METHOD_NAME);
         my $isInputAlreadyMapped = $self->{inputMapping}->getInputMapping()->isMapped($input);
         if (!($isInputAlreadyMapped) && !($self->{inputMapping}->isSystemInput($input))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Add Key Mapping : GameKey: ");
             $stringBuffer->append($self->{stringUtil}->toString($self->{selectedGameKey}));
             $stringBuffer->append(" Input: ");
@@ -212,7 +212,7 @@ sub deleteCurrentMapping {
         my $METHOD_NAME = "deleteCurrentMapping";
         my $list = $self->{inputMapping}->getInputMapping()->getMappedInput($self->{selectedGameKey});
         if ($list->size() > 1) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Start GameKey: ");
             $stringBuffer->append("Remove Key Mapping: GameKey: ");
             $stringBuffer->append($self->{stringUtil}->toString($self->{selectedGameKey}));
@@ -260,26 +260,26 @@ sub paint {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::game::input::GameKey ();
-use org::allbinary::game::input::GameKeyFactory ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::game::input::GameKey ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
 use org::allbinary::game::input::mapping::InputMappingInterface ();
-use org::allbinary::game::input::mapping::PersistentInputMapping ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::paint::ColorFillBasePaintable ();
-use org::allbinary::game::paint::ColorFillPaintableFactory ();
-use org::allbinary::game::paint::help::HelpPaintable ();
-use org::allbinary::game::paint::help::InputMappingHelpPaintable ();
-use org::allbinary::graphics::paint::ProcessPaintable ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::mapping::PersistentInputMapping ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::paint::ColorFillBasePaintable ();
+# lazy: use org::allbinary::game::paint::ColorFillPaintableFactory ();
+# lazy: use org::allbinary::game::paint::help::HelpPaintable ();
+# lazy: use org::allbinary::game::paint::help::InputMappingHelpPaintable ();
+# lazy: use org::allbinary::graphics::paint::ProcessPaintable ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::displayable::canvas::GameCommandCanvas ();
 use org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas ();
 

@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::strin
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
 }
 
 
@@ -136,8 +136,8 @@ sub isEmpty {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

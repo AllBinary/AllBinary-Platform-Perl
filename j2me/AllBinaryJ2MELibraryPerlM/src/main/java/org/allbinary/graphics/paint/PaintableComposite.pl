@@ -53,7 +53,7 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::graphics::paint::Paintable ();
 
 1;

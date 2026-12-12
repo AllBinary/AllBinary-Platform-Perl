@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{circularIndexUtil} = ($org::allbinary::util::CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL // java::lang::Object::jstatic('org::allbinary::util::CircularIndexUtil', 'NULL_CIRCULAR_INDEX_UTIL'));
-    $self->{OBJECT_ARRAY} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT_ARRAY};
+    $self->{OBJECT_ARRAY} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT_ARRAY};
 }
 
 sub new {
@@ -61,7 +61,7 @@ sub getInstance {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::allbinary::util::CircularIndexUtil ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsProperty ();

@@ -11,13 +11,13 @@ use parent -norequire,'org::allbinary::business::advertisement::AdConfiguration'
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new(['org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}]);
+    my $self = $class->SUPER::new([($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}]);
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::business::advertisement::AdConfiguration ();
 
 1;

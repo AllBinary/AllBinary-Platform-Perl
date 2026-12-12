@@ -24,10 +24,10 @@ use parent -norequire,'org::allbinary::graphics::form::ScrollSelectionForm','org
 sub _init_fields {
     my ($self) = @_;
     $self->{moveForSmallScreen} = 0 unless exists $self->{moveForSmallScreen};
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{processor} = 'org::allbinary::canvas::Processor'->getInstance();
-    $self->{preItemIndexDx} = 'org::allbinary::graphics::form::ItemIndexDx'->getInstance();
+    $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
+    $self->{preItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemIndexDx'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemIndexDx'))->getInstance();
     $self->{dx} = 0 unless exists $self->{dx};
     $self->{dy} = 0 unless exists $self->{dy};
     $self->{maxWidth} = 0;
@@ -49,19 +49,19 @@ sub init {
     my ($self, $rectangle, $formType) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
         $self->SUPER::init($rectangle, $formType);
-        my $formTypeFactory = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance();
+        my $formTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance();
         if (java::lang::Object::jsame($formType, $formTypeFactory->{TEMP_HORIZONTAL_FORM})
             ) {
-            $self->{processor} = 'org::allbinary::graphics::form::TempHorizontalFormProcessor'->new($self);
-            $self->{preItemIndexDx} = 'org::allbinary::graphics::form::TempHorizontalItemIndexDx'->new($self);
+            $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::TempHorizontalFormProcessor'} // java::lang::Object::jload('org::allbinary::graphics::form::TempHorizontalFormProcessor'))->new($self);
+            $self->{preItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::TempHorizontalItemIndexDx'} // java::lang::Object::jload('org::allbinary::graphics::form::TempHorizontalItemIndexDx'))->new($self);
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{HORIZONTAL_FORM})
             ) {
-            $self->{processor} = 'org::allbinary::graphics::form::HorizontalFormProcessor'->new($self);
-            $self->{preItemIndexDx} = 'org::allbinary::graphics::form::HorizontalItemIndexDx'->new($self);
+            $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::HorizontalFormProcessor'} // java::lang::Object::jload('org::allbinary::graphics::form::HorizontalFormProcessor'))->new($self);
+            $self->{preItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::HorizontalItemIndexDx'} // java::lang::Object::jload('org::allbinary::graphics::form::HorizontalItemIndexDx'))->new($self);
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{VERTICAL_CENTER_FORM})
             ) {
-            $self->{processor} = 'org::allbinary::graphics::form::VerticalFormProcessor'->new($self);
-            $self->{preItemIndexDx} = 'org::allbinary::graphics::form::VerticalItemIndexDx'->new($self);
+            $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::VerticalFormProcessor'} // java::lang::Object::jload('org::allbinary::graphics::form::VerticalFormProcessor'))->new($self);
+            $self->{preItemIndexDx} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::VerticalItemIndexDx'} // java::lang::Object::jload('org::allbinary::graphics::form::VerticalItemIndexDx'))->new($self);
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{NULL_FORM_TYPE})
             ) {
         } else {
@@ -74,7 +74,7 @@ sub init {
 sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -186,7 +186,7 @@ sub paint {
             my $deltaX = $self->getDx();
             my $deltaY = $self->getDy();
             my $size = $self->size();
-            my $formTypeFactory = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance();
+            my $formTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance();
             my $item = undef;
             for (my $index = 0; $index < $size; $index++) {
                 $item = $self->get($index);
@@ -216,23 +216,23 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
 use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::ItemIndexDx ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::VerticalFormProcessor ();
-use org::allbinary::graphics::form::VerticalItemIndexDx ();
-use org::allbinary::graphics::form::HorizontalFormProcessor ();
-use org::allbinary::graphics::form::HorizontalItemIndexDx ();
-use org::allbinary::graphics::form::TempHorizontalFormProcessor ();
-use org::allbinary::graphics::form::TempHorizontalItemIndexDx ();
+# lazy: use org::allbinary::graphics::form::ItemIndexDx ();
+# lazy: use org::allbinary::graphics::form::FormTypeFactory ();
+# lazy: use org::allbinary::graphics::form::VerticalFormProcessor ();
+# lazy: use org::allbinary::graphics::form::VerticalItemIndexDx ();
+# lazy: use org::allbinary::graphics::form::HorizontalFormProcessor ();
+# lazy: use org::allbinary::graphics::form::HorizontalItemIndexDx ();
+# lazy: use org::allbinary::graphics::form::TempHorizontalFormProcessor ();
+# lazy: use org::allbinary::graphics::form::TempHorizontalItemIndexDx ();
 
 1;
 

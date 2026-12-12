@@ -7,11 +7,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{fullscreen} = 1;
     $self->{showTitleBar} = 0;
     $self->{progressBarView} = 0;
@@ -21,7 +21,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::configuration::ApplicationConfiguration::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::configuration::ApplicationConfiguration::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::configuration::ApplicationConfiguration::instance = 'org::allbinary::configuration::ApplicationConfiguration'->new();
         }
@@ -34,13 +34,13 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         try {
-            if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($self->{FILE})) {
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileFactory'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileFactory'))->getInstance()->isFile($self->{FILE})) {
                 $self->read();
             } else {
                 $self->write();
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
         }
     return $self;
@@ -50,9 +50,9 @@ sub new {
 # throws Exception
 sub read {
     my ($self) = @_;
-        my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-        my $fileInputStream = $fileInputStreamFactory->getFileInputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
-        my $dataInputStream = 'org::allbinary::logic::io::AbDataInputStream'->new($fileInputStream);
+        my $fileInputStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
+        my $fileInputStream = $fileInputStreamFactory->getFileInputStreamInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{FILE});
+        my $dataInputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataInputStream'))->new($fileInputStream);
         my $fullScreen = $dataInputStream->readInt();
         if ($fullScreen == 0) {
             $self->setFullscreen(0);
@@ -87,9 +87,9 @@ sub write {
         my $closeable = ($org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE // java::lang::Object::jstatic('org::allbinary::logic::io::NullCloseable', 'NULL_CLOSEABLE'));
         try {
             $self->{logUtil}->putF("Write Configuration: " . java::lang::Object::jstring($self), $self, "write");
-            my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-            my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
-            my $dataOutputStream = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
+            my $fileInputStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
+            my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{FILE});
+            my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataOutputStream'))->new($fileOutputStream);
             $closeable = $dataOutputStream;
             if ($self->isFullscreen()) {
                 $dataOutputStream->writeInt(1);
@@ -110,7 +110,7 @@ sub write {
         } catch ($e) {
             die $e;
         } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($closeable);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($closeable);
         }
 }
 
@@ -118,9 +118,9 @@ sub write {
 # throws Exception
 sub update {
     my ($self, $gameFeature) = @_;
-        if (java::lang::Object::jsame($gameFeature, 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN})
+        if (java::lang::Object::jsame($gameFeature, ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{FULL_SCREEN})
             ) {
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+            my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
             if ($features->isFeature($gameFeature)) {
                 if (!($self->isFullscreen())) {
                     $self->setFullscreen(1);
@@ -174,7 +174,7 @@ sub isProgressBarView {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("isFullscreen: ");
         $stringBuffer->appendboolean($self->isFullscreen());
         $stringBuffer->append(" isProgressBarView: ");
@@ -189,20 +189,20 @@ use java::lang::LazyStatic ();
 # use java::io::Closeable ();
 use java::io::InputStream ();
 # use java::io::OutputStream ();
-use org::allbinary::game::configuration::feature::Feature ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbDataInputStream ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::FileStreamFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Feature ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::AbDataInputStream ();
+# lazy: use org::allbinary::logic::io::AbDataOutputStream ();
+# lazy: use org::allbinary::logic::io::FileStreamFactory ();
 use org::allbinary::logic::io::NullCloseable ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::FileFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

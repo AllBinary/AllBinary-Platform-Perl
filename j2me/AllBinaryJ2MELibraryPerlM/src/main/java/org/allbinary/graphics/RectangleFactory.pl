@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0) };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, 0, 0) };
 our $ARRAY_OF_ARRAYS = [map { [(undef) x (0)] } 1 .. (0)];
 
 sub new {
@@ -30,8 +30,8 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::PointFactory ();
 
 1;
 

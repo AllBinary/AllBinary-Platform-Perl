@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::p
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EXTENSION_SEP} = 'org::allbinary::string::CommonSeps'->getInstance()->{PERIOD};
+    $self->{EXTENSION_SEP} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{PERIOD};
     $self->{SEPARATORCHAR} = "/";
-    $self->{SEPARATOR} = 'org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH};
+    $self->{SEPARATOR} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH};
 }
 
 
@@ -60,7 +60,7 @@ sub getExtensionIndex {
 sub getExtensionWithDot {
     my ($self, $filePath) = @_;
         my $indexOfFileExtensionDelmiter = $self->getExtensionIndex($filePath);
-        my $extension = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $extension = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if ($indexOfFileExtensionDelmiter >= 0) {
             $extension = substr($filePath, $indexOfFileExtensionDelmiter);
         }
@@ -71,7 +71,7 @@ sub getExtensionWithDot {
 sub getExtension {
     my ($self, $filePath) = @_;
         my $indexOfFileExtensionDelmiter = $self->getExtensionIndex($filePath);
-        my $extension = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $extension = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if ($indexOfFileExtensionDelmiter >= 0) {
             $extension = substr($filePath, $indexOfFileExtensionDelmiter + 1);
         }
@@ -83,7 +83,7 @@ sub getNameFromPath {
     my ($self, $path) = @_;
         my $endIndex = rindex($path, $self->{SEPARATORCHAR});
         if ($endIndex < 0) {
-            $endIndex = rindex($path, 'org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR});
+            $endIndex = rindex($path, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance()->{SEPARATORCHAR});
         }
         if ($endIndex < 0) {
             return $path;
@@ -102,10 +102,10 @@ sub removeNameFromPath {
     my ($self, $path) = @_;
         my $endIndex = rindex($path, $self->{SEPARATORCHAR});
         if ($endIndex < 0) {
-            $endIndex = rindex($path, 'org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR});
+            $endIndex = rindex($path, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance()->{SEPARATORCHAR});
         }
         if ($endIndex < 0) {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
         if (length($path) == $endIndex + 1) {
             return $self->removeNameFromPath(substr($path, 0, ($endIndex - 1) - (0)));
@@ -117,9 +117,9 @@ sub removeNameFromPath {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

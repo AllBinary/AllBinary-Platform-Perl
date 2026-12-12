@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::displa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commandTextItemArrayFactory} = 'org::allbinary::graphics::form::item::CommandTextItemArrayFactory'->new('org::allbinary::graphics::form::item::LimitCommandsVisitor'->new());
+    $self->{commandTextItemArrayFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::CommandTextItemArrayFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::item::CommandTextItemArrayFactory'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::LimitCommandsVisitor'} // java::lang::Object::jload('org::allbinary::graphics::form::item::LimitCommandsVisitor'))->new());
 }
 
 sub new {
@@ -47,8 +47,8 @@ sub getCommandTextItemArrayFactory {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::form::item::CommandTextItemArrayFactory ();
-use org::allbinary::graphics::form::item::LimitCommandsVisitor ();
+# lazy: use org::allbinary::graphics::form::item::CommandTextItemArrayFactory ();
+# lazy: use org::allbinary::graphics::form::item::LimitCommandsVisitor ();
 
 1;
 

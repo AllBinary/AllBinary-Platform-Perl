@@ -30,7 +30,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::util::BasicArrayListD'->new(), 'org::allbinary::util::BasicArrayListD'->new(), -1);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), -1);
         # super(...) made $self above
     return $self;
 }
@@ -49,8 +49,8 @@ sub onUpGameKeyEvent {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::input::PlayerGameInput ();
 
 1;

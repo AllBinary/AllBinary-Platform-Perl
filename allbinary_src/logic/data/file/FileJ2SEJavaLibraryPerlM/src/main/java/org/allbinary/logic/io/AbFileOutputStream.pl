@@ -59,8 +59,8 @@ sub new {
 use java::lang::Object ();
 # use java::io::FileNotFoundException ();
 use java::io::FileOutputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
 
 1;
 

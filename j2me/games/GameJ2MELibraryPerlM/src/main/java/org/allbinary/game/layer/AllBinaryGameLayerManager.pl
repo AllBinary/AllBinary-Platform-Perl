@@ -19,8 +19,8 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::layer::AllBinaryLayerManager';
 
-tie our $NULL_ALLBINARY_LAYER_MANAGER, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-tie our $ID, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(22) };
+tie our $NULL_ALLBINARY_LAYER_MANAGER, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
+tie our $ID, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(22) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -33,9 +33,9 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::layer::AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::layer::AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::game::layer::AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->new('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')));
+            $org::allbinary::game::layer::AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->new(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')));
         }
         return $org::allbinary::game::layer::AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER;
 }
@@ -47,7 +47,7 @@ sub new {
     _init_fields($self);
         $self->{backgroundBasicColor} = $backgroundBasicColor;
         $self->{foregroundBasicColor} = $foregroundBasicColor;
-        my $itemColorFactory = 'org::allbinary::graphics::ItemColorFactory'->getInstance();
+        my $itemColorFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance();
         $itemColorFactory->{INVERT_PAINT} = int($self->{backgroundBasicColor});
         $itemColorFactory->{PAINT} = int($self->{foregroundBasicColor});
         $self->{gameInfo} = $gameInfo;
@@ -79,7 +79,7 @@ sub setBackgroundBasicColor {
     my ($self, $backgroundBasicColor) = @_;
     return $self->SUPER::setBackgroundBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBackgroundBasicColor');
         $self->{backgroundBasicColor} = $backgroundBasicColor;
-        'org::allbinary::graphics::ItemColorFactory'->getInstance()->{INVERT_PAINT} = int($self->{backgroundBasicColor});
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance()->{INVERT_PAINT} = int($self->{backgroundBasicColor});
 }
 
 
@@ -94,7 +94,7 @@ sub setForegroundBasicColor {
     my ($self, $foregroundBasicColor) = @_;
     return $self->SUPER::setForegroundBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setForegroundBasicColor');
         $self->{foregroundBasicColor} = $foregroundBasicColor;
-        'org::allbinary::graphics::ItemColorFactory'->getInstance()->{PAINT} = int($self->{foregroundBasicColor});
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance()->{PAINT} = int($self->{foregroundBasicColor});
 }
 
 
@@ -141,15 +141,15 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::GameInfo ();
 use org::allbinary::game::input::NullPlayerGameInputComposite ();
-use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
-use org::allbinary::graphics::ItemColorFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
+# lazy: use org::allbinary::graphics::ItemColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::LayerProcessor ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::layer::LayerProcessor ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

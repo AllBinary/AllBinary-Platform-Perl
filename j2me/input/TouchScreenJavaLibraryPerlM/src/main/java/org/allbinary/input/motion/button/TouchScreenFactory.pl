@@ -23,11 +23,11 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::input::moti
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{touch} = 0 unless exists $self->{touch};
     $self->{multiTouch} = 0 unless exists $self->{multiTouch};
     $self->{multiTouchDistinct} = 0 unless exists $self->{multiTouchDistinct};
-    $self->{touchScreenType} = 'org::allbinary::input::motion::button::TouchScreenTypesFactory'->getInstance()->{NOTOUCH};
+    $self->{touchScreenType} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenTypesFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenTypesFactory'))->getInstance()->{NOTOUCH};
 }
 
 
@@ -39,7 +39,7 @@ sub new {
             $self->setTouch(1);
             $self->setMultiTouch(0);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $org::allbinary::input::motion::button::TouchScreenFactory::SINGLETON, $commonStrings->{GET_INSTANCE}, $e);
         }
     return $self;
@@ -102,7 +102,7 @@ sub getTouchScreenType {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("TouchScreen: ");
         $stringBuffer->appendboolean($self->isTouch());
         $stringBuffer->append(" MultiTouch: ");
@@ -110,17 +110,17 @@ sub toString {
         $stringBuffer->append(" Distinct MultiTouch: ");
         $stringBuffer->appendboolean($self->isMultiTouchDistinct());
         $stringBuffer->append(" TouchScreenType: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getTouchScreenType()));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->getTouchScreenType()));
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::motion::button::TouchScreenTypesFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenTypesFactory ();
 
 1;
 

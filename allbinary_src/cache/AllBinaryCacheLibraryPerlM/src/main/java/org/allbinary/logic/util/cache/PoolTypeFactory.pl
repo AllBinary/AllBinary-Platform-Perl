@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::util:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{VECTOR_POOL} = 'org::allbinary::logic::util::cache::PoolType'->new('org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{NO_CACHE});
+    $self->{VECTOR_POOL} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::PoolType'} // java::lang::Object::jload('org::allbinary::logic::util::cache::PoolType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheTypeFactory'))->getInstance()->{NO_CACHE});
 }
 
 sub new {
@@ -29,8 +29,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::util::cache::PoolType ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
+# lazy: use org::allbinary::logic::util::cache::PoolType ();
+# lazy: use org::allbinary::logic::util::cache::CacheTypeFactory ();
 
 1;
 

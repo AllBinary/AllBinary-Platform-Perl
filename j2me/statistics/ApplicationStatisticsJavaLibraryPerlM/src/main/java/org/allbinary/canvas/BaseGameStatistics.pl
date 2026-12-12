@@ -23,20 +23,20 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(2147483647);
-    $self->{updateDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(2000);
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(2147483647);
+    $self->{updateDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(2000);
     $self->{totalRefreshes} = 0 unless exists $self->{totalRefreshes};
     $self->{totalFrames} = 0 unless exists $self->{totalFrames};
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
-    $self->{DEFAULT_SCALE_FACTOR} = 'org::allbinary::logic::math::ScaleFactorFactory'->getInstance()->{DEFAULT_SCALE_FACTOR};
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
+    $self->{DEFAULT_SCALE_FACTOR} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::ScaleFactorFactory'} // java::lang::Object::jload('org::allbinary::logic::math::ScaleFactorFactory'))->getInstance()->{DEFAULT_SCALE_FACTOR};
     $self->{NOT} = "Not enough Time to Calculate";
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{STRING_ARRAY} = [" Total Time: ", $self->{EMPTY_STRING}, " Total Frames: ", $self->{EMPTY_STRING}, " Frames/10 Sec: ", $self->{EMPTY_STRING}, " Total Paints: ", $self->{EMPTY_STRING}, " Paints/10 Sec: ", $self->{EMPTY_STRING}];
     $self->{SPACE_CHAR} = " ";
     $self->{PLUS_CHAR} = "+";
     $self->{X_CHAR} = "X";
     $self->{CHAR_ARRAY} = [["F", "r", "a", "m", "e", "s", "/", "1", "0", " ", "S", "e", "c", ":"], ["X", "X"], ["P", "a", "i", "n", "t", "s", "/", "1", "0", " ", "S", "e", "c", ":"], ["X", "X"]];
-    $self->{primitiveLongSingleton} = 'org::allbinary::logic::math::PrimitiveLongSingleton'->getInstance();
+    $self->{primitiveLongSingleton} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongSingleton'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongSingleton'))->getInstance();
 }
 
 
@@ -156,7 +156,7 @@ sub toStringArray {
 
 sub toStringAt {
     my ($self, $totalTime) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{STRING_ARRAY}->[0]);
         $stringBuffer->appendlong($totalTime);
         $stringBuffer->append($self->{STRING_ARRAY}->[2]);
@@ -168,7 +168,7 @@ sub toStringAt {
             $stringBuffer->appendlong($self->{totalRefreshes});
             $stringBuffer->append($self->{STRING_ARRAY}->[8]);
             $stringBuffer->appendlong(int($self->{totalRefreshes} / $totalTime));
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         }
         return java::lang::Object::jstring($stringBuffer);
 }
@@ -186,14 +186,14 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::PrimitiveLongSingleton ();
-use org::allbinary::logic::math::ScaleFactorFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongSingleton ();
+# lazy: use org::allbinary::logic::math::ScaleFactorFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 
 1;
 

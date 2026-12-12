@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::physics::mov
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{movement} = 'org::allbinary::physics::movement::Movement'->new();
+    $self->{movement} = ($java::lang::Object::jloaded{'org::allbinary::physics::movement::Movement'} // java::lang::Object::jload('org::allbinary::physics::movement::Movement'))->new();
 }
 
 sub new {
@@ -47,7 +47,7 @@ sub getMovmentInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::physics::movement::Movement ();
+# lazy: use org::allbinary::physics::movement::Movement ();
 
 1;
 

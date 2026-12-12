@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::init::crypt:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
     $self->{XML_START} = "<?xml";
 }
 
@@ -68,8 +68,8 @@ use java::lang::LazyStatic ();
 use java::io::ByteArrayInputStream ();
 use java::io::ByteArrayOutputStream ();
 use java::io::InputStream ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

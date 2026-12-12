@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{scaleProperties} = undef unless exists $self->{scaleProperties};
     $self->{maxLength} = 0 unless exists $self->{maxLength};
 }
@@ -32,7 +32,7 @@ sub new {
     my ($class, $fontSize, $maxLength) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{scaleProperties} = 'org::allbinary::media::ScaleProperties'->new();
+        $self->{scaleProperties} = ($java::lang::Object::jloaded{'org::allbinary::media::ScaleProperties'} // java::lang::Object::jload('org::allbinary::media::ScaleProperties'))->new();
         $self->{scaleProperties}->{scaleHeight} = $fontSize;
         $self->{maxLength} = $maxLength;
     return $self;
@@ -42,11 +42,11 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        my $abToGBUtil = 'org::allbinary::game::canvas::ABToGBUtil'->getInstance();
+        my $abToGBUtil = ($java::lang::Object::jloaded{'org::allbinary::game::canvas::ABToGBUtil'} // java::lang::Object::jload('org::allbinary::game::canvas::ABToGBUtil'))->getInstance();
         my $abCanvas = $abToGBUtil->{abCanvas};
         my $font = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), $self->{scaleProperties}->{scaleHeight});
-        my $customTextBox = 'org::allbinary::animation::text::CustomTextBox2'->new($abCanvas->getCustomCommandListener(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{maxLength}, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), $font, $abCanvas->getLayerManager()->getBackgroundBasicColor(), $abCanvas->getLayerManager()->getForegroundBasicColor());
-        return 'org::allbinary::animation::text::CustomTextBoxIndexedAnimation'->new($customTextBox);
+        my $customTextBox = ($java::lang::Object::jloaded{'org::allbinary::animation::text::CustomTextBox2'} // java::lang::Object::jload('org::allbinary::animation::text::CustomTextBox2'))->new($abCanvas->getCustomCommandListener(), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{maxLength}, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), $font, $abCanvas->getLayerManager()->getBackgroundBasicColor(), $abCanvas->getLayerManager()->getForegroundBasicColor());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::text::CustomTextBoxIndexedAnimation'} // java::lang::Object::jload('org::allbinary::animation::text::CustomTextBoxIndexedAnimation'))->new($customTextBox);
 }
 
 
@@ -62,17 +62,17 @@ sub setInitialScale {
 use java::lang::Object ();
 use javax::microedition::lcdui::Font ();
 use javax::microedition::lcdui::TextField ();
-use org::allbinary::graphics::form::item::CustomTextBox ();
-use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::graphics::form::item::CustomTextBox ();
+# lazy: use org::allbinary::animation::Animation ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::game::canvas::ABToGBUtil ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::text::CustomTextBox2 ();
-use org::allbinary::animation::text::CustomTextBoxIndexedAnimation ();
+# lazy: use org::allbinary::game::canvas::ABToGBUtil ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::text::CustomTextBox2 ();
+# lazy: use org::allbinary::animation::text::CustomTextBoxIndexedAnimation ();
 
 1;
 

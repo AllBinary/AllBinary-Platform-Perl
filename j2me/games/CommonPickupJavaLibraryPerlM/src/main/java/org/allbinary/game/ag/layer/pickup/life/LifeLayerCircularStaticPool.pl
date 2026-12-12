@@ -40,11 +40,11 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::ag::life::Life ();
-use org::allbinary::game::ag::life::LifeInterfaceCompositeInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::ag::life::Life ();
+# lazy: use org::allbinary::game::ag::life::LifeInterfaceCompositeInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerCircularPool ();
-use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
 
 1;
 

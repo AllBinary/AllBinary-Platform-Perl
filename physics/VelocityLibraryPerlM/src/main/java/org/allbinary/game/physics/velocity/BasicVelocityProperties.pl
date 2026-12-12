@@ -22,12 +22,12 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::physics::veloc
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{velocityXBasicDecimal} = undef unless exists $self->{velocityXBasicDecimal};
     $self->{velocityYBasicDecimal} = undef unless exists $self->{velocityYBasicDecimal};
     $self->{velocityZBasicDecimal} = undef unless exists $self->{velocityZBasicDecimal};
-    $self->{axisMathVectorUtil} = 'org::allbinary::logic::math::vector::AxisMathVectorUtil'->getInstance();
-    $self->{directionUtil} = 'org::allbinary::direction::DirectionUtil'->getInstance();
+    $self->{axisMathVectorUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::vector::AxisMathVectorUtil'} // java::lang::Object::jload('org::allbinary::logic::math::vector::AxisMathVectorUtil'))->getInstance();
+    $self->{directionUtil} = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionUtil'} // java::lang::Object::jload('org::allbinary::direction::DirectionUtil'))->getInstance();
 }
 
 
@@ -35,9 +35,9 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{velocityXBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
-        $self->{velocityYBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
-        $self->{velocityZBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
+        $self->{velocityXBasicDecimal} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
+        $self->{velocityYBasicDecimal} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
+        $self->{velocityZBasicDecimal} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
     return $self;
 }
 
@@ -150,10 +150,10 @@ sub addVelocityi {
 
 sub toString {
     my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $positionStrings = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $stringBuffer->append("Velocity ");
         $stringBuffer->append($positionStrings->{X_LABEL});
         $stringBuffer->append($stringUtil->toString($self->{velocityXBasicDecimal}));
@@ -167,16 +167,16 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::math::vector::AxisMathVectorUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::math::vector::AxisMathVectorUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::game::physics::velocity::BasicVelocityInterface ();
 
 1;

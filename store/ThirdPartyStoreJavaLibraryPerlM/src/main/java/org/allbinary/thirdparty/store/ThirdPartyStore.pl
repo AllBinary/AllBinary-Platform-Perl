@@ -59,7 +59,7 @@ sub getName {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 
 1;
 

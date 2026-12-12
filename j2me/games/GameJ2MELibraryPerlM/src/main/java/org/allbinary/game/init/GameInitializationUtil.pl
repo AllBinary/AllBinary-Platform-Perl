@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::init::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EVENT} = 'org::allbinary::game::configuration::event::GameInitializedEvent'->new($self);
+    $self->{EVENT} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameInitializedEvent'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameInitializedEvent'))->new($self);
 }
 
 sub new {
@@ -37,20 +37,20 @@ sub new {
 # throws Exception
 sub initDemo {
     my ($self, $abeClientInformation, $canvas, $gameInitializationInterfaceFactoryInterface) = @_;
-        my $mainFeatureFactory = 'org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance();
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature($mainFeatureFactory->{STATIC})) {
+        my $mainFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->isChangedFeature($mainFeatureFactory->{STATIC})) {
             my $gameInitializationInterface = $gameInitializationInterfaceFactoryInterface->getInstance();
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+            my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
             if ($features->isFeature($mainFeatureFactory->{LOAD_ALL})) {
                 $self->initGame($abeClientInformation, $canvas, $gameInitializationInterfaceFactoryInterface);
             } elsif ($features->isFeature($mainFeatureFactory->{LOAD_ONDEMAND})) {
-                my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
+                my $resourceLoadingLevelFactory = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance();
                 $gameInitializationInterface->init($abeClientInformation, $canvas->getCustomCommandListener(), $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel());
                 $self->{EVENT}->setResourceLoadingLevel($resourceLoadingLevelFactory->{LOAD_EARLY});
             } else {
                 die ("No Loading Feature Available");
             }
-            'org::allbinary::game::configuration::event::GameInitializedEventHandler'->getInstance()->fireEvent($self->{EVENT});
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameInitializedEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameInitializedEventHandler'))->getInstance()->fireEvent($self->{EVENT});
         }
 }
 
@@ -58,13 +58,13 @@ sub initDemo {
 # throws Exception
 sub initGame {
     my ($self, $abeClientInformation, $canvas, $gameInitializationInterfaceFactoryInterface) = @_;
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{STATIC})) {
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->isChangedFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{STATIC})) {
             my $gameInitializationInterface = $gameInitializationInterfaceFactoryInterface->getInstance();
-            my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
+            my $resourceLoadingLevelFactory = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance();
             $gameInitializationInterface->init($abeClientInformation, $canvas->getCustomCommandListener(), $resourceLoadingLevelFactory->{LOAD_ALL}->getLevel());
             $self->{EVENT}->setResourceLoadingLevel($resourceLoadingLevelFactory->{LOAD_ALL});
-            'org::allbinary::game::configuration::event::GameInitializedEventHandler'->getInstance()->fireEvent($self->{EVENT});
-            'org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->remove('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{STATIC});
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameInitializedEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameInitializedEventHandler'))->getInstance()->fireEvent($self->{EVENT});
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->remove(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{STATIC});
         }
 }
 
@@ -76,14 +76,14 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
-use org::allbinary::game::configuration::event::GameInitializedEvent ();
-use org::allbinary::game::configuration::event::GameInitializedEventHandler ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
-use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
+# lazy: use org::allbinary::game::configuration::event::GameInitializedEvent ();
+# lazy: use org::allbinary::game::configuration::event::GameInitializedEventHandler ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 
 1;
 

@@ -37,7 +37,7 @@ sub getInstance {
 # throws Exception
 sub getResourceAsStream {
     my ($self, $resource) = @_;
-        my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
+        my $resourceUtil = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
         my $inputStream = $resourceUtil->getResourceAsStream($resource);
         return $inputStream;
 }
@@ -45,7 +45,7 @@ sub getResourceAsStream {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::InputStream ();
-use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
 
 1;
 

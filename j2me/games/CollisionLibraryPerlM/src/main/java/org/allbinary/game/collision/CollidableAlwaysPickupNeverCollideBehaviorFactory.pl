@@ -23,7 +23,7 @@ tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::colli
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{instance} = 'org::allbinary::game::collision::CollidableAlwaysPickupNeverCollideBehavior'->new();
+    $self->{instance} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollidableAlwaysPickupNeverCollideBehavior'} // java::lang::Object::jload('org::allbinary::game::collision::CollidableAlwaysPickupNeverCollideBehavior'))->new();
 }
 
 sub new {
@@ -49,7 +49,7 @@ sub createBehavior {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::collision::CollidableBaseBehaviorFactory ();
-use org::allbinary::game::collision::CollidableAlwaysPickupNeverCollideBehavior ();
+# lazy: use org::allbinary::game::collision::CollidableAlwaysPickupNeverCollideBehavior ();
 
 1;
 

@@ -24,7 +24,7 @@ tie our $NULL_ROTATION_ANIMATION_FACTORY, 'java::lang::LazyStatic', sub { 'org::
 sub _init_fields {
     my ($self) = @_;
     $self->{NULL_ROTATION_ANIMATION_ARRAY} = [(undef) x (0)];
-    $self->{NULL_ANIMATION} = 'org::allbinary::animation::NullRotationAnimation2'->new();
+    $self->{NULL_ANIMATION} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullRotationAnimation2'} // java::lang::Object::jload('org::allbinary::animation::NullRotationAnimation2'))->new();
 }
 
 
@@ -61,10 +61,10 @@ sub setInitialScale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullRotationAnimation2 ();
+# lazy: use org::allbinary::animation::NullRotationAnimation2 ();
 
 1;
 

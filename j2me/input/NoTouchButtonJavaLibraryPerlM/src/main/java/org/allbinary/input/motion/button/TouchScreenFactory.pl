@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{multiTouch} = 0 unless exists $self->{multiTouch};
     $self->{touch} = 0 unless exists $self->{touch};
-    $self->{touchScreenType} = 'org::allbinary::input::motion::button::TouchScreenTypesFactory'->getInstance()->{NOTOUCH};
+    $self->{touchScreenType} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenTypesFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenTypesFactory'))->getInstance()->{NOTOUCH};
 }
 
 
@@ -67,7 +67,7 @@ sub getTouchScreenType {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::button::TouchScreenTypesFactory ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenTypesFactory ();
 
 1;
 

@@ -56,7 +56,7 @@ sub isCollisionInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
 use org::allbinary::game::collision::CollidableBaseBehavior ();
 
 1;

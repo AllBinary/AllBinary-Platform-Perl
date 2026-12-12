@@ -30,14 +30,14 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::terrain::TerrainEvent'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+        return ($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEvent'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::AllBinaryEventObjectFactoryInterface ();
-use org::allbinary::game::terrain::TerrainEvent ();
+# lazy: use org::allbinary::game::terrain::TerrainEvent ();
 
 1;
 

@@ -32,13 +32,13 @@ sub log {
         try {
             die ($message);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE('org::allbinary::string::CommonStrings'->getInstance()->{EXCEPTION}, $anyType, "log", $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EXCEPTION}, $anyType, "log", $e);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 
 1;
 

@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        return 'org::allbinary::animation::transition::shake::NoShakeAnimationListener'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::transition::shake::NoShakeAnimationListener'} // java::lang::Object::jload('org::allbinary::animation::transition::shake::NoShakeAnimationListener'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::transition::shake::NoShakeAnimationListener ();
+# lazy: use org::allbinary::animation::transition::shake::NoShakeAnimationListener ();
 
 1;
 

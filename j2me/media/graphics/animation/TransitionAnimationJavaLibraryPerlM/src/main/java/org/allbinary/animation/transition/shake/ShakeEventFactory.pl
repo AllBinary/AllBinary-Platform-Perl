@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::t
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{MICRO} = 'org::allbinary::animation::transition::shake::ShakeEvent'->new();
-    $self->{SMALL} = 'org::allbinary::animation::transition::shake::ShakeEvent'->new();
-    $self->{MEDIUM} = 'org::allbinary::animation::transition::shake::ShakeEvent'->new();
-    $self->{LARGE} = 'org::allbinary::animation::transition::shake::ShakeEvent'->new();
+    $self->{MICRO} = ($java::lang::Object::jloaded{'org::allbinary::animation::transition::shake::ShakeEvent'} // java::lang::Object::jload('org::allbinary::animation::transition::shake::ShakeEvent'))->new();
+    $self->{SMALL} = ($java::lang::Object::jloaded{'org::allbinary::animation::transition::shake::ShakeEvent'} // java::lang::Object::jload('org::allbinary::animation::transition::shake::ShakeEvent'))->new();
+    $self->{MEDIUM} = ($java::lang::Object::jloaded{'org::allbinary::animation::transition::shake::ShakeEvent'} // java::lang::Object::jload('org::allbinary::animation::transition::shake::ShakeEvent'))->new();
+    $self->{LARGE} = ($java::lang::Object::jloaded{'org::allbinary::animation::transition::shake::ShakeEvent'} // java::lang::Object::jload('org::allbinary::animation::transition::shake::ShakeEvent'))->new();
 }
 
 sub new {
@@ -49,7 +49,7 @@ sub init {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::transition::shake::ShakeEvent ();
+# lazy: use org::allbinary::animation::transition::shake::ShakeEvent ();
 
 1;
 

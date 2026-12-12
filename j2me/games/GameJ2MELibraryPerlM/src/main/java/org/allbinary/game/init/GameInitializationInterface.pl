@@ -27,8 +27,8 @@ sub init {
     die "abstract method init";
 }
 
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 
 1;
 

@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::util::ArrayU
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{mathUtil} = 'org::allbinary::logic::math::MathUtil'->getInstance();
+    $self->{mathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
 }
 
 sub new {
@@ -139,8 +139,8 @@ sub flip {
 
 sub toStringFromTwoDimensionaArray {
     my ($self, $twoDimensionalIntArray) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $endIndex = scalar(@{$twoDimensionalIntArray});
         my $endIndex2 = scalar(@{$twoDimensionalIntArray->[0]});
         for (my $index = 0; $index < $endIndex; $index++) {
@@ -158,10 +158,10 @@ sub toStringFromTwoDimensionaArray {
 
 sub toStringFromObjectArray {
     my ($self, $objectArray) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         for (my $index = 0; $index < scalar(@{$objectArray}); $index++) {
-            $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($objectArray->[$index]));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($objectArray->[$index]));
             $stringBuffer->append($commonSeps->{COMMA_SEP});
         }
         return java::lang::Object::jstring($stringBuffer);
@@ -170,8 +170,8 @@ sub toStringFromObjectArray {
 
 sub toStringFromByteArray {
     my ($self, $byteArray) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         for (my $index = 0; $index < scalar(@{$byteArray}); $index++) {
             $stringBuffer->appendbyte($byteArray->[$index]);
             $stringBuffer->append($commonSeps->{COMMA_SEP});
@@ -182,10 +182,10 @@ sub toStringFromByteArray {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
 # use jsinterop::annotations::JsMethod ();
 use java::lang::System ();
 

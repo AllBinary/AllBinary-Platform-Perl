@@ -33,7 +33,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{keys} = [(undef) x ($hashtable->size())];
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);
+        my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($hashtable);
         my $size = scalar(@{$objectArray});
         for (my $index = 0; $index < $size; $index++) {
             $self->{keys}->[$index] = $hashtable->get($objectArray->[$index]);
@@ -96,12 +96,12 @@ sub isOn {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::util::HashtableUtil ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::util::HashtableUtil ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::p
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NO_ABPATH} = 'org::allbinary::logic::io::path::AbPath'->createAbPath();
+    $self->{NO_ABPATH} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->createAbPath();
 }
 
 sub new {
@@ -41,7 +41,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
 
 1;
 

@@ -28,7 +28,7 @@ sub _init_fields {
     $self->{UP_FRAME} = undef unless exists $self->{UP_FRAME};
     $self->{LEFT_FRAME} = undef unless exists $self->{LEFT_FRAME};
     $self->{RIGHT_FRAME} = undef unless exists $self->{RIGHT_FRAME};
-    $self->{frameUtil} = 'org::allbinary::math::FrameUtil'->getInstance();
+    $self->{frameUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::FrameUtil'} // java::lang::Object::jload('org::allbinary::math::FrameUtil'))->getInstance();
 }
 
 
@@ -37,8 +37,8 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{angleIncrement} = $angleIncrement;
-        my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+        my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         $self->{DOWN_FRAME} = $smallIntegerSingletonFactory->getAt($angleFactory->{DOWN}->getValue() / $self->{angleIncrement});
         $self->{UP_FRAME} = $smallIntegerSingletonFactory->getAt(int($angleFactory->{UP}->getValue()));
         $self->{LEFT_FRAME} = $smallIntegerSingletonFactory->getAt($angleFactory->{LEFT}->getValue() / $self->{angleIncrement});
@@ -61,13 +61,13 @@ sub getAngleIncrement {
 
 sub toString {
     my ($self) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($org::allbinary::math::AngleIncrementInfo::INCREMENT)->appendshort($self->{angleIncrement}));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($org::allbinary::math::AngleIncrementInfo::INCREMENT)->appendshort($self->{angleIncrement}));
 }
 
 
 sub getClosestGeneralDirection {
     my ($self, $angle) = @_;
-        my $closestDirection = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(360);
+        my $closestDirection = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(360);
         if (int($self->{UP_FRAME}) - $angle < int($closestDirection) - $angle) {
             $closestDirection = $self->{UP_FRAME};
         }
@@ -85,13 +85,13 @@ sub getClosestGeneralDirection {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 # use jsinterop::annotations::JsProperty ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::FrameUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::FrameUtil ();
 
 1;
 

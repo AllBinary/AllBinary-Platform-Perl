@@ -56,7 +56,7 @@ sub write {
 
 sub toString {
     my ($self) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Registration Code: ")->append($self->getRegistrationCode()));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Registration Code: ")->append($self->getRegistrationCode()));
 }
 
 
@@ -73,7 +73,7 @@ sub getRegistrationCode {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

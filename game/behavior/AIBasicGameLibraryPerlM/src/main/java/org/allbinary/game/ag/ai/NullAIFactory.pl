@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface';
 
-tie our $NULL_AI, 'java::lang::LazyStatic', sub { 'org::allbinary::game::ag::ai::NullAI'->new() };
+tie our $NULL_AI, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::NullAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::NullAI'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -48,12 +48,12 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::NullAI ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::NullAI ();
 
 1;
 

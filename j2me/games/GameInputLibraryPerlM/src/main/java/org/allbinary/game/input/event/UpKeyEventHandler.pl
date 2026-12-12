@@ -24,7 +24,7 @@ tie our $instanceArray, 'java::lang::LazyStatic', sub { ['org::allbinary::game::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{playerInputIdFactory} = 'org::allbinary::game::input::LocalPlayerInputIdFactory'->getInstance();
+    $self->{playerInputIdFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::LocalPlayerInputIdFactory'} // java::lang::Object::jload('org::allbinary::game::input::LocalPlayerInputIdFactory'))->getInstance();
 }
 
 
@@ -88,8 +88,8 @@ sub removeListener {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::LocalPlayerInputIdFactory ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::game::input::LocalPlayerInputIdFactory ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
 use org::allbinary::game::input::event::UpKeyEventHandlerBase ();
 
 1;

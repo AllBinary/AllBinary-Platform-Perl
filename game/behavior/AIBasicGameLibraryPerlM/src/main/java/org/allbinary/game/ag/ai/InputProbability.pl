@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $INPUT_PROBABILITY, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0) };
+tie our $INPUT_PROBABILITY, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -68,17 +68,17 @@ sub getTimeDelayHelper {
 
 sub toHashtable {
     my ($self) = @_;
-        my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
         $hashtable->put($org::allbinary::game::ag::ai::InputProbability::INPUT_PROBABILITY, $self);
         return $hashtable;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

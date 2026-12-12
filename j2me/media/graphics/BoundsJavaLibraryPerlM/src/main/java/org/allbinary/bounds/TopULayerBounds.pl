@@ -44,7 +44,7 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::bounds::LayerBounds ();
 
 1;

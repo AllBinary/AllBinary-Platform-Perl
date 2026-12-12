@@ -40,7 +40,7 @@ sub addCommands {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
+# lazy: use javax::microedition::lcdui::Canvas ();
 
 1;
 

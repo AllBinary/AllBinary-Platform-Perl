@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::input::motio
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{FINGER} = 'org::allbinary::input::motion::button::TouchScreenType'->new("Finger");
-    $self->{NOTOUCH} = 'org::allbinary::input::motion::button::TouchScreenType'->new("No Touch");
-    $self->{STYLUS} = 'org::allbinary::input::motion::button::TouchScreenType'->new("Stylus");
-    $self->{UNDEFINED} = 'org::allbinary::input::motion::button::TouchScreenType'->new("Undefined");
+    $self->{FINGER} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenType'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenType'))->new("Finger");
+    $self->{NOTOUCH} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenType'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenType'))->new("No Touch");
+    $self->{STYLUS} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenType'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenType'))->new("Stylus");
+    $self->{UNDEFINED} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenType'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenType'))->new("Undefined");
 }
 
 sub new {
@@ -44,7 +44,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::button::TouchScreenType ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenType ();
 
 1;
 

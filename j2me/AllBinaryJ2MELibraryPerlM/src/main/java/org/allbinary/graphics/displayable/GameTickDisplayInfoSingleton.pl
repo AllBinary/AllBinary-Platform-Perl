@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::di
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
     $self->{lastWidth} = $self->{displayInfoSingleton}->getLastWidth();
     $self->{lastHeight} = $self->{displayInfoSingleton}->getLastHeight();
     $self->{lastHalfWidth} = $self->{displayInfoSingleton}->getLastHalfWidth();
@@ -78,7 +78,7 @@ sub getLastHalfHeight {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 
 1;
 

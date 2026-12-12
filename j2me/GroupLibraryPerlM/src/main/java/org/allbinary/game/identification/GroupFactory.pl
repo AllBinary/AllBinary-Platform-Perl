@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::identi
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{NULL_GROUP_ARRAY} = [(undef) x (0)];
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{index} = 0;
 }
 
@@ -61,8 +61,8 @@ sub getNextGroupByName {
 
 sub init {
     my ($self, $groups, $nameArray) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $TEAM = "Team ";
         $self->{list}->clear();
         $self->{index} = 0;
@@ -76,19 +76,19 @@ sub init {
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                 $name = java::lang::Object::jstring($stringMaker->append($TEAM)->appendint($size));
             }
-            $self->{list}->add('org::allbinary::game::identification::Group'->new($name, ((int(($size + 3)) + 32768) % 65536 - 32768)));
+            $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new($name, ((int(($size + 3)) + 32768) % 65536 - 32768)));
             $size++;
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::identification::Group ();
 
 1;
 

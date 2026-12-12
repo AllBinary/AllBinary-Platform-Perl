@@ -22,13 +22,13 @@ use parent -norequire,'org::allbinary::physics::movement::BasicConstantVelocityM
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gravityUtil} = 'org::allbinary::game::physics::acceleration::GravityUtil'->getInstance();
+    $self->{gravityUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::physics::acceleration::GravityUtil'} // java::lang::Object::jload('org::allbinary::game::physics::acceleration::GravityUtil'))->getInstance();
 }
 
 
 sub new {
     my ($class, $speedBasicDecimal) = @_;
-    my $self = $class->SUPER::new($speedBasicDecimal, 'org::allbinary::game::physics::velocity::VelocityProperties'->new(int($speedBasicDecimal->getUnscaled()), int($speedBasicDecimal->getUnscaled())));
+    my $self = $class->SUPER::new($speedBasicDecimal, ($java::lang::Object::jloaded{'org::allbinary::game::physics::velocity::VelocityProperties'} // java::lang::Object::jload('org::allbinary::game::physics::velocity::VelocityProperties'))->new(int($speedBasicDecimal->getUnscaled()), int($speedBasicDecimal->getUnscaled())));
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -44,10 +44,10 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::game::physics::acceleration::GravityUtil ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::game::physics::acceleration::GravityUtil ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::physics::movement::BasicConstantVelocityMovement ();
 
 1;

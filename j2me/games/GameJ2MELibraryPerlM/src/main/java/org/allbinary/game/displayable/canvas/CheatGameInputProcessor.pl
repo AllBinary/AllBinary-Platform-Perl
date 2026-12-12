@@ -25,13 +25,13 @@ sub _init_fields {
     my ($self) = @_;
     $self->{PROCESS_GAME} = "processGame";
     $self->{gameCanvas} = undef unless exists $self->{gameCanvas};
-    $self->{gameKeyFactory} = 'org::allbinary::game::input::GameKeyFactory'->getInstance();
+    $self->{gameKeyFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance();
 }
 
 
 sub new {
     my ($class, $gameCanvas) = @_;
-    my $self = $class->SUPER::new('org::allbinary::util::BasicArrayListD'->new(), 'org::allbinary::util::BasicArrayListD'->new(), -1);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), -1);
     _init_fields($self);
         # super(...) made $self above
         $self->{gameCanvas} = $gameCanvas;
@@ -48,7 +48,7 @@ sub update {
             my $size = $list->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $anyType = $list->{objectArray}->[$index];
-                my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
+                my $key = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventUtil'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventUtil'))->getKey($anyType);
                 if ($key == $self->{gameKeyFactory}->{LEVEL_DOWN}->getId()) {
                     $org::allbinary::game::displayable::canvas::CheatGameInputProcessor::inputProcessor->strafeLeft();
                     last;
@@ -84,16 +84,16 @@ sub update {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
 use org::allbinary::game::input::PlayerGameInput ();
 use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::GameKeyEventUtil ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventUtil ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
 use org::allbinary::game::layer::special::SpecialGameInputFactory ();
-use org::allbinary::game::layer::special::SpecialGameInputInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::layer::special::SpecialGameInputInterface ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
     $self->{LOG_SUCCESS} = "org.allbinary: ";
 }
 
@@ -55,9 +55,9 @@ sub putL {
 
 sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+        my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
-            $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)))));
+            $className = ("" . java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(ref($anyType))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(sprintf("%x", ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType)))));
         }
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         print($self->{LOG_SUCCESS});
@@ -75,11 +75,11 @@ sub putFS {
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+        my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
-            my $hashCodeValue = 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType);
+            my $hashCodeValue = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType);
             my $hexString = sprintf("%x", $hashCodeValue);
-            $className = ("" . java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(ref($anyType))->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append($hexString)));
+            $className = ("" . java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(ref($anyType))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append($hexString)));
         }
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
         print($self->{LOG_SUCCESS});
@@ -88,11 +88,11 @@ sub put {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 use java::lang::System ();
 
 1;

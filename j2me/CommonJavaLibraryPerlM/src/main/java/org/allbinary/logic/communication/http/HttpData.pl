@@ -40,7 +40,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $self->{EQUALS} = $commonSeps->{EQUALS};
         $self->{PARAM_SEP} = $commonSeps->{AMPERSAND};
         $self->{URL_PARAM_SEP} = $commonSeps->{QUESTION};
@@ -49,7 +49,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

@@ -22,12 +22,12 @@ use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{halfHeight} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHalfHeight();
+    $self->{halfHeight} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHalfHeight();
     $self->{yArray} = [$self->{halfHeight} + 30, $self->{halfHeight} + 30, $self->{halfHeight} + 30 + 15, $self->{halfHeight} + 30 + 15, $self->{halfHeight} + 30 + 30, $self->{halfHeight} + 30 + 30, $self->{halfHeight} + 30 + 45, $self->{halfHeight} + 30 + 45];
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{baseRefreshHelperCharArray} = [map { [("\0") x (0)] } 1 .. (0)];
     $self->{defaultStringWidth} = 0 unless exists $self->{defaultStringWidth};
-    $self->{RED} = int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED});
+    $self->{RED} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED});
 }
 
 sub new {
@@ -42,8 +42,8 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{defaultStringWidth} = 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, 2);
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{defaultStringWidth} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultStringWidth($font, 2);
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -56,7 +56,7 @@ sub init {
 sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
-        $self->{baseRefreshHelperCharArray} = 'org::allbinary::canvas::GameStatisticsFactory'->getInstance()->to2DCharArray();
+        $self->{baseRefreshHelperCharArray} = ($java::lang::Object::jloaded{'org::allbinary::canvas::GameStatisticsFactory'} // java::lang::Object::jload('org::allbinary::canvas::GameStatisticsFactory'))->getInstance()->to2DCharArray();
 }
 
 
@@ -81,14 +81,14 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::canvas::GameStatisticsFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::canvas::GameStatisticsFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 use org::allbinary::graphics::paint::InitUpdatePaintable ();
 
 1;

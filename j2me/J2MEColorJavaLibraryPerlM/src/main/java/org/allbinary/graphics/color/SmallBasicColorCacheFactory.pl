@@ -61,15 +61,15 @@ sub getAndOrCreate {
             }
         }
         my $ALPHA_MASK = 0xFF000000;
-        $basicColor = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->createInstanceAN($colorAsInt & $ALPHA_MASK, $colorAsInt & 0x00FFFFFF, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $basicColor = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->createInstanceAN($colorAsInt & $ALPHA_MASK, $colorAsInt & 0x00FFFFFF, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         $self->add($basicColor);
         return $basicColor;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

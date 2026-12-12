@@ -32,7 +32,7 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

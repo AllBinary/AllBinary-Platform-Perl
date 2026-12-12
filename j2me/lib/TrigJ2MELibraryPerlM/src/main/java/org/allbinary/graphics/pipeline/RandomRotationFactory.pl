@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::pi
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
-    $self->{angleFactory} = 'org::allbinary::math::AngleFactory'->getInstance();
+    $self->{myRandomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
+    $self->{angleFactory} = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
 }
 
 sub new {
@@ -44,7 +44,7 @@ sub getInstance {
 # throws Exception
 sub getInstanceList {
     my ($self, $vector, $howMuch) = @_;
-        my $graphicsPipe = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($vector);
+        my $graphicsPipe = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($vector);
         $graphicsPipe->createMatrix();
         $graphicsPipe->rotateToAngle($self->{angleFactory}->getAt($self->getNextRandomAngle($howMuch)));
         return $graphicsPipe->getMatrix();
@@ -58,10 +58,10 @@ sub getNextRandomAngle {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
 
 1;
 

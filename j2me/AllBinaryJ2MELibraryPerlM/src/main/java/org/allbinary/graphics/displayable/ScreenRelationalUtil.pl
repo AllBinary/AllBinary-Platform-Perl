@@ -36,7 +36,7 @@ sub getScaleWH {
 
 sub getScaleWHA {
     my ($self, $aWidth, $aHeight, $add) = @_;
-        my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfoSingleton = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $last = $displayInfoSingleton->getLast();
         my $width = $last->[$displayInfoSingleton->{WIDTH}];
         my $height = $last->[$displayInfoSingleton->{HEIGHT}];
@@ -62,8 +62,8 @@ sub getScaledHeightAdd {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 
 1;
 

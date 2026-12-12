@@ -30,34 +30,34 @@ sub new {
 
 sub getInstanceD {
     my ($class) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $nullUtil = 'org::allbinary::logic::NullUtil'->getInstance();
-        return 'org::allbinary::logic::communication::log::Log'->new($stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT}, $stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT});
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+        my $nullUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT}, $stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT});
 }
 
 
 sub getInstanceNoF {
     my ($class, $specialMessage, $anyType, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $exception);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $exception);
 }
 
 
 sub getInstance {
     my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, $functionName, $exception);
 }
 
 
 sub getInstanceF {
     my ($class, $specialMessage, $anyType, $functionName) = @_;
-        my $nullUtil = 'org::allbinary::logic::NullUtil'->getInstance();
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $nullUtil->{NULL_OBJECT});
+        my $nullUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, $functionName, $nullUtil->{NULL_OBJECT});
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::Log ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::Log ();
 
 1;
 

@@ -25,7 +25,7 @@ sub onCompleteMotionGestureInputEvent {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::game::input::CompleteMotionGestureInputEventListenerInterface ();
 
 1;

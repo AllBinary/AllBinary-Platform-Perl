@@ -24,9 +24,9 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{yaw} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
-    $self->{pitch} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
-    $self->{roll} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
+    $self->{yaw} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
+    $self->{pitch} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
+    $self->{roll} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
 }
 
 
@@ -52,7 +52,7 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Y: ");
         $stringBuffer->append(java::lang::Object::jstring($self->{yaw}));
         $stringBuffer->append(" P: ");
@@ -64,8 +64,8 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 
 1;
 

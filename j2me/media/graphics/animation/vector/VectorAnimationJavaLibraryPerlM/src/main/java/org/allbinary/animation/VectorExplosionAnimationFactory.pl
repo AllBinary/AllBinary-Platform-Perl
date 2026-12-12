@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Procedura
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{vectorExplosionGenerator} = 'org::allbinary::animation::VectorExplosionGenerator'->getInstance();
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+    $self->{vectorExplosionGenerator} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorExplosionGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorExplosionGenerator'))->getInstance();
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
 }
 
@@ -45,7 +45,7 @@ sub getInstanceAnimation {
         my $frame = $vectorRotationAnimationInterface->getFrame();
         my $framePoints = $vectorRotationAnimationInterface->getPoints($frame);
         my $points = $self->{vectorExplosionGenerator}->getInstance($framePoints, 6, $self->{vectorExplosionGenerator}->{ROTATION});
-        return 'org::allbinary::animation::VectorRotationAnimation'->new($points, $self->getBasicColorP(), $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::VectorRotationAnimation'))->new($points, $self->getBasicColorP(), $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 
@@ -61,11 +61,11 @@ sub getBasicColorP {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::VectorExplosionGenerator ();
-use org::allbinary::animation::VectorRotationAnimation ();
+# lazy: use org::allbinary::animation::VectorExplosionGenerator ();
+# lazy: use org::allbinary::animation::VectorRotationAnimation ();
 
 1;
 

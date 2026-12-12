@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::tracki
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EVENT_POOL} = 'org::allbinary::logic::util::event::AllBinaryEventCircularPool'->new(20);
+    $self->{EVENT_POOL} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventCircularPool'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventCircularPool'))->new(20);
 }
 
 sub new {
@@ -42,7 +42,7 @@ sub getInstance {
 
 sub init {
     my ($self) = @_;
-        $self->{EVENT_POOL}->initAllBinaryEventCircularPool('org::allbinary::game::tracking::TrackingEventFactory'->new());
+        $self->{EVENT_POOL}->initAllBinaryEventCircularPool(($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventFactory'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventFactory'))->new());
 }
 
 
@@ -56,9 +56,9 @@ sub getNextInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
-use org::allbinary::game::tracking::TrackingEventFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
+# lazy: use org::allbinary::game::tracking::TrackingEventFactory ();
 
 1;
 

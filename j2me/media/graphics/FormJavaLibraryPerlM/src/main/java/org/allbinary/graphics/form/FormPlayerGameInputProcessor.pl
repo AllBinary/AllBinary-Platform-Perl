@@ -44,7 +44,7 @@ sub process {
 
 use java::lang::Object ();
 use org::allbinary::canvas::Processor ();
-use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
+# lazy: use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
 
 1;
 

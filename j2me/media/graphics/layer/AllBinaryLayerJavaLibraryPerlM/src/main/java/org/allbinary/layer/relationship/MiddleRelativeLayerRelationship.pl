@@ -23,15 +23,15 @@ use parent -norequire,'org::allbinary::layer::relationship::RelativeLayerRelatio
 
 sub new {
     my ($class, $layer) = @_;
-    my $self = $class->SUPER::new($layer, 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($layer->getHalfWidth(), $layer->getHalfHeight()), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance());
+    my $self = $class->SUPER::new($layer, ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($layer->getHalfWidth(), $layer->getHalfHeight()), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance());
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::layer::relationship::RelativeLayerRelationship ();
 
 1;

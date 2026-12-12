@@ -36,19 +36,19 @@ sub getInstance {
         my $scaledImage = $self->{animationFactoryImageScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
             $self->{animationFactoryImageScaleUtil}->processAdjust($self);
-            return 'org::allbinary::animation::image::AdjustedLeftToRightImageAnimation'->new($scaledImage, $self->getSequenceArray(), $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::AdjustedLeftToRightImageAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::AdjustedLeftToRightImageAnimation'))->new($scaledImage, $self->getSequenceArray(), $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
-            return 'org::allbinary::animation::image::LeftToRightImageAnimation'->new($scaledImage, $self->getSequenceArray(), $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::LeftToRightImageAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::LeftToRightImageAnimation'))->new($scaledImage, $self->getSequenceArray(), $self->{animationBehaviorFactory}->getOrCreateInstance());
         }
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::LeftToRightImageAnimation ();
-use org::allbinary::animation::image::AdjustedLeftToRightImageAnimation ();
+# lazy: use org::allbinary::animation::image::LeftToRightImageAnimation ();
+# lazy: use org::allbinary::animation::image::AdjustedLeftToRightImageAnimation ();
 
 1;
 

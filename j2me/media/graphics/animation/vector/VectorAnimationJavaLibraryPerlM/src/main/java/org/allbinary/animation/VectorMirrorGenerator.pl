@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::V
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{vectorAnimationUtil} = 'org::allbinary::animation::VectorAnimationUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{vectorAnimationUtil} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorAnimationUtil'} // java::lang::Object::jload('org::allbinary::animation::VectorAnimationUtil'))->getInstance();
 }
 
 
@@ -45,16 +45,16 @@ sub new {
 sub getInstance_j2_1 {
     my ($self, $points, $width) = @_;
         try {
-            my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+            my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
             my $pointBasicArrayList = undef;
             my $nextPoints = undef;
             my $size2 = 0;
             my $size = scalar(@{$points});
-            my $pointsBasicArrayList = 'org::allbinary::util::BasicArrayListS'->new($size);
+            my $pointsBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($size);
             for (my $frame = 0; $frame < $size; $frame++) {
                 $nextPoints = $points->[$frame];
                 $size2 = scalar(@{$nextPoints});
-                $pointBasicArrayList = 'org::allbinary::util::BasicArrayListS'->new($size2);
+                $pointBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($size2);
                 for (my $index = 0; $index < $size2; $index++) {
                     $pointBasicArrayList->add($pointFactory->createXY($nextPoints->[$index]->[0], $nextPoints->[$index]->[1]));
                 }
@@ -66,9 +66,9 @@ sub getInstance_j2_1 {
             my $newPoints = $self->{vectorAnimationUtil}->toAnimationArrayFromListOfPointList($pointsBasicArrayList);
             return $newPoints;
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
         }
 }
 
@@ -76,7 +76,7 @@ sub getInstance_j2_1 {
 # throws Exception
 sub getInstance_j2_2 {
     my ($self, $pointBasicArrayList, $width) = @_;
-        my $graphicsPipe = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($pointBasicArrayList);
+        my $graphicsPipe = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($pointBasicArrayList);
         $graphicsPipe->createMatrix();
         $graphicsPipe->mirror($width);
         return $graphicsPipe->getMatrix();
@@ -97,14 +97,14 @@ sub getInstance_j2 {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::animation::VectorAnimationUtil ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::animation::VectorAnimationUtil ();
 
 1;
 

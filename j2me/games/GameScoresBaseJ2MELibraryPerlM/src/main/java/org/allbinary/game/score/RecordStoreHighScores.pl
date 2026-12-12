@@ -19,14 +19,14 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::score::HighScores';
 
-tie our $hashTable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
+tie our $hashTable, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable() };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{platformRecordIdUtil} = 'org::allbinary::persistance::PlatformRecordIdUtil'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{platformRecordIdUtil} = ($java::lang::Object::jloaded{'org::allbinary::persistance::PlatformRecordIdUtil'} // java::lang::Object::jload('org::allbinary::persistance::PlatformRecordIdUtil'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
     $self->{RECORD_ID} = "_HS";
     $self->{MAXHIGHSCORES} = 100;
     $self->{gameInfo} = undef unless exists $self->{gameInfo};
@@ -63,7 +63,7 @@ sub getInstance {
 sub getRecordId {
     my ($self, $abeClientInformation) = @_;
     return $self->SUPER::getRecordId(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::getRecordId');
-        return $self->{platformRecordIdUtil}->getRecordId($abeClientInformation, java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($self->getName())->append($self->{RECORD_ID})));
+        return $self->{platformRecordIdUtil}->getRecordId($abeClientInformation, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{UNDERSCORE})->append($self->getName())->append($self->{RECORD_ID})));
 }
 
 
@@ -72,12 +72,12 @@ sub addHighScore {
     return $self->SUPER::addHighScore(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addHighScore');
         my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Adding HighScore: ")->appendlong(int($newHighScore->getScore()))), $self, $self->{commonStrings}->{ADD});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Adding HighScore: ")->appendlong(int($newHighScore->getScore()))), $self, $self->{commonStrings}->{ADD});
             if ($self->isTooManyHighScores()) {
                 $self->{logUtil}->putF("Removing Lowest Score", $self, $self->{commonStrings}->{ADD});
                 $self->removeLowestHighScore();
             }
-            $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($self->{abeClientInformation}), 1);
+            $recordStore = ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->openRecordStore($self->getRecordId($self->{abeClientInformation}), 1);
             my $highScoreBytes = $newHighScore->getAsBytes();
             my $recordId = $recordStore->addRecord($highScoreBytes, 0, scalar(@{$highScoreBytes}));
             $self->load();
@@ -86,7 +86,7 @@ sub addHighScore {
         } finally {
             try {
                 if (defined($recordStore)) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("Closing RecordStore", $self, $self->{commonStrings}->{ADD});
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{ADD});
                     $recordStore->closeRecordStore();
                 }
             } catch ($e) {
@@ -101,10 +101,10 @@ sub removeLowestHighScore {
     return $self->SUPER::removeLowestHighScore(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeLowestHighScore');
         my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($self->{abeClientInformation}), 1);
+            $recordStore = ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->openRecordStore($self->getRecordId($self->{abeClientInformation}), 1);
             my $recordEnum = $recordStore->enumerateRecords(($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordFilter', 'NULL_RECORD_FILTER')), ($org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordComparator', 'NULL_RECORD_COMPARATOR')), 1);
             my $scoreComparator = ($self->{recordComparatorInterface});
-            my $bestHighScore = 'org::allbinary::game::score::HighScore'->new(-1, "none", ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $scoreComparator->getBestScore());
+            my $bestHighScore = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScore'} // java::lang::Object::jload('org::allbinary::game::score::HighScore'))->new(-1, "none", ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $scoreComparator->getBestScore());
             my $recordAsBytes = undef;
             my $byteArrayInputStream = undef;
             my $inputStream = undef;
@@ -116,7 +116,7 @@ sub removeLowestHighScore {
                     $inputStream = 'java::io::DataInputStream'->new($byteArrayInputStream);
                     my $name = $inputStream->readUTF();
                     my $nextScore = $inputStream->readLong();
-                    my $nextCurrentHighScore = 'org::allbinary::game::score::HighScore'->new($id, $name, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $nextScore);
+                    my $nextCurrentHighScore = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScore'} // java::lang::Object::jload('org::allbinary::game::score::HighScore'))->new($id, $name, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $nextScore);
                     if (java::lang::Object::jsame($self->{recordComparatorInterface}->compare($nextCurrentHighScore->getAsBytes(), $bestHighScore->getAsBytes()), ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS')))
             ) {
                         $bestHighScore = $nextCurrentHighScore;
@@ -124,7 +124,7 @@ sub removeLowestHighScore {
                 }
             }
             if ($bestHighScore->getId() != -1) {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Removing Lowest HighScore: ")->appendlong(int($bestHighScore->getScore()))), $self, $self->{commonStrings}->{LOAD});
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Removing Lowest HighScore: ")->appendlong(int($bestHighScore->getScore()))), $self, $self->{commonStrings}->{LOAD});
                 $recordStore->deleteRecord($bestHighScore->getId());
             }
         } catch ($e) {
@@ -132,7 +132,7 @@ sub removeLowestHighScore {
         } finally {
             try {
                 if (defined($recordStore)) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("Closing RecordStore", $self, "removeLowestHighScore");
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, "removeLowestHighScore");
                     $recordStore->closeRecordStore();
                 }
             } catch ($e) {
@@ -147,8 +147,8 @@ sub load {
     return $self->SUPER::load(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::load');
         my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($self->{abeClientInformation}), 1);
-            $self->setList('org::allbinary::util::BasicArrayListD'->new());
+            $recordStore = ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->openRecordStore($self->getRecordId($self->{abeClientInformation}), 1);
+            $self->setList(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             my $recordEnum = $recordStore->enumerateRecords(($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordFilter', 'NULL_RECORD_FILTER')), ($org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordComparator', 'NULL_RECORD_COMPARATOR')), 1);
             my $recordAsBytes = undef;
             my $byteArrayInputStream = undef;
@@ -162,7 +162,7 @@ sub load {
                     try {
                         my $name = $inputStream->readUTF();
                         my $score = $inputStream->readLong();
-                        my $newHighScore = 'org::allbinary::game::score::HighScore'->new($id, $name, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $score);
+                        my $newHighScore = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScore'} // java::lang::Object::jload('org::allbinary::game::score::HighScore'))->new($id, $name, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $score);
                         my $list = $self->getList();
                         my $size = $list->size();
                         my $lastIndex = $size;
@@ -186,7 +186,7 @@ sub load {
         } finally {
             try {
                 if (defined($recordStore)) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put("Closing RecordStore", $self, $self->{commonStrings}->{LOAD});
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{LOAD});
                     $recordStore->closeRecordStore();
                 }
             } catch ($e) {
@@ -202,7 +202,7 @@ sub isTooManyHighScores {
         if (defined($self->getList()) && $self->getList()->size() < $self->{MAXHIGHSCORES}) {
             return 0;
         } else {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("HighScores RecordStore Max Reached: ")->appendint($self->{MAXHIGHSCORES})), $self, "isTooManyHighScores");
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("HighScores RecordStore Max Reached: ")->appendint($self->{MAXHIGHSCORES})), $self, "isTooManyHighScores");
             return 1;
         }
 }
@@ -240,14 +240,14 @@ sub isBestScore {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->SUPER::toString());
         my $list = $self->getList();
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $highScore = $list->{objectArray}->[$index];
             $stringBuffer->append($highScore->getScoreString());
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA_SEP});
         }
         return java::lang::Object::jstring($stringBuffer);
 }
@@ -259,28 +259,28 @@ use java::io::DataInputStream ();
 # use java::io::EOFException ();
 # use java::io::IOException ();
 use javax::microedition::rms::RecordComparator ();
-use javax::microedition::rms::RecordEnumeration ();
-use javax::microedition::rms::RecordStore ();
-use javax::microedition::rms::RecordStoreException ();
-use javax::microedition::rms::RecordStoreNotFoundException ();
-use org::allbinary::TsUtil ();
+# lazy: use javax::microedition::rms::RecordEnumeration ();
+# lazy: use javax::microedition::rms::RecordStore ();
+# lazy: use javax::microedition::rms::RecordStoreException ();
+# lazy: use javax::microedition::rms::RecordStoreNotFoundException ();
+# lazy: use org::allbinary::TsUtil ();
 use org::allbinary::game::GameInfo ();
 use org::allbinary::game::configuration::persistance::NullRecordComparator ();
 use org::allbinary::game::configuration::persistance::NullRecordFilter ();
 use org::allbinary::game::configuration::persistance::NullRecordStore ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::persistance::PlatformRecordIdUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::persistance::PlatformRecordIdUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::score::HighScores ();
-use org::allbinary::game::score::HighScore ();
+# lazy: use org::allbinary::game::score::HighScore ();
 
 1;
 

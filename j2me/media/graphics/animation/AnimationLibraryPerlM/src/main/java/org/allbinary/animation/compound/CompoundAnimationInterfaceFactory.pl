@@ -51,13 +51,13 @@ sub getInstance {
 
 sub createArray {
     my ($self, $size) = @_;
-        return 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->{EMPTY_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->{EMPTY_ARRAY};
 }
 
 
 sub createAnimation {
     my ($self, $animationInterfaceArray) = @_;
-        return 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
 }
 
 
@@ -76,12 +76,12 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 
 1;
 

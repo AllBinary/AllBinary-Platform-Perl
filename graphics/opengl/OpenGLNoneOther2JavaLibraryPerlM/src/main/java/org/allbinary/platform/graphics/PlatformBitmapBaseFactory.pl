@@ -35,7 +35,7 @@ sub createBitmap {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::platform::graphics::PlatformBitmapBase ();
 
 1;

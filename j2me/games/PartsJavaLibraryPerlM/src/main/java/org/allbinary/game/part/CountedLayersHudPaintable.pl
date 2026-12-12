@@ -23,13 +23,13 @@ our $XXStringWidth = 0;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
     $self->{partInterfaceArray} = undef unless exists $self->{partInterfaceArray};
     $self->{countedTotalStringColor} = 0 unless exists $self->{countedTotalStringColor};
     $self->{countedPartsBorder} = 0 unless exists $self->{countedPartsBorder};
     $self->{startIndex} = 0 unless exists $self->{startIndex};
     $self->{dropSize} = 0 unless exists $self->{dropSize};
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{height} = 0 unless exists $self->{height};
 }
 
@@ -58,7 +58,7 @@ sub updateMeasurement {
             my $XXString = "XX";
             $org::allbinary::game::part::CountedLayersHudPaintable::XXStringWidth = $font->stringWidth($XXString);
         }
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -101,15 +101,15 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

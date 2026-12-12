@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::VectorAnimation';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeElapsedHelper} = 'org::allbinary::time::TimeDelayHelper'->new(200);
+    $self->{timeElapsedHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(200);
 }
 
 
@@ -38,15 +38,15 @@ sub new {
 sub nextFrame {
     my ($self) = @_;
     return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
-        if ($self->{timeElapsedHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
+        if ($self->{timeElapsedHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
             $self->SUPER::nextFrame();
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 use org::allbinary::animation::VectorAnimation ();
 
 1;

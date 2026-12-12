@@ -25,8 +25,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{GAUGE_UPDATE} = "Gauge Update: ";
     $self->{FROM} = " from: ";
     $self->{TO} = " to: ";
@@ -51,7 +51,7 @@ sub getInstance {
 sub change {
     my ($self, $gameOptionsForm, $gauge) = @_;
         $self->update($gauge);
-        my $gameConfigurationSingleton = 'org::allbinary::game::configuration::GameConfigurationSingleton'->getInstance();
+        my $gameConfigurationSingleton = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationSingleton'))->getInstance();
         my $gameConfiguration = $gameConfigurationSingleton->getInstanceByName($gauge->getLabel());
         $self->updateChallange($gameOptionsForm, $gameConfiguration);
 }
@@ -60,11 +60,11 @@ sub change {
 # throws Exception
 sub update {
     my ($self, $gauge) = @_;
-        my $gameConfigurationSingleton = 'org::allbinary::game::configuration::GameConfigurationSingleton'->getInstance();
+        my $gameConfigurationSingleton = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationSingleton'))->getInstance();
         my $gameConfiguration = $gameConfigurationSingleton->getInstanceByName($gauge->getLabel());
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         my $value = $smallIntegerSingletonFactory->getAt($gauge->getValue() + int($gameConfiguration->getMinValue()));
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{GAUGE_UPDATE});
         $stringBuffer->append($gameConfiguration->getName());
         $stringBuffer->append($self->{FROM});
@@ -79,9 +79,9 @@ sub update {
 # throws Exception
 sub setDefault {
     my ($self, $gauge) = @_;
-        my $gameConfigurationSingleton = 'org::allbinary::game::configuration::GameConfigurationSingleton'->getInstance();
+        my $gameConfigurationSingleton = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationSingleton'))->getInstance();
         my $gameConfiguration = $gameConfigurationSingleton->getInstanceByName($gauge->getLabel());
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Gauge Default: ");
         $stringBuffer->append($gameConfiguration->getName());
         $stringBuffer->append($self->{TO});
@@ -95,8 +95,8 @@ sub setDefault {
 # throws Exception
 sub updateChallange {
     my ($self, $gameOptionsForm, $gameConfiguration) = @_;
-        my $gameConfigurationSingleton = 'org::allbinary::game::configuration::GameConfigurationSingleton'->getInstance();
-        my $gameConfigurationCentral = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance();
+        my $gameConfigurationSingleton = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationSingleton'))->getInstance();
+        my $gameConfigurationCentral = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance();
         if (java::lang::Object::jsame($gameConfiguration, $gameConfigurationCentral->{CHALLENGE_LEVEL})
             ) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateChallange");
@@ -133,7 +133,7 @@ sub updateChallange {
 sub updateCompetitionValue {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateCompetitionValue");
-        my $gameConfigurationCentral = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance();
+        my $gameConfigurationCentral = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance();
         $self->{COMPETITION_VALUE} = int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue()) + int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue()) + int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue()) + int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue());
         $self->{COMPETITION_VALUE} = (POSIX::floor(($self->{COMPETITION_VALUE}) / (2 ** (2))));
 }
@@ -146,13 +146,13 @@ sub getCompetitionValue {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Item ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::configuration::GameConfigurationSingleton ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use javax::microedition::lcdui::Item ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationSingleton ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
 
 1;
 

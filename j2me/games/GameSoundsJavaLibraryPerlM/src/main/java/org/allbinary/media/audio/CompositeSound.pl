@@ -33,13 +33,13 @@ sub new {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        $self->setPlayerP('org::allbinary::media::audio::PlayerComposite'->new('org::allbinary::media::audio::AllBinaryMediaManager'->createPlayer($self->getResource()), 570));
+        $self->setPlayerP(($java::lang::Object::jloaded{'org::allbinary::media::audio::PlayerComposite'} // java::lang::Object::jload('org::allbinary::media::audio::PlayerComposite'))->new(($java::lang::Object::jloaded{'org::allbinary::media::audio::AllBinaryMediaManager'} // java::lang::Object::jload('org::allbinary::media::audio::AllBinaryMediaManager'))->createPlayer($self->getResource()), 570));
 }
 
 use java::lang::Object ();
 use org::allbinary::media::audio::Sound ();
-use org::allbinary::media::audio::PlayerComposite ();
-use org::allbinary::media::audio::AllBinaryMediaManager ();
+# lazy: use org::allbinary::media::audio::PlayerComposite ();
+# lazy: use org::allbinary::media::audio::AllBinaryMediaManager ();
 
 1;
 

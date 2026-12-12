@@ -19,21 +19,21 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::game::part::PartInterface','org::allbinary::game::part::weapon::SalvoInterface';
 
-tie our $NULL_BASIC_WEAPON_PART, 'java::lang::LazyStatic', sub { 'org::allbinary::game::part::weapon::BasicWeaponPart'->createBasicWeaponPart('org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0)) };
+tie our $NULL_BASIC_WEAPON_PART, 'java::lang::LazyStatic', sub { 'org::allbinary::game::part::weapon::BasicWeaponPart'->createBasicWeaponPart(($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0)) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+    $self->{animationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
     $self->{ownerLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
     $self->{weaponProperties} = ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES'));
-    $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
+    $self->{scoreableInterface} = ($java::lang::Object::jloaded{'org::allbinary::game::score::NoScoreable'} // java::lang::Object::jload('org::allbinary::game::score::NoScoreable'))->getInstance();
     $self->{relativeRelationship} = ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP'));
 }
 
 
 sub createBasicWeaponPart {
     my ($class, $animationInterface) = @_;
-        return 'org::allbinary::game::part::weapon::BasicWeaponPart'->new($animationInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES')), 'org::allbinary::game::score::NoScoreable'->getInstance(), ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP')));
+        return 'org::allbinary::game::part::weapon::BasicWeaponPart'->new($animationInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES')), ($java::lang::Object::jloaded{'org::allbinary::game::score::NoScoreable'} // java::lang::Object::jload('org::allbinary::game::score::NoScoreable'))->getInstance(), ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP')));
 }
 
 
@@ -66,7 +66,7 @@ sub process {
 # throws Exception
 sub processScore {
     my ($self, $allbinaryLayerManager, $angle, $otherAngle, $weaponProperties, $scoreableInterface) = @_;
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
+        die (($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
 }
 
 
@@ -121,18 +121,18 @@ sub setWeaponProperties {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
 use org::allbinary::game::combat::weapon::WeaponProperties ();
 use org::allbinary::game::part::PartInterface ();
-use org::allbinary::game::score::NoScoreable ();
-use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::game::score::NoScoreable ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
 use org::allbinary::graphics::RelativeRelationship ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::part::weapon::SalvoInterface ();
 
 1;

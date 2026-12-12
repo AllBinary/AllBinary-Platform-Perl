@@ -29,16 +29,16 @@ sub new {
 
 sub compareTo {
     my ($self, $anyType) = @_;
-        if ('org::allbinary::TsUtil'->getInstance()->hashCode($self) < 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self) < ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType)) {
             return unpack('l', pack('L', (-1) & 0xffffffff));
-        } elsif ('org::allbinary::TsUtil'->getInstance()->hashCode($self) > 'org::allbinary::TsUtil'->getInstance()->hashCode($anyType)) {
+        } elsif (($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self) > ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType)) {
             return 1;
         }
         return 0;
 }
 
 use java::lang::Object ();
-use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::TsUtil ();
 
 1;
 

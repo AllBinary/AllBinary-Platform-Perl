@@ -49,7 +49,7 @@ sub createRotatedImage {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::graphics::Anchor ();
 
 1;

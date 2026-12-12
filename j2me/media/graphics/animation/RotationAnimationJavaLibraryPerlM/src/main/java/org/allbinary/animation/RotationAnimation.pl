@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimation','org::allbin
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{frameUtil} = 'org::allbinary::math::FrameUtil'->getInstance();
-    $self->{directionUtil} = 'org::allbinary::direction::DirectionUtil'->getInstance();
+    $self->{frameUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::FrameUtil'} // java::lang::Object::jload('org::allbinary::math::FrameUtil'))->getInstance();
+    $self->{directionUtil} = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionUtil'} // java::lang::Object::jload('org::allbinary::direction::DirectionUtil'))->getInstance();
     $self->{angleInfo} = undef unless exists $self->{angleInfo};
     $self->{circularIndexUtil} = undef unless exists $self->{circularIndexUtil};
 }
@@ -140,17 +140,17 @@ sub getAngleInfoP {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->SUPER::toString())->append("circularIndexUtil: ")->append(java::lang::Object::jstring($self->{circularIndexUtil}))->append("angleInfo: ")->append(java::lang::Object::jstring($self->{angleInfo})));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->SUPER::toString())->append("circularIndexUtil: ")->append(java::lang::Object::jstring($self->{circularIndexUtil}))->append("angleInfo: ")->append(java::lang::Object::jstring($self->{angleInfo})));
 }
 
 use java::lang::Object ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::math::FrameUtil ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::math::FrameUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::animation::IndexedAnimation ();
 use org::allbinary::animation::RotationAnimationInterface ();
 

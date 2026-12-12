@@ -20,12 +20,12 @@ no warnings 'experimental::try';
 use POSIX ();
 use parent -norequire,'org::allbinary::layer::Layer','org::allbinary::layer::LayerInterface';
 
-tie our $NULL_ALLBINARY_LAYER, 'java::lang::LazyStatic', sub { 'org::allbinary::layer::AllBinaryLayer'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), ($org::allbinary::view::ViewPositionBase::NULL_VIEW_POSITION // java::lang::Object::jstatic('org::allbinary::view::ViewPositionBase', 'NULL_VIEW_POSITION'))) };
+tie our $NULL_ALLBINARY_LAYER, 'java::lang::LazyStatic', sub { 'org::allbinary::layer::AllBinaryLayer'->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), ($org::allbinary::view::ViewPositionBase::NULL_VIEW_POSITION // java::lang::Object::jstatic('org::allbinary::view::ViewPositionBase', 'NULL_VIEW_POSITION'))) };
 our $TYPE = "Type: ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{viewPositionEvent} = 'org::allbinary::view::event::ViewPositionEvent'->new($self);
+    $self->{viewPositionEvent} = ($java::lang::Object::jloaded{'org::allbinary::view::event::ViewPositionEvent'} // java::lang::Object::jload('org::allbinary::view::event::ViewPositionEvent'))->new($self);
     $self->{halfWidth} = 0 unless exists $self->{halfWidth};
     $self->{halfHeight} = 0 unless exists $self->{halfHeight};
     $self->{name} = undef unless exists $self->{name};
@@ -39,7 +39,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         my $localName = undef;
-        $localName = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($name)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(sprintf("%x", 'org::allbinary::TsUtil'->getInstance()->hashCode($self))));
+        $localName = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($name)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(sprintf("%x", ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self))));
         $self->{name} = $localName;
         my $point = $rectangle->getPoint();
         $self->setPosition($point->getX(), $point->getY(), $point->getZ());
@@ -214,7 +214,7 @@ sub setViewPosition {
 sub getGroupInterface {
     my ($self) = @_;
     return $self->SUPER::getGroupInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGroupInterface');
-        return 'org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY};
 }
 
 
@@ -249,7 +249,7 @@ sub implmentsCollidableInterface {
 sub implementsThreedInterface {
     my ($self) = @_;
     return $self->SUPER::implementsThreedInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::implementsThreedInterface');
-        return 'org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed();
 }
 
 
@@ -270,9 +270,9 @@ sub getMultiPlayerType {
 sub toStringAppend {
     my ($self, $stringBuffer) = @_;
     return $self->SUPER::toStringAppend(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::string::StringMaker'))) && __PACKAGE__->can('SUPER::toStringAppend');
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $positionStrings = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
         $stringBuffer->append($self->getName());
         $stringBuffer->append($commonSeps->{COLON});
         $stringBuffer->append($org::allbinary::layer::AllBinaryLayer::TYPE);
@@ -298,28 +298,28 @@ sub toStringAppend {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $self->toStringAppend($stringBuffer);
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::view::event::ViewPositionEvent ();
+# lazy: use org::allbinary::view::event::ViewPositionEvent ();
 use org::allbinary::layer::Layer ();
 use org::allbinary::layer::LayerInterface ();
 

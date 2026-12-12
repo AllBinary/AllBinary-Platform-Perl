@@ -19,20 +19,20 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{SPRITE} = "_sprite";
     $self->{QUARTER} = "_quarter";
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance = 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->new();
         }
@@ -47,7 +47,7 @@ sub new {
         try {
             $self->{name} = $self->getString();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
         }
     return $self;
@@ -57,9 +57,9 @@ sub new {
 # throws Exception
 sub getString {
     my ($self) = @_;
-        my $graphicsFeatureFactory = 'org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance();
+        my $graphicsFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GraphicsFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'))->getInstance();
         my $graphicsFeature = $graphicsFeatureFactory->{NONE};
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         if ($features->isFeature($graphicsFeatureFactory->{IMAGE_TO_ARRAY_GRAPHICS})) {
             $graphicsFeature = $graphicsFeatureFactory->{IMAGE_TO_ARRAY_GRAPHICS};
         } elsif ($features->isFeature($graphicsFeatureFactory->{SPRITE_FULL_GRAPHICS})) {
@@ -76,10 +76,10 @@ sub getString {
 # throws Exception
 sub getStringForFeature {
     my ($self, $graphicsFeature) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $graphicsFeatureFactory = 'org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $graphicsFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GraphicsFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'))->getInstance();
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         if ($features->isFeature($graphicsFeatureFactory->{VECTOR_GRAPHICS})) {
         } elsif ($features->isFeature($graphicsFeatureFactory->{IMAGE_GRAPHICS})) {
             if (java::lang::Object::jsame($graphicsFeature, $graphicsFeatureFactory->{IMAGE_TO_ARRAY_GRAPHICS})
@@ -95,8 +95,8 @@ sub getStringForFeature {
             } else {
                 die ("None/Unknown Sub Image Resource Type Specified");
             }
-        } elsif ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed()) {
-            $stringBuffer->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{OBJ_MODEL});
+        } elsif (($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed()) {
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{OBJ_MODEL});
         } else {
             die ("None/Unknown Main Image Resource Type Specified");
         }
@@ -111,16 +111,16 @@ sub getName {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GraphicsFeature ();
-use org::allbinary::game::configuration::feature::GraphicsFeatureFactory ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GraphicsFeature ();
+# lazy: use org::allbinary::game::configuration::feature::GraphicsFeatureFactory ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

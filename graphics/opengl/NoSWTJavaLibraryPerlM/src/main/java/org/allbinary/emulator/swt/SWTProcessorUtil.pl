@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::emulator::sw
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{swtProcessor} = 'org::allbinary::emulator::swt::SWTProcessor'->getInstance();
+    $self->{swtProcessor} = ($java::lang::Object::jloaded{'org::allbinary::emulator::swt::SWTProcessor'} // java::lang::Object::jload('org::allbinary::emulator::swt::SWTProcessor'))->getInstance();
 }
 
 sub new {
@@ -41,7 +41,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::emulator::swt::SWTProcessor ();
+# lazy: use org::allbinary::emulator::swt::SWTProcessor ();
 
 1;
 

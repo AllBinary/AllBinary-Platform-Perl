@@ -25,11 +25,11 @@ sub _init_fields {
     $self->{diagonalMotionGestureAllowed} = 1;
     $self->{diagonalTolerance} = 7;
     $self->{minimumMotionGesture} = 9;
-    $self->{button} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{color} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLUE};
+    $self->{button} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{color} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLUE};
     $self->{executingActions} = 1;
     $self->{mouseButtonMask} = 0;
-    $self->{activeCommands} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{activeCommands} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -43,7 +43,7 @@ sub new {
 
 sub addMotionGestureAction {
     my ($self, $list, $commandAction) = @_;
-        $self->{activeCommands}->add('org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation'->new($list, $commandAction));
+        $self->{activeCommands}->add(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation'))->new($list, $commandAction));
 }
 
 
@@ -143,13 +143,13 @@ sub setMouseButtonMask {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::CompleteMotionGestureInputEvent ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::input::CompleteMotionGestureInputEvent ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{gameKey} = ($org::allbinary::game::input::GameKey::NULL_GAME_KEY // java::lang::Object::jstatic('org::allbinary::game::input::GameKey', 'NULL_GAME_KEY'));
 }
 
@@ -62,7 +62,7 @@ sub getName {
 
 use java::lang::Object ();
 use org::allbinary::game::input::GameKey ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

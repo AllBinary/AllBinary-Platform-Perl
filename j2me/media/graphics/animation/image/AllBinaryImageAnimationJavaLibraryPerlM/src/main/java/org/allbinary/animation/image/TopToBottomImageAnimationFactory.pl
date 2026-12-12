@@ -34,15 +34,15 @@ sub getInstance {
     my ($self, $instanceId) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $scaledImage = $self->{animationFactoryImageScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
-        return 'org::allbinary::animation::image::TopToBottomImageAnimation'->new($scaledImage, $self->getSequenceArray(), $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::image::TopToBottomImageAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::TopToBottomImageAnimation'))->new($scaledImage, $self->getSequenceArray(), $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::TopToBottomImageAnimation ();
+# lazy: use org::allbinary::animation::image::TopToBottomImageAnimation ();
 
 1;
 

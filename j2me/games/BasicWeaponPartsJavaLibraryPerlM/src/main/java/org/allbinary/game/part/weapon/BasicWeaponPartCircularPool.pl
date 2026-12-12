@@ -50,10 +50,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::score::ScoreableInterface ();
-use org::allbinary::graphics::RelativeRelationship ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::combat::weapon::WeaponProperties ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::graphics::RelativeRelationship ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::game::part::weapon::BasicWeaponPart ();
 
 1;

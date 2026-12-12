@@ -31,13 +31,13 @@ sub new {
 sub process {
     my ($self) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
-        my $sensorFeatureFactory = 'org::allbinary::game::configuration::feature::SensorFeatureFactory'->getInstance();
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($sensorFeatureFactory->{ORIENTATION_SENSORS})) {
-            'org::allbinary::input::accelerometer::AccelerometerSensorFactory'->getInstance()->setCompleteMotionGestureInputEventListener('org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'->new());
-        } elsif ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($sensorFeatureFactory->{SIMULATED_ORIENTATION_SENSORS})) {
-            'org::allbinary::input::accelerometer::AccelerometerSensorFactory'->getInstance()->setCompleteMotionGestureInputEventListener('org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'->new());
-        } elsif ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature($sensorFeatureFactory->{NO_ORIENTATION})) {
-            'org::allbinary::input::accelerometer::AccelerometerSensorFactory'->getInstance()->setCompleteMotionGestureInputEventListener('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'->getInstance());
+        my $sensorFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::SensorFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::SensorFeatureFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature($sensorFeatureFactory->{ORIENTATION_SENSORS})) {
+            ($java::lang::Object::jloaded{'org::allbinary::input::accelerometer::AccelerometerSensorFactory'} // java::lang::Object::jload('org::allbinary::input::accelerometer::AccelerometerSensorFactory'))->getInstance()->setCompleteMotionGestureInputEventListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'))->new());
+        } elsif (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature($sensorFeatureFactory->{SIMULATED_ORIENTATION_SENSORS})) {
+            ($java::lang::Object::jloaded{'org::allbinary::input::accelerometer::AccelerometerSensorFactory'} // java::lang::Object::jload('org::allbinary::input::accelerometer::AccelerometerSensorFactory'))->getInstance()->setCompleteMotionGestureInputEventListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener'))->new());
+        } elsif (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature($sensorFeatureFactory->{NO_ORIENTATION})) {
+            ($java::lang::Object::jloaded{'org::allbinary::input::accelerometer::AccelerometerSensorFactory'} // java::lang::Object::jload('org::allbinary::input::accelerometer::AccelerometerSensorFactory'))->getInstance()->setCompleteMotionGestureInputEventListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'))->getInstance());
         } else {
             die ("Sensor Feature Not Set");
         }
@@ -45,11 +45,11 @@ sub process {
 
 use java::lang::Object ();
 use org::allbinary::canvas::Processor ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::SensorFeatureFactory ();
-use org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener ();
-use org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener ();
-use org::allbinary::input::accelerometer::AccelerometerSensorFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::SensorFeatureFactory ();
+# lazy: use org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener ();
+# lazy: use org::allbinary::game::input::motion::action::SingleKeyPressGameKeyFromMotionGestureEventListener ();
+# lazy: use org::allbinary::input::accelerometer::AccelerometerSensorFactory ();
 
 1;
 

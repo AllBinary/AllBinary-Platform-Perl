@@ -37,7 +37,7 @@ sub new {
         $self->{image} = $image;
         $self->{basicColorArray} = $basicColorArray;
         if (scalar(@{$self->{basicColorArray}}) != 0 && $self->getSize() != scalar(@{$self->{basicColorArray}})) {
-            die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL})->appendint($self->getSize())->append("!=")->appendint(scalar(@{$self->{basicColorArray}}))));
+            die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL})->appendint($self->getSize())->append("!=")->appendint(scalar(@{$self->{basicColorArray}}))));
         }
     return $self;
 }
@@ -70,7 +70,7 @@ sub getBasicColorP {
         if (scalar(@{$self->{basicColorArray}}) < $self->getFrame()) {
             return $self->{basicColorArray}->[$self->getFrame()];
         } else {
-            return 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+            return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
         }
 }
 
@@ -161,7 +161,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -179,17 +179,17 @@ sub finalize {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::color::ColorCompositeInterface ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

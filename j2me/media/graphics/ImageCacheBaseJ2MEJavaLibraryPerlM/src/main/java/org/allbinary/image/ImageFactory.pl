@@ -38,21 +38,21 @@ sub getInstance {
 # throws Exception
 sub createImageUrl {
     my ($self, $url) = @_;
-        return 'javax::microedition::lcdui::Image'->createImage($url);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($url);
 }
 
 
 # throws Exception
 sub createImage {
     my ($self, $caller, $width, $height) = @_;
-        return 'org::allbinary::MIDPUtil'->getInstance()->createImageWH($width, $height);
+        return ($java::lang::Object::jloaded{'org::allbinary::MIDPUtil'} // java::lang::Object::jload('org::allbinary::MIDPUtil'))->getInstance()->createImageWH($width, $height);
 }
 
 
 # throws Exception
 sub createImageFromInputStream_j2 {
     my ($self, $key, $inputStream) = @_;
-        my $image = 'org::allbinary::MIDPUtil'->getInstance()->createImageFromInputStream($inputStream);
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::MIDPUtil'} // java::lang::Object::jload('org::allbinary::MIDPUtil'))->getInstance()->createImageFromInputStream($inputStream);
         return $image;
 }
 
@@ -60,7 +60,7 @@ sub createImageFromInputStream_j2 {
 # throws Exception
 sub createImageFromInputStream_j1 {
     my ($self, $inputStream) = @_;
-        return 'org::allbinary::MIDPUtil'->getInstance()->createImageFromInputStream($inputStream);
+        return ($java::lang::Object::jloaded{'org::allbinary::MIDPUtil'} // java::lang::Object::jload('org::allbinary::MIDPUtil'))->getInstance()->createImageFromInputStream($inputStream);
 }
 
 sub createImageFromInputStream {
@@ -73,8 +73,8 @@ sub createImageFromInputStream {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::InputStream ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::MIDPUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::MIDPUtil ();
 
 1;
 

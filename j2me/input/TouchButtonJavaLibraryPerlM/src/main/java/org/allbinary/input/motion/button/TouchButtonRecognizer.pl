@@ -22,12 +22,12 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{rectangleCollisionUtil} = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
-    $self->{upGameKeyEventHandler} = 'org::allbinary::game::input::event::UpGameKeyEventHandler'->getInstance();
-    $self->{downGameKeyEventHandler} = 'org::allbinary::game::input::event::DownGameKeyEventHandler'->getInstance();
-    $self->{lastPressedTouchButtonInput} = 'org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{NONE};
-    $self->{currentlyPressedTouchButtonSingleton} = 'org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{rectangleCollisionUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
+    $self->{upGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::UpGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::UpGameKeyEventHandler'))->getInstance();
+    $self->{downGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::DownGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::DownGameKeyEventHandler'))->getInstance();
+    $self->{lastPressedTouchButtonInput} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance()->{NONE};
+    $self->{currentlyPressedTouchButtonSingleton} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton'} // java::lang::Object::jload('org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton'))->getInstance();
     $self->{releaseHelper} = undef unless exists $self->{releaseHelper};
 }
 
@@ -36,10 +36,10 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if ('org::allbinary::input::motion::button::TouchScreenFactory'->getInstance()->isMultiTouch()) {
-            $self->{releaseHelper} = 'org::allbinary::input::motion::button::MultitouchReleaseHelper'->new($self);
+        if (($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenFactory'))->getInstance()->isMultiTouch()) {
+            $self->{releaseHelper} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::MultitouchReleaseHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::MultitouchReleaseHelper'))->new($self);
         } else {
-            $self->{releaseHelper} = 'org::allbinary::input::motion::button::ReleaseHelper'->new($self);
+            $self->{releaseHelper} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::ReleaseHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::ReleaseHelper'))->new($self);
         }
     return $self;
 }
@@ -61,11 +61,11 @@ sub releaseTouchButtonInput {
     my ($self, $x, $y, $deviceId) = @_;
         my $touchButtonInput = $self->{lastPressedTouchButtonInput};
         if ($self->{currentlyPressedTouchButtonSingleton}->contains($touchButtonInput)) {
-            $self->{lastPressedTouchButtonInput} = 'org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{NONE};
+            $self->{lastPressedTouchButtonInput} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance()->{NONE};
             $self->processRelease($touchButtonInput, $deviceId);
             return 1;
         } else {
-            my $list = 'org::allbinary::input::motion::button::TouchButtonFactory'->getInstance()->getList();
+            my $list = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonFactory'))->getInstance()->getList();
             my $rectangle = undef;
             my $point = undef;
             my $touchButton = undef;
@@ -87,7 +87,7 @@ sub releaseTouchButtonInput {
 # throws Exception
 sub pressTouchButtonInput {
     my ($self, $x, $y, $deviceId) = @_;
-        my $list = 'org::allbinary::input::motion::button::TouchButtonFactory'->getInstance()->getList();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonFactory'))->getInstance()->getList();
         my $rectangle = undef;
         my $point = undef;
         my $touchButton = undef;
@@ -114,20 +114,20 @@ sub pressTouchButtonInput {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::event::DownGameKeyEventHandler ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::UpGameKeyEventHandler ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::RectangleCollisionUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::input::motion::button::BasicTouchInputFactory ();
-use org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton ();
-use org::allbinary::input::motion::button::TouchScreenFactory ();
-use org::allbinary::input::motion::button::ReleaseHelper ();
-use org::allbinary::input::motion::button::MultitouchReleaseHelper ();
-use org::allbinary::input::motion::button::TouchButtonFactory ();
+# lazy: use org::allbinary::game::input::event::DownGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::event::UpGameKeyEventHandler ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::math::RectangleCollisionUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::input::motion::button::BasicTouchInputFactory ();
+# lazy: use org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenFactory ();
+# lazy: use org::allbinary::input::motion::button::ReleaseHelper ();
+# lazy: use org::allbinary::input::motion::button::MultitouchReleaseHelper ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonFactory ();
 
 1;
 

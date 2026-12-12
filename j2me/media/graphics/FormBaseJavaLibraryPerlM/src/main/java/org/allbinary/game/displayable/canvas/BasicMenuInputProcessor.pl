@@ -22,14 +22,14 @@ use parent -norequire,'org::allbinary::game::input::PlayerGameInput','org::allbi
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{motionGestureEventList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{motionGestureEventList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{canvas} = ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS'));
 }
 
 
 sub new {
     my ($class, $gameKeyEventList, $playerInputId, $gameCanvas) = @_;
-    my $self = $class->SUPER::new($gameKeyEventList, 'org::allbinary::util::BasicArrayListD'->new(), $playerInputId);
+    my $self = $class->SUPER::new($gameKeyEventList, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
     _init_fields($self);
         # super(...) made $self above
         $self->{canvas} = $gameCanvas;
@@ -72,14 +72,14 @@ sub processInputList {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
+# lazy: use javax::microedition::lcdui::Canvas ();
 use javax::microedition::lcdui::NullCanvas ();
 use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
 use org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

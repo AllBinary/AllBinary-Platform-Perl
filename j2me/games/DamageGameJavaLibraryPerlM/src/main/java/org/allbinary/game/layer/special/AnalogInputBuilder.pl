@@ -36,41 +36,41 @@ sub getInstance {
 
 sub disable {
     my ($self, $inputProcessorArray, $collidableDestroyableDamageableLayer) = @_;
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = 'org::allbinary::game::layer::special::SpecialUpGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = 'org::allbinary::game::layer::special::SpecialDownGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = 'org::allbinary::game::layer::special::SpecialRightGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = 'org::allbinary::game::layer::special::SpecialLeftGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = 'org::allbinary::game::layer::special::Special1GameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM5 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM5'))] = 'org::allbinary::game::layer::special::Special3GameInputProcessor'->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialUpGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialUpGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialDownGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialDownGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialRightGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialRightGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialLeftGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialLeftGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::Special1GameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::Special1GameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM5 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM5'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::Special3GameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::Special3GameInputProcessor'))->new($collidableDestroyableDamageableLayer);
 }
 
 
 sub enable {
     my ($self, $inputProcessorArray, $collidableDestroyableDamageableLayer) = @_;
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = 'org::allbinary::game::layer::special::SpecialAnalogUpGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = 'org::allbinary::game::layer::special::SpecialAnalogDownGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = 'org::allbinary::game::layer::special::SpecialAnalogRightGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = 'org::allbinary::game::layer::special::SpecialAnalogLeftGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = 'org::allbinary::game::layer::special::SpecialAnalogLeftTriggerGameInputProcessor'->new($collidableDestroyableDamageableLayer);
-        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM5 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM5'))] = 'org::allbinary::game::layer::special::SpecialAnalogRightTriggerGameInputProcessor'->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialAnalogUpGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialAnalogUpGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialAnalogDownGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialAnalogDownGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialAnalogRightGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialAnalogRightGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialAnalogLeftGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialAnalogLeftGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialAnalogLeftTriggerGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialAnalogLeftTriggerGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
+        $inputProcessorArray->[($javax::microedition::lcdui::Canvas::KEY_NUM5 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM5'))] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialAnalogRightTriggerGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialAnalogRightTriggerGameInputProcessor'))->new($collidableDestroyableDamageableLayer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::input::GameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialUpGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialDownGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialRightGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialLeftGameInputProcessor ();
-use org::allbinary::game::layer::special::Special1GameInputProcessor ();
-use org::allbinary::game::layer::special::Special3GameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialAnalogUpGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialAnalogDownGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialAnalogRightGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialAnalogLeftGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialAnalogLeftTriggerGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialAnalogRightTriggerGameInputProcessor ();
+# lazy: use org::allbinary::game::input::GameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialUpGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialDownGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialRightGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialLeftGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::Special1GameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::Special3GameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialAnalogUpGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialAnalogDownGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialAnalogRightGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialAnalogLeftGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialAnalogLeftTriggerGameInputProcessor ();
+# lazy: use org::allbinary::game::layer::special::SpecialAnalogRightTriggerGameInputProcessor ();
 
 1;
 

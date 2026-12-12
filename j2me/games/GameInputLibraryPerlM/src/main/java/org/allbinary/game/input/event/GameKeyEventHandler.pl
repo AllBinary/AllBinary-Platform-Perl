@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{pressGameKeyEventHandler} = 'org::allbinary::game::input::event::PressGameKeyEventHandler'->getInstance();
-    $self->{upGameKeyEventHandler} = 'org::allbinary::game::input::event::UpGameKeyEventHandler'->getInstance();
-    $self->{downGameKeyEventHandler} = 'org::allbinary::game::input::event::DownGameKeyEventHandler'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{pressGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::PressGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::PressGameKeyEventHandler'))->getInstance();
+    $self->{upGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::UpGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::UpGameKeyEventHandler'))->getInstance();
+    $self->{downGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::DownGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::DownGameKeyEventHandler'))->getInstance();
 }
 
 sub new {
@@ -80,12 +80,12 @@ sub removeListener {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::input::event::PressGameKeyEventHandler ();
-use org::allbinary::game::input::event::UpGameKeyEventHandler ();
-use org::allbinary::game::input::event::DownGameKeyEventHandler ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::event::PressGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::UpGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::DownGameKeyEventHandler ();
 
 1;
 

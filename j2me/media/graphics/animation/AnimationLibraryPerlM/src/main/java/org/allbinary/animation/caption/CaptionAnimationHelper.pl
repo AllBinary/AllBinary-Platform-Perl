@@ -22,10 +22,10 @@ use parent -norequire,'org::allbinary::animation::caption::CaptionAnimationHelpe
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(620);
-    $self->{textAnimation} = 'org::allbinary::animation::text::TextAnimation'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+    $self->{timeHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(620);
+    $self->{textAnimation} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextAnimation'} // java::lang::Object::jload('org::allbinary::animation::text::TextAnimation'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
     $self->{captionAnimation} = undef unless exists $self->{captionAnimation};
-    $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+    $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
 }
 
 
@@ -33,7 +33,7 @@ sub new {
     my ($class, $captionAnimation, $captionDx, $captionDy, $dx, $dy) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{captionAnimation} = 'org::allbinary::animation::caption::CaptionAnimation'->new($captionAnimation, $self->{textAnimation}, $captionDx, $captionDy, $dx, $dy);
+        $self->{captionAnimation} = ($java::lang::Object::jloaded{'org::allbinary::animation::caption::CaptionAnimation'} // java::lang::Object::jload('org::allbinary::animation::caption::CaptionAnimation'))->new($captionAnimation, $self->{textAnimation}, $captionDx, $captionDy, $dx, $dy);
     return $self;
 }
 
@@ -53,8 +53,8 @@ sub isShowing {
 sub tick {
     my ($self) = @_;
     return $self->SUPER::tick(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::tick');
-        if ($self->{timeHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
-            $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+        if ($self->{timeHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
+            $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
         }
 }
 
@@ -76,17 +76,17 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::animation::text::TextAnimation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::animation::text::TextAnimation ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 use org::allbinary::animation::caption::CaptionAnimationHelperBase ();
-use org::allbinary::animation::caption::CaptionAnimation ();
+# lazy: use org::allbinary::animation::caption::CaptionAnimation ();
 
 1;
 

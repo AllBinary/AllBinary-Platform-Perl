@@ -27,7 +27,7 @@ sub onMotionGestureCompleted {
     die "abstract method onMotionGestureCompleted";
 }
 
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

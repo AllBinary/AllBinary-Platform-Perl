@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::paint::ColorFillBasePaintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
 }
 
 
@@ -43,9 +43,9 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 use org::allbinary::game::paint::ColorFillBasePaintable ();
 
 1;

@@ -80,7 +80,7 @@ sub add {
 
 sub getUserName {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -91,7 +91,7 @@ sub isEnabled {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

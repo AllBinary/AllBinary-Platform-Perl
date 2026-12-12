@@ -20,7 +20,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $LOG, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::log::Log'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) };
+tie our $LOG, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}) };
 
 sub new {
     my ($class) = @_;
@@ -31,9 +31,9 @@ sub new {
 
 sub getInstanceD {
     my ($class) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $nullUtil = 'org::allbinary::logic::NullUtil'->getInstance();
-        return 'org::allbinary::logic::communication::log::Log'->new($stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT}, $stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT});
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+        my $nullUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT}, $stringUtil->{EMPTY_STRING}, $nullUtil->{NULL_OBJECT});
 }
 
 
@@ -50,9 +50,9 @@ sub getInstanceF {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::Log ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::Log ();
 
 1;
 

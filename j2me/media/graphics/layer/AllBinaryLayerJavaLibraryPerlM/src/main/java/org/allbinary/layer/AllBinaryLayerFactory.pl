@@ -37,15 +37,15 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::layer::AllBinaryLayer'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{rectangle}, 'org::allbinary::view::ViewPosition'->getInstanceD());
+        return ($java::lang::Object::jloaded{'org::allbinary::layer::AllBinaryLayer'} // java::lang::Object::jload('org::allbinary::layer::AllBinaryLayer'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{rectangle}, ($java::lang::Object::jloaded{'org::allbinary::view::ViewPosition'} // java::lang::Object::jload('org::allbinary::view::ViewPosition'))->getInstanceD());
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::view::ViewPosition ();
 use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

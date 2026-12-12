@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,32 +44,32 @@ sub new {
 sub getOperatingSystemInstance {
     my ($self) = @_;
         try {
-            my $operatingSystems = 'org::allbinary::logic::system::os::OperatingSystems'->getInstance();
-            my $osName = 'org::allbinary::logic::system::os::SystemProperties'->getInstance()->getName();
+            my $operatingSystems = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystems'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystems'))->getInstance();
+            my $osName = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::SystemProperties'} // java::lang::Object::jload('org::allbinary::logic::system::os::SystemProperties'))->getInstance()->getName();
             my $operatingSystemInterface = undef;
             if (($osName cmp $operatingSystems->{WINDOWS_NT}) == 0) {
-                $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
             } elsif (($osName cmp $operatingSystems->{WINDOWS_10}) == 0) {
-                $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
             } elsif (($osName cmp $operatingSystems->{WINDOWS_11}) == 0) {
-                $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
             } elsif (($osName cmp $operatingSystems->{WINDOWS2000}) == 0) {
-                $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
             } elsif (($osName cmp $operatingSystems->{WINDOWS_XP}) == 0) {
-                $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
             } elsif (($osName cmp $operatingSystems->{WINDOWS_VISTA}) == 0) {
-                $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
             } else {
                 if ($operatingSystems->isUnknownSpecificOSAllowed()) {
-                    $operatingSystemInterface = 'org::allbinary::logic::system::os::windows::WindowsOS'->new();
+                    $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
                 } else {
                     die ("Specific Windows OS Not Supported: " . $osName);
                 }
             }
             return $operatingSystemInterface;
         } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{FACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             return ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
@@ -78,15 +78,15 @@ sub getOperatingSystemInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
 use org::allbinary::logic::system::os::NoOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystems ();
-use org::allbinary::logic::system::os::SystemProperties ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::os::windows::WindowsOS ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystems ();
+# lazy: use org::allbinary::logic::system::os::SystemProperties ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::os::windows::WindowsOS ();
 
 1;
 

@@ -84,9 +84,9 @@ sub getFontWidths {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::image::opengles::OpenGLESImage ();
 use org::allbinary::emulator::device::TrueTypeFontUtilBase ();
 

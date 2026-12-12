@@ -23,20 +23,20 @@ use parent -norequire,'org::allbinary::layer::AllBinaryLayer','org::allbinary::v
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
-    $self->{RED} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED};
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
+    $self->{RED} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED};
     $self->{paintable} = __PACKAGE__->createPaintable();
-    $self->{gameKeyEventList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{gameKeyEventList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
 sub createPaintable {
     my ($class) = @_;
         if (($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
-            return 'org::allbinary::game::layer::SWTBlackPaintable'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::game::layer::SWTBlackPaintable'} // java::lang::Object::jload('org::allbinary::game::layer::SWTBlackPaintable'))->new();
         }
-        return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 
@@ -89,7 +89,7 @@ sub processTick {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -105,7 +105,7 @@ sub onViewPositionChangeEvent {
 sub onChangeEvent {
     my ($self, $layerManagerEvent) = @_;
     return $self->SUPER::onChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::view::event::ViewPositionEvent'))) && __PACKAGE__->can('SUPER::onChangeEvent');
-        if ('org::allbinary::game::layer::GameLayerUtil'->isOnScreen($self)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::game::layer::GameLayerUtil'} // java::lang::Object::jload('org::allbinary::game::layer::GameLayerUtil'))->isOnScreen($self)) {
             $self->setVisible(1);
         } else {
             $self->setVisible(0);
@@ -147,29 +147,29 @@ sub setHeight {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
 use org::allbinary::image::opengles::OpenGLSurfaceChangedInterface ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::view::event::ViewPositionEvent ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::view::event::ViewPositionEvent ();
 use org::allbinary::view::event::ViewPositionEventListenerInterface ();
 use org::allbinary::game::layer::SWTUtil ();
-use org::allbinary::game::layer::SWTBlackPaintable ();
-use org::allbinary::game::layer::GameLayerUtil ();
+# lazy: use org::allbinary::game::layer::SWTBlackPaintable ();
+# lazy: use org::allbinary::game::layer::GameLayerUtil ();
 
 1;
 

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{MAX_NUMBER_OF_PLAYERS} = 6;
     $self->{MAX_FAST_DEVICEID} = 65;
     $self->{deviceIdToplayerId} = [(0) x ($self->{MAX_FAST_DEVICEID})];
@@ -75,12 +75,12 @@ sub getPlayerForDevice {
         if ($deviceId < $self->{MAX_FAST_DEVICEID}) {
             $self->{deviceIdToplayerId}->[$deviceId] = $index;
         } else {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" beyond fast Id list")), $self, "getPlayerForDevice");
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" beyond fast Id list")), $self, "getPlayerForDevice");
         }
         $self->{playerIdToDeviceId}->[$index] = $deviceId;
-        'org::allbinary::game::input::analog::AnalogLocationInputFactory'->getInstance()->addPlayer($self->{totalDevicesMapped});
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::analog::AnalogLocationInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::analog::AnalogLocationInputFactory'))->getInstance()->addPlayer($self->{totalDevicesMapped});
         $self->{totalDevicesMapped}++;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" at: ")->appendint($index)->append(" Total: ")->appendint($self->{totalDevicesMapped})), $self, "getPlayerForDevice");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" at: ")->appendint($index)->append(" Total: ")->appendint($self->{totalDevicesMapped})), $self, "getPlayerForDevice");
         return unpack('l', pack('L', ($index) & 0xffffffff));
 }
 
@@ -105,14 +105,14 @@ sub isPlayerInPlay {
 
 sub setPlayerInPlay {
     my ($self, $playerInputId) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Setting PlayerInPlay with playerInputId: ")->appendint($playerInputId)), $self, "setPlayerInPlay");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Setting PlayerInPlay with playerInputId: ")->appendint($playerInputId)), $self, "setPlayerInPlay");
         $self->{playersInPlay}->[$playerInputId] = 1;
 }
 
 
 sub setPlayerOutOfPlay {
     my ($self, $playerInputId) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Setting PlayerOutOfPlay with playerInputId: ")->appendint($playerInputId)), $self, "setPlayerOutOfPlay");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Setting PlayerOutOfPlay with playerInputId: ")->appendint($playerInputId)), $self, "setPlayerOutOfPlay");
         $self->{playersInPlay}->[$playerInputId] = 0;
 }
 
@@ -124,9 +124,9 @@ sub getPlayersInPlay {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::analog::AnalogLocationInputFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::game::input::analog::AnalogLocationInputFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::input::gyro::SensorGameUpdateProcessor';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{accelerometerSensorUpdateProcessor} = 'org::allbinary::input::gyro::AccelerometerSensorUpdateProcessor'->new();
-    $self->{gyroSensorUpdateProcessor} = 'org::allbinary::input::gyro::GyroSensorUpdateProcessor'->new();
+    $self->{accelerometerSensorUpdateProcessor} = ($java::lang::Object::jloaded{'org::allbinary::input::gyro::AccelerometerSensorUpdateProcessor'} // java::lang::Object::jload('org::allbinary::input::gyro::AccelerometerSensorUpdateProcessor'))->new();
+    $self->{gyroSensorUpdateProcessor} = ($java::lang::Object::jloaded{'org::allbinary::input::gyro::GyroSensorUpdateProcessor'} // java::lang::Object::jload('org::allbinary::input::gyro::GyroSensorUpdateProcessor'))->new();
 }
 
 sub new {
@@ -49,10 +49,10 @@ sub sendNotifications {
 }
 
 use java::lang::Object ();
-use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::canvas::Processor ();
 use org::allbinary::input::gyro::SensorGameUpdateProcessor ();
-use org::allbinary::input::gyro::AccelerometerSensorUpdateProcessor ();
-use org::allbinary::input::gyro::GyroSensorUpdateProcessor ();
+# lazy: use org::allbinary::input::gyro::AccelerometerSensorUpdateProcessor ();
+# lazy: use org::allbinary::input::gyro::GyroSensorUpdateProcessor ();
 
 1;
 

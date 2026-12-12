@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::system::security::crypt::jcehelper
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{byteUtil} = 'org::allbinary::logic::java::byteutil::ByteUtil'->getInstance();
+    $self->{byteUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::byteutil::ByteUtil'} // java::lang::Object::jload('org::allbinary::logic::java::byteutil::ByteUtil'))->getInstance();
     $self->{cipher} = undef unless exists $self->{cipher};
     $self->{secretKey} = undef unless exists $self->{secretKey};
     $self->{key} = undef unless exists $self->{key};
@@ -74,7 +74,7 @@ sub mutilate {
 use java::lang::Object ();
 # use javax::crypto::Cipher ();
 # use javax::crypto::SecretKey ();
-use org::allbinary::logic::java::byteutil::ByteUtil ();
+# lazy: use org::allbinary::logic::java::byteutil::ByteUtil ();
 use org::allbinary::logic::system::security::crypt::jcehelper::BaseSecretComposite ();
 
 1;

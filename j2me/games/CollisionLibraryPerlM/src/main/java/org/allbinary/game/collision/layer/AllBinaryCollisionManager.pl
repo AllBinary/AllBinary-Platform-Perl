@@ -61,10 +61,10 @@ sub collide {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::collision::CollidableBaseBehavior ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::layer::LayerManager ();
+# lazy: use org::allbinary::game::collision::CollidableBaseBehavior ();
+# lazy: use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::layer::LayerManager ();
 
 1;
 

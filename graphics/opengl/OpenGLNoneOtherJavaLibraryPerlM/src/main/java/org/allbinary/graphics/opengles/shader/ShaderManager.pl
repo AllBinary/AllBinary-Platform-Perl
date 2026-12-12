@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::op
 sub _init_fields {
     my ($self) = @_;
     $self->{LOAD_SHADER} = "loadShader";
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{GL_VERTEX_SHADER} = 0 unless exists $self->{GL_VERTEX_SHADER};
     $self->{GL_FRAGMENT_SHADER} = 0 unless exists $self->{GL_FRAGMENT_SHADER};
 }
@@ -59,9 +59,9 @@ sub loadShader {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

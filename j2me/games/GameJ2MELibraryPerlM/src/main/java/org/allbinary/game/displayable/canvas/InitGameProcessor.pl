@@ -39,16 +39,16 @@ sub new {
 sub process {
     my ($self) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
-        if ('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance()->isInGame()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance()->isInGame()) {
             $self->{gameCanvas}->setProcessGameProcessorInit();
         }
 }
 
 use java::lang::Object ();
 use org::allbinary::canvas::Processor ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

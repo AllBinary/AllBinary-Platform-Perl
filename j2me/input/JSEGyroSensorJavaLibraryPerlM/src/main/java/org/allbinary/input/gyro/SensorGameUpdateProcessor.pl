@@ -59,7 +59,7 @@ sub sendNotifications {
 
 sub isAnySensor {
     my ($self) = @_;
-        if (java::lang::Object::jsame($self->{inputSensor}, 'org::allbinary::input::NoAllBinarySensor'->getInstance())
+        if (java::lang::Object::jsame($self->{inputSensor}, ($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance())
             ) {
             return 0;
         } else {
@@ -70,17 +70,17 @@ sub isAnySensor {
 
 sub setNoSensors {
     my ($self) = @_;
-        'org::allbinary::input::gyro::GyroSensorFactory'->getInstance()->setCompleteMotionGestureInputEventListener('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'->getInstance());
-        'org::allbinary::input::accelerometer::AccelerometerSensorFactory'->getInstance()->setCompleteMotionGestureInputEventListener('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'->getInstance());
-        $self->setInputSensor('org::allbinary::input::NoAllBinarySensor'->getInstance());
+        ($java::lang::Object::jloaded{'org::allbinary::input::gyro::GyroSensorFactory'} // java::lang::Object::jload('org::allbinary::input::gyro::GyroSensorFactory'))->getInstance()->setCompleteMotionGestureInputEventListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'))->getInstance());
+        ($java::lang::Object::jloaded{'org::allbinary::input::accelerometer::AccelerometerSensorFactory'} // java::lang::Object::jload('org::allbinary::input::accelerometer::AccelerometerSensorFactory'))->getInstance()->setCompleteMotionGestureInputEventListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'))->getInstance());
+        $self->setInputSensor(($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener ();
-use org::allbinary::input::AllBinarySensor ();
-use org::allbinary::input::NoAllBinarySensor ();
-use org::allbinary::input::accelerometer::AccelerometerSensorFactory ();
-use org::allbinary::input::gyro::GyroSensorFactory ();
+# lazy: use org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener ();
+# lazy: use org::allbinary::input::AllBinarySensor ();
+# lazy: use org::allbinary::input::NoAllBinarySensor ();
+# lazy: use org::allbinary::input::accelerometer::AccelerometerSensorFactory ();
+# lazy: use org::allbinary::input::gyro::GyroSensorFactory ();
 
 1;
 

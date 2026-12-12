@@ -29,13 +29,13 @@ sub new {
 
 sub removeAllListeners {
     my ($class) = @_;
-        'org::allbinary::game::input::event::UpGameKeyEventHandler'->getInstance()->removeAllListeners();
-        'org::allbinary::game::input::event::DownGameKeyEventHandler'->getInstance()->removeAllListeners();
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::UpGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::UpGameKeyEventHandler'))->getInstance()->removeAllListeners();
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::DownGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::DownGameKeyEventHandler'))->getInstance()->removeAllListeners();
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::event::DownGameKeyEventHandler ();
-use org::allbinary::game::input::event::UpGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::DownGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::UpGameKeyEventHandler ();
 
 1;
 

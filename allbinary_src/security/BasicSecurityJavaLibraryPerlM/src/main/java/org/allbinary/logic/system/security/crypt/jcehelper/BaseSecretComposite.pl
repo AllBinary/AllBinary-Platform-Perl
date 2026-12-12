@@ -31,19 +31,19 @@ sub new {
 # throws Exception
 sub encrypt {
     my ($self, $array) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
 }
 
 
 # throws Exception
 sub decrypt {
     my ($self, $array) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

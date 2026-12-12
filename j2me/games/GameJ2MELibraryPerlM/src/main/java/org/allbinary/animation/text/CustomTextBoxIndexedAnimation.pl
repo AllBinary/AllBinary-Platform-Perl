@@ -23,15 +23,15 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimation','org::allbin
 sub _init_fields {
     my ($self) = @_;
     $self->{customTextBox} = undef unless exists $self->{customTextBox};
-    $self->{lastText} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{INIT_STRING};
+    $self->{lastText} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{INIT_STRING};
     $self->{hasChanged} = 1;
-    $self->{textChangeListener} = 'org::allbinary::animation::text::TextChangeListener'->getInstance();
+    $self->{textChangeListener} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextChangeListener'} // java::lang::Object::jload('org::allbinary::animation::text::TextChangeListener'))->getInstance();
 }
 
 
 sub new {
     my ($class, $customTextBox) = @_;
-    my $self = $class->SUPER::new('org::allbinary::animation::AnimationBehavior'->getInstance());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
     _init_fields($self);
         # super(...) made $self above
         $self->{customTextBox} = $customTextBox;
@@ -66,7 +66,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{textChangeListener}->onMeasure();
-        $self->{textChangeListener} = 'org::allbinary::animation::text::TextChangeListener'->getInstance();
+        $self->{textChangeListener} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextChangeListener'} // java::lang::Object::jload('org::allbinary::animation::text::TextChangeListener'))->getInstance();
 }
 
 
@@ -122,17 +122,17 @@ sub getWidth {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::IndexedAnimation ();
 use org::allbinary::game::input::event::RawKeyEventListener ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::form::item::CustomTextBox ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::form::item::CustomTextBox ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::animation::text::TextInterface ();
-use org::allbinary::animation::text::TextChangeListener ();
+# lazy: use org::allbinary::animation::text::TextChangeListener ();
 
 1;
 

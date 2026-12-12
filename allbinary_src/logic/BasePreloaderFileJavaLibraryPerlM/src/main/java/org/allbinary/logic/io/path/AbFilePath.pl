@@ -23,10 +23,10 @@ use parent -norequire,'org::allbinary::logic::io::path::AbPath';
 
 sub new {
     my ($class, $aPath) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         # super(...) made $self above
-        my $pathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-        my $abPathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
+        my $pathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+        my $abPathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::PathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::path::PathUtil'))->getInstance();
         $self->{schema} = $self->getSchema($aPath);
         $self->setName($pathData->getNameFromPath($aPath));
         $self->setPath($abPathUtil->adjust($self->getPathFromPath(java::lang::Object::jstring($abPathUtil->removeNameFromPath($aPath)))));
@@ -34,10 +34,10 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::PathUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::PathUtil ();
 
 1;
 

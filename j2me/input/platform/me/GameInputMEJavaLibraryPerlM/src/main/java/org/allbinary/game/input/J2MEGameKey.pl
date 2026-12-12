@@ -27,7 +27,7 @@ sub new {
         # super(...) made $self above
         my $id = $self->getId();
         if ($id >= 0) {
-            my $inputFactory = 'org::allbinary::game::input::InputFactory'->getInstance();
+            my $inputFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance();
             $inputFactory->add($id, $self);
         }
     return $self;
@@ -37,25 +37,25 @@ sub new {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("J2MEGameKey: ")->append($self->SUPER::toString()));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("J2MEGameKey: ")->append($self->SUPER::toString()));
 }
 
 
 sub getString {
     my ($class, $keyCode) = @_;
-        my $input = 'org::allbinary::game::input::InputFactory'->getInstance()->getInstanceById($keyCode);
+        my $input = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->getInstanceById($keyCode);
         if (defined($input)) {
             return $input->getName();
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::InputFactory ();
 
 1;
 

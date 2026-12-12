@@ -41,14 +41,14 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $abPathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $abPathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
         $stringBuffer->append("data");
         $stringBuffer->append($abPathData->{SEPARATOR});
         $self->{DATA_PATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{DATA_PATH});
-        $stringBuffer->append('org::allbinary::string::CommonStrings'->getInstance()->{INIT});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{INIT});
         $stringBuffer->append($abPathData->{SEPARATOR});
         $self->{INIT_PATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
@@ -71,9 +71,9 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

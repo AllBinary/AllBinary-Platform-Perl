@@ -41,8 +41,8 @@ sub new {
     _init_fields($self);
         if ($speed < $self->{MAX} && $speed != 0 && !($org::allbinary::game::combat::weapon::WeaponProperties::messageSent)) {
             my $MESSAGE = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ";
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($MESSAGE)->appendlong($speed)), $self, $commonStrings->{CONSTRUCTOR});
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($MESSAGE)->appendlong($speed)), $self, $commonStrings->{CONSTRUCTOR});
             $org::allbinary::game::combat::weapon::WeaponProperties::messageSent = 1;
         }
         $self->setReloadTime($reloadTime);
@@ -114,7 +114,7 @@ sub toStringArray {
     return $self->SUPER::toStringArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toStringArray');
         my $index = 0;
         my $stringArray = [(undef) x (3)];
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint(int($self->getDamage())));
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint(int($self->getRange())));
@@ -127,22 +127,22 @@ sub toStringArray {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint(int($self->getDamage()));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint(int($self->getRange()));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RELOAD)->appendlong($self->getReloadTime());
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::combat::weapon::SimpleWeaponProperties ();
 
 1;

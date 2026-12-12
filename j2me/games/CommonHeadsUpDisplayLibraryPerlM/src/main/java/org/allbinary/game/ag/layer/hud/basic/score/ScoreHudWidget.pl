@@ -24,7 +24,7 @@ use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::NumberString
 # throws Exception
 sub getInstance {
     my ($class, $maxscore, $location, $direction) = @_;
-        return 'org::allbinary::game::ag::layer::hud::basic::score::ScoreHudWidget'->new($maxscore, $location, $direction, 2, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREY});
+        return 'org::allbinary::game::ag::layer::hud::basic::score::ScoreHudWidget'->new($maxscore, $location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
 }
 
 
@@ -46,11 +46,11 @@ sub updateMeasurement {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

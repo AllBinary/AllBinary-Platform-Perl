@@ -23,16 +23,16 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NONE} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING});
-    $self->{BEAM} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("BEAM");
-    $self->{MINE} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("MINE");
-    $self->{PROJECTILE} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("PROJECTILE");
-    $self->{ENHANCEMENT} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("Enhancement");
-    $self->{MORPH} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("Morph");
-    $self->{PART} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("Part");
-    $self->{HEAL} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("Heal");
-    $self->{LIFE} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("Life");
-    $self->{POINTS} = 'org::allbinary::game::layer::pickup::PickedUpLayerType'->new("Points");
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING});
+    $self->{BEAM} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("BEAM");
+    $self->{MINE} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("MINE");
+    $self->{PROJECTILE} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("PROJECTILE");
+    $self->{ENHANCEMENT} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("Enhancement");
+    $self->{MORPH} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("Morph");
+    $self->{PART} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("Part");
+    $self->{HEAL} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("Heal");
+    $self->{LIFE} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("Life");
+    $self->{POINTS} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerType'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerType'))->new("Points");
 }
 
 sub new {
@@ -50,8 +50,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::layer::pickup::PickedUpLayerType ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerType ();
 
 1;
 

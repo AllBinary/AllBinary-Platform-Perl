@@ -35,9 +35,9 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
+# lazy: use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
 
 1;
 

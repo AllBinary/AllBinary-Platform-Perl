@@ -26,19 +26,19 @@ our $MORE_THAN_TWO_IN_LIST_AND = ", and ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{basicColorFactory} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-    $self->{NONE} = 'org::allbinary::game::input::GameKeyFactory'->getInstance()->{NONE};
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{basicColorFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance()->{NONE};
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{gameInputMappingArray} = undef unless exists $self->{gameInputMappingArray};
     $self->{keyMappingArray} = [(undef) x (0)];
-    $self->{actionBasicColor} = 'org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ZERO_ARRAY};
+    $self->{actionBasicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ZERO_ARRAY};
     $self->{inputBasicColorArray} = [map { [(undef) x (0)] } 1 .. (0)];
     $self->{selectedBasicColor} = undef unless exists $self->{selectedBasicColor};
-    $self->{updateMyFontProperties} = 'org::allbinary::game::paint::help::UpdateMyFontProperties'->new();
+    $self->{updateMyFontProperties} = ($java::lang::Object::jloaded{'org::allbinary::game::paint::help::UpdateMyFontProperties'} // java::lang::Object::jload('org::allbinary::game::paint::help::UpdateMyFontProperties'))->new();
 }
 
 
@@ -64,9 +64,9 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        my $updateMyFontProperties = 'org::allbinary::game::paint::help::UpdateMyFontProperties'->new();
+        my $updateMyFontProperties = ($java::lang::Object::jloaded{'org::allbinary::game::paint::help::UpdateMyFontProperties'} // java::lang::Object::jload('org::allbinary::game::paint::help::UpdateMyFontProperties'))->new();
         $updateMyFontProperties->{charHeight} = $font->getHeight();
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $inputInfo = $self->{inputInfo};
         my $size = scalar(@{$inputInfo});
         $updateMyFontProperties->{actionStringArray} = [(undef) x ($size)];
@@ -121,9 +121,9 @@ sub updateMeasurement {
 sub update {
     my ($self, $selectedGameKey, $selectedInput) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::update');
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append("selected GameKey: ")->append($self->{stringUtil}->toString($selectedGameKey))->append(" Input: ")->append($self->{stringUtil}->toString($selectedInput))), $self, $self->{commonStrings}->{UPDATE});
-        my $gameKeyMapping = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append("selected GameKey: ")->append($self->{stringUtil}->toString($selectedGameKey))->append(" Input: ")->append($self->{stringUtil}->toString($selectedInput))), $self, $self->{commonStrings}->{UPDATE});
+        my $gameKeyMapping = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance();
         my $size = scalar(@{$self->{gameInputMappingArray}});
         my $keyInfo = [(undef) x ($size)];
         my $keyMappingArray = [(undef) x ($size)];
@@ -169,7 +169,7 @@ sub update {
 sub get {
     my ($self, $keyList) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::get');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $key = undef;
         my $size = $keyList->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -232,27 +232,27 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::GameKey ();
-use org::allbinary::game::input::GameKeyFactory ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
-use org::allbinary::game::input::mapping::GameInputMapping ();
-use org::allbinary::game::input::mapping::PersistentInputMapping ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorUtil ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::input::GameKey ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use org::allbinary::game::input::mapping::GameInputMapping ();
+# lazy: use org::allbinary::game::input::mapping::PersistentInputMapping ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::paint::help::HelpPaintable ();
-use org::allbinary::game::paint::help::UpdateMyFontProperties ();
+# lazy: use org::allbinary::game::paint::help::UpdateMyFontProperties ();
 
 1;
 

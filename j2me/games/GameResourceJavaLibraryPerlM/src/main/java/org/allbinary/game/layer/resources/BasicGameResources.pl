@@ -19,13 +19,13 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $stringBuffer, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringMaker'->new() };
+tie our $stringBuffer, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new() };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{RESOURCE} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{RESOURCE_DESTROY} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{RESOURCE} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{RESOURCE_DESTROY} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -40,14 +40,14 @@ sub new {
 sub init {
     my ($self, $ROOT, $SIZE) = @_;
         try {
-            my $scale = int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SCALE}->getValue());
+            my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue());
             if ($scale > 1 && $scale - 1 < scalar(@{$SIZE})) {
                 $self->append($ROOT, $SIZE->[$scale - 1]);
             } else {
-                die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Invalid Value: ")->appendint($scale)));
+                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Invalid Value: ")->appendint($scale)));
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
         }
 }
@@ -75,17 +75,17 @@ sub append {
 # throws Exception
 sub getString {
     my ($self) = @_;
-        return 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getName();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'} // java::lang::Object::jload('org::allbinary::game::layer::resources::GameGraphicsResourceUtil'))->getInstance()->getName();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
 
 1;
 

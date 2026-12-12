@@ -27,7 +27,7 @@ sub new {
 sub getLabel {
     my ($self) = @_;
     return $self->SUPER::getLabel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLabel');
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -40,7 +40,7 @@ sub setLabel {
 sub getString {
     my ($self) = @_;
     return $self->SUPER::getString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getString');
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -75,11 +75,11 @@ sub setForegroundBasicColorP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Font ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
 use org::allbinary::graphics::form::item::ABTextItem ();
 
 1;

@@ -54,7 +54,7 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
 

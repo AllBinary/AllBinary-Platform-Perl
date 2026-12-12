@@ -30,13 +30,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::ag::layer::pickup::health::HealLayer'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::health::HealLayer'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::health::HealLayer'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::game::ag::layer::pickup::health::HealLayer ();
+# lazy: use org::allbinary::game::ag::layer::pickup::health::HealLayer ();
 
 1;
 

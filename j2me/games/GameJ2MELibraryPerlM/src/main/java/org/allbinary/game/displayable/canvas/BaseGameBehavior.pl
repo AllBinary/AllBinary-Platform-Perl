@@ -38,7 +38,7 @@ sub getInstance {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        my $gameAdState = 'org::allbinary::business::advertisement::GameAdStateFactory'->getInstance()->getCurrentInstance();
+        my $gameAdState = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::GameAdStateFactory'} // java::lang::Object::jload('org::allbinary::business::advertisement::GameAdStateFactory'))->getInstance()->getCurrentInstance();
         $gameAdState->playingAdState();
 }
 
@@ -46,9 +46,9 @@ sub init {
 sub pause {
     my ($self, $allBinaryGameCanvas) = @_;
     return $self->SUPER::pause(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::pause');
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AS_GAME_THREAD})) {
-            my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        if ($features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL_AS_GAME_THREAD})) {
+            my $currentDisplayableFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance();
             $currentDisplayableFactory->setRunnable($allBinaryGameCanvas->{gamePauseRunnable});
         }
 }
@@ -57,8 +57,8 @@ sub pause {
 sub unPause {
     my ($self, $allBinaryGameCanvas) = @_;
     return $self->SUPER::unPause(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::unPause');
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AS_GAME_THREAD})) {
-            my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL_AS_GAME_THREAD})) {
+            my $currentDisplayableFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance();
             $currentDisplayableFactory->setRunnable($allBinaryGameCanvas->{gameRunnable});
             $currentDisplayableFactory->setDisplayable($allBinaryGameCanvas);
         }
@@ -129,12 +129,12 @@ sub setHighScore {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::advertisement::GameAdStateFactory ();
-use org::allbinary::game::GameAdState ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::CurrentDisplayableFactory ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::business::advertisement::GameAdStateFactory ();
+# lazy: use org::allbinary::game::GameAdState ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::opengles::CurrentDisplayableFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 use org::allbinary::game::displayable::canvas::DemoGameBehavior ();
 
 1;

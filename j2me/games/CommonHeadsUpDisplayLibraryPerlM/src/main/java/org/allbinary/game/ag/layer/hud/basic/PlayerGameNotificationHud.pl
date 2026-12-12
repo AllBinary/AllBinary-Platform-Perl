@@ -23,18 +23,18 @@ use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::notification
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{displayInfo} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
     $self->{circularIndexUtil} = undef unless exists $self->{circularIndexUtil};
-    $self->{gameNotification} = 'org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'->new();
-    $self->{permanentGameNotification} = 'org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'->new();
-    $self->{setAndRemoveProcessor} = 'org::allbinary::game::ag::layer::hud::basic::SetAndRemoveProcessor'->new($self);
-    $self->{nextUnremoveableProcessor} = 'org::allbinary::game::ag::layer::hud::basic::NextUnremoveableProcessor'->new($self);
-    $self->{processor} = 'org::allbinary::canvas::Processor'->getInstance();
+    $self->{gameNotification} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'))->new();
+    $self->{permanentGameNotification} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'))->new();
+    $self->{setAndRemoveProcessor} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::SetAndRemoveProcessor'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::SetAndRemoveProcessor'))->new($self);
+    $self->{nextUnremoveableProcessor} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::NextUnremoveableProcessor'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::NextUnremoveableProcessor'))->new($self);
+    $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
     $self->{PERMANENT_GAME_NOTIFICATION} = "Permanent Game Notification: ";
-    $self->{lastString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{lastString} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{string} = $self->{EMPTY_STRING};
     $self->{point} = ($org::allbinary::graphics::CustomGPoint::NULL_CUSTOM_POINT // java::lang::Object::jstatic('org::allbinary::graphics::CustomGPoint', 'NULL_CUSTOM_POINT'));
     $self->{width} = 0 unless exists $self->{width};
@@ -46,8 +46,8 @@ sub new {
     my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
     _init_fields($self);
         # super(...) made $self above
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(0);
-        my $gameNotificationEventHandler = 'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance();
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(0);
+        my $gameNotificationEventHandler = ($java::lang::Object::jloaded{'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::hud::event::GameNotificationEventHandler'))->getInstance();
         $gameNotificationEventHandler->removeAllListeners();
         $gameNotificationEventHandler->addListenerInterface($self);
     return $self;
@@ -62,10 +62,10 @@ sub updateMeasurement {
             my $font = $graphics->getFont();
             $self->{width} = $font->stringWidth($self->{string});
             $self->{processor}->process();
-            $self->{processor} = 'org::allbinary::canvas::Processor'->getInstance();
+            $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
         } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{UPDATE}, $e);
         }
 }
@@ -87,7 +87,7 @@ sub add {
         if ($permanent) {
             if ($self->{lastString} ne $string) {
                 $self->{lastString} = $string;
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PERMANENT_GAME_NOTIFICATION})->append($string)), $self, $self->{commonStrings}->{ADD});
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PERMANENT_GAME_NOTIFICATION})->append($string)), $self, $self->{commonStrings}->{ADD});
             }
             $self->{permanentGameNotification}->add($string, $seconds, $basicColor);
             $self->{circularIndexUtil}->setSize($self->{permanentGameNotification}->getSize());
@@ -102,7 +102,7 @@ sub processTick {
     my ($self) = @_;
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processTick');
         if ($self->{timeDelayHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
-            my $gameAdState = 'org::allbinary::business::advertisement::GameAdStateFactory'->getInstance()->getCurrentInstance();
+            my $gameAdState = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::GameAdStateFactory'} // java::lang::Object::jload('org::allbinary::business::advertisement::GameAdStateFactory'))->getInstance()->getCurrentInstance();
             if ($gameAdState->isShowingAtLocation($self->getLocation())) {
                 $self->{offsetY} = -54;
             } else {
@@ -186,29 +186,29 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::business::advertisement::GameAdStateFactory ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::game::GameAdState ();
-use org::allbinary::game::ag::layer::hud::basic::notification::GameNotification ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::business::advertisement::GameAdStateFactory ();
+# lazy: use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::game::GameAdState ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::notification::GameNotification ();
 use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
+# lazy: use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
 use org::allbinary::graphics::CustomGPoint ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::CircularIndexUtil ();
-use org::allbinary::game::ag::layer::hud::basic::SetAndRemoveProcessor ();
-use org::allbinary::game::ag::layer::hud::basic::NextUnremoveableProcessor ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::SetAndRemoveProcessor ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::NextUnremoveableProcessor ();
 
 1;
 

@@ -23,19 +23,19 @@ use parent -norequire,'org::allbinary::animation::SingletonAnimationInterfaceFac
 
 sub new {
     my ($class, $imageArray) = @_;
-    my $self = $class->SUPER::new('org::allbinary::animation::image::ImageArrayAnimation'->new($imageArray, 'org::allbinary::animation::AnimationBehavior'->getInstance()));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageArrayAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::ImageArrayAnimation'))->new($imageArray, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance()));
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::IndexedAnimation ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
 use org::allbinary::animation::SingletonAnimationInterfaceFactory ();
-use org::allbinary::image::IndexedAnimationToImageArrayUtil ();
-use org::allbinary::animation::image::ImageArrayAnimation ();
+# lazy: use org::allbinary::image::IndexedAnimationToImageArrayUtil ();
+# lazy: use org::allbinary::animation::image::ImageArrayAnimation ();
 
 1;
 

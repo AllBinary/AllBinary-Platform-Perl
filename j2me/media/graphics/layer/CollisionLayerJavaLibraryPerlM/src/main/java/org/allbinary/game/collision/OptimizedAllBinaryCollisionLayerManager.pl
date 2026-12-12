@@ -23,14 +23,14 @@ use parent -norequire,'org::allbinary::layer::LayerManager';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::layer::LayerManagerNoDebug'->getInstance());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::layer::LayerManagerNoDebug'} // java::lang::Object::jload('org::allbinary::layer::LayerManagerNoDebug'))->getInstance());
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
 use org::allbinary::layer::LayerManager ();
-use org::allbinary::layer::LayerManagerNoDebug ();
+# lazy: use org::allbinary::layer::LayerManagerNoDebug ();
 
 1;
 

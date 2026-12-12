@@ -11,10 +11,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::util:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NO_CACHE} = 'org::allbinary::logic::util::cache::CacheType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    $self->{CACHE} = 'org::allbinary::logic::util::cache::CacheType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    $self->{SET} = 'org::allbinary::logic::util::cache::CacheType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, "Set");
-    $self->{CACHE_VECTOR} = 'org::allbinary::logic::util::cache::CacheType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+    $self->{NO_CACHE} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheType'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+    $self->{CACHE} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheType'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+    $self->{SET} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheType'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, "Set");
+    $self->{CACHE_VECTOR} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheType'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 sub new {
@@ -32,8 +32,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::cache::CacheType ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::util::cache::CacheType ();
 
 1;
 

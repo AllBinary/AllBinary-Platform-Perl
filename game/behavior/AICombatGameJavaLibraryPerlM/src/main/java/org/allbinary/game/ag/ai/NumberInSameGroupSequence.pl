@@ -46,7 +46,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         $self->{NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO} = $smallIntegerSingletonFactory->getAt(100);
         $self->{NUMBER_ON_SAME_TEAM_SEQUENCE_ONE} = $smallIntegerSingletonFactory->getAt(101);
         $self->{NUMBER_ON_SAME_TEAM_SEQUENCE_TWO} = $smallIntegerSingletonFactory->getAt(102);
@@ -62,7 +62,7 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
 
 1;
 

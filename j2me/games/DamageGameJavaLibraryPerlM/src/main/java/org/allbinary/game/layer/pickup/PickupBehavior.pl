@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::game::layer::pickup::PickupBehaviorInterface';
 
-tie our $NULL_PICKUP_BEHAVIOR, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $NULL_PICKUP_BEHAVIOR, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{countedIndex} = 0 unless exists $self->{countedIndex};
     $self->{ownerLayerInterface} = undef unless exists $self->{ownerLayerInterface};
 }
@@ -31,9 +31,9 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR = 'org::allbinary::game::layer::pickup::PickupBehavior'->new('org::allbinary::game::layer::CollidableCompositeLayer'->getNullInstance(), 0);
+            $org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR = 'org::allbinary::game::layer::pickup::PickupBehavior'->new(($java::lang::Object::jloaded{'org::allbinary::game::layer::CollidableCompositeLayer'} // java::lang::Object::jload('org::allbinary::game::layer::CollidableCompositeLayer'))->getNullInstance(), 0);
         }
         return $org::allbinary::game::layer::pickup::PickupBehavior::NULL_PICKUP_BEHAVIOR;
 }
@@ -57,7 +57,7 @@ sub doPickup {
                 $pickupProcessorInterface->process($self->{ownerLayerInterface});
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "doPickup", $e);
         }
 }
@@ -68,7 +68,7 @@ sub doPickupLayer {
         try {
             my $pickedUpLayerInterfaceFactoryInterface = $pickupLayerInterface->getPickedUpLayerInterfaceFactoryInterface();
             my $pickedUpLayerType = $pickedUpLayerInterfaceFactoryInterface->getPickedUpLayerType();
-            my $pickedUpLayerTypeFactory = 'org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance();
+            my $pickedUpLayerTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'))->getInstance();
             if (java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{BEAM})
              || java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{MINE})
              || java::lang::Object::jsame($pickedUpLayerType, $pickedUpLayerTypeFactory->{PROJECTILE})
@@ -87,8 +87,8 @@ sub doPickupLayer {
             }
             $pickupLayerInterface->setPickedUp();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, "doPickup", $e);
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, "doPickup", $e);
         }
 }
 
@@ -160,17 +160,17 @@ sub getCountedIndex {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::health::HealthInterfaceCompositeInterface ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::game::health::HealthInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
 use org::allbinary::game::part::CountedLayerInterfaceFactoryPart ();
-use org::allbinary::game::part::PartInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::part::PartInterface ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::layer::pickup::PickupBehaviorInterface ();
-use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
 
 1;
 

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $PROGRESS_FORM_SCREEN, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $PROGRESS_FORM_SCREEN, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub new {
     my ($class) = @_;
@@ -30,9 +30,9 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+            $org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvas'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
         }
         return $org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory::PROGRESS_FORM_SCREEN;
 }
@@ -40,17 +40,17 @@ sub getInstance {
 
 sub getLazyInstance {
     my ($class) = @_;
-        return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::PaintableInterface ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
 
 1;
 

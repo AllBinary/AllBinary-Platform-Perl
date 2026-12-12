@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub init {
     my ($class) = @_;
-        $org::allbinary::input::gyro::GyroSensorFactory::allBinaryGyroSensor = 'org::allbinary::input::gyro::NoGyroSensor'->new();
+        $org::allbinary::input::gyro::GyroSensorFactory::allBinaryGyroSensor = ($java::lang::Object::jloaded{'org::allbinary::input::gyro::NoGyroSensor'} // java::lang::Object::jload('org::allbinary::input::gyro::NoGyroSensor'))->new();
 }
 
 
@@ -41,7 +41,7 @@ sub getInstance {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::gyro::NoGyroSensor ();
+# lazy: use org::allbinary::input::gyro::NoGyroSensor ();
 
 1;
 

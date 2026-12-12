@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::ai::BasicAI';
 
-tie our $TIME, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(1) };
+tie our $TIME, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(1) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{maxFireDelayTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
+    $self->{maxFireDelayTimeHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
     $self->{delay} = 0 unless exists $self->{delay};
 }
 
@@ -43,7 +43,7 @@ sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         my $timeFiredInterface = $self->getOwnerLayerInterface();
-        if ($self->{maxFireDelayTimeHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime}) && $timeFiredInterface->getLastFireTime() + $self->{maxFireDelayTimeHelper}->{delay} < $self->{maxFireDelayTimeHelper}->getStartTime()) {
+        if ($self->{maxFireDelayTimeHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime}) && $timeFiredInterface->getLastFireTime() + $self->{maxFireDelayTimeHelper}->{delay} < $self->{maxFireDelayTimeHelper}->getStartTime()) {
             $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
             $self->{maxFireDelayTimeHelper}->{delay} = $self->{delay};
         }
@@ -53,12 +53,12 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 
 1;
 

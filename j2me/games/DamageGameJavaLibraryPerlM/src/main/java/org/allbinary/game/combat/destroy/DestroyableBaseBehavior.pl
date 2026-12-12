@@ -43,7 +43,7 @@ sub getName {
 # throws Exception
 sub isDestroyed {
     my ($self) = @_;
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
+        die (($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
 }
 
 
@@ -53,7 +53,7 @@ sub setDestroyed {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::combat::destroy::DestroyableInterface ();
 
 1;

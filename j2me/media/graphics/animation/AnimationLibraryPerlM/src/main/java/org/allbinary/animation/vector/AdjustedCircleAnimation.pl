@@ -64,7 +64,7 @@ sub initXY {
 sub init {
     my ($self, $innerWidth) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
-        if ('org::allbinary::AndroidUtil'->isAndroid()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
             my $widthPortion = (int(((int($innerWidth / 3)) * 10) / 7));
             $self->{xAdjustment} = -((POSIX::floor(($self->{width}) / (2 ** (1)))) - $widthPortion);
             $self->{yAdjustment} = $self->{xAdjustment};
@@ -83,9 +83,9 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::AndroidUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::animation::vector::CircleAnimation ();
 
 1;

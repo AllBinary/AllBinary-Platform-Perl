@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::init::crypt::jcehelp
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{byteUtil} = 'org::allbinary::logic::java::byteutil::ByteUtil'->getInstance();
+    $self->{byteUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::byteutil::ByteUtil'} // java::lang::Object::jload('org::allbinary::logic::java::byteutil::ByteUtil'))->getInstance();
     $self->{key} = undef unless exists $self->{key};
 }
 
@@ -31,12 +31,12 @@ sub new {
     my ($class, $keyAsString) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $key = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+        my $key = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
         try {
-            $key = 'org::allbinary::TsUtil'->getInstance()->getByteArray($keyAsString);
+            $key = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->getByteArray($keyAsString);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, "AbCrypt(alg,key)", $e);
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, "AbCrypt(alg,key)", $e);
         }
         $self->{key} = $key;
     return $self;
@@ -48,8 +48,8 @@ sub encrypt {
         try {
             return $self->mutilate($array);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Encrypt Failed", $self, "encrypt", $e);
-            return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Encrypt Failed", $self, "encrypt", $e);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
         }
 }
 
@@ -59,8 +59,8 @@ sub decrypt {
         try {
             return $self->mutilate($array);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("decrypt Failed", $self, "decrypt", $e);
-            return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("decrypt Failed", $self, "decrypt", $e);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
         }
 }
 
@@ -76,12 +76,12 @@ sub mutilate {
 }
 
 use java::lang::Object ();
-use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::TsUtil ();
 use org::allbinary::init::crypt::jcehelper::CryptInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::java::byteutil::ByteUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::java::byteutil::ByteUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

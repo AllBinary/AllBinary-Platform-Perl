@@ -20,11 +20,11 @@ no warnings 'experimental::try';
 use Scalar::Util ();
 use parent -norequire,'java::lang::Object','javax::microedition::lcdui::ItemStateListener';
 
-tie our $toggleList, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
+tie our $toggleList, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{gameOptionsForm} = undef unless exists $self->{gameOptionsForm};
 }
 
@@ -34,7 +34,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{gameOptionsForm} = $gameOptionsForm;
-        my $gameFeatureFactory = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
+        my $gameFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
         'org::allbinary::game::configuration::feature::GameFeatureItemStateListener'->add($gameFeatureFactory->{ARTIFICIAL_INTELLEGENCE_PROCESSOR});
         'org::allbinary::game::configuration::feature::GameFeatureItemStateListener'->add($gameFeatureFactory->{COLLIDABLE_INTERFACE_LAYER_PROCESSOR});
         'org::allbinary::game::configuration::feature::GameFeatureItemStateListener'->add($gameFeatureFactory->{DAMAGE_FLOATERS});
@@ -59,11 +59,11 @@ sub itemStateChanged {
     my ($self, $item) = @_;
         try {
             my $itemLabel = $item->getLabel();
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($itemLabel)), $self, "itemStateChanged");
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ITEM_LABEL})->append($itemLabel)), $self, "itemStateChanged");
             if ((Scalar::Util::blessed($item) && $item->isa('org::allbinary::game::configuration::GameConfigurationGauge'))) {
-                'org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->change($self->{gameOptionsForm}, $item);
+                ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->change($self->{gameOptionsForm}, $item);
             } elsif ((Scalar::Util::blessed($item) && $item->isa('javax::microedition::lcdui::ChoiceGroup'))) {
-                my $gameFeatureUtil = 'org::allbinary::game::configuration::feature::GameFeatureUtil'->getInstance();
+                my $gameFeatureUtil = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureUtil'))->getInstance();
                 if ($gameFeatureUtil->isExclusive($itemLabel)) {
                     $gameFeatureUtil->updateExclusiveForChoiceGroup($item);
                 } else {
@@ -71,27 +71,27 @@ sub itemStateChanged {
                 }
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "itemStateChanged", $e);
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::ChoiceGroup ();
-use javax::microedition::lcdui::Item ();
+# lazy: use javax::microedition::lcdui::ChoiceGroup ();
+# lazy: use javax::microedition::lcdui::Item ();
 use javax::microedition::lcdui::ItemStateListener ();
-use org::allbinary::game::configuration::GameConfigurationGauge ();
-use org::allbinary::game::configuration::GameConfigurationUtil ();
-use org::allbinary::game::configuration::GameOptionsForm ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::game::configuration::feature::GameFeatureUtil ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationGauge ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationUtil ();
+# lazy: use org::allbinary::game::configuration::GameOptionsForm ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureUtil ();
 
 1;
 

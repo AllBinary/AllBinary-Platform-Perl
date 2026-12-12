@@ -37,19 +37,19 @@ sub new {
 
 sub create {
     my ($self, $displayable) = @_;
-        if (!('org::allbinary::J2MEUtil'->isJ2ME())) {
-            return 'org::allbinary::graphics::displayable::screen::ScreenRepaintProcessor'->new($displayable);
+        if (!(($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME())) {
+            return ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::ScreenRepaintProcessor'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::ScreenRepaintProcessor'))->new($displayable);
         } else {
-            return 'org::allbinary::canvas::Processor'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Displayable ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::graphics::displayable::screen::ScreenRepaintProcessor ();
+# lazy: use javax::microedition::lcdui::Displayable ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::graphics::displayable::screen::ScreenRepaintProcessor ();
 
 1;
 

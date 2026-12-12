@@ -32,7 +32,7 @@ sub repaint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Displayable ();
+# lazy: use javax::microedition::lcdui::Displayable ();
 
 1;
 

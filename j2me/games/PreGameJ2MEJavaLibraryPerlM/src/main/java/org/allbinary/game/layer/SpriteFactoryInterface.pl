@@ -26,8 +26,8 @@ sub createSprite {
     die "abstract method createSprite";
 }
 
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
 
 1;
 

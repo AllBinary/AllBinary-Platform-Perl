@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::paint::Paintable','org::allbina
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
     $self->{colorP} = 0 unless exists $self->{colorP};
 }
 
@@ -71,9 +71,9 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::color::ColorCompositeInterface ();
 use org::allbinary::graphics::paint::Paintable ();
 

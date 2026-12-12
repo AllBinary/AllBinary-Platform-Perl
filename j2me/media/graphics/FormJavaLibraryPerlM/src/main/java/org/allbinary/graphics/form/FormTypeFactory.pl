@@ -24,10 +24,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::fo
 sub _init_fields {
     my ($self) = @_;
     $self->{UNK} = "Unknown FormType";
-    $self->{NULL_FORM_TYPE} = 'org::allbinary::graphics::form::FormType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING});
-    $self->{TEMP_HORIZONTAL_FORM} = 'org::allbinary::graphics::form::FormType'->new("TempHorizontal");
-    $self->{HORIZONTAL_FORM} = 'org::allbinary::graphics::form::FormType'->new("Horizontal");
-    $self->{VERTICAL_CENTER_FORM} = 'org::allbinary::graphics::form::FormType'->new("Vertical");
+    $self->{NULL_FORM_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormType'} // java::lang::Object::jload('org::allbinary::graphics::form::FormType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING});
+    $self->{TEMP_HORIZONTAL_FORM} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormType'} // java::lang::Object::jload('org::allbinary::graphics::form::FormType'))->new("TempHorizontal");
+    $self->{HORIZONTAL_FORM} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormType'} // java::lang::Object::jload('org::allbinary::graphics::form::FormType'))->new("Horizontal");
+    $self->{VERTICAL_CENTER_FORM} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormType'} // java::lang::Object::jload('org::allbinary::graphics::form::FormType'))->new("Vertical");
 }
 
 sub new {
@@ -46,7 +46,7 @@ sub getInstance {
 
 sub getFormType {
     my ($self) = @_;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $formType = undef;
         if ($displayInfo->isPortrait()) {
             $formType = $self->{VERTICAL_CENTER_FORM};
@@ -58,9 +58,9 @@ sub getFormType {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::graphics::form::FormType ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::form::FormType ();
 
 1;
 

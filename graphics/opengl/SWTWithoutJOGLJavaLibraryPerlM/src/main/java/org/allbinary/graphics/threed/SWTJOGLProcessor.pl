@@ -152,8 +152,8 @@ sub substringWidth {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::midlet::MIDlet ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::midlet::MIDlet ();
 use org::allbinary::graphics::threed::GLHolder ();
 
 1;

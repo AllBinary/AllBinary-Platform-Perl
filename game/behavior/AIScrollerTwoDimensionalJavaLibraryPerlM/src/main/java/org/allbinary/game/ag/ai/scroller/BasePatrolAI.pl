@@ -19,10 +19,10 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::ai::BasicAI';
 
-tie our $MAX_DISTANCE, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(2) };
-tie our $DIRECTION_ARRAY, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(3) };
-tie our $FIRING_DISTANCE, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(4) };
-tie our $SPEED, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(5) };
+tie our $MAX_DISTANCE, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(2) };
+tie our $DIRECTION_ARRAY, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(3) };
+tie our $FIRING_DISTANCE, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(4) };
+tie our $SPEED, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(5) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -65,7 +65,7 @@ sub updateTotalDistance {
 sub changeDirectionIfReachedPacingAreaMax {
     my ($self) = @_;
     return $self->SUPER::changeDirectionIfReachedPacingAreaMax(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::changeDirectionIfReachedPacingAreaMax');
-        my $mathUtil = 'org::allbinary::logic::math::MathUtil'->getInstance();
+        my $mathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
         my $totalDistance = $mathUtil->abs($self->{xTotalDistance});
         if ($totalDistance > $self->{currentDistance}) {
             $self->nextDirection();
@@ -97,13 +97,13 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
-use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

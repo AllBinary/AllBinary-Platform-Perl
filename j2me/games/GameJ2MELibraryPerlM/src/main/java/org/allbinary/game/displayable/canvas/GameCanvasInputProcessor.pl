@@ -22,15 +22,15 @@ use parent -norequire,'org::allbinary::game::input::InputProcessor';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{allBinaryGameCanvas} = undef unless exists $self->{allBinaryGameCanvas};
-    $self->{downGameKeyEventHandler} = 'org::allbinary::game::input::event::DownGameKeyEventHandler'->getInstance();
-    $self->{upGameKeyEventHandler} = 'org::allbinary::game::input::event::UpGameKeyEventHandler'->getInstance();
-    $self->{downKeyEventHandler} = 'org::allbinary::game::input::event::DownKeyEventHandler'->getInstance();
-    $self->{smallIntegerSingletonFactory} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-    $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance()->getInputMapping();
-    $self->{NONE} = 'org::allbinary::game::input::GameKeyFactory'->getInstance()->{NONE};
-    $self->{gameKeyEventFactory} = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
+    $self->{downGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::DownGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::DownGameKeyEventHandler'))->getInstance();
+    $self->{upGameKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::UpGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::UpGameKeyEventHandler'))->getInstance();
+    $self->{downKeyEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::DownKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::DownKeyEventHandler'))->getInstance();
+    $self->{smallIntegerSingletonFactory} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
+    $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance()->getInputMapping();
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance()->{NONE};
+    $self->{gameKeyEventFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance();
 }
 
 
@@ -55,7 +55,7 @@ sub keyPressedByDevice {
                 $self->{downGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{downGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             }
             my $keyCodeAsInteger = $self->{smallIntegerSingletonFactory}->getAtNoThrow($keyCode);
             $self->{downKeyEventHandler}->fireEventI($keyCodeAsInteger);
@@ -85,7 +85,7 @@ sub removeGameKeyEvent {
                 $self->{upGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{upGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
         } catch ($e) {
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
@@ -93,21 +93,21 @@ sub removeGameKeyEvent {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::input::GameKey ();
-use org::allbinary::game::input::GameKeyEventSourceInterface ();
-use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use org::allbinary::game::input::GameKey ();
+# lazy: use org::allbinary::game::input::GameKeyEventSourceInterface ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
 use org::allbinary::game::input::InputProcessor ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
-use org::allbinary::game::input::event::DownGameKeyEventHandler ();
-use org::allbinary::game::input::event::DownKeyEventHandler ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::input::event::UpGameKeyEventHandler ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use org::allbinary::game::input::event::DownGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::DownKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::game::input::event::UpGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

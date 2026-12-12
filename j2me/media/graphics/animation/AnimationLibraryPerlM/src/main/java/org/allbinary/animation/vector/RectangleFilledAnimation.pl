@@ -80,9 +80,9 @@ sub setBasicColorP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::color::ColorCompositeInterface ();
 
 1;

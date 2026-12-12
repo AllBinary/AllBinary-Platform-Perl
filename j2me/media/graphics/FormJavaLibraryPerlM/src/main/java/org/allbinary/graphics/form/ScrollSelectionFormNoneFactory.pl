@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        return 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionFormHorizontal();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionForm'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionForm'))->getNullScrollSelectionFormHorizontal();
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
 
 1;
 

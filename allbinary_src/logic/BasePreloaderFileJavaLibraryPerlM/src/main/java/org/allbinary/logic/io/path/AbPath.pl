@@ -23,10 +23,10 @@ our $NETWORK_SEP = ":/";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{abPathData} = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-    $self->{abPathUtil} = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{abPathData} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+    $self->{abPathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::PathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::path::PathUtil'))->getInstance();
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{schema} = $self->{EMPTY_STRING};
     $self->{path} = $self->{EMPTY_STRING};
     $self->{nameP} = $self->{EMPTY_STRING};
@@ -38,7 +38,7 @@ sub _init_fields {
 sub createAbPath {
     my ($class) = @_;
         try {
-            my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             return 'org::allbinary::logic::io::path::AbPath'->new($EMPTY_STRING, $EMPTY_STRING);
         } catch ($ex) {
             die ("RuntimeException");
@@ -50,7 +50,7 @@ sub new {
     my ($class, $aPath, $name) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if (!($stringValidationUtil->isEmpty($aPath))) {
             $self->{schema} = $self->getSchema($aPath);
             $self->{nameP} = $name;
@@ -94,7 +94,7 @@ sub hasSchema {
 # throws Exception
 sub getPathFromPath {
     my ($self, $aPath) = @_;
-        my $filePathData = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
+        my $filePathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance();
         my $tempPath = $aPath;
         if (!($self->hasSchema())) {
             $tempPath = $self->{abPathUtil}->adjustStart($tempPath);
@@ -130,7 +130,7 @@ sub getName {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if ($self->hasSchema()) {
             $stringBuffer->append($self->{schema});
             $stringBuffer->append($org::allbinary::logic::io::path::AbPath::NETWORK_SEP);
@@ -144,16 +144,16 @@ sub toString {
 sub toFileSystemString {
     my ($self) = @_;
         if ($self->hasSchema()) {
-            my $filePathData = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $filePathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{schema});
             $stringBuffer->append($self->{commonSeps}->{COLON});
             $stringBuffer->append($filePathData->{PATH_START});
-            $stringBuffer->append('org::allbinary::logic::io::file::FilePathUtil'->adjust($self->getPath()));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathUtil'))->adjust($self->getPath()));
             $stringBuffer->append($self->{nameP});
             return java::lang::Object::jstring($stringBuffer);
         } else {
-            return 'org::allbinary::logic::io::file::FilePathUtil'->adjust($self->getPath()) . $self->{nameP};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathUtil'))->adjust($self->getPath()) . $self->{nameP};
         }
 }
 
@@ -170,14 +170,14 @@ sub setPath {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::FilePathUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::PathUtil ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::io::file::FilePathUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::PathUtil ();
 
 1;
 

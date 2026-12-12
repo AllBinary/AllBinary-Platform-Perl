@@ -30,14 +30,14 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::ag::layer::pickup::FallingPickupLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')));
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::FallingPickupLayer'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::FallingPickupLayer'))->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')));
 }
 
 use java::lang::Object ();
 use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::game::ag::layer::pickup::FallingPickupLayer ();
+# lazy: use org::allbinary::game::ag::layer::pickup::FallingPickupLayer ();
 
 1;
 

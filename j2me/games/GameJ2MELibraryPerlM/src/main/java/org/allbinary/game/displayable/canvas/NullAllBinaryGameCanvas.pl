@@ -65,9 +65,9 @@ sub setCommandListener {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
 use org::allbinary::game::displayable::canvas::AllBinaryGameCanvasInterface ();
 
 1;

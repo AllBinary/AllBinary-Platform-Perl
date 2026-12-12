@@ -38,12 +38,12 @@ sub initView {
 sub preInit {
     my ($self) = @_;
     return $self->SUPER::preInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::preInit');
-        'org::allbinary::logic::system::security::licensing::LicenseServerInitFileUtil'->new()->init();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LicenseServerInitFileUtil'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LicenseServerInitFileUtil'))->new()->init();
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::system::security::licensing::ClientInformationFactory ();
-use org::allbinary::logic::system::security::licensing::LicenseServerInitFileUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::ClientInformationFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicenseServerInitFileUtil ();
 use org::allbinary::game::midlet::DemoGameMidlet ();
 
 1;

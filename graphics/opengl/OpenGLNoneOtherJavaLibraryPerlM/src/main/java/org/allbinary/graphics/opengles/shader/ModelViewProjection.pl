@@ -36,12 +36,12 @@ sub getInstance {
 
 sub get {
     my ($self) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_FLOAT_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_FLOAT_ARRAY};
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{inputProcessorArray} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
-    $self->{testInputPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+    $self->{inputProcessorArray} = [(undef) x (($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX})];
+    $self->{testInputPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 
@@ -36,10 +36,10 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 'org::allbinary::view::ViewPosition'->getInstanceD());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), ($java::lang::Object::jloaded{'org::allbinary::view::ViewPosition'} // java::lang::Object::jload('org::allbinary::view::ViewPosition'))->getInstanceD());
     _init_fields($self);
         # super(...) made $self above
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputProcessorUtil'} // java::lang::Object::jload('org::allbinary::game::input::GameInputProcessorUtil'))->init($self->{inputProcessorArray});
     return $self;
 }
 
@@ -127,7 +127,7 @@ sub initInputProcessorsForTestInput {
             }
             my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
         };
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputProcessorUtil'} // java::lang::Object::jload('org::allbinary::game::input::GameInputProcessorUtil'))->init($self->{inputProcessorArray});
 }
 
 
@@ -171,19 +171,19 @@ sub implmentsGameInputInterface {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::input::event::GameKeyEvent ();
 use org::allbinary::game::layer::AllBinaryGameLayer ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::PaintableInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::view::ViewPosition ();
 use org::allbinary::game::input::GameInputInterface ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::GameInputProcessorUtil ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::GameInputProcessorUtil ();
 use org::allbinary::game::input::GameInputProcessor ();
 
 1;

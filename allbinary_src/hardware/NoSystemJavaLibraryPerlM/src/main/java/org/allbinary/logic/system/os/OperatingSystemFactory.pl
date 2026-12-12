@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{genericOperatingSystem} = ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
 }
 
@@ -44,9 +44,9 @@ sub new {
 
 sub getOperatingSystemInstance {
     my ($self) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
-            my $osString = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("OperatingSystem Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem})));
+            my $osString = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("OperatingSystem Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem})));
             print($osString, "\n");
             $self->{logUtil}->putF($osString, $self, $commonStrings->{GET_INSTANCE});
         } catch ($e) {
@@ -57,9 +57,9 @@ sub getOperatingSystemInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::system::os::NoOperatingSystem ();
 use java::lang::System ();
 

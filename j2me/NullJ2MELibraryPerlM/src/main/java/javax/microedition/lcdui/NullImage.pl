@@ -20,7 +20,7 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $NULL_IMAGE_ARRAY = [(undef) x (0)];
-tie our $NULL_IMAGE, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Image'->new() };
+tie our $NULL_IMAGE, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -30,7 +30,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 
 1;
 

@@ -29,7 +29,7 @@ sub new {
 
 sub toString {
     my ($class, $floats) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $index = 0; $index < scalar(@{$floats}); $index++) {
             $stringBuffer->appendfloat($floats->[$index]);
         }
@@ -37,7 +37,7 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

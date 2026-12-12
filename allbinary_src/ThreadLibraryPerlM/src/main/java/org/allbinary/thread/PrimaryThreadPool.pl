@@ -40,7 +40,7 @@ sub new {
 sub runTask {
     my ($self, $task) = @_;
     return $self->SUPER::runTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::runTask');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))->appendlong(int(int(Time::HiRes::time() * 1000)))), $self, $self->{threadPoolStrings}->{ADD_TASK});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($task))->appendlong(int(int(Time::HiRes::time() * 1000)))), $self, $self->{threadPoolStrings}->{ADD_TASK});
         $self->SUPER::runTask($task);
 }
 
@@ -48,20 +48,20 @@ sub runTask {
 sub startTask {
     my ($self, $task) = @_;
     return $self->SUPER::startTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::startTask');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{threadPoolStrings}->{START_TASK})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{threadPoolStrings}->{START_TASK})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($task))), $self, $self->{commonStrings}->{RUN});
 }
 
 
 sub completedTask {
     my ($self, $task) = @_;
     return $self->SUPER::completedTask(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::completedTask');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{threadPoolStrings}->{COMPLETE_TASK})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task))), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{threadPoolStrings}->{COMPLETE_TASK})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($task))), $self, $self->{commonStrings}->{RUN});
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::thread::ThreadPool ();
 use java::lang::System ();
 

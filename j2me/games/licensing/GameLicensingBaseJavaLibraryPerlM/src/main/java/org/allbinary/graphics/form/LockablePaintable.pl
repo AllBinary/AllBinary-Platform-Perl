@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::form::ItemPaintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{animation} = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::logic::system::security::licensing::LockedResources'->getInstance()->{LOCKED_DEMO_GAME_FEATURE_RESOURCE})->getInstance(0);
+    $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LockedResources'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LockedResources'))->getInstance()->{LOCKED_DEMO_GAME_FEATURE_RESOURCE})->getInstance(0);
     $self->{lockedIndex} = 0 unless exists $self->{lockedIndex};
 }
 
@@ -39,7 +39,7 @@ sub new {
 sub paint {
     my ($self, $graphics, $currentIndex, $x, $y) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paint');
-        if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked() && $currentIndex >= $self->getLockedIndex()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LockedUtil'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LockedUtil'))->getInstance()->isLocked() && $currentIndex >= $self->getLockedIndex()) {
             $self->getAnimation()->paintXY($graphics, $x, $y);
         }
 }
@@ -59,11 +59,11 @@ sub getAnimation {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::logic::system::security::licensing::LockedResources ();
-use org::allbinary::logic::system::security::licensing::LockedUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::LockedResources ();
+# lazy: use org::allbinary::logic::system::security::licensing::LockedUtil ();
 use org::allbinary::graphics::form::ItemPaintable ();
 
 1;

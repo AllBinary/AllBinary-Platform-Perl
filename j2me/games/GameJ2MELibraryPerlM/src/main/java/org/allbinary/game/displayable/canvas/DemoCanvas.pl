@@ -25,71 +25,71 @@ our $TYPE = 3;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicColorFactory} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-    $self->{myCommandsFactory} = 'org::allbinary::graphics::displayable::command::MyCommandsFactory'->getInstance();
-    $self->{gameAdStateFactory} = 'org::allbinary::business::advertisement::GameAdStateFactory'->getInstance();
-    $self->{gameInputStrings} = 'org::allbinary::game::input::GameInputStrings'->getInstance();
-    $self->{gameStateFactory} = 'org::allbinary::game::state::GameStateFactory'->getInstance();
-    $self->{threadFactoryUtil} = 'org::allbinary::thread::ThreadFactoryUtil'->getInstance();
-    $self->{formUtil} = 'org::allbinary::game::displayable::canvas::FormUtil'->getInstance();
-    $self->{fullscreenPaintable} = 'org::allbinary::graphics::displayable::screen::FullScreenPaintableFactory'->getInstance()->{paintable};
-    $self->{basicGameDemoPaintable} = 'org::allbinary::graphics::paint::StatePaintableFactory'->getInstance();
-    $self->{specialAnimationInterface} = 'org::allbinary::animation::special::SpecialAnimation'->getInstance();
-    $self->{paintedSpecialAnimationInterface} = 'org::allbinary::animation::special::SpecialAnimation'->getInstance();
-    $self->{fullScreenUtil} = 'org::allbinary::canvas::FullScreenUtil'->getInstance();
+    $self->{basicColorFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
+    $self->{myCommandsFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::command::MyCommandsFactory'} // java::lang::Object::jload('org::allbinary::graphics::displayable::command::MyCommandsFactory'))->getInstance();
+    $self->{gameAdStateFactory} = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::GameAdStateFactory'} // java::lang::Object::jload('org::allbinary::business::advertisement::GameAdStateFactory'))->getInstance();
+    $self->{gameInputStrings} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance();
+    $self->{gameStateFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance();
+    $self->{threadFactoryUtil} = ($java::lang::Object::jloaded{'org::allbinary::thread::ThreadFactoryUtil'} // java::lang::Object::jload('org::allbinary::thread::ThreadFactoryUtil'))->getInstance();
+    $self->{formUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::FormUtil'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::FormUtil'))->getInstance();
+    $self->{fullscreenPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::FullScreenPaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::FullScreenPaintableFactory'))->getInstance()->{paintable};
+    $self->{basicGameDemoPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::StatePaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::paint::StatePaintableFactory'))->getInstance();
+    $self->{specialAnimationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::special::SpecialAnimation'} // java::lang::Object::jload('org::allbinary::animation::special::SpecialAnimation'))->getInstance();
+    $self->{paintedSpecialAnimationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::special::SpecialAnimation'} // java::lang::Object::jload('org::allbinary::animation::special::SpecialAnimation'))->getInstance();
+    $self->{fullScreenUtil} = ($java::lang::Object::jloaded{'org::allbinary::canvas::FullScreenUtil'} // java::lang::Object::jload('org::allbinary::canvas::FullScreenUtil'))->getInstance();
     $self->{gameCanvas} = 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance();
-    $self->{highScoresHelper} = 'org::allbinary::game::score::HighScoresHelper'->new();
-    $self->{realHighScoresPaintable} = 'org::allbinary::game::score::HighScoresPaintable'->new();
-    $self->{highScoresPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+    $self->{highScoresHelper} = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoresHelper'} // java::lang::Object::jload('org::allbinary::game::score::HighScoresHelper'))->new();
+    $self->{realHighScoresPaintable} = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoresPaintable'} // java::lang::Object::jload('org::allbinary::game::score::HighScoresPaintable'))->new();
+    $self->{highScoresPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
     $self->{state} = 0;
     $self->{canvasThread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(6000);
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(6000);
     $self->{basicColor} = $self->{basicColorFactory}->{RED};
     $self->{abeClientInformation} = undef unless exists $self->{abeClientInformation};
     $self->{highScoresFactoryInterface} = undef unless exists $self->{highScoresFactoryInterface};
-    $self->{menuInputProcessor} = 'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'->getInstance();
-    $self->{menuForm} = 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm();
+    $self->{menuInputProcessor} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NoMenuInputProcessor'))->getInstance();
+    $self->{menuForm} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionForm'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionForm'))->getNullScrollSelectionForm();
     $self->{gameInitializationInterfaceFactoryInterface} = undef unless exists $self->{gameInitializationInterfaceFactoryInterface};
     $self->{initialized} = 0 unless exists $self->{initialized};
     $self->{demoGameRunnable} = undef unless exists $self->{demoGameRunnable};
-    $self->{defaultPaintableInterface} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
-    $self->{paintableInterface} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+    $self->{defaultPaintableInterface} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
+    $self->{paintableInterface} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
     $self->{overlayPaintable} = undef unless exists $self->{overlayPaintable};
-    $self->{progressPaintable} = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getLazyInstance();
-    $self->{tempWait} = 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance()->{WAIT};
-    $self->{inputToGameKeyMapping} = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance()->getInputMapping();
-    $self->{gameRunnable} = 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance();
-    $self->{isSingleKeyRepeatableProcessing} = 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_REPEAT_PRESS});
-    $self->{NONE} = 'org::allbinary::game::input::GameKeyFactory'->getInstance()->{NONE};
-    $self->{gameKeyEventFactory} = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
+    $self->{progressPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getLazyInstance();
+    $self->{tempWait} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance()->{WAIT};
+    $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance()->getInputMapping();
+    $self->{gameRunnable} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance();
+    $self->{isSingleKeyRepeatableProcessing} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->{SINGLE_KEY_REPEAT_PRESS});
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance()->{NONE};
+    $self->{gameKeyEventFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance();
     $self->{lastKeyNotMapped} = -1;
     $self->{SET_STATE} = "setState";
-    $self->{baseGameStatistics} = 'org::allbinary::canvas::GameStatisticsFactory'->getInstance();
+    $self->{baseGameStatistics} = ($java::lang::Object::jloaded{'org::allbinary::canvas::GameStatisticsFactory'} // java::lang::Object::jload('org::allbinary::canvas::GameStatisticsFactory'))->getInstance();
 }
 
 
 sub new {
     my ($class, $abeClientInformation, $commandListener, $highScoresFactoryInterface, $paintable, $overlayPaintable, $gameInitializationInterfaceFactoryInterface, $isContinue) = @_;
-    my $self = $class->SUPER::new($commandListener, 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance()->{DEFAULT_CHILD_NAME_LIST}, 1);
+    my $self = $class->SUPER::new($commandListener, ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance()->{DEFAULT_CHILD_NAME_LIST}, 1);
     _init_fields($self);
         # super(...) made $self above
         $self->{abeClientInformation} = $abeClientInformation;
-        $self->setWait('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance()->{WAIT});
+        $self->setWait(($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance()->{WAIT});
         $self->{gameInitializationInterfaceFactoryInterface} = $gameInitializationInterfaceFactoryInterface;
-        'org::allbinary::game::init::GameInitializationUtil'->getInstance()->initDemo($abeClientInformation, $self, $gameInitializationInterfaceFactoryInterface);
-        'org::allbinary::graphics::ResizableListenerHandler'->getInstance()->fireEvent(0);
+        ($java::lang::Object::jloaded{'org::allbinary::game::init::GameInitializationUtil'} // java::lang::Object::jload('org::allbinary::game::init::GameInitializationUtil'))->getInstance()->initDemo($abeClientInformation, $self, $gameInitializationInterfaceFactoryInterface);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::ResizableListenerHandler'} // java::lang::Object::jload('org::allbinary::graphics::ResizableListenerHandler'))->getInstance()->fireEvent(0);
         $self->{overlayPaintable} = $overlayPaintable;
         $self->{highScoresFactoryInterface} = $highScoresFactoryInterface;
         $self->setDefaultPaintableInterface($paintable);
         $self->setPaintableInterface($self->getDefaultPaintableInterface());
         if ($isContinue) {
-            $self->addCommand('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{CONTINUE_COMMAND});
+            $self->addCommand(($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{CONTINUE_COMMAND});
         }
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{SOUND})) {
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->isChangedFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance()->{SOUND})) {
             $self->mediaInit();
         }
-        $self->{demoGameRunnable} = 'org::allbinary::game::displayable::canvas::DemoGameStartupRunnable'->new($self);
-        'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance()->addListenerInterface($self);
+        $self->{demoGameRunnable} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::DemoGameStartupRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::DemoGameStartupRunnable'))->new($self);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance()->addListenerInterface($self);
     return $self;
 }
 
@@ -97,7 +97,7 @@ sub new {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -105,10 +105,10 @@ sub onDisplayChangeEvent {
     my ($self, $displayChangeEvent) = @_;
     return $self->SUPER::onDisplayChangeEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'))) && __PACKAGE__->can('SUPER::onDisplayChangeEvent');
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{START_LABEL})->append(java::lang::Object::jstring($self->{displayInfo}))), $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonLabels}->{START_LABEL})->append(java::lang::Object::jstring($self->{displayInfo}))), $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT});
             my $scrollSelectionForm = $self->getMenuForm();
             if (defined($scrollSelectionForm)) {
-                my $formType = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->getFormType();
+                my $formType = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->getFormType();
                 my $rectangle = $self->{formUtil}->createFormRectangle();
                 $scrollSelectionForm->init($rectangle, $formType);
             }
@@ -122,23 +122,23 @@ sub onDisplayChangeEvent {
 sub getCustomCommands {
     my ($self) = @_;
     return $self->SUPER::getCustomCommands(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCustomCommands');
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
-        if ('org::allbinary::J2MEUtil'->isHTML()) {
-            my $commandArray = [$gameCommandsFactory->{START_COMMAND}, 'org::allbinary::game::score::HighScoreCommands'->getInstance()->{DISPLAY}, ($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')), $gameCommandsFactory->{DISPLAY_ABOUT}];
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
+            my $commandArray = [$gameCommandsFactory->{START_COMMAND}, ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoreCommands'} // java::lang::Object::jload('org::allbinary::game::score::HighScoreCommands'))->getInstance()->{DISPLAY}, ($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')), $gameCommandsFactory->{DISPLAY_ABOUT}];
             return $commandArray;
         } else {
-            my $commandList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $commandList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $commandList->add($gameCommandsFactory->{START_COMMAND});
-            my $inApplicationPurchaseFactory = 'org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'->getInstance();
+            my $inApplicationPurchaseFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'))->getInstance();
             if ($inApplicationPurchaseFactory->isEnabled()) {
-                my $list = 'org::allbinary::logic::system::security::licensing::LockableFeatureFactory'->getInstance()->getList();
+                my $list = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LockableFeatureFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LockableFeatureFactory'))->getInstance()->getList();
                 if ($list->size() > 0 && !($inApplicationPurchaseFactory->isPurchased($list->get(0)))) {
                     $commandList->add($gameCommandsFactory->{BUY_COMMAND});
                 }
             }
-            $commandList->add('org::allbinary::game::score::HighScoreCommands'->getInstance()->{DISPLAY});
+            $commandList->add(($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoreCommands'} // java::lang::Object::jload('org::allbinary::game::score::HighScoreCommands'))->getInstance()->{DISPLAY});
             try {
-                my $isOverScan = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance()->isOverScan();
+                my $isOverScan = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance()->isOverScan();
                 if (($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
                     $commandList->add(($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')));
                 } elsif (!($isOverScan)) {
@@ -164,7 +164,7 @@ sub initCommands {
         for (my $index = 0; $index < $size; $index++) {
             $self->addCommand($commandArray->[$index]);
         }
-        'org::allbinary::canvas::CustomGameMenuUtil'->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::canvas::CustomGameMenuUtil'} // java::lang::Object::jload('org::allbinary::canvas::CustomGameMenuUtil'))->add($self);
         $self->setCommandListener($cmdListener);
 }
 
@@ -180,14 +180,14 @@ sub initPostPaint {
 sub mediaInit {
     my ($self) = @_;
     return $self->SUPER::mediaInit(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::mediaInit');
-        'org::allbinary::media::audio::AllBinaryMediaManager'->init('org::allbinary::media::audio::EarlySoundsFactory'->getInstance());
+        ($java::lang::Object::jloaded{'org::allbinary::media::audio::AllBinaryMediaManager'} // java::lang::Object::jload('org::allbinary::media::audio::AllBinaryMediaManager'))->init(($java::lang::Object::jloaded{'org::allbinary::media::audio::EarlySoundsFactory'} // java::lang::Object::jload('org::allbinary::media::audio::EarlySoundsFactory'))->getInstance());
 }
 
 
 sub itemStateChanged {
     my ($self, $item) = @_;
     return $self->SUPER::itemStateChanged(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::itemStateChanged');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
 }
 
 
@@ -196,19 +196,19 @@ sub initMenu {
     my ($self) = @_;
     return $self->SUPER::initMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMenu');
         $self->close();
-        my $commandTextItemArrayFactory = 'org::allbinary::game::displayable::canvas::DemoLimitedCommandTextItemArrayFactory'->getInstance()->getCommandTextItemArrayFactory();
+        my $commandTextItemArrayFactory = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::DemoLimitedCommandTextItemArrayFactory'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::DemoLimitedCommandTextItemArrayFactory'))->getInstance()->getCommandTextItemArrayFactory();
         my $items = $commandTextItemArrayFactory->getInstance($self->getCommandStack(), $self->{basicColorFactory}->{BLACK}, $self->{basicColorFactory}->{WHITE});
-        my $formType = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->getFormType();
+        my $formType = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->getFormType();
         my $rectangle = $self->{formUtil}->createFormRectangle();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonLabels}->{START_LABEL})->append(java::lang::Object::jstring($self->{displayInfo}))), $self, "initMenu");
-        my $scrollSelectionForm = 'org::allbinary::graphics::form::CommandCurrentSelectionFormFactory'->getInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $items, $rectangle, $formType, 15, 1, $self->{basicColorFactory}->{BLACK}, $self->{basicColorFactory}->{WHITE});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonLabels}->{START_LABEL})->append(java::lang::Object::jstring($self->{displayInfo}))), $self, "initMenu");
+        my $scrollSelectionForm = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::CommandCurrentSelectionFormFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::CommandCurrentSelectionFormFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $items, $rectangle, $formType, 15, 1, $self->{basicColorFactory}->{BLACK}, $self->{basicColorFactory}->{WHITE});
         $self->setMenuForm($scrollSelectionForm);
-        my $formType2 = 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->getFormType();
+        my $formType2 = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->getFormType();
         my $rectangle2 = $self->{formUtil}->createFormRectangle();
         $scrollSelectionForm->init($rectangle2, $formType2);
-        if (!java::lang::Object::jsame($self->getMenuForm(), 'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'->getInstance())
+        if (!java::lang::Object::jsame($self->getMenuForm(), ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'))->getInstance())
             ) {
-            $self->setMenuInputProcessor('org::allbinary::game::displayable::canvas::CommandFormInputProcessor'->new('org::allbinary::util::BasicArrayListD'->new(), -1, $self, $self->getMenuForm()));
+            $self->setMenuInputProcessor(($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::CommandFormInputProcessor'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::CommandFormInputProcessor'))->new(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), -1, $self, $self->getMenuForm()));
         }
         $self->open();
 }
@@ -217,16 +217,16 @@ sub initMenu {
 sub open {
     my ($self) = @_;
     return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
-        'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->addListenerInterface($self->getMenuInputProcessor());
-        'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->addListener($self->getMenuInputProcessor());
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance()->addListenerInterface($self->getMenuInputProcessor());
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventHandler'))->getInstance()->addListener($self->getMenuInputProcessor());
 }
 
 
 sub close {
     my ($self) = @_;
     return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
-        'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->removeListener($self->getMenuInputProcessor());
-        'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeListener($self->getMenuInputProcessor());
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance()->removeListener($self->getMenuInputProcessor());
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventHandler'))->getInstance()->removeListener($self->getMenuInputProcessor());
 }
 
 
@@ -289,11 +289,11 @@ sub addGameKeyEvent {
             if (!java::lang::Object::jsame($gameKey, $self->{NONE})
             ) {
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
-                'org::allbinary::game::input::event::DownGameKeyEventHandler'->getInstance()->fireEvent($gameKeyEvent);
+                ($java::lang::Object::jloaded{'org::allbinary::game::input::event::DownGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::DownGameKeyEventHandler'))->getInstance()->fireEvent($gameKeyEvent);
             } else {
                 if ($self->{lastKeyNotMapped} != $keyCode) {
                     $self->{lastKeyNotMapped} = $keyCode;
-                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+                    $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
                 }
             }
         } catch ($e) {
@@ -310,9 +310,9 @@ sub removeGameKeyEvent {
             if (!java::lang::Object::jsame($gameKey, $self->{NONE})
             ) {
                 my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
-                'org::allbinary::game::input::event::UpGameKeyEventHandler'->getInstance()->fireEvent($gameKeyEvent);
+                ($java::lang::Object::jloaded{'org::allbinary::game::input::event::UpGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::UpGameKeyEventHandler'))->getInstance()->fireEvent($gameKeyEvent);
             } else {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
         } catch ($e) {
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
@@ -325,7 +325,7 @@ sub pause {
     return $self->SUPER::pause(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::pause');
         $self->close();
         $self->setPaused(1);
-        $self->{gameRunnable} = 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance();
+        $self->{gameRunnable} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance();
         $self->{gameCanvas}->pause();
 }
 
@@ -343,7 +343,7 @@ sub unPause {
 sub isPausable {
     my ($self) = @_;
     return $self->SUPER::isPausable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPausable');
-        if (java::lang::Object::jsame('org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance()->getUsedRunnable(), 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance())
+        if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance()->getUsedRunnable(), ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance())
             ) {
             return 1;
         } else {
@@ -355,7 +355,7 @@ sub isPausable {
 sub isGameOver {
     my ($self) = @_;
     return $self->SUPER::isGameOver(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isGameOver');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{NOT_IMPLEMENTED})->append(" since not a game")), $self, "isGameOver");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{NOT_IMPLEMENTED})->append(" since not a game")), $self, "isGameOver");
         return 0;
 }
 
@@ -431,7 +431,7 @@ sub demoStateChange {
                 $newState = 0;
             } else {
                 my $highScores = $self->{highScoresHelper}->getNextHighScores();
-                if (java::lang::Object::jsame($highScores, 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance())
+                if (java::lang::Object::jsame($highScores, ($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance())
             ) {
                     $newState = 0;
                 } else {
@@ -447,16 +447,16 @@ sub demoStateChange {
 sub updateDemoState {
     my ($self) = @_;
     return $self->SUPER::updateDemoState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateDemoState');
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->createInstance($self->{state})), $self, $self->{SET_STATE});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->createInstance($self->{state})), $self, $self->{SET_STATE});
         $self->getBasicGameDemoPaintable()->setState($self->{state});
         if ($self->{state} == 0) {
-            $self->{highScoresPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+            $self->{highScoresPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
             $self->{paintedSpecialAnimationInterface} = $self->getSpecialAnimationInterface();
             if (!($self->{demoGameRunnable}->isRunning()) && $self->{gameCanvas}->isInitialized()) {
                 $self->getSpecialAnimationInterface()->reset();
             }
         } elsif ($self->{state} == 1) {
-            $self->{paintedSpecialAnimationInterface} = 'org::allbinary::animation::special::SpecialAnimation'->getInstance();
+            $self->{paintedSpecialAnimationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::special::SpecialAnimation'} // java::lang::Object::jload('org::allbinary::animation::special::SpecialAnimation'))->getInstance();
         } elsif ($self->{state} == 2) {
             $self->{highScoresPaintable} = $self->getRealHighScoresPaintable();
         }
@@ -493,8 +493,8 @@ sub createRunnable {
 sub create {
     my ($self) = @_;
     return $self->SUPER::create(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::create');
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{commonStrings}->{START}, $self, "create");
-        $self->{highScoresPaintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{commonStrings}->{START}, $self, "create");
+        $self->{highScoresPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
         my $randomLevel = $self->getNextRandom();
         $self->{gameCanvas} = $self->createRunnable($randomLevel);
         $self->{basicColor} = $self->{gameCanvas}->getLayerManager()->getForegroundBasicColor();
@@ -510,11 +510,11 @@ sub start {
     my ($self) = @_;
     return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
         my $gameCanvas = $self->{gameCanvas};
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Game Thread in DemoCanvas: ")->append($self->{stringUtil}->toString($gameCanvas))), $self, $self->{commonStrings}->{START});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Game Thread in DemoCanvas: ")->append($self->{stringUtil}->toString($gameCanvas))), $self, $self->{commonStrings}->{START});
         $self->{canvasThread} = $self->{threadFactoryUtil}->getInstanceGameCanvasRunnable($gameCanvas);
         $self->{gameCanvas}->setThread($self->{canvasThread});
         $self->{threadFactoryUtil}->start($self->{canvasThread});
-        if (java::lang::Object::jsame($self->getWait(), 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance()->{WAIT})
+        if (java::lang::Object::jsame($self->getWait(), ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance()->{WAIT})
             ) {
             $self->setWait($self->getTempWait());
         }
@@ -526,9 +526,9 @@ sub preDemoProcess {
     return $self->SUPER::preDemoProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::preDemoProcess');
         if (!($self->{gameCanvas}->isInitialized()) || java::lang::Object::jsame($self->{gameCanvas}->getTitle(), ($org::allbinary::game::displayable::canvas::NullGameCanvas::NO_GAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'NO_GAME')))
             ) {
-            if ('org::allbinary::media::audio::AllBinaryMediaManager'->update()) {
-                if (!('org::allbinary::media::audio::PrimaryPlayerQueueFactory'->getInstance()->process())) {
-                    'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->process();
+            if (($java::lang::Object::jloaded{'org::allbinary::media::audio::AllBinaryMediaManager'} // java::lang::Object::jload('org::allbinary::media::audio::AllBinaryMediaManager'))->update()) {
+                if (!(($java::lang::Object::jloaded{'org::allbinary::media::audio::PrimaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::PrimaryPlayerQueueFactory'))->getInstance()->process())) {
+                    ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->process();
                 }
             }
         }
@@ -575,7 +575,7 @@ sub process {
 sub startDemoGame {
     my ($self) = @_;
     return $self->SUPER::startDemoGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::startDemoGame');
-        'org::allbinary::game::displayable::canvas::DemoCanvasProgressUtil'->showProgress($self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::DemoCanvasProgressUtil'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::DemoCanvasProgressUtil'))->showProgress($self);
 }
 
 
@@ -588,7 +588,7 @@ sub stopGameDemo {
             $self->{logUtil}->putF("Set Running False", $self, "stopGameDemo");
             $self->{gameCanvas}->setRunning(0);
         }
-        'org::allbinary::thread::ThreadUtil'->getInstance()->join($self->{canvasThread});
+        ($java::lang::Object::jloaded{'org::allbinary::thread::ThreadUtil'} // java::lang::Object::jload('org::allbinary::thread::ThreadUtil'))->getInstance()->join($self->{canvasThread});
 }
 
 
@@ -596,17 +596,17 @@ sub showGamePaintable {
     my ($self) = @_;
     return $self->SUPER::showGamePaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showGamePaintable');
         my $METHOD_NAME = "showGamePaintable";
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{commonStrings}->{START}, $self, $METHOD_NAME);
-        my $isDefault = 'org::allbinary::J2MEUtil'->isHTML();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{commonStrings}->{START}, $self, $METHOD_NAME);
+        my $isDefault = ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML();
         if (!java::lang::Object::jsame($self->{gameCanvas}, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
              && ($self->{gameCanvas}->isRunning() || $isDefault || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) && !((java::lang::Object::jsame($self->{gameCanvas}->getType(), ($org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'TYPE')))
             ))) {
             $self->{gameRunnable} = $self->{gameCanvas}->{gameRunnable};
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Showing Game", $self, $METHOD_NAME);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Showing Game", $self, $METHOD_NAME);
             $self->setPaintableInterface($self->{gameCanvas});
         } else {
-            $self->{gameRunnable} = 'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Not Showing Game", $self, $METHOD_NAME);
+            $self->{gameRunnable} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Not Showing Game", $self, $METHOD_NAME);
             $self->setPaintableInterface($self->getDefaultPaintableInterface());
         }
 }
@@ -640,13 +640,13 @@ sub run {
     return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         $self->{logUtil}->putF($self->{commonStrings}->{START_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
         try {
-            my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-            my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+            my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
+            my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+            my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
             $progressCanvas->addNormalPortion(50, "Demo Thread");
             $self->setCurrentThread();
             $self->setRunning(1);
-            if ($features->isFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{LOAD_ONDEMAND})) {
+            if ($features->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{LOAD_ONDEMAND})) {
                 $progressCanvas->end();
             } else {
                 $progressCanvas->addNormalPortion(50, "Demo Thread Running");
@@ -662,15 +662,15 @@ sub run {
                     $self->processGame();
                     $self->processLoopSleep();
                 }
-                my $demoGameRunnable = 'org::allbinary::game::displayable::canvas::DemoGameRunnable'->new($self);
-                my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
+                my $demoGameRunnable = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::DemoGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::DemoGameRunnable'))->new($self);
+                my $currentDisplayableFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance();
                 $currentDisplayableFactory->setRunnable($demoGameRunnable);
                 $currentDisplayableFactory->setMyCanvas($self);
-                'org::allbinary::graphics::opengles::OpenGLThreadUtil'->getInstance()->onResume();
+                ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLThreadUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLThreadUtil'))->getInstance()->onResume();
             }
-            if ($features->isDefault($openGLFeatureFactory->{OPENGL_AS_GAME_THREAD}) || 'org::allbinary::J2MEUtil'->isHTML()) {
-                my $demoGameRunnable = 'org::allbinary::game::displayable::canvas::DemoGameRunnable'->new($self);
-                my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
+            if ($features->isDefault($openGLFeatureFactory->{OPENGL_AS_GAME_THREAD}) || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
+                my $demoGameRunnable = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::DemoGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::DemoGameRunnable'))->new($self);
+                my $currentDisplayableFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance();
                 $currentDisplayableFactory->setRunnable($demoGameRunnable);
                 $currentDisplayableFactory->setMyCanvas($self);
             } else {
@@ -701,12 +701,12 @@ sub setRunning {
     return $self->SUPER::setRunning(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setRunning');
         $self->SUPER::setRunning($running);
         try {
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-            my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+            my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+            my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
             if ($running) {
             } else {
-                if (($features->isDefault($openGLFeatureFactory->{OPENGL}) || 'org::allbinary::J2MEUtil'->isHTML()) || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
-                    my $currentDisplayableFactory = 'org::allbinary::graphics::opengles::CurrentDisplayableFactory'->getInstance();
+                if (($features->isDefault($openGLFeatureFactory->{OPENGL}) || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
+                    my $currentDisplayableFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance();
                     $currentDisplayableFactory->clearRunnable();
                     $self->end();
                 }
@@ -721,16 +721,16 @@ sub setRunning {
 sub end {
     my ($self) = @_;
     return $self->SUPER::end(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::end');
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        $self->{baseGameStatistics}->add(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($org::allbinary::game::displayable::canvas::DemoCanvas::BOT_GAME_STATS)->append(java::lang::Object::jstring($self->{baseGameStatistics}))->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE})));
+        my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        $self->{baseGameStatistics}->add(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($org::allbinary::game::displayable::canvas::DemoCanvas::BOT_GAME_STATS)->append(java::lang::Object::jstring($self->{baseGameStatistics}))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE})));
         $self->{baseGameStatistics}->init();
-        if ($features->isFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{LOAD_ONDEMAND})) {
+        if ($features->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{LOAD_ONDEMAND})) {
             $progressCanvas->start();
         }
         $self->{logUtil}->putF("Demo End", $self, $self->{commonStrings}->{RUN});
         $self->close();
-        'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance()->removeListener($self);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance()->removeListener($self);
         $self->stopGameDemo();
 }
 
@@ -921,15 +921,15 @@ sub getTempWait {
 sub isSingleThread {
     my ($self) = @_;
     return $self->SUPER::isSingleThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isSingleThread');
-        return 'org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed() || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'));
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed() || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'));
 }
 
 
 sub isRunningInAnotherThread {
     my ($self) = @_;
     return $self->SUPER::isRunningInAnotherThread(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRunningInAnotherThread');
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
         if ($features->isDefault($openGLFeatureFactory->{OPENGL_AS_GAME_THREAD})) {
             return 1;
         } else {
@@ -966,118 +966,118 @@ sub isPaused {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Item ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::IndexedAnimationBehavior ();
-use org::allbinary::animation::special::SpecialAnimation ();
-use org::allbinary::business::advertisement::GameAdStateFactory ();
-use org::allbinary::canvas::BaseGameStatistics ();
-use org::allbinary::canvas::CustomGameMenuUtil ();
-use org::allbinary::canvas::FullScreenUtil ();
-use org::allbinary::canvas::GameStatisticsFactory ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Item ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::IndexedAnimationBehavior ();
+# lazy: use org::allbinary::animation::special::SpecialAnimation ();
+# lazy: use org::allbinary::business::advertisement::GameAdStateFactory ();
+# lazy: use org::allbinary::canvas::BaseGameStatistics ();
+# lazy: use org::allbinary::canvas::CustomGameMenuUtil ();
+# lazy: use org::allbinary::canvas::FullScreenUtil ();
+# lazy: use org::allbinary::canvas::GameStatisticsFactory ();
 use org::allbinary::canvas::RunnableCanvas ();
-use org::allbinary::game::GameAdState ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::game::init::BasicBuildGameInitializerFactory ();
-use org::allbinary::game::init::GameInitializationUtil ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::game::input::GameKey ();
-use org::allbinary::game::input::GameKeyFactory ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
-use org::allbinary::game::input::event::DownGameKeyEventHandler ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::input::event::GameKeyEventHandler ();
-use org::allbinary::game::input::event::UpGameKeyEventHandler ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::GameAdState ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::game::init::BasicBuildGameInitializerFactory ();
+# lazy: use org::allbinary::game::init::GameInitializationUtil ();
+# lazy: use org::allbinary::game::input::GameInputStrings ();
+# lazy: use org::allbinary::game::input::GameKey ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use org::allbinary::game::input::event::DownGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::event::UpGameKeyEventHandler ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
 use org::allbinary::game::layer::SWTUtil ();
-use org::allbinary::game::midlet::DemoGameMidlet ();
-use org::allbinary::game::score::HighScoreCommands ();
-use org::allbinary::game::score::HighScores ();
-use org::allbinary::game::score::HighScoresFactoryInterface ();
-use org::allbinary::game::score::HighScoresHelper ();
-use org::allbinary::game::score::HighScoresHelperBase ();
-use org::allbinary::game::score::HighScoresPaintable ();
-use org::allbinary::game::score::NullHighScoresSingletonFactory ();
-use org::allbinary::game::state::GameState ();
-use org::allbinary::game::state::GameStateFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::ResizableListenerHandler ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::command::MyCommandsFactory ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
+# lazy: use org::allbinary::game::midlet::DemoGameMidlet ();
+# lazy: use org::allbinary::game::score::HighScoreCommands ();
+# lazy: use org::allbinary::game::score::HighScores ();
+# lazy: use org::allbinary::game::score::HighScoresFactoryInterface ();
+# lazy: use org::allbinary::game::score::HighScoresHelper ();
+# lazy: use org::allbinary::game::score::HighScoresHelperBase ();
+# lazy: use org::allbinary::game::score::HighScoresPaintable ();
+# lazy: use org::allbinary::game::score::NullHighScoresSingletonFactory ();
+# lazy: use org::allbinary::game::state::GameState ();
+# lazy: use org::allbinary::game::state::GameStateFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::ResizableListenerHandler ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::command::MyCommandsFactory ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
 use org::allbinary::graphics::displayable::event::DisplayChangeEventListener ();
-use org::allbinary::graphics::displayable::screen::FullScreenPaintableFactory ();
-use org::allbinary::graphics::form::CommandCurrentSelectionFormFactory ();
-use org::allbinary::graphics::form::FormType ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::ScrollSelectionFormNoneFactory ();
-use org::allbinary::graphics::form::item::CommandTextItemArrayFactory ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::opengles::CurrentDisplayableFactory ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::graphics::opengles::OpenGLThreadUtil ();
-use org::allbinary::graphics::paint::InitUpdatePaintable ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::graphics::paint::StatePaintable ();
-use org::allbinary::graphics::paint::StatePaintableFactory ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory ();
-use org::allbinary::logic::system::security::licensing::LockableFeature ();
-use org::allbinary::logic::system::security::licensing::LockableFeatureFactory ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::audio::AllBinaryMediaManager ();
-use org::allbinary::media::audio::EarlySoundsFactory ();
-use org::allbinary::media::audio::PrimaryPlayerQueueFactory ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::graphics::displayable::screen::FullScreenPaintableFactory ();
+# lazy: use org::allbinary::graphics::form::CommandCurrentSelectionFormFactory ();
+# lazy: use org::allbinary::graphics::form::FormType ();
+# lazy: use org::allbinary::graphics::form::FormTypeFactory ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormNoneFactory ();
+# lazy: use org::allbinary::graphics::form::item::CommandTextItemArrayFactory ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::opengles::CurrentDisplayableFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLThreadUtil ();
+# lazy: use org::allbinary::graphics::paint::InitUpdatePaintable ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::graphics::paint::PaintableInterface ();
+# lazy: use org::allbinary::graphics::paint::StatePaintable ();
+# lazy: use org::allbinary::graphics::paint::StatePaintableFactory ();
+# lazy: use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::LockableFeature ();
+# lazy: use org::allbinary::logic::system::security::licensing::LockableFeatureFactory ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::media::audio::AllBinaryMediaManager ();
+# lazy: use org::allbinary::media::audio::EarlySoundsFactory ();
+# lazy: use org::allbinary::media::audio::PrimaryPlayerQueueFactory ();
+# lazy: use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::thread::NullThread ();
-use org::allbinary::thread::ThreadFactoryUtil ();
-use org::allbinary::thread::ThreadUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::thread::ThreadFactoryUtil ();
+# lazy: use org::allbinary::thread::ThreadUtil ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::displayable::canvas::GameCanvasRunnableInterface ();
 use org::allbinary::game::displayable::canvas::MenuListener ();
 use org::allbinary::game::displayable::canvas::DemoPaintableInterface ();
-use org::allbinary::game::displayable::canvas::FormUtil ();
+# lazy: use org::allbinary::game::displayable::canvas::FormUtil ();
 use org::allbinary::game::displayable::canvas::NullGameCanvas ();
-use org::allbinary::game::displayable::canvas::NoMenuInputProcessor ();
-use org::allbinary::game::displayable::canvas::NullWaitGameRunnable ();
-use org::allbinary::game::displayable::canvas::DemoGameStartupRunnable ();
+# lazy: use org::allbinary::game::displayable::canvas::NoMenuInputProcessor ();
+# lazy: use org::allbinary::game::displayable::canvas::NullWaitGameRunnable ();
+# lazy: use org::allbinary::game::displayable::canvas::DemoGameStartupRunnable ();
 use org::allbinary::game::displayable::canvas::GameInputMappingCanvas ();
-use org::allbinary::game::displayable::canvas::DemoLimitedCommandTextItemArrayFactory ();
-use org::allbinary::game::displayable::canvas::CommandFormInputProcessor ();
-use org::allbinary::game::displayable::canvas::DemoCanvasProgressUtil ();
-use org::allbinary::game::displayable::canvas::DemoGameRunnable ();
+# lazy: use org::allbinary::game::displayable::canvas::DemoLimitedCommandTextItemArrayFactory ();
+# lazy: use org::allbinary::game::displayable::canvas::CommandFormInputProcessor ();
+# lazy: use org::allbinary::game::displayable::canvas::DemoCanvasProgressUtil ();
+# lazy: use org::allbinary::game::displayable::canvas::DemoGameRunnable ();
 
 1;
 

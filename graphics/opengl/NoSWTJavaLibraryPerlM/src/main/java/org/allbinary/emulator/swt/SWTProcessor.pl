@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::emulator::sw
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{runnable} = 'org::allbinary::thread::NullRunnable'->getInstance();
+    $self->{runnable} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullRunnable'))->getInstance();
 }
 
 sub new {
@@ -48,8 +48,8 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::eclipse::swt::widgets::Display ();
-use org::allbinary::thread::NullRunnable ();
+# lazy: use org::eclipse::swt::widgets::Display ();
+# lazy: use org::allbinary::thread::NullRunnable ();
 
 1;
 

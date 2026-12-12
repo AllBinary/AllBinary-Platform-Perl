@@ -29,12 +29,12 @@ sub new {
 
 sub getInstance {
     my ($self, $specialDemoGameMidlet) = @_;
-        return 'org::allbinary::thread::NullABRunnable'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::thread::NullABRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullABRunnable'))->getInstance();
 }
 
 use java::lang::Object ();
-use org::allbinary::thread::ABRunnable ();
-use org::allbinary::thread::NullABRunnable ();
+# lazy: use org::allbinary::thread::ABRunnable ();
+# lazy: use org::allbinary::thread::NullABRunnable ();
 
 1;
 

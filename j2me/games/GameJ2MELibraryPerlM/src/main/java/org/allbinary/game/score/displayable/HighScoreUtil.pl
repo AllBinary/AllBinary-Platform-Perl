@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::game::score::HighScoresResultsListener';
 
-tie our $SUBMIT_TEXTBOX_COMMAND, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Submit", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1) };
+tie our $SUBMIT_TEXTBOX_COMMAND, 'java::lang::LazyStatic', sub { 'javax::microedition::lcdui::Command'->new("Submit", ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($javax::microedition::lcdui::Command::SCREEN // java::lang::Object::jstatic('javax::microedition::lcdui::Command', 'SCREEN')), 1) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{highScoresFactoryInterface} = undef unless exists $self->{highScoresFactoryInterface};
     $self->{highScoresArray} = undef unless exists $self->{highScoresArray};
     $self->{highScore} = undef unless exists $self->{highScore};
@@ -59,14 +59,14 @@ sub setHighScoresArray {
 
 sub update {
     my ($self, $name) = @_;
-        'org::allbinary::game::score::HighScoreNamePersistanceSingleton'->getInstance()->save($self->{abeClientInformation}, $self->{gameInfo}, $name);
+        ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoreNamePersistanceSingleton'} // java::lang::Object::jload('org::allbinary::game::score::HighScoreNamePersistanceSingleton'))->getInstance()->save($self->{abeClientInformation}, $self->{gameInfo}, $name);
         $self->{highScore}->setName($name);
 }
 
 
 sub saveHighScore {
     my ($self) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{highScore}))), $self, "saveHighScore");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->{highScore}))), $self, "saveHighScore");
         my $size = scalar(@{$self->{highScoresArray}});
         if ($self->{firstTime} && $size == 0) {
             $self->{logUtil}->putF("Games canvas did not give us any HighScores", $self, "saveHighScore");
@@ -79,7 +79,7 @@ sub saveHighScore {
             $highScores = $self->{highScoresArray}->[$index];
             $highScores->addHighScore($self->{highScore});
             $highScoresAsString = java::lang::Object::jstring($highScores);
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Added/Adding Score: ")->append($highScoresAsString)), $self, "saveHighScore");
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Added/Adding Score: ")->append($highScoresAsString)), $self, "saveHighScore");
         }
         $self->{highScoresHelper}->setHighScoresArray($self->{highScoresArray});
 }
@@ -94,20 +94,20 @@ sub submit {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::score::HighScore ();
-use org::allbinary::game::score::HighScoreNamePersistanceSingleton ();
-use org::allbinary::game::score::HighScores ();
-use org::allbinary::game::score::HighScoresFactoryInterface ();
-use org::allbinary::game::score::HighScoresHelperBaseInterface ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::game::score::HighScore ();
+# lazy: use org::allbinary::game::score::HighScoreNamePersistanceSingleton ();
+# lazy: use org::allbinary::game::score::HighScores ();
+# lazy: use org::allbinary::game::score::HighScoresFactoryInterface ();
+# lazy: use org::allbinary::game::score::HighScoresHelperBaseInterface ();
 use org::allbinary::game::score::HighScoresResultsListener ();
-use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

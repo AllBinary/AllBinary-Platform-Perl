@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{REMOVE_DUPLICATE_KEY_PRESSES} = 'org::allbinary::game::configuration::feature::InputFeature'->new("Remove Duplicate Key Presses");
-    $self->{INPUT_MAPPING} = 'org::allbinary::game::configuration::feature::InputFeature'->new("Input Mapping");
-    $self->{MULTI_KEY_PRESS} = 'org::allbinary::game::configuration::feature::InputFeature'->new("Multi Key Press");
-    $self->{SINGLE_KEY_REPEAT_PRESS} = 'org::allbinary::game::configuration::feature::InputFeature'->new("Single Key Repeat Press");
-    $self->{SINGLE_KEY_PRESS} = 'org::allbinary::game::configuration::feature::InputFeature'->new("Single Key Press");
+    $self->{REMOVE_DUPLICATE_KEY_PRESSES} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeature'))->new("Remove Duplicate Key Presses");
+    $self->{INPUT_MAPPING} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeature'))->new("Input Mapping");
+    $self->{MULTI_KEY_PRESS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeature'))->new("Multi Key Press");
+    $self->{SINGLE_KEY_REPEAT_PRESS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeature'))->new("Single Key Repeat Press");
+    $self->{SINGLE_KEY_PRESS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeature'))->new("Single Key Press");
 }
 
 
@@ -47,7 +47,7 @@ sub new {
 
 sub isSingleKeyProcessing {
     my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         if ($features->isFeature($self->{SINGLE_KEY_REPEAT_PRESS}) || $features->isFeature($self->{SINGLE_KEY_PRESS})) {
             return 1;
         } else {
@@ -57,8 +57,8 @@ sub isSingleKeyProcessing {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::InputFeature ();
-use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeature ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
 
 1;
 

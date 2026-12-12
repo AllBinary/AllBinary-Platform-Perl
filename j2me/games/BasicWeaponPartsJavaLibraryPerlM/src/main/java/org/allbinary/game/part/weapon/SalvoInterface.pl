@@ -34,9 +34,9 @@ sub processScore {
     die "abstract method processScore";
 }
 
-use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::score::ScoreableInterface ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::combat::weapon::WeaponProperties ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

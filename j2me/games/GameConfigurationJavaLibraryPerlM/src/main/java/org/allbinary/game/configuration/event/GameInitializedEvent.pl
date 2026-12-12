@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{resourceLoadingLevel} = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance()->{LEVEL};
+    $self->{resourceLoadingLevel} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance()->{LEVEL};
     $self->{level} = 0 unless exists $self->{level};
 }
 
@@ -40,7 +40,7 @@ sub setLevel {
     my ($self, $level) = @_;
     return $self->SUPER::setLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLevel');
         $self->{level} = $level;
-        $self->{resourceLoadingLevel} = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance()->{LEVEL};
+        $self->{resourceLoadingLevel} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance()->{LEVEL};
 }
 
 
@@ -66,8 +66,8 @@ sub getResourceLoadingLevel {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::resource::ResourceLoadingLevel ();
-use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
+# lazy: use org::allbinary::game::resource::ResourceLoadingLevel ();
+# lazy: use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;

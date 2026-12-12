@@ -29,19 +29,19 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{COLLISIONS_WITH_SOURCE})) {
-            return 'org::allbinary::game::collision::CollisionHelper'->new(($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')));
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance()->{COLLISIONS_WITH_SOURCE})) {
+            return ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionHelper'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionHelper'))->new(($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')));
         } else {
-            return 'org::allbinary::game::collision::SourceCollisionHelper'->new(($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')));
+            return ($java::lang::Object::jloaded{'org::allbinary::game::collision::SourceCollisionHelper'} // java::lang::Object::jload('org::allbinary::game::collision::SourceCollisionHelper'))->new(($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')));
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::game::collision::SourceCollisionHelper ();
-use org::allbinary::game::collision::CollisionHelper ();
+# lazy: use org::allbinary::game::collision::SourceCollisionHelper ();
+# lazy: use org::allbinary::game::collision::CollisionHelper ();
 
 1;
 

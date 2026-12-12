@@ -43,12 +43,12 @@ sub getInstance {
 sub repaint {
     my ($self, $canvas) = @_;
     return $self->SUPER::repaint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::repaint');
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
         if ($features->isFeature($openGLFeatureFactory->{OPENGL})) {
-            'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->process();
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->process();
         } else {
-            my $thread = 'java::lang::Thread'->new('org::allbinary::game::displayable::RepaintRunnable'->new($canvas), $self->{NAME});
+            my $thread = 'java::lang::Thread'->new(($java::lang::Object::jloaded{'org::allbinary::game::displayable::RepaintRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::RepaintRunnable'))->new($canvas), $self->{NAME});
             $thread->start();
         }
 }
@@ -61,16 +61,16 @@ sub onChangeRepaint {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::NullRunnable ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::thread::NullRunnable ();
 use org::allbinary::game::displayable::RepaintBehavior ();
 use java::lang::Thread ();
-use org::allbinary::game::displayable::RepaintRunnable ();
+# lazy: use org::allbinary::game::displayable::RepaintRunnable ();
 
 1;
 

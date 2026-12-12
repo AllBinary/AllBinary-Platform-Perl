@@ -23,7 +23,7 @@ tie our $NULL_ON_DEMAND_RESOURCES, 'java::lang::LazyStatic', sub { 'org::allbina
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -55,9 +55,9 @@ sub initAt {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

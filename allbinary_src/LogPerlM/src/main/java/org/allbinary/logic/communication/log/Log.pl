@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
     $self->{specialMessage} = undef unless exists $self->{specialMessage};
     $self->{anyType} = undef unless exists $self->{anyType};
     $self->{functionName} = undef unless exists $self->{functionName};
@@ -68,7 +68,7 @@ sub getThrowable {
 
 sub toString {
     my ($self) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+        my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         my $clazz = ref($self->{anyType});
         if (defined((($clazz) =~ s/::/./gr))) {
             $className = (($clazz) =~ s/::/./gr);
@@ -77,8 +77,8 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 
 1;
 

@@ -23,14 +23,14 @@ use parent -norequire,'org::allbinary::graphics::opengles::shader::ShaderComposi
 
 sub new {
     my ($class, $requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor) = @_;
-    my $self = $class->SUPER::new($requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor, 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance());
+    my $self = $class->SUPER::new($requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor, ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance());
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
-use org::allbinary::graphics::opengles::OpenGLProcessor ();
+# lazy: use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLProcessor ();
 use org::allbinary::graphics::opengles::shader::ShaderComposite ();
 
 1;

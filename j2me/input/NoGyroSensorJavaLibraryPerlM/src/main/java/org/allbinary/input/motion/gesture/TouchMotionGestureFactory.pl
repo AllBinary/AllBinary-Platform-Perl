@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
@@ -42,7 +42,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::input::motion::gesture::TouchMotionGestureFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::input::motion::gesture::TouchMotionGestureFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::input::motion::gesture::TouchMotionGestureFactory::instance = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->new();
         }
@@ -54,29 +54,29 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $MAX = 'org::allbinary::game::input::InputFactory'->getInstance()->{MAX};
-        $self->{LEFT} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 3, "Left Touch");
-        $self->{RIGHT} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 4, "Right Touch");
-        $self->{UP} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 5, "Up Touch");
-        $self->{DOWN} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 6, "Down Touch");
-        $self->{PRESSED} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 7, "Screen Press");
-        $self->{RELEASED} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 8, "Released");
-        $self->{DIAGONAL_DOWN_RIGHT} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 9, "Diagonal Dn R");
-        $self->{DIAGONAL_DOWN_LEFT} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 10, "Diagonal Dn L");
-        $self->{DIAGONAL_UP_RIGHT} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 11, "Diagonal Up R");
-        $self->{DIAGONAL_UP_LEFT} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 12, "Diagonal Up L");
-        $self->{SCROLL_UP} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 13, "Scroll Up");
-        $self->{SCROLL_DOWN} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 14, "Scroll Down");
-        $self->{NO_MOTION} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 2, "No Motion");
-        $self->{LAST_MOTION} = 'org::allbinary::input::motion::gesture::MotionGestureInput'->new($MAX - 19, "Last Motion");
+        my $MAX = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX};
+        $self->{LEFT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 3, "Left Touch");
+        $self->{RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 4, "Right Touch");
+        $self->{UP} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 5, "Up Touch");
+        $self->{DOWN} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 6, "Down Touch");
+        $self->{PRESSED} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 7, "Screen Press");
+        $self->{RELEASED} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 8, "Released");
+        $self->{DIAGONAL_DOWN_RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 9, "Diagonal Dn R");
+        $self->{DIAGONAL_DOWN_LEFT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 10, "Diagonal Dn L");
+        $self->{DIAGONAL_UP_RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 11, "Diagonal Up R");
+        $self->{DIAGONAL_UP_LEFT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 12, "Diagonal Up L");
+        $self->{SCROLL_UP} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 13, "Scroll Up");
+        $self->{SCROLL_DOWN} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 14, "Scroll Down");
+        $self->{NO_MOTION} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 2, "No Motion");
+        $self->{LAST_MOTION} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureInput'))->new($MAX - 19, "Last Motion");
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
 
 1;
 

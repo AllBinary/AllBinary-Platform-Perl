@@ -22,12 +22,12 @@ use parent -norequire,'java::lang::Object','org::allbinary::graphics::font::Upda
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{canvasStrings} = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
-    $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
-    $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{canvasStrings} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance();
+    $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
+    $self->{displayInfo} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
     $self->{location} = 0 unless exists $self->{location};
     $self->{direction} = 0 unless exists $self->{direction};
@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{hudGraphicsPosition} = ($org::allbinary::game::graphics::hud::HudGraphicsPosition::NULL_HUD_GRAPHICS_POSITION // java::lang::Object::jstatic('org::allbinary::game::graphics::hud::HudGraphicsPosition', 'NULL_HUD_GRAPHICS_POSITION'));
     $self->{x} = 0 unless exists $self->{x};
     $self->{y} = 0 unless exists $self->{y};
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK};
     $self->{color} = 0 unless exists $self->{color};
     $self->{updateMaxWidth} = 0 unless exists $self->{updateMaxWidth};
     $self->{updateMaxHeight} = 0 unless exists $self->{updateMaxHeight};
@@ -51,7 +51,7 @@ sub new {
         $self->setLocation($location);
         $self->setDirection($direction);
         $self->setBufferZone($bufferZone);
-        $self->onDisplayChangeEvent('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->{displayChangeEvent});
+        $self->onDisplayChangeEvent(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->{displayChangeEvent});
         $self->setBasicColorP($basicColor);
         $self->{color} = int($basicColor);
     return $self;
@@ -65,10 +65,10 @@ sub updateMeasurement {
             $self->{x} = $self->{hudGraphicsPosition}->getPoint()->getX();
             $self->setY($self->{hudGraphicsPosition}->getPoint()->getY());
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
         }
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -90,7 +90,7 @@ sub getHudGraphicsPositionWH {
         my $x = 0;
         my $y = 0;
         my $anchor = 0;
-        my $basicHudFactory = 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance();
+        my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
         if ($basicHudFactory->{BOTTOMLEFT} == $self->getLocation()) {
             $x = $self->{bufferZone} + 2;
             $y = $height - $maxHeight - $self->{bufferZone};
@@ -126,7 +126,7 @@ sub getHudGraphicsPositionWH {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -138,7 +138,7 @@ sub onDisplayChangeEvent {
 
 sub getPoint {
     my ($self, $x, $y) = @_;
-        return 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($x, $y);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($x, $y);
 }
 
 
@@ -151,7 +151,7 @@ sub getBufferZone {
 sub setBufferZone {
     my ($self, $bufferZone) = @_;
         $self->{bufferZone} = $bufferZone;
-        if ('org::allbinary::J2MEUtil'->isHTML()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             $self->{bufferZoneY} = $self->{bufferZone};
         } else {
             $self->{bufferZoneY} = $self->{bufferZone} + 5;
@@ -276,26 +276,26 @@ sub paintString {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Graphics ();
-use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::J2MEUtil ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::graphics::hud::HudGraphicsPosition ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
+# lazy: use org::allbinary::game::graphics::hud::BasicHudFactory ();
 
 1;
 

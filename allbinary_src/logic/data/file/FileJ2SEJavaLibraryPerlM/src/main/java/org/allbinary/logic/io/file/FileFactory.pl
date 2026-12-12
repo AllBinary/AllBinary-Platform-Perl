@@ -37,14 +37,14 @@ sub getInstance_j0 {
 # throws Exception
 sub getInstance_j1 {
     my ($self, $filePath) = @_;
-        return 'org::allbinary::logic::io::file::AbFile'->createAbFileFromRawPath($filePath);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromRawPath($filePath);
 }
 
 
 # throws Exception
 sub getInstance_j2 {
     my ($self, $file, $childFilePath) = @_;
-        return 'org::allbinary::logic::io::file::AbFile'->createAbFileWithChild($file, $childFilePath);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileWithChild($file, $childFilePath);
 }
 
 sub getInstance {
@@ -59,7 +59,7 @@ sub getInstance {
 # throws Exception
 sub isFile {
     my ($self, $path) = @_;
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile($path);
+        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path);
         if ($file->exists()) {
             return 1;
         } else {
@@ -69,7 +69,7 @@ sub isFile {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
 
 1;
 

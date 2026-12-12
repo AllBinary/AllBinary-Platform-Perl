@@ -24,7 +24,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{playerId} = $playerId;
-        $self->{customGPoint} = 'org::allbinary::graphics::CustomGPoint'->new(0, 0, 0);
+        $self->{customGPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::CustomGPoint'} // java::lang::Object::jload('org::allbinary::graphics::CustomGPoint'))->new(0, 0, 0);
     return $self;
 }
 
@@ -78,7 +78,7 @@ sub setLeftTrigger {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::CustomGPoint ();
+# lazy: use org::allbinary::graphics::CustomGPoint ();
 
 1;
 

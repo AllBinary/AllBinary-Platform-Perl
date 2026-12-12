@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::input::motion::gestu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -30,9 +30,9 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF("MotionGesture to CompleteMotionGesture Reciever", $self, $commonStrings->{CONSTRUCTOR});
-        'org::allbinary::game::input::CompleteMotionGestureInputEventHandler'->getInstance()->addListener('org::allbinary::game::input::motion::action::GameKeyFromMotionGestureEventListener'->new());
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::CompleteMotionGestureInputEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::CompleteMotionGestureInputEventHandler'))->getInstance()->addListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::GameKeyFromMotionGestureEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::GameKeyFromMotionGestureEventListener'))->new());
     return $self;
 }
 
@@ -40,29 +40,29 @@ sub new {
 # throws Exception
 sub onMotionGestureCompleted {
     my ($self, $list) = @_;
-        my $configuration = 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'->getInstance();
+        my $configuration = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'))->getInstance();
         my $commandActionsList = $configuration->getAssociateCommandActionsList();
         my $size = $commandActionsList->size();
         for (my $index = $size - 1; $index >= 0; $index--) {
             my $association = $commandActionsList->{objectArray}->[$index];
             if ($association->isMotionGestureArrayEquals($list) == 1) {
                 my $completeMotionGestureInputEvent = $association->getCommandAction();
-                'org::allbinary::game::input::CompleteMotionGestureInputEventHandler'->getInstance()->fireEvent($completeMotionGestureInputEvent);
+                ($java::lang::Object::jloaded{'org::allbinary::game::input::CompleteMotionGestureInputEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::CompleteMotionGestureInputEventHandler'))->getInstance()->fireEvent($completeMotionGestureInputEvent);
                 last;
             }
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::CompleteMotionGestureInputEventHandler ();
-use org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent ();
-use org::allbinary::game::input::motion::action::GameKeyFromMotionGestureEventListener ();
-use org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::CompleteMotionGestureInputEventHandler ();
+# lazy: use org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent ();
+# lazy: use org::allbinary::game::input::motion::action::GameKeyFromMotionGestureEventListener ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureToMotionGestureActionAssociation ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::input::motion::gesture::observer::CompleteMotionGestureListenerInterface ();
 
 1;

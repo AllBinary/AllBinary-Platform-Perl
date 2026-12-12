@@ -30,7 +30,7 @@ sub new {
 sub getInstance {
     my ($self) = @_;
         my $likelyhoodIntegerArray = [map { [(undef) x (2)] } 1 .. (($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9')) + 1)];
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         $likelyhoodIntegerArray->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))]->[0] = $smallIntegerSingletonFactory->getAt(0);
         $likelyhoodIntegerArray->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))]->[1] = $smallIntegerSingletonFactory->getAt(10);
         $likelyhoodIntegerArray->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))]->[0] = $smallIntegerSingletonFactory->getAt(10);
@@ -53,16 +53,16 @@ sub getInstance {
         $repeatLikelyhoodIntegerArray->[($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7'))] = $smallIntegerSingletonFactory->getAt(0);
         $repeatLikelyhoodIntegerArray->[($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9'))] = $smallIntegerSingletonFactory->getAt(0);
         $repeatLikelyhoodIntegerArray->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))] = $smallIntegerSingletonFactory->getAt(10);
-        my $inputProbability = 'org::allbinary::game::ag::ai::InputProbability'->new($likelyhoodIntegerArray, $repeatLikelyhoodIntegerArray, 42, ($org::allbinary::time::NoTimeDelayHelper::SINGLETON // java::lang::Object::jstatic('org::allbinary::time::NoTimeDelayHelper', 'SINGLETON')));
+        my $inputProbability = ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::InputProbability'} // java::lang::Object::jload('org::allbinary::game::ag::ai::InputProbability'))->new($likelyhoodIntegerArray, $repeatLikelyhoodIntegerArray, 42, ($org::allbinary::time::NoTimeDelayHelper::SINGLETON // java::lang::Object::jstatic('org::allbinary::time::NoTimeDelayHelper', 'SINGLETON')));
         return $inputProbability->toHashtable();
 }
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
 use org::allbinary::time::NoTimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::InputProbability ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::InputProbability ();
 
 1;
 

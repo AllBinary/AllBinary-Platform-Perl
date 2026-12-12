@@ -23,12 +23,12 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{NULL_WRITER} = 'org::allbinary::logic::io::file::SimpleFileUtil'->nullWriter();
     $self->{NULL_READER} = 'org::allbinary::logic::io::file::SimpleFileUtil'->nullReader();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{nullUtil} = 'org::allbinary::logic::NullUtil'->getInstance();
-    $self->{streamUtil} = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{nullUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
+    $self->{streamUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance();
 }
 
 sub new {
@@ -71,7 +71,7 @@ sub loadFileAsList {
 
 sub loadFileAsListReturnLine {
     my ($self, $inputStream, $max, $byteArray1, $includeReturnLine) = @_;
-        my $stringList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $stringList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         if (!defined($inputStream)) {
             return $stringList;
         }
@@ -113,7 +113,7 @@ sub loadFileAsListReturnLine {
 
 sub createStringFromArrayOfStrings {
     my ($self, $stringArray) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = scalar(@{$stringArray});
         for (my $index = 0; $index < $size; $index++) {
             $stringMaker->append($stringArray->[$index]);
@@ -128,16 +128,16 @@ use java::io::InputStream ();
 # use java::io::OutputStream ();
 # use java::io::Reader ();
 # use java::io::Writer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::io::NullOutputStream ();
 use org::allbinary::logic::io::NullReader ();
 use org::allbinary::logic::io::NullWriter ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

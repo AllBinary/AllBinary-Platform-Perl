@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::math::LayerD
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{mathUtil} = 'org::allbinary::logic::math::MathUtil'->getInstance();
+    $self->{mathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
 }
 
 sub new {
@@ -66,9 +66,9 @@ sub getDistanceAt {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
 
 1;
 

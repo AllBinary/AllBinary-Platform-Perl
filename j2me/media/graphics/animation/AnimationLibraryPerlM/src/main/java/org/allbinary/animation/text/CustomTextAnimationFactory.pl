@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK};
     $self->{text} = undef unless exists $self->{text};
     $self->{initScaleHeight} = 0 unless exists $self->{initScaleHeight};
     $self->{dx} = 0;
@@ -47,7 +47,7 @@ sub new {
     my ($class, $text, $fontSize, $animationBehaviorFactory) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{scaleProperties} = 'org::allbinary::media::ScaleProperties'->new();
+        $self->{scaleProperties} = ($java::lang::Object::jloaded{'org::allbinary::media::ScaleProperties'} // java::lang::Object::jload('org::allbinary::media::ScaleProperties'))->new();
         $self->{text} = $text;
         $self->{scaleProperties}->{scaleHeight} = $fontSize - (int($fontSize / 4));
         $self->{initScaleHeight} = $self->{scaleProperties}->{scaleHeight};
@@ -62,9 +62,9 @@ sub getInstance {
     my ($self, $instanceId) = @_;
         my $customTextAnimation = undef;
         if ($self->{dx} != 0 || $self->{dy} != 0) {
-            $customTextAnimation = 'org::allbinary::animation::text::AdjustCustomTextAnimation'->new($self->{text}, $self->{scaleProperties}->{scaleHeight}, $self->{dx}, $self->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            $customTextAnimation = ($java::lang::Object::jloaded{'org::allbinary::animation::text::AdjustCustomTextAnimation'} // java::lang::Object::jload('org::allbinary::animation::text::AdjustCustomTextAnimation'))->new($self->{text}, $self->{scaleProperties}->{scaleHeight}, $self->{dx}, $self->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
-            $customTextAnimation = 'org::allbinary::animation::text::CustomTextAnimation'->new($self->{text}, $self->{scaleProperties}->{scaleHeight}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            $customTextAnimation = ($java::lang::Object::jloaded{'org::allbinary::animation::text::CustomTextAnimation'} // java::lang::Object::jload('org::allbinary::animation::text::CustomTextAnimation'))->new($self->{text}, $self->{scaleProperties}->{scaleHeight}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         }
         $customTextAnimation->setBasicColorP($self->{basicColor});
         return $customTextAnimation;
@@ -89,15 +89,15 @@ sub getHeight {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Font ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::text::CustomTextAnimation ();
-use org::allbinary::animation::text::AdjustCustomTextAnimation ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::text::CustomTextAnimation ();
+# lazy: use org::allbinary::animation::text::AdjustCustomTextAnimation ();
 
 1;
 

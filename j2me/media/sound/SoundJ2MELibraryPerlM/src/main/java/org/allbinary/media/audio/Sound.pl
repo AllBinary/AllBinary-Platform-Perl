@@ -71,15 +71,15 @@ sub run {
         try {
             $self->{player}->start();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN});
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN});
         }
 }
 
 use java::lang::Object ();
-use javax::microedition::media::Player ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::media::Player ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::media::audio::SoundInterface ();
 use org::allbinary::media::audio::NoPlayer ();
 

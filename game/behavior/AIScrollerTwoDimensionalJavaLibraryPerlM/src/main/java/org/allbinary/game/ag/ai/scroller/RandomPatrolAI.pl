@@ -39,7 +39,7 @@ sub new {
 sub updateRandomDistance {
     my ($self) = @_;
     return $self->SUPER::updateRandomDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRandomDistance');
-        $self->{currentDistance} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance()->getAbsoluteNextInt(int($self->{maxDistance}));
+        $self->{currentDistance} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getAbsoluteNextInt(int($self->{maxDistance}));
 }
 
 
@@ -66,11 +66,11 @@ sub nextDirection {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::game::ag::ai::scroller::BasePatrolAI ();
 
 1;

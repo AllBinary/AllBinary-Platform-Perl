@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::collision::CollidableBaseBehavior';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{damageUtil} = 'org::allbinary::game::combat::damage::DamageUtil'->getInstance();
+    $self->{damageUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::combat::damage::DamageUtil'} // java::lang::Object::jload('org::allbinary::game::combat::damage::DamageUtil'))->getInstance();
 }
 
 
@@ -59,7 +59,7 @@ sub collide {
 sub isCollisionInterface {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
     return $self->SUPER::isCollisionInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::isCollisionInterface');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log("No Longer Used", $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log("No Longer Used", $self);
         return 0;
 }
 
@@ -68,15 +68,15 @@ sub isCollisionInterface {
 sub collideInterface {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
     return $self->SUPER::collideInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::collideInterface');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log("No Longer Used", $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log("No Longer Used", $self);
 }
 
 use java::lang::Object ();
 use org::allbinary::game::collision::CollidableBaseBehavior ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-use org::allbinary::game::combat::damage::DamageUtil ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::combat::damage::DamageUtil ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
 
 1;
 

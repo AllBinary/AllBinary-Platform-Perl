@@ -31,14 +31,14 @@ sub new {
 # throws Exception
 sub execute {
     my ($self, $method, $params) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::apache::xmlrpc::XmlRpcHandler ();
 
 1;

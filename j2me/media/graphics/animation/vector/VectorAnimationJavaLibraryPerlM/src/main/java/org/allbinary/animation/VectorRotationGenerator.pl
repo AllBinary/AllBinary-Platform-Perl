@@ -24,9 +24,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::V
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{vectorAnimationUtil} = 'org::allbinary::animation::VectorAnimationUtil'->getInstance();
-    $self->{angleFactory} = 'org::allbinary::math::AngleFactory'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{vectorAnimationUtil} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorAnimationUtil'} // java::lang::Object::jload('org::allbinary::animation::VectorAnimationUtil'))->getInstance();
+    $self->{angleFactory} = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
 }
 
 
@@ -62,9 +62,9 @@ sub getInstanceFrames {
         try {
             my $totalAngle = $self->{angleFactory}->{TOTAL_ANGLE};
             my $angleIncrement = int($totalAngle / $frames);
-            my $pointsBasicArrayList = 'org::allbinary::util::BasicArrayListS'->new(int($totalAngle / $angleIncrement));
-            my $pointBasicArrayList = 'org::allbinary::util::BasicArrayListS'->new(scalar(@{$points}));
-            my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+            my $pointsBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(int($totalAngle / $angleIncrement));
+            my $pointBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(scalar(@{$points}));
+            my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
             my $size = scalar(@{$points});
             for (my $index = 0; $index < $size; $index++) {
                 $pointBasicArrayList->add($pointFactory->createXY($points->[$index]->[0], $points->[$index]->[1]));
@@ -77,9 +77,9 @@ sub getInstanceFrames {
             my $newPoints = $self->{vectorAnimationUtil}->toAnimationArrayFromListOfPointListWithPointsPerFrame($pointsBasicArrayList, $pointBasicArrayList->size());
             return $newPoints;
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
         }
 }
 
@@ -87,7 +87,7 @@ sub getInstanceFrames {
 # throws Exception
 sub getListAtAngle {
     my ($self, $width, $height, $pointBasicArrayList, $angle) = @_;
-        my $graphicsPipe = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($pointBasicArrayList);
+        my $graphicsPipe = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($pointBasicArrayList);
         $graphicsPipe->createMatrix();
         $graphicsPipe->translate(-(POSIX::floor(($width) / (2 ** (1)))), -(POSIX::floor(($height) / (2 ** (1)))));
         $graphicsPipe->rotateToAngle($angle);
@@ -97,17 +97,17 @@ sub getListAtAngle {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::vector::VectorInfo ();
-use org::allbinary::animation::VectorAnimationUtil ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::vector::VectorInfo ();
+# lazy: use org::allbinary::animation::VectorAnimationUtil ();
 
 1;
 

@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::NullRotationAnimation';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::math::AngleInfo'->getInstance('org::allbinary::math::AngleFactory'->getInstance()->{QUARTER_TOTAL_ANGLE}), 'org::allbinary::util::CircularIndexUtil'->createInstance(4), 'org::allbinary::animation::IndexedAnimationBehavior'->new(1, 250));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{QUARTER_TOTAL_ANGLE}), ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(4), ($java::lang::Object::jloaded{'org::allbinary::animation::IndexedAnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::IndexedAnimationBehavior'))->new(1, 250));
         # super(...) made $self above
     return $self;
 }
@@ -35,12 +35,12 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::animation::NullRotationAnimation ();
-use org::allbinary::animation::IndexedAnimationBehavior ();
+# lazy: use org::allbinary::animation::IndexedAnimationBehavior ();
 
 1;
 

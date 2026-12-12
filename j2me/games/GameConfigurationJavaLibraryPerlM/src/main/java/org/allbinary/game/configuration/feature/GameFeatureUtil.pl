@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
+    $self->{enumerationUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::EnumerationUtil'} // java::lang::Object::jload('org::allbinary::util::EnumerationUtil'))->getInstance();
     $self->{ON_GAME_FEATURE_CHANGE} = "onGameFeatureChange";
     $self->{GAME_FEATURE_CHANGED} = "Game Feature Changed: ";
 }
@@ -47,7 +47,7 @@ sub getInstance {
 # throws Exception
 sub setDefault {
     my ($self, $choiceGroup) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $METHOD_NAME = "setDefault";
         my $SELECTED_ARRAY_RETURN = "selectedArray_return[";
         my $SELECTED_SEP = "] = ";
@@ -56,7 +56,7 @@ sub setDefault {
         $stringBuffer->append("Multiple Total Choices: ");
         $stringBuffer->appendint($total);
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         for (my $index = 0; $index < scalar(@{$selectedArray_return}); $index++) {
             my $isSelected = $selectedArray_return->[$index];
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
@@ -66,7 +66,7 @@ sub setDefault {
             $stringBuffer->appendboolean($isSelected);
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             my $selectedChoiceLabel = $choiceGroup->getString($index);
-            my $gameFeature = 'org::allbinary::game::configuration::feature::Feature'->getInstance($selectedChoiceLabel);
+            my $gameFeature = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->getInstance($selectedChoiceLabel);
             if ($features->isDefault($gameFeature)) {
                 $features->add($gameFeature);
                 $choiceGroup->setSelectedIndex($index, 1);
@@ -81,7 +81,7 @@ sub setDefault {
 # throws Exception
 sub updateMultiple {
     my ($self, $choiceGroup) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $METHOD_NAME = "updateMultiple";
         my $SELECTED_ARRAY_RETURN = "selectedArray_return[";
         my $SELECTED_SEP = "] = ";
@@ -90,7 +90,7 @@ sub updateMultiple {
         $stringBuffer->append("Multiple Total Choices: ");
         $stringBuffer->appendint($total);
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         for (my $index = 0; $index < scalar(@{$selectedArray_return}); $index++) {
             my $isSelected = $selectedArray_return->[$index];
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
@@ -100,7 +100,7 @@ sub updateMultiple {
             $stringBuffer->appendboolean($isSelected);
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $METHOD_NAME);
             my $selectedChoiceLabel = $choiceGroup->getString($index);
-            my $gameFeature = 'org::allbinary::game::configuration::feature::Feature'->getInstance($selectedChoiceLabel);
+            my $gameFeature = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->getInstance($selectedChoiceLabel);
             if (!($isSelected) && $features->isFeature($gameFeature)) {
                 $features->remove($gameFeature);
             } elsif ($isSelected && !($features->isFeature($gameFeature))) {
@@ -113,7 +113,7 @@ sub updateMultiple {
 # throws Exception
 sub updateExclusiveForChoiceGroup {
     my ($self, $choiceGroup) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $METHOD_NAME = "updateExclusive";
         my $SELECTED_ARRAY_RETURN = "selectedArray_return[";
         my $SELECTED_SEP = "] = ";
@@ -140,7 +140,7 @@ sub updateExclusiveForChoiceGroup {
 
 sub isExclusive {
     my ($self, $itemLabel) = @_;
-        my $enumeration = 'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getExclusiveInstance()->get()->keys();
+        my $enumeration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'))->getExclusiveInstance()->get()->keys();
         my $name = undef;
         while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
             $name = $self->{enumerationUtil}->nextElement($enumeration);
@@ -155,10 +155,10 @@ sub isExclusive {
 # throws Exception
 sub updateExclusive {
     my ($self, $selectedChoiceLabel) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($selectedChoiceLabel)), $self, "updateExclusive");
-        my $gameFeature = 'org::allbinary::game::configuration::feature::Feature'->getInstance($selectedChoiceLabel);
-        my $hashtable = 'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'->getExclusiveInstance()->get();
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ITEM_LABEL})->append($selectedChoiceLabel)), $self, "updateExclusive");
+        my $gameFeature = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Feature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Feature'))->getInstance($selectedChoiceLabel);
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureChoiceGroups'))->getExclusiveInstance()->get();
+        my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($hashtable);
         my $basicArrayList = undef;
         my $anyType = undef;
         my $size = scalar(@{$objectArray});
@@ -174,7 +174,7 @@ sub updateExclusive {
 sub updateExclusiveList {
     my ($self, $gameFeature, $list) = @_;
         if ($list->contains($gameFeature)) {
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+            my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
             my $addIndex = $list->indexOf($gameFeature);
             my $size = $list->size();
             for (my $index = 0; $index < $size; $index++) {
@@ -190,18 +190,18 @@ sub updateExclusiveList {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::Enumeration ();
-use javax::microedition::lcdui::ChoiceGroup ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::util::HashtableUtil ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::Feature ();
-use org::allbinary::game::configuration::feature::GameFeatureChoiceGroups ();
+# lazy: use javax::microedition::lcdui::ChoiceGroup ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::EnumerationUtil ();
+# lazy: use org::allbinary::util::HashtableUtil ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::Feature ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureChoiceGroups ();
 
 1;
 

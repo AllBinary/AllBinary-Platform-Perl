@@ -54,7 +54,7 @@ sub setLayerInterface {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("LayerManagerEvent: \n");
         $stringBuffer->append("LayerInterface: ");
         $stringBuffer->append(java::lang::Object::jstring($self->getLayerInterface()));
@@ -65,8 +65,8 @@ sub toString {
 
 use java::lang::Object ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::LayerManager ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::layer::LayerManager ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;

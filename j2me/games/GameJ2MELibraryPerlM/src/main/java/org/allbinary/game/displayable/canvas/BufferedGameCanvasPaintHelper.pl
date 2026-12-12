@@ -26,8 +26,8 @@ sub _init_fields {
     $self->{gameCanvas} = ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS'));
     $self->{offScreenImage} = [(undef) x ($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES)];
     $self->{previousImage} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES);
-    $self->{drawCircularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstanceAt($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES - 1, $org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES);
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES);
+    $self->{drawCircularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstanceAt($org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES - 1, $org::allbinary::game::displayable::canvas::BufferedGameCanvasPaintHelper::MAX_IMAGES);
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
@@ -59,15 +59,15 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullCanvas ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
 use org::allbinary::graphics::paint::ProcessPaintable ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

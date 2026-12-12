@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::image::sprite::HackRotationSpr
 
 sub new {
     my ($class, $sprite, $image, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($sprite, $image, 'org::allbinary::math::AngleInfo'->getInstance(((int(('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE} / $sprite->getRawFrameCount())) + 32768) % 65536 - 32768)), $animationBehavior);
+    my $self = $class->SUPER::new($sprite, $image, ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int((($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE} / $sprite->getRawFrameCount())) + 32768) % 65536 - 32768)), $animationBehavior);
         # super(...) made $self above
         $self->{angleInfo}->adjustAngle($self->{sprite}->getFrame());
     return $self;
@@ -83,13 +83,13 @@ sub adjustFrame {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
 use org::allbinary::animation::image::sprite::HackRotationSpriteIndexedAnimation ();
 
 1;

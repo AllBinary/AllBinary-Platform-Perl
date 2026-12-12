@@ -62,9 +62,9 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::game::health::HealthListenerInterface ();
 
 1;

@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::vector::LineAnimation'->new($self->{basicColor});
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::vector::LineAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::LineAnimation'))->new($self->{basicColor});
 }
 
 
@@ -47,11 +47,11 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::Animation ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::vector::LineAnimation ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::vector::LineAnimation ();
 
 1;
 

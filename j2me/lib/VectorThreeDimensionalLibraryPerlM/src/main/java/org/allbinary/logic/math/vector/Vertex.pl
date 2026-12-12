@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{x} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
-    $self->{y} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
-    $self->{z} = 'org::allbinary::logic::math::BasicDecimal'->new(0);
+    $self->{x} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
+    $self->{y} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
+    $self->{z} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new(0);
 }
 
 
@@ -38,24 +38,24 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $positionStrings = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
         $stringBuffer->append($positionStrings->{X_LABEL});
         $stringBuffer->append(java::lang::Object::jstring($self->{x}));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Y_LABEL});
         $stringBuffer->append(java::lang::Object::jstring($self->{y}));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Z_LABEL});
         $stringBuffer->append(java::lang::Object::jstring($self->{z}));
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

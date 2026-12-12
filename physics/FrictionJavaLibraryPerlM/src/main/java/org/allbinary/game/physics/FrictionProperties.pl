@@ -30,13 +30,13 @@ sub new {
 
 sub friction {
     my ($self, $velocityProperties, $nominator) = @_;
-        ($org::allbinary::game::physics::velocity::DragVelocityBehavior::instance // java::lang::Object::jstatic('org::allbinary::game::physics::velocity::DragVelocityBehavior', 'instance'))->reduce($velocityProperties, $nominator, 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator());
+        ($org::allbinary::game::physics::velocity::DragVelocityBehavior::instance // java::lang::Object::jstatic('org::allbinary::game::physics::velocity::DragVelocityBehavior', 'instance'))->reduce($velocityProperties, $nominator, ($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator());
 }
 
 use java::lang::Object ();
-use org::allbinary::game::physics::friction::FrictionData ();
+# lazy: use org::allbinary::game::physics::friction::FrictionData ();
 use org::allbinary::game::physics::velocity::DragVelocityBehavior ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
 
 1;
 

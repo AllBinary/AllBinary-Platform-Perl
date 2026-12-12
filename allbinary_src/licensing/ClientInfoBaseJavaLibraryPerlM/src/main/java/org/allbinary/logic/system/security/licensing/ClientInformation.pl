@@ -24,14 +24,14 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::system::secur
 sub _init_fields {
     my ($self) = @_;
     $self->{operatingSystemInterface} = ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
     $self->{name} = undef unless exists $self->{name};
     $self->{shortName} = undef unless exists $self->{shortName};
     $self->{version} = undef unless exists $self->{version};
     $self->{specialName} = undef unless exists $self->{specialName};
     $self->{hardSale} = 1;
-    $self->{licenseId} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{licenseServers} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{licenseId} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{licenseServers} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
 }
 
 
@@ -42,7 +42,7 @@ sub new {
         $self->{name} = $name;
         $self->{version} = $version;
         $self->{specialName} = $specialName;
-        $self->{shortName} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($shortName)->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($version));
+        $self->{shortName} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($shortName)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{UNDERSCORE})->append($version));
         $self->init();
     return $self;
 }
@@ -103,9 +103,9 @@ sub getNumberOfLicenseServers {
 
 sub toHashtable {
     my ($self) = @_;
-        my $abeClientInformationData = 'org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance();
+        my $abeClientInformationData = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeClientInformationData'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeClientInformationData'))->getInstance();
         my $genericOperatingSystem = $self->getOperatingSystemInterface();
-        my $clientInfoHashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+        my $clientInfoHashtable = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
         $clientInfoHashtable->put($abeClientInformationData->{NAME}, $self->{name});
         $clientInfoHashtable->put($abeClientInformationData->{VERSION}, $self->{version});
         $clientInfoHashtable->put($abeClientInformationData->{SPECIALNAME}, $self->{specialName});
@@ -114,7 +114,7 @@ sub toHashtable {
         $clientInfoHashtable->put($abeClientInformationData->{OSARCH}, $genericOperatingSystem->getArch());
         $clientInfoHashtable->put($abeClientInformationData->{OSVERSION}, $genericOperatingSystem->getVersion());
         $clientInfoHashtable->put($abeClientInformationData->{OS}, java::lang::Object::jstring($genericOperatingSystem));
-        my $hardwareInterface = 'org::allbinary::logic::system::hardware::SystemHardwareFactory'->getInstance()->getInstance($genericOperatingSystem);
+        my $hardwareInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::SystemHardwareFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::SystemHardwareFactory'))->getInstance()->getInstance($genericOperatingSystem);
         my $hardwareString = java::lang::Object::jstring($hardwareInterface);
         $clientInfoHashtable->put($abeClientInformationData->{HARDWARE}, $hardwareString);
         return $clientInfoHashtable;
@@ -187,20 +187,20 @@ sub toShortString {
 }
 
 use java::lang::Object ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::SystemHardwareFactory ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::hardware::HardwareInterface ();
+# lazy: use org::allbinary::logic::system::hardware::SystemHardwareFactory ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
 use org::allbinary::logic::system::os::NoOperatingSystem ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationData ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationData ();
 
 1;
 

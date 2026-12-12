@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::visitor::Visitor';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -40,22 +40,22 @@ sub visit {
         my $value = $anyType;
         if (length($value) < 2) {
             my $charValue = substr($value, 0, 1);
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+            my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
             if ($stringValidationUtil->isNumber($value)) {
-                return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
             } elsif ($self->isLetter($charValue)) {
-                return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
             } else {
                 try {
-                    'org::allbinary::game::input::TextNotificationUtil'->getInstance()->fireError("Only Letters & Numbers Allowed");
+                    ($java::lang::Object::jloaded{'org::allbinary::game::input::TextNotificationUtil'} // java::lang::Object::jload('org::allbinary::game::input::TextNotificationUtil'))->getInstance()->fireError("Only Letters & Numbers Allowed");
                 } catch ($e) {
-                    my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                    my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                     $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{VISIT}, $e);
                 }
-                return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
             }
         } else {
-            return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
         }
 }
 
@@ -68,12 +68,12 @@ sub isLetter {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::TextNotificationUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::game::input::TextNotificationUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
 use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

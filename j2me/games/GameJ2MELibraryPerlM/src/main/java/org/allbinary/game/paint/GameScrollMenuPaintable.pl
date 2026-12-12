@@ -26,7 +26,7 @@ sub new {
     my $self = $class->SUPER::new($mainDemoStatePaintable, $ownershipPaintable, $helpPaintableInterface);
         # super(...) made $self above
         $self->setColor($basicColor);
-        'org::allbinary::graphics::color::ColorChangeEventHandler'->getInstance()->addListenerInterface($self);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorChangeEventHandler'))->getInstance()->addListenerInterface($self);
     return $self;
 }
 
@@ -64,15 +64,15 @@ sub setColor {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::ColorChangeEventHandler ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::ColorChangeEventHandler ();
 use org::allbinary::graphics::color::ColorChangeListener ();
-use org::allbinary::graphics::form::FormPaintable ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::item::ABStringComponent ();
-use org::allbinary::graphics::form::item::ABTextItem ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::graphics::form::FormPaintable ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::graphics::form::item::ABStringComponent ();
+# lazy: use org::allbinary::graphics::form::item::ABTextItem ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::game::paint::BasicGameDemoPaintable ();
 
 1;

@@ -34,8 +34,8 @@ sub getSoundInterfaceArray {
     return $self->SUPER::getSoundInterfaceArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSoundInterfaceArray');
         my $soundInterfaceArray = [(undef) x (2)];
         my $index = 0;
-        $soundInterfaceArray->[$index++] = 'org::allbinary::media::audio::SelectSound'->getInstance();
-        $soundInterfaceArray->[$index++] = 'org::allbinary::media::audio::ErrorSound'->getInstance();
+        $soundInterfaceArray->[$index++] = ($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectSound'))->getInstance();
+        $soundInterfaceArray->[$index++] = ($java::lang::Object::jloaded{'org::allbinary::media::audio::ErrorSound'} // java::lang::Object::jload('org::allbinary::media::audio::ErrorSound'))->getInstance();
         return $soundInterfaceArray;
 }
 
@@ -48,8 +48,8 @@ sub getInstance {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::media::audio::BaseSoundsFactory ();
-use org::allbinary::media::audio::SelectSound ();
-use org::allbinary::media::audio::ErrorSound ();
+# lazy: use org::allbinary::media::audio::SelectSound ();
+# lazy: use org::allbinary::media::audio::ErrorSound ();
 
 1;
 

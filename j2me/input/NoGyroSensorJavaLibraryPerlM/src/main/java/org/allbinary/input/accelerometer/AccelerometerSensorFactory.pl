@@ -31,14 +31,14 @@ sub new {
 # throws Exception
 sub init {
     my ($class) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $sensorFeatureFactory = 'org::allbinary::game::configuration::feature::SensorFeatureFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $sensorFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::SensorFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::SensorFeatureFactory'))->getInstance();
         if ($features->isFeature($sensorFeatureFactory->{ORIENTATION_SENSORS})) {
             die ("No Orientation Sensors");
         } elsif ($features->isFeature($sensorFeatureFactory->{SIMULATED_ORIENTATION_SENSORS})) {
             die ("No Simulation Sensors");
         } elsif ($features->isFeature($sensorFeatureFactory->{NO_ORIENTATION})) {
-            $org::allbinary::input::accelerometer::AccelerometerSensorFactory::allBinaryAccelerometerSensor = 'org::allbinary::input::accelerometer::NoAccelerometerSensor'->new();
+            $org::allbinary::input::accelerometer::AccelerometerSensorFactory::allBinaryAccelerometerSensor = ($java::lang::Object::jloaded{'org::allbinary::input::accelerometer::NoAccelerometerSensor'} // java::lang::Object::jload('org::allbinary::input::accelerometer::NoAccelerometerSensor'))->new();
         } else {
             die ("Not Such SensorFeature");
         }
@@ -52,10 +52,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::SensorFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::SensorFeatureFactory ();
 use org::allbinary::input::gyro::AllBinaryOrientationSensor ();
-use org::allbinary::input::accelerometer::NoAccelerometerSensor ();
+# lazy: use org::allbinary::input::accelerometer::NoAccelerometerSensor ();
 
 1;
 

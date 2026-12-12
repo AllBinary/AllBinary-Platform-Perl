@@ -23,19 +23,19 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{VGA} = 'org::allbinary::logic::system::hardware::components::Component'->new("VGA");
-    $self->{IDE} = 'org::allbinary::logic::system::hardware::components::Component'->new("IDE");
-    $self->{SCSI} = 'org::allbinary::logic::system::hardware::components::Component'->new("SCSI");
-    $self->{BRIDGE} = 'org::allbinary::logic::system::hardware::components::Component'->new("bridge");
-    $self->{ETHERNET} = 'org::allbinary::logic::system::hardware::components::Component'->new("Ethernet");
-    $self->{USB} = 'org::allbinary::logic::system::hardware::components::Component'->new("USB");
-    $self->{MULTIMEDIA} = 'org::allbinary::logic::system::hardware::components::Component'->new("Multimedia");
-    $self->{PCI} = 'org::allbinary::logic::system::hardware::components::Component'->new("PCI");
-    $self->{RAID} = 'org::allbinary::logic::system::hardware::components::Component'->new("RAID");
-    $self->{SMBUS} = 'org::allbinary::logic::system::hardware::components::Component'->new("SMBus");
-    $self->{PIC} = 'org::allbinary::logic::system::hardware::components::Component'->new("PIC");
-    $self->{Class} = 'org::allbinary::logic::system::hardware::components::Component'->new("Class");
-    $self->{UNKNOWN} = 'org::allbinary::logic::system::hardware::components::Component'->new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN});
+    $self->{VGA} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("VGA");
+    $self->{IDE} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("IDE");
+    $self->{SCSI} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("SCSI");
+    $self->{BRIDGE} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("bridge");
+    $self->{ETHERNET} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("Ethernet");
+    $self->{USB} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("USB");
+    $self->{MULTIMEDIA} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("Multimedia");
+    $self->{PCI} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("PCI");
+    $self->{RAID} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("RAID");
+    $self->{SMBUS} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("SMBus");
+    $self->{PIC} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("PIC");
+    $self->{Class} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new("Class");
+    $self->{UNKNOWN} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::Component'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::Component'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN});
 }
 
 sub new {
@@ -53,8 +53,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::hardware::components::Component ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::hardware::components::Component ();
 
 1;
 

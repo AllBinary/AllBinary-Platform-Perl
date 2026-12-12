@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{MAP} = 'org::allbinary::game::layer::LayerPlacementType'->new(2147483647);
-    $self->{LEFT} = 'org::allbinary::game::layer::LayerPlacementType'->new('org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT}->getValue());
-    $self->{DOWN} = 'org::allbinary::game::layer::LayerPlacementType'->new('org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN}->getValue());
-    $self->{UP} = 'org::allbinary::game::layer::LayerPlacementType'->new('org::allbinary::direction::DirectionFactory'->getInstance()->{UP}->getValue());
-    $self->{RIGHT} = 'org::allbinary::game::layer::LayerPlacementType'->new('org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT}->getValue());
+    $self->{MAP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementType'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementType'))->new(2147483647);
+    $self->{LEFT} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementType'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementType'))->new(($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{LEFT}->getValue());
+    $self->{DOWN} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementType'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementType'))->new(($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{DOWN}->getValue());
+    $self->{UP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementType'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementType'))->new(($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{UP}->getValue());
+    $self->{RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementType'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementType'))->new(($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{RIGHT}->getValue());
 }
 
 sub new {
@@ -45,8 +45,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::layer::LayerPlacementType ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::layer::LayerPlacementType ();
 
 1;
 

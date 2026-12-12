@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{SCALE} = undef unless exists $self->{SCALE};
     $self->{ORIENTATION} = undef unless exists $self->{ORIENTATION};
     $self->{SENSOR_UPDATE_RATE} = undef unless exists $self->{SENSOR_UPDATE_RATE};
@@ -45,7 +45,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::configuration::GameConfigurationCentral::SINGLETON = 'org::allbinary::game::configuration::GameConfigurationCentral'->new();
         }
@@ -57,32 +57,32 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        $self->{SCALE} = 'org::allbinary::game::configuration::GameConfiguration'->new("Scale", $smallIntegerSingletonFactory->getAt(2), $smallIntegerSingletonFactory->getAt(2), $smallIntegerSingletonFactory->getAt(3));
-        $self->{ORIENTATION} = 'org::allbinary::game::configuration::GameConfiguration'->new("Orientation", $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(8));
-        $self->{SENSOR_UPDATE_RATE} = 'org::allbinary::game::configuration::GameConfiguration'->new("Sensor Update Rate", $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(3));
-        $self->{VIBRATION} = 'org::allbinary::game::configuration::GameConfiguration'->new("Vibration", $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(3));
-        $self->{CHALLENGE_LEVEL} = 'org::allbinary::game::configuration::GameConfiguration'->new("Global Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{COLLIDE_DAMAGE} = 'org::allbinary::game::configuration::GameConfiguration'->new("Collide Damage Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{DURABILITY_CHALLENGE_LEVEL} = 'org::allbinary::game::configuration::GameConfiguration'->new("Enemy Durability Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{SPEED_CHALLENGE_LEVEL} = 'org::allbinary::game::configuration::GameConfiguration'->new("Enemy Speed Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{ATTACK_CHALLENGE_LEVEL} = 'org::allbinary::game::configuration::GameConfiguration'->new("Enemy Attack Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{CONTROL_LEVEL} = 'org::allbinary::game::configuration::GameConfiguration'->new("Control Fidelity", $smallIntegerSingletonFactory->getAt(5), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{PLAYER_INPUT_WAIT} = 'org::allbinary::game::configuration::GameConfiguration'->new("Input Wait", $smallIntegerSingletonFactory->getAt(5), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{SPEED} = 'org::allbinary::game::configuration::GameConfiguration'->new("Game Speed (Device Specific)", $smallIntegerSingletonFactory->getAt(5), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
-        $self->{SOUND_VOLUME} = 'org::allbinary::game::configuration::GameConfiguration'->new("Sound Volume", $smallIntegerSingletonFactory->getAt(6), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(10));
-        $self->{MAX_GAME_OBJECTS} = 'org::allbinary::game::configuration::GameConfiguration'->new("Max Game Objects", $smallIntegerSingletonFactory->getAt(20), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(50));
-        $self->{MAX_LAYERS} = 'org::allbinary::game::configuration::GameConfiguration'->new("Max Layers", $smallIntegerSingletonFactory->getAt(20), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(50));
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
+        $self->{SCALE} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Scale", $smallIntegerSingletonFactory->getAt(2), $smallIntegerSingletonFactory->getAt(2), $smallIntegerSingletonFactory->getAt(3));
+        $self->{ORIENTATION} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Orientation", $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(8));
+        $self->{SENSOR_UPDATE_RATE} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Sensor Update Rate", $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(3));
+        $self->{VIBRATION} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Vibration", $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(3));
+        $self->{CHALLENGE_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Global Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{COLLIDE_DAMAGE} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Collide Damage Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{DURABILITY_CHALLENGE_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Enemy Durability Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{SPEED_CHALLENGE_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Enemy Speed Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{ATTACK_CHALLENGE_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Enemy Attack Challenge Level", $smallIntegerSingletonFactory->getAt(3), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{CONTROL_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Control Fidelity", $smallIntegerSingletonFactory->getAt(5), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{PLAYER_INPUT_WAIT} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Input Wait", $smallIntegerSingletonFactory->getAt(5), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{SPEED} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Game Speed (Device Specific)", $smallIntegerSingletonFactory->getAt(5), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(10));
+        $self->{SOUND_VOLUME} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Sound Volume", $smallIntegerSingletonFactory->getAt(6), $smallIntegerSingletonFactory->getAt(0), $smallIntegerSingletonFactory->getAt(10));
+        $self->{MAX_GAME_OBJECTS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Max Game Objects", $smallIntegerSingletonFactory->getAt(20), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(50));
+        $self->{MAX_LAYERS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Max Layers", $smallIntegerSingletonFactory->getAt(20), $smallIntegerSingletonFactory->getAt(1), $smallIntegerSingletonFactory->getAt(50));
     return $self;
 }
 
 
 sub load {
     my ($self, $abeClientInformation) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
-            my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-            my $keyValuePersistance = 'org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton'->getInstance();
+            my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
+            my $keyValuePersistance = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton'))->getInstance();
             $keyValuePersistance->clear();
             $keyValuePersistance->loadAll($abeClientInformation);
             my $list = $keyValuePersistance->getIds();
@@ -114,8 +114,8 @@ sub getGameControlFidelity {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonStrings = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $stringBuffer->append($commonStrings->{COMMA_SEP});
         $stringBuffer->append($self->{SCALE}->getName());
         $stringBuffer->append($commonStrings->{EQUALS});
@@ -173,18 +173,18 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton ();
-use org::allbinary::game::configuration::persistance::KeyValuePersistance ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::configuration::GameConfiguration ();
+# lazy: use org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton ();
+# lazy: use org::allbinary::game::configuration::persistance::KeyValuePersistance ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::configuration::GameConfiguration ();
 
 1;
 

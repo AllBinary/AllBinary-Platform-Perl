@@ -32,8 +32,8 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::analog::AnalogLocationInput ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::analog::AnalogLocationInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

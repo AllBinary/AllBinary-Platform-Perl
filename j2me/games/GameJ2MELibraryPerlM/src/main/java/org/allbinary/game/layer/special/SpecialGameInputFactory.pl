@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NO_SPECIAL_GAME_INPUT, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::special::SpecialGameInput'->new() };
+tie our $NO_SPECIAL_GAME_INPUT, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::SpecialGameInput'} // java::lang::Object::jload('org::allbinary::game::layer::special::SpecialGameInput'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -29,7 +29,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::special::SpecialGameInput ();
+# lazy: use org::allbinary::game::layer::special::SpecialGameInput ();
 
 1;
 

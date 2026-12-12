@@ -23,7 +23,7 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::input::moti
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{LIST} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{LIST} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
     $self->{list} = $self->{LIST};
     $self->{savedList} = $self->{LIST};
     $self->{saved} = 0;
@@ -53,7 +53,7 @@ sub defaultList {
 
 sub toggle {
     my ($self, $save, $list) = @_;
-        if (!java::lang::Object::jsame($list, 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance())
+        if (!java::lang::Object::jsame($list, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance())
             ) {
             $self->{savedList} = $list;
             if (!($self->{saved})) {
@@ -92,8 +92,8 @@ sub getList {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 
 1;
 

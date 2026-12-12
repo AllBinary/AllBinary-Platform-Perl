@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::layer::LayerProcessor';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::ai::OptimizedArtificialIntelligenceLayerManager'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::ai::OptimizedArtificialIntelligenceLayerManager'} // java::lang::Object::jload('org::allbinary::ai::OptimizedArtificialIntelligenceLayerManager'))->new());
         # super(...) made $self above
     return $self;
 }
@@ -50,11 +50,11 @@ sub isProcessorLayer {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::layer::LayerProcessor ();
-use org::allbinary::ai::OptimizedArtificialIntelligenceLayerManager ();
+# lazy: use org::allbinary::ai::OptimizedArtificialIntelligenceLayerManager ();
 
 1;
 

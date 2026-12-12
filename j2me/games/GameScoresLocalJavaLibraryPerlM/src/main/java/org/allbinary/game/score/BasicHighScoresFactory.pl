@@ -10,7 +10,7 @@ use parent -norequire,'org::allbinary::game::score::HighScoresBase';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{abeClientInformation} = undef unless exists $self->{abeClientInformation};
     $self->{highScoresArray} = [(undef) x (1)];
     $self->{TOP} = "Top";
@@ -41,7 +41,7 @@ sub fetchHighScoresPreload {
     my ($self, $gameInfo, $highScoresResultsListener, $preload) = @_;
     return $self->SUPER::fetchHighScoresPreload(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::GameInfo'))) && __PACKAGE__->can('SUPER::fetchHighScoresPreload');
         try {
-            $self->{highScoresArray}->[0] = 'org::allbinary::game::score::RecordStoreHighScores'->getInstance($self->{abeClientInformation}, $gameInfo, $self->{TOP}, $self->{PERSONAL_HIGH_SCORES}, $self->{SCORES}, 'org::allbinary::game::score::ScoreComparator'->new(1));
+            $self->{highScoresArray}->[0] = ($java::lang::Object::jloaded{'org::allbinary::game::score::RecordStoreHighScores'} // java::lang::Object::jload('org::allbinary::game::score::RecordStoreHighScores'))->getInstance($self->{abeClientInformation}, $gameInfo, $self->{TOP}, $self->{PERSONAL_HIGH_SCORES}, $self->{SCORES}, ($java::lang::Object::jloaded{'org::allbinary::game::score::ScoreComparator'} // java::lang::Object::jload('org::allbinary::game::score::ScoreComparator'))->new(1));
             $highScoresResultsListener->setHighScoresArray($self->{highScoresArray});
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{FETCH}, $e);
@@ -52,7 +52,7 @@ sub fetchHighScoresPreload {
 sub createHighScoresHelper {
     my ($self) = @_;
     return $self->SUPER::createHighScoresHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHighScoresHelper');
-        return 'org::allbinary::game::score::HighScoresHelper2'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoresHelper2'} // java::lang::Object::jload('org::allbinary::game::score::HighScoresHelper2'))->new();
 }
 
 
@@ -65,14 +65,14 @@ sub loaded {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::SoftwareInformation ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::SoftwareInformation ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 use org::allbinary::game::score::HighScoresBase ();
-use org::allbinary::game::score::RecordStoreHighScores ();
-use org::allbinary::game::score::ScoreComparator ();
-use org::allbinary::game::score::HighScoresHelper2 ();
+# lazy: use org::allbinary::game::score::RecordStoreHighScores ();
+# lazy: use org::allbinary::game::score::ScoreComparator ();
+# lazy: use org::allbinary::game::score::HighScoresHelper2 ();
 
 1;
 

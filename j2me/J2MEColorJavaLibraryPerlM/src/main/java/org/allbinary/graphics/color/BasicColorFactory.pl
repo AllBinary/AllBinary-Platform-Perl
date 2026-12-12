@@ -26,30 +26,30 @@ sub _init_fields {
     $self->{NULL_COLOR} = $self->createInstanceARGB(255, 255, 255, 255, "null color");
     $self->{TAN} = $self->createInstance(0xE9D8B5);
     $self->{SKIN_PINK} = $self->createInstance(0xFDCECE);
-    $self->{RED} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0xFF0000, "red");
-    $self->{LIGHT_RED} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0xFFA0A0, "light red");
+    $self->{RED} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0xFF0000, "red");
+    $self->{LIGHT_RED} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0xFFA0A0, "light red");
     $self->{DARK_GREEN} = $self->createInstance(0x00FF00);
-    $self->{GREEN} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0x00DD00, "green");
+    $self->{GREEN} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0x00DD00, "green");
     $self->{LIGHT_GREEN} = $self->createInstance(0x007700);
-    $self->{PURPLE} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0x400040, "purple");
-    $self->{BLUE} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0x0000FF, "blue");
+    $self->{PURPLE} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0x400040, "purple");
+    $self->{BLUE} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0x0000FF, "blue");
     $self->{LIGHT_BLUE} = $self->createInstance(0x00aaff);
     $self->{VERY_LIGHT_BLUE} = $self->createInstance(0x000033);
     $self->{PUCE} = $self->createInstance(0xFF00AA);
     $self->{AQUA} = $self->createInstance(0x00FFFF);
-    $self->{YELLOW} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0xFFFF00, "yellow");
+    $self->{YELLOW} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0xFFFF00, "yellow");
     $self->{PINK} = $self->createInstance(0xFF00FF);
-    $self->{BLACK} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0x000000, "black");
-    $self->{GREY} = $self->createInstanceAN('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, 0xAAAAAA, "grey");
+    $self->{BLACK} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0x000000, "black");
+    $self->{GREY} = $self->createInstanceAN(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, 0xAAAAAA, "grey");
     $self->{LIGHT_GREY} = $self->createInstance(0xC0C0C0);
     $self->{DARK_GREY} = $self->createInstance(0x404040);
     $self->{ORANGE} = $self->createInstance(0xe07718);
     $self->{BROWN} = $self->createInstance(0x956B00);
     $self->{WHITE} = $self->createInstance(0xFFFFFF);
-    $self->{TRANSPARENT_COLOR} = $self->createInstanceAN(0x00000000, 0x000000, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    $self->{TRANSPARENT_GREY} = $self->createInstanceAN(0x52000000, 0xECECEC, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    $self->{TRANSPARENT_BLACK} = $self->createInstanceAN(0x52000000, 0x000000, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-    $self->{TRANSPARENT_RED} = $self->createInstanceAN(0x52000000, 0xFF0000, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+    $self->{TRANSPARENT_COLOR} = $self->createInstanceAN(0x00000000, 0x000000, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+    $self->{TRANSPARENT_GREY} = $self->createInstanceAN(0x52000000, 0xECECEC, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+    $self->{TRANSPARENT_BLACK} = $self->createInstanceAN(0x52000000, 0x000000, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+    $self->{TRANSPARENT_RED} = $self->createInstanceAN(0x52000000, 0xFF0000, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
     $self->{CLEAR_COLOR} = $self->{BLACK};
     $self->{BORDER_COLOR} = $self->{WHITE};
 }
@@ -70,36 +70,36 @@ sub getInstance {
 
 sub createInstance {
     my ($self, $value) = @_;
-        return 'org::allbinary::graphics::color::BasicColor'->new('org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ALPHA}, $value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColor'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColor'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ALPHA}, $value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 sub createInstanceA {
     my ($self, $alphaValue, $value) = @_;
-        return 'org::allbinary::graphics::color::BasicColor'->new($alphaValue, $value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColor'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColor'))->new($alphaValue, $value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 sub createInstanceAN {
     my ($self, $alphaValue, $value, $name) = @_;
-        return 'org::allbinary::graphics::color::BasicColor'->new($alphaValue, $value, $name);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColor'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColor'))->new($alphaValue, $value, $name);
 }
 
 
 sub createInstanceARGB {
     my ($self, $alphaValue, $r, $g, $b, $name) = @_;
         my $ALPHA_MASK = 0xFF000000;
-        return 'org::allbinary::graphics::color::BasicColor'->new($alphaValue, (($alphaValue << 24) & $ALPHA_MASK) + (($r << 16) & 0x00FF0000) + (($g << 8) & 0x0000FF00) + ($b & 0x000000FF), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColor'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColor'))->new($alphaValue, (($alphaValue << 24) & $ALPHA_MASK) + (($r << 16) & 0x00FF0000) + (($g << 8) & 0x0000FF00) + ($b & 0x000000FF), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsProperty ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorUtil ();
 
 1;
 

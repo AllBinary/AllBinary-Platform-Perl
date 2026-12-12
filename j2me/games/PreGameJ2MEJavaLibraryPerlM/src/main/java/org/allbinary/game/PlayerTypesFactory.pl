@@ -23,9 +23,9 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::Playe
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{PLAYER_TYPE_ONE} = 'org::allbinary::game::PlayerType'->new("Player Type One", 0);
-    $self->{PLAYER_TYPE_TWO} = 'org::allbinary::game::PlayerType'->new("Player Type Two", 1);
-    $self->{PLAYER_TYPE_THREE} = 'org::allbinary::game::PlayerType'->new("Player Type Three", 2);
+    $self->{PLAYER_TYPE_ONE} = ($java::lang::Object::jloaded{'org::allbinary::game::PlayerType'} // java::lang::Object::jload('org::allbinary::game::PlayerType'))->new("Player Type One", 0);
+    $self->{PLAYER_TYPE_TWO} = ($java::lang::Object::jloaded{'org::allbinary::game::PlayerType'} // java::lang::Object::jload('org::allbinary::game::PlayerType'))->new("Player Type Two", 1);
+    $self->{PLAYER_TYPE_THREE} = ($java::lang::Object::jloaded{'org::allbinary::game::PlayerType'} // java::lang::Object::jload('org::allbinary::game::PlayerType'))->new("Player Type Three", 2);
 }
 
 sub new {
@@ -43,7 +43,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::PlayerType ();
+# lazy: use org::allbinary::game::PlayerType ();
 
 1;
 

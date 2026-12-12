@@ -65,7 +65,7 @@ sub read {
 # throws Exception
 sub readAgain {
     my ($self, $initializeCounter) = @_;
-        my $licenseInitInfo = 'org::allbinary::business::init::LicenseInitInfo'->new();
+        my $licenseInitInfo = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfo'))->new();
         $licenseInitInfo->clearServers();
         $licenseInitInfo->addServer($self->{OFFICIAL_ALLBINARY_SERVICES_SERVER});
         return $licenseInitInfo;
@@ -73,7 +73,7 @@ sub readAgain {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::init::LicenseInitInfo ();
+# lazy: use org::allbinary::business::init::LicenseInitInfo ();
 
 1;
 

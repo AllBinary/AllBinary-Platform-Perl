@@ -33,14 +33,14 @@ sub visit {
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $value = $anyType;
         if (length($value) < 2) {
-            return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
         } else {
-            return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
 use org::allbinary::logic::util::visitor::Visitor ();
 
 1;

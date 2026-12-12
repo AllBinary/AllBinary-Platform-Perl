@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimation','org::allbin
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{currentPoints} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(0);
+    $self->{currentPoints} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(0);
 }
 
 
@@ -136,7 +136,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -215,7 +215,7 @@ sub setPoints {
     my ($self, $currentPoints) = @_;
     return $self->SUPER::setPoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPoints');
         $self->{currentPoints} = $currentPoints;
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(scalar(@{$currentPoints}));
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(scalar(@{$currentPoints}));
 }
 
 
@@ -226,12 +226,12 @@ sub getBasicColorP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::NullImage ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::animation::IndexedAnimation ();
 use org::allbinary::animation::VectorAnimationInterface ();
 

@@ -24,8 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::p
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{abPathData} = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-    $self->{filePathData} = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
+    $self->{abPathData} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+    $self->{filePathData} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance();
 }
 
 
@@ -104,7 +104,7 @@ sub isValidStart {
 
 sub isValidEnd {
     my ($self, $path) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if ($stringValidationUtil->isEmpty($path)) {
             return 0;
         }
@@ -136,7 +136,7 @@ sub adjustEnd {
 
 sub adjust {
     my ($self, $path) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if ($stringValidationUtil->isEmpty($path)) {
             return $self->{abPathData}->{SEPARATOR};
         }
@@ -155,23 +155,23 @@ sub removeNameFromPath {
             $endIndex = rindex($path, $self->{filePathData}->{SEPARATORCHAR});
         }
         if ($endIndex < 0) {
-            return 'org::allbinary::logic::io::path::AbPath'->createAbPath();
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->createAbPath();
         }
         if (length($path) == $endIndex + 1) {
             return $self->removeNameFromPath(substr($path, 0, ($endIndex - 1) - (0)));
         } else {
             my $pathWithoutName = substr($path, 0, ($endIndex) - (0));
-            return 'org::allbinary::logic::io::path::AbPath'->new($pathWithoutName, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($pathWithoutName, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
 
 1;
 

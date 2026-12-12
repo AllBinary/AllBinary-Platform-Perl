@@ -13,7 +13,7 @@ sub _init_fields {
     $self->{accumulatedX} = 0 unless exists $self->{accumulatedX};
     $self->{accumulatedY} = 0 unless exists $self->{accumulatedY};
     $self->{accumulatedZ} = 0 unless exists $self->{accumulatedZ};
-    $self->{factorValue} = 'org::allbinary::logic::math::ScaleFactorFactory'->getInstance()->{DEFAULT_SCALE_VALUE};
+    $self->{factorValue} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::ScaleFactorFactory'} // java::lang::Object::jload('org::allbinary::logic::math::ScaleFactorFactory'))->getInstance()->{DEFAULT_SCALE_VALUE};
 }
 
 
@@ -36,7 +36,7 @@ sub init {
 sub process {
     my ($self, $layer) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
-        my $mathUtil = 'org::allbinary::logic::math::MathUtil'->getInstance();
+        my $mathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
         my $velocityProperties = $self->getVelocityProperties();
         $self->{accumulatedX} = int(($self->{accumulatedX} + $velocityProperties->getVelocityXBasicDecimalP()->getUnscaled()));
         $self->{accumulatedY} = int(($self->{accumulatedY} + $velocityProperties->getVelocityYBasicDecimalP()->getUnscaled()));
@@ -54,11 +54,11 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::logic::math::ScaleFactorFactory ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::logic::math::ScaleFactorFactory ();
 use org::allbinary::physics::movement::BasicConstantVelocityMovement ();
 
 1;

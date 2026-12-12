@@ -24,7 +24,7 @@ tie our $NULL_APP_URL_GLOBALS, 'java::lang::LazyStatic', sub { 'org::allbinary::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{path} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{path} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 sub new {
@@ -62,7 +62,7 @@ sub setWebappPath {
 sub getTestHtmlPath {
     my ($self) = @_;
     return $self->SUPER::getTestHtmlPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTestHtmlPath');
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -75,7 +75,7 @@ sub getMainPath {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::globals::UrlGlobalsInterface ();
 
 1;

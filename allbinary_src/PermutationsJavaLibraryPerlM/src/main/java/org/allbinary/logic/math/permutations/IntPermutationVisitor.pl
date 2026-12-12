@@ -11,7 +11,7 @@ use parent -norequire,'org::allbinary::logic::util::visitor::Visitor';
 sub _init_fields {
     my ($self) = @_;
     $self->{data} = undef unless exists $self->{data};
-    $self->{stringBuilder} = 'org::allbinary::logic::string::StringMaker'->new();
+    $self->{stringBuilder} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
 }
 
 
@@ -29,20 +29,20 @@ sub visit {
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         $self->{stringBuilder}->delete(0, java::lang::Object::jstring_call($self->{stringBuilder}, 'length'));
         $self->print($self->{data}, $self->{stringBuilder});
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 
 sub print_j1 {
     my ($self, $data) = @_;
-        my $stringBuilder = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuilder = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $self->print($data, $stringBuilder);
 }
 
 
 sub print_j2 {
     my ($self, $data, $stringBuilder) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $size = scalar(@{$data});
         for (my $i = 0; $i < $size; $i++) {
             $stringBuilder->appendint($data->[$i]);
@@ -60,10 +60,10 @@ sub print {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use java::lang::System ();
 
 1;

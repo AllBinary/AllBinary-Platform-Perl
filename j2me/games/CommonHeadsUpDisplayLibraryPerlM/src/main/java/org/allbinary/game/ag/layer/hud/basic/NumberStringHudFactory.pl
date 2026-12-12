@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance() };
 
 sub _init_fields {
     my ($self) = @_;
@@ -36,7 +36,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance())
+        if (java::lang::Object::jsame($org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance())
             ) {
             $org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory::instance = 'org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory'->new();
         }
@@ -47,10 +47,10 @@ sub getInstance {
 sub createHud {
     my ($self) = @_;
         try {
-            return 'org::allbinary::game::ag::layer::hud::basic::NumberStringHud'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 9, 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance()->{ABSOLUTE}, 1, 0, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR});
+            return ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::NumberStringHud'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::NumberStringHud'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, 9, ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance()->{ABSOLUTE}, 1, 0, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{NULL_COLOR});
         } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
             die ("RuntimeException");
         }
@@ -58,13 +58,13 @@ sub createHud {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
+# lazy: use org::allbinary::game::graphics::hud::BasicHudFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
 
 1;
 

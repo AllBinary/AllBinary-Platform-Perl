@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::input::mapping::PersistentInputMapp
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::configuration::persistance::GamePersistanceStrings'->getInstance()->{SAVED_INPUT_CONFIGURATION_RECORD_ID});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GamePersistanceStrings'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GamePersistanceStrings'))->getInstance()->{SAVED_INPUT_CONFIGURATION_RECORD_ID});
         # super(...) made $self above
     return $self;
 }
@@ -34,10 +34,10 @@ sub init {
     my ($self, $abeClientInformation) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::init');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
-        'org::allbinary::game::input::PCKeyFactory'->getInstance();
-        'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
-        'org::allbinary::input::motion::gesture::TrackballMotionGestureFactory'->getInstance();
-        'org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TrackballMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TrackballMotionGestureFactory'))->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance();
         $self->SUPER::init($abeClientInformation);
         if ($self->getTotalMapped() == 0 || $self->isDefaultNew()) {
             $self->getInputMapping()->addMapping($self->getDefault());
@@ -49,7 +49,7 @@ sub init {
 sub isDelete {
     my ($self, $input) = @_;
     return $self->SUPER::isDelete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isDelete');
-        if (java::lang::Object::jsame($input, 'org::allbinary::game::input::PCKeyFactory'->getInstance()->{DEL})
+        if (java::lang::Object::jsame($input, ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->{DEL})
             ) {
             return 1;
         } else {
@@ -65,13 +65,13 @@ sub isSystemInput {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
+# lazy: use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
 use org::allbinary::game::input::mapping::PersistentInputMapping ();
-use org::allbinary::input::motion::button::BasicTouchInputFactory ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::input::motion::gesture::TrackballMotionGestureFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::game::input::PCKeyFactory ();
+# lazy: use org::allbinary::input::motion::button::BasicTouchInputFactory ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::input::motion::gesture::TrackballMotionGestureFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::game::input::PCKeyFactory ();
 
 1;
 

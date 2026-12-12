@@ -24,12 +24,12 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{j2seMath} = 'org::allbinary::logic::math::J2SEMath'->getInstance();
-    $self->{origin} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{j2seMath} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::J2SEMath'} // java::lang::Object::jload('org::allbinary::logic::math::J2SEMath'))->getInstance();
+    $self->{origin} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
     $self->{previous} = $self->{origin};
     $self->{intermediate} = $self->{origin};
-    $self->{line} = 'org::allbinary::graphics::Line'->new($self->{origin}, $self->{origin});
+    $self->{line} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Line'} // java::lang::Object::jload('org::allbinary::graphics::Line'))->new($self->{origin}, $self->{origin});
     $self->{motionGesturesHandler} = undef unless exists $self->{motionGesturesHandler};
     $self->{movedMotionGesturesHandler} = undef unless exists $self->{movedMotionGesturesHandler};
     $self->{scrolledMotionGesturesHandler} = undef unless exists $self->{scrolledMotionGesturesHandler};
@@ -41,16 +41,16 @@ sub new {
     my ($class, $id) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{motionEventCircularPool} = 'org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'->createPool($id);
-        my $motionGesturesHandler = 'org::allbinary::logic::util::event::handler::BasicEventHandler'->new();
+        $self->{motionEventCircularPool} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'))->createPool($id);
+        my $motionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::handler::BasicEventHandler'} // java::lang::Object::jload('org::allbinary::logic::util::event::handler::BasicEventHandler'))->new();
         my $movedMotionGesturesHandler = $motionGesturesHandler;
         my $scrolledMotionGesturesHandler = $motionGesturesHandler;
         try {
-            $motionGesturesHandler = 'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance();
-            $movedMotionGesturesHandler = 'org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler'->getInstance();
-            $scrolledMotionGesturesHandler = 'org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler'->getInstance();
+            $motionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance();
+            $movedMotionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler'))->getInstance();
+            $scrolledMotionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler'))->getInstance();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
         }
         $self->{motionGesturesHandler} = $motionGesturesHandler;
@@ -65,7 +65,7 @@ sub processPressedMotionEvent {
     my ($self, $current, $deviceId, $button) = @_;
         $self->{intermediate} = $self->{origin};
         $self->{previous} = $self->{origin};
-        my $event = $self->{motionEventCircularPool}->getInstance('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{PRESSED});
+        my $event = $self->{motionEventCircularPool}->getInstance(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{PRESSED});
         $event->setPreviousPoint($self->{previous});
         $event->setCurrentPoint($current);
         $self->{motionGesturesHandler}->fireEvent($event);
@@ -76,7 +76,7 @@ sub processPressedMotionEvent {
 # throws Exception
 sub processReleasedMotionEvent {
     my ($self, $current, $deviceId, $button) = @_;
-        my $event = $self->{motionEventCircularPool}->getInstance('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{RELEASED});
+        my $event = $self->{motionEventCircularPool}->getInstance(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{RELEASED});
         $event->setPreviousPoint($self->{previous});
         $event->setCurrentPoint($current);
         $self->{motionGesturesHandler}->fireEvent($event);
@@ -96,15 +96,15 @@ sub processDraggedMotionEvent {
         }
         $self->{line}->setP1($self->{previous});
         $self->{line}->setP2($current);
-        my $minimumMotionGesture = 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'->getInstance()->getMinimumMotionGesture();
+        my $minimumMotionGesture = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'))->getInstance()->getMinimumMotionGesture();
         if ($self->{j2seMath}->abs($self->{line}->getDeltaX()) < $minimumMotionGesture && $self->{j2seMath}->abs($self->{line}->getDeltaY()) < $minimumMotionGesture) {
             $self->{intermediate} = $current;
             return;
         }
         my $gradient = $self->{line}->getGradient();
         my $absGradient = $self->{j2seMath}->abs($gradient);
-        my $conf = 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'->getInstance();
-        my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
+        my $conf = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'))->getInstance();
+        my $touchMotionGestureFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
         my $newMotionGesture = $touchMotionGestureFactory->{NO_MOTION};
         my $diagonalToleranceHigher = 12.0;
         my $diagonalToleranceLower = 12.0;
@@ -154,7 +154,7 @@ sub processDraggedMotionEvent {
 # throws Exception
 sub processMovedMotionEvent {
     my ($self, $current, $deviceId, $button) = @_;
-        my $event = $self->{motionEventCircularPool}->getInstance('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{NO_MOTION});
+        my $event = $self->{motionEventCircularPool}->getInstance(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{NO_MOTION});
         $event->setPreviousPoint($self->{previous});
         $event->setCurrentPoint($current);
         $self->{movedMotionGesturesHandler}->fireEvent($event);
@@ -165,7 +165,7 @@ sub processMovedMotionEvent {
 # throws Exception
 sub processScrolledMotionEvent {
     my ($self, $current, $deviceId, $button) = @_;
-        my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
+        my $touchMotionGestureFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
         my $newMotionGesture = $touchMotionGestureFactory->{NO_MOTION};
         if ($button > 0) {
             $newMotionGesture = $touchMotionGestureFactory->{SCROLL_UP};
@@ -186,21 +186,21 @@ sub getMotionGesturesHandler {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::Line ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::MotionEventCircularPool ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::J2SEMath ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::Line ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
+# lazy: use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionEventCircularPool ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler ();
+# lazy: use org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::J2SEMath ();
+# lazy: use org::allbinary::logic::util::event::handler::BasicEventHandler ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
 
 1;
 

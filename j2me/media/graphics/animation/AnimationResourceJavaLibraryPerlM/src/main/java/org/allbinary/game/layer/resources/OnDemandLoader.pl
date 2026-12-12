@@ -42,8 +42,8 @@ sub new {
 # throws Exception
 sub init {
     my ($self, $imageCache, $level, $loadingString) = @_;
-        my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{LOAD_ALL})) {
+        my $resourceLoadingLevelFactory = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{LOAD_ALL})) {
             if ($self->{resourceAnimationInterfaceFactoryInterfaceFactory}->isInitialized()) {
                 return;
             }
@@ -74,11 +74,11 @@ sub initAll {
 # throws Exception
 sub initLevel {
     my ($self, $layerPlacementInterfaceBasicArrayListFactoryInterface, $imageCache, $level, $loadingString) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $portion = 120;
         my $index = 0;
         my $onDemandArray = $layerPlacementInterfaceBasicArrayListFactoryInterface->getOnDemandResources();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonStrings->{START})->appendint(scalar(@{$onDemandArray}))), $self, "initLevel");
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonStrings->{START})->appendint(scalar(@{$onDemandArray}))), $self, "initLevel");
         my $onDemandResources = undef;
         for (my $onDemandIndex = scalar(@{$onDemandArray}); --$onDemandIndex >= 0; ) {
             $onDemandResources = $self->{onDemandResourcesFactory}->remove($onDemandArray->[$onDemandIndex]);
@@ -90,16 +90,16 @@ sub initLevel {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::game::layer::GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory ();
-use org::allbinary::game::layer::LayerPlacementInterfaceBasicArrayListFactoryInterface ();
-use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::game::layer::GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory ();
+# lazy: use org::allbinary::game::layer::LayerPlacementInterfaceBasicArrayListFactoryInterface ();
+# lazy: use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::game::layer::resources::OnDemandResources ();
 
 1;

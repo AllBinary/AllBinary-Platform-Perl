@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $highScoresCanvas) = @_;
-    my $self = $class->SUPER::new('org::allbinary::util::BasicArrayListD'->new(), 'org::allbinary::util::BasicArrayListD'->new(), -1);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), -1);
     _init_fields($self);
         # super(...) made $self above
         $self->{highScoresCanvas} = $highScoresCanvas;
@@ -85,12 +85,12 @@ sub getHighScoresCanvas {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::score::displayable::HighScoresCanvas ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::score::displayable::HighScoresCanvas ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

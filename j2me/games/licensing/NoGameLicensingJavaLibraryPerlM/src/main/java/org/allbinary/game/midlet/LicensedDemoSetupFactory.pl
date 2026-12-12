@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::midlet::DemoSetup'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoSetup'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoSetup'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::game::midlet::DemoSetup ();
+# lazy: use org::allbinary::game::midlet::DemoSetup ();
 
 1;
 

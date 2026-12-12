@@ -43,7 +43,7 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::eclipse::swt::widgets::Display ();
+# lazy: use org::eclipse::swt::widgets::Display ();
 use org::allbinary::emulator::swt::SWTProcessor ();
 
 1;

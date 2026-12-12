@@ -7,7 +7,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::device::OpenGLESGraphics'->new() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::device::OpenGLESGraphics'} // java::lang::Object::jload('org::allbinary::device::OpenGLESGraphics'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -23,7 +23,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::device::OpenGLESGraphics ();
+# lazy: use org::allbinary::device::OpenGLESGraphics ();
 
 1;
 

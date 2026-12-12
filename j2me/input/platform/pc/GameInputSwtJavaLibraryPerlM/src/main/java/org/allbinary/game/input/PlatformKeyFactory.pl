@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub new {
     my ($class) = @_;
@@ -30,7 +30,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformKeyFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformKeyFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::PlatformKeyFactory::instance = 'org::allbinary::game::input::PlatformKeyFactory'->new();
         }
@@ -40,62 +40,62 @@ sub getInstance {
 
 sub getString {
     my ($self, $keyCode) = @_;
-        return 'org::allbinary::game::input::PCGameKey'->getString($keyCode);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCGameKey'} // java::lang::Object::jload('org::allbinary::game::input::PCGameKey'))->getString($keyCode);
 }
 
 
 sub isSubmission {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isSubmission($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isSubmission($input);
 }
 
 
 sub isDelete {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isDelete($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isDelete($input);
 }
 
 
 sub isBackSpace {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isBackSpace($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isBackSpace($input);
 }
 
 
 sub isUp {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isUp($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isUp($input);
 }
 
 
 sub isDown {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isDown($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isDown($input);
 }
 
 
 sub isEnter {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isEnter($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isEnter($input);
 }
 
 
 sub isLeft {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isLeft($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isLeft($input);
 }
 
 
 sub isRight {
     my ($self, $input) = @_;
-        return 'org::allbinary::game::input::PCKeyFactory'->getInstance()->isRight($input);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance()->isRight($input);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::input::PCGameKey ();
-use org::allbinary::game::input::PCKeyFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::game::input::PCGameKey ();
+# lazy: use org::allbinary::game::input::PCKeyFactory ();
 
 1;
 

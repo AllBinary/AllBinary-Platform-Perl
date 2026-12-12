@@ -24,8 +24,8 @@ sub _init_fields {
     my ($self) = @_;
     $self->{foregroundBasicColor} = undef unless exists $self->{foregroundBasicColor};
     $self->{foregroundColor} = 0 unless exists $self->{foregroundColor};
-    $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
-    $self->{touchButtonFactory} = 'org::allbinary::input::motion::button::TouchButtonFactory'->getInstance();
+    $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
+    $self->{touchButtonFactory} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonFactory'))->getInstance();
 }
 
 
@@ -56,12 +56,12 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
 use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::input::motion::button::TouchButtonFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonFactory ();
 
 1;
 

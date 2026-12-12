@@ -37,27 +37,27 @@ sub getInstance {
 
 sub createImageWH {
     my ($self, $width, $height) = @_;
-        return 'javax::microedition::lcdui::Image'->createImage($width, $height);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($width, $height);
 }
 
 
 sub createImageFromByteArray {
     my ($self, $imageData, $imageOffset, $imageLength) = @_;
-        return 'javax::microedition::lcdui::Image'->createImage($imageData, $imageOffset, $imageLength);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($imageData, $imageOffset, $imageLength);
 }
 
 
 # throws IOException
 sub createImageFromInputStream {
     my ($self, $inputStream) = @_;
-        return 'javax::microedition::lcdui::Image'->createImage($inputStream);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($inputStream);
 }
 
 
 # throws IOException, MediaException
 sub createPlayerFromInputStream {
     my ($self, $inputStream, $type) = @_;
-        return 'javax::microedition::media::Manager'->createPlayer($inputStream, $type);
+        return ($java::lang::Object::jloaded{'javax::microedition::media::Manager'} // java::lang::Object::jload('javax::microedition::media::Manager'))->createPlayer($inputStream, $type);
 }
 
 
@@ -70,12 +70,12 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::IOException ();
 use java::io::InputStream ();
-use javax::microedition::lcdui::Form ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::Item ();
-use javax::microedition::media::Manager ();
-use javax::microedition::media::MediaException ();
-use javax::microedition::media::Player ();
+# lazy: use javax::microedition::lcdui::Form ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Item ();
+# lazy: use javax::microedition::media::Manager ();
+# lazy: use javax::microedition::media::MediaException ();
+# lazy: use javax::microedition::media::Player ();
 
 1;
 

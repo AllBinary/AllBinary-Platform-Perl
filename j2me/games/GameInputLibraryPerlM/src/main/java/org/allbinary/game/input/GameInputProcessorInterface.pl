@@ -27,7 +27,7 @@ sub onInput {
     die "abstract method onInput";
 }
 
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

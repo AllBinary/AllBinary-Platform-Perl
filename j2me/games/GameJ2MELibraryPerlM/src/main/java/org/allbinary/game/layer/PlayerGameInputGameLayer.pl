@@ -28,11 +28,11 @@ sub _init_fields {
 
 sub new {
     my ($class, $playerInputId) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0), 'org::allbinary::view::StaticViewPosition'->new(0, 0, 0));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, 0, 0), ($java::lang::Object::jloaded{'org::allbinary::view::StaticViewPosition'} // java::lang::Object::jload('org::allbinary::view::StaticViewPosition'))->new(0, 0, 0));
     _init_fields($self);
         # super(...) made $self above
-        $self->{playerGameInput} = 'org::allbinary::game::input::PlayerGameInput'->new($self->getGameKeyEventList(), 'org::allbinary::util::BasicArrayListD'->new(), $playerInputId);
-        my $canvasStrings = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
+        $self->{playerGameInput} = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlayerGameInput'} // java::lang::Object::jload('org::allbinary::game::input::PlayerGameInput'))->new($self->getGameKeyEventList(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
+        my $canvasStrings = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance();
         $self->{logUtil}->putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", $self, $canvasStrings->{PAINT});
     return $self;
 }
@@ -64,16 +64,16 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::PlayerGameInput ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::input::PlayerGameInput ();
 use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::view::StaticViewPosition ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::view::StaticViewPosition ();
 use org::allbinary::game::layer::AllBinaryGameLayer ();
 
 1;

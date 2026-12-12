@@ -42,18 +42,18 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $self->{EQUALS} = $commonSeps->{EQUALS};
         $self->{MINUS} = $commonSeps->{DASH};
         $self->{DIVIDE} = $commonSeps->{FORWARD_SLASH};
-        $self->{MULTIPLY} = 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{STAR};
+        $self->{MULTIPLY} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{STAR};
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

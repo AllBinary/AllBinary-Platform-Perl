@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_BASIC_TERRAIN_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::terrain::BasicTerrainInfo'->new('org::allbinary::math::AngleFactory'->getInstance()->{NOT_ANGLE}) };
+tie our $NULL_BASIC_TERRAIN_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::terrain::BasicTerrainInfo'->new(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{NOT_ANGLE}) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -49,8 +49,8 @@ sub setAngle {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleFactory ();
 
 1;
 

@@ -23,23 +23,23 @@ use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{fontDebugFactory} = 'org::allbinary::graphics::font::FontDebugFactory'->getInstance();
-    $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
+    $self->{fontDebugFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::FontDebugFactory'} // java::lang::Object::jload('org::allbinary::graphics::font::FontDebugFactory'))->getInstance();
+    $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
     $self->{gameCanvas} = undef unless exists $self->{gameCanvas};
     $self->{stringArray} = undef unless exists $self->{stringArray};
     $self->{fontSize} = 0 unless exists $self->{fontSize};
     $self->{font} = undef unless exists $self->{font};
     $self->{lastWidth} = undef unless exists $self->{lastWidth};
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK};
     $self->{color} = 0 unless exists $self->{color};
-    $self->{lineYOffsetArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
+    $self->{lineYOffsetArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY};
     $self->{hasChanged} = 1;
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{fontHeightP} = 0 unless exists $self->{fontHeightP};
     $self->{BEGIN_LEVEL} = "Begin Level ";
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -63,7 +63,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeightP} = $font->getHeight();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -73,7 +73,7 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         my $existingFont = $graphics->getFont();
         $self->{fontDebugFactory}->setFont($self->{font}, $graphics);
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->{basicColor}, $self->{color});
         my $beginWidth = 0;
         for (my $index = scalar(@{$self->{lineYOffsetArray}}) - 1; $index >= 0; $index--) {
@@ -92,7 +92,7 @@ sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $level = $self->{gameCanvas}->getLayerManager()->getGameInfo()->getCurrentLevel();
-        $self->{stringArray}->[0] = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{BEGIN_LEVEL})->appendint($level));
+        $self->{stringArray}->[0] = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{BEGIN_LEVEL})->appendint($level));
         for (my $index = scalar(@{$self->{stringArray}}) - 1; $index >= 1; $index--) {
             $self->{stringArray}->[$index] = $self->{EMPTY_STRING};
         }
@@ -113,21 +113,21 @@ sub getBasicColorP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::FontDebugFactory ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::FontDebugFactory ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 use org::allbinary::graphics::paint::InitUpdatePaintable ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

@@ -23,9 +23,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{DEVICE_ID} = 0;
-    $self->{motionRecognizer} = 'org::allbinary::input::motion::AllMotionRecognizer'->new();
+    $self->{motionRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::AllMotionRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::AllMotionRecognizer'))->new();
 }
 
 
@@ -34,7 +34,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         my $motionGesturesHandler = $self->{motionRecognizer}->getMotionGestureRecognizer()->getMotionGesturesHandler();
-        $motionGesturesHandler->addListenerInterface('org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'->new('org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'->getInstance()));
+        $motionGesturesHandler->addListenerInterface(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'))->new(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'))->getInstance()));
     return $self;
 }
 
@@ -44,7 +44,7 @@ sub pointerDragged {
         try {
             $self->{motionRecognizer}->processDraggedMotionEvent($x, $y, $self->{DEVICE_ID}, 0);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "pointerDragged", $e);
         }
 }
@@ -55,7 +55,7 @@ sub pointerPressed {
         try {
             $self->{motionRecognizer}->processStartMotionEvent($x, $y, $self->{DEVICE_ID}, 0);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "pointerPressed", $e);
         }
 }
@@ -66,18 +66,18 @@ sub pointerReleased {
         try {
             $self->{motionRecognizer}->processEndMotionEvent($x, $y, $self->{DEVICE_ID}, 0);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "pointerReleased", $e);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::input::motion::AllMotionRecognizer ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::GameMotionGestureListener ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::motion::AllMotionRecognizer ();
+# lazy: use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
+# lazy: use org::allbinary::input::motion::gesture::observer::GameMotionGestureListener ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

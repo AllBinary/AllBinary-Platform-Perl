@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::p
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EXTENSION_SEP} = 'org::allbinary::string::CommonSeps'->getInstance()->{PERIOD};
+    $self->{EXTENSION_SEP} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{PERIOD};
     $self->{SEPARATORCHAR} = "/";
-    $self->{SEPARATOR} = 'org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH};
+    $self->{SEPARATOR} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH};
 }
 
 
@@ -44,9 +44,9 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

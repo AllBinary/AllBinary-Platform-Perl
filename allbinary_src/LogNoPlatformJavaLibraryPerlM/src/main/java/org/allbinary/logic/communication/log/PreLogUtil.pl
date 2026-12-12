@@ -31,7 +31,7 @@ sub new {
 
 sub put {
     my ($class, $specialMessage, $anyType, $functionName) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->putOE($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+        'org::allbinary::logic::communication::log::PreLogUtil'->putOE($specialMessage, $anyType, $functionName, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
 }
 
 
@@ -47,7 +47,7 @@ sub putSE {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

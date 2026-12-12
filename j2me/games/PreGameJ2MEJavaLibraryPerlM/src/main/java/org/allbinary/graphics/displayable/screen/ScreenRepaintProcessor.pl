@@ -39,13 +39,13 @@ sub new {
 sub process {
     my ($self) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
-        'org::allbinary::graphics::displayable::screen::ScreenRepaintUtil'->repaint($self->{displayable});
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::ScreenRepaintUtil'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::ScreenRepaintUtil'))->repaint($self->{displayable});
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Displayable ();
+# lazy: use javax::microedition::lcdui::Displayable ();
 use org::allbinary::canvas::Processor ();
-use org::allbinary::graphics::displayable::screen::ScreenRepaintUtil ();
+# lazy: use org::allbinary::graphics::displayable::screen::ScreenRepaintUtil ();
 
 1;
 

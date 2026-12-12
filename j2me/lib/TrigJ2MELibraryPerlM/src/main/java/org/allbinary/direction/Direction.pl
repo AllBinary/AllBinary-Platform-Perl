@@ -75,7 +75,7 @@ sub getName {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Direction: ");
         $stringBuffer->append($self->getName());
         $stringBuffer->append(" Or: ");
@@ -86,7 +86,7 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

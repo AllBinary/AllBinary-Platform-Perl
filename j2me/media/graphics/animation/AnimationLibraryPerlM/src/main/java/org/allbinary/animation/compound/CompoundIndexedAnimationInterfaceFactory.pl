@@ -39,16 +39,16 @@ sub createArray {
 sub createAnimation {
     my ($self, $animationArray) = @_;
     return $self->SUPER::createAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createAnimation');
-        return 'org::allbinary::animation::compound::CompoundIndexedAnimation'->new($animationArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::compound::CompoundIndexedAnimation'} // java::lang::Object::jload('org::allbinary::animation::compound::CompoundIndexedAnimation'))->new($animationArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
 use org::allbinary::animation::compound::CompoundAnimationInterfaceFactory ();
-use org::allbinary::animation::compound::CompoundIndexedAnimation ();
+# lazy: use org::allbinary::animation::compound::CompoundIndexedAnimation ();
 
 1;
 

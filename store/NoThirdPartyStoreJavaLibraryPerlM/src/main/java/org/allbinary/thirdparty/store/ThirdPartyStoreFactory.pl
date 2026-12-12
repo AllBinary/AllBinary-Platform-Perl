@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thirdparty::store::NoThirdPartyStore'->new() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::thirdparty::store::NoThirdPartyStore'} // java::lang::Object::jload('org::allbinary::thirdparty::store::NoThirdPartyStore'))->new() };
 
 
 sub getInstance {
@@ -36,7 +36,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::thirdparty::store::NoThirdPartyStore ();
+# lazy: use org::allbinary::thirdparty::store::NoThirdPartyStore ();
 
 1;
 

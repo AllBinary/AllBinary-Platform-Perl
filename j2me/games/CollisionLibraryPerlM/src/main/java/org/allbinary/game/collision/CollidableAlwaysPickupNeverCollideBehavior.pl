@@ -32,13 +32,13 @@ sub new {
 sub getCollisionTypeWith {
     my ($self, $layerInterface) = @_;
     return $self->SUPER::getCollisionTypeWith(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getCollisionTypeWith');
-        return 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance()->{PICKUP};
+        return ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionTypeFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionTypeFactory'))->getInstance()->{PICKUP};
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::game::collision::CollidableNeverCollideBehavior ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
+# lazy: use org::allbinary::game::collision::CollisionTypeFactory ();
 
 1;
 

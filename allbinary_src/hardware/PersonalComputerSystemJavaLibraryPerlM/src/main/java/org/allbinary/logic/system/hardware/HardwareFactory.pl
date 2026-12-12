@@ -39,11 +39,11 @@ sub new {
 sub getInstance_j1 {
     my ($class, $os) = @_;
         try {
-            my $operatingSystems = 'org::allbinary::logic::system::os::OperatingSystems'->getInstance();
+            my $operatingSystems = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystems'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystems'))->getInstance();
             if ($os->getName()->compareTo($operatingSystems->{LINUX}) == 0) {
-                return 'org::allbinary::logic::system::hardware::linux::LinuxHardware'->new();
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::linux::LinuxHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::linux::LinuxHardware'))->new();
             } elsif ($os->getName()->indexOf($operatingSystems->{WINDOWS}) >= 0) {
-                return 'org::allbinary::logic::system::hardware::windows::WindowsHardware'->new();
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::windows::WindowsHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::windows::WindowsHardware'))->new();
             }
             die ("No Hardware Imp for: " . $os->getName());
         } catch ($e) {
@@ -60,10 +60,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystems ();
-use org::allbinary::logic::system::hardware::linux::LinuxHardware ();
-use org::allbinary::logic::system::hardware::windows::WindowsHardware ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystems ();
+# lazy: use org::allbinary::logic::system::hardware::linux::LinuxHardware ();
+# lazy: use org::allbinary::logic::system::hardware::windows::WindowsHardware ();
 
 1;
 

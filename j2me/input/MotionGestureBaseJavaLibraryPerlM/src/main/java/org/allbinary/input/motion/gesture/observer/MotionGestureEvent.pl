@@ -24,11 +24,11 @@ our $HASHCODE = " hashcode: ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{motionGesture} = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{NO_MOTION};
+    $self->{motionGesture} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{NO_MOTION};
     $self->{id} = 0 unless exists $self->{id};
-    $self->{previousPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-    $self->{currentPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-    $self->{commonLabels} = 'org::allbinary::string::CommonLabels'->getInstance();
+    $self->{previousPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
+    $self->{currentPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
+    $self->{commonLabels} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
 }
 
 
@@ -88,15 +88,15 @@ sub setCurrentPoint {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $stringBuffer->append($stringUtil->toString($self->{motionGesture}));
         $stringBuffer->append($self->{commonLabels}->{CURRENT});
         $stringBuffer->append($stringUtil->toString($self->{currentPoint}));
         $stringBuffer->append($org::allbinary::input::motion::gesture::observer::MotionGestureEvent::PREVIOUS);
         $stringBuffer->append($stringUtil->toString($self->{previousPoint}));
         $stringBuffer->append($org::allbinary::input::motion::gesture::observer::MotionGestureEvent::HASHCODE);
-        $stringBuffer->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($self)));
+        $stringBuffer->appendint(int(($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self)));
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -108,15 +108,15 @@ sub getId {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

@@ -44,8 +44,8 @@ sub stop {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::physics::movement::MovementInterface ();
 
 1;

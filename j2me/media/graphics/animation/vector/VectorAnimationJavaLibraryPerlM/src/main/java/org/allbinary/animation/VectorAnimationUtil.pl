@@ -86,8 +86,8 @@ sub toFrameArrayFromPointBasicArrayList {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

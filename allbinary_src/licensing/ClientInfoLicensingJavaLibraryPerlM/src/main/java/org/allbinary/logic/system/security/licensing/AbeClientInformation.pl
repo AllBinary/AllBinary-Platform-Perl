@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::logic::system::security::licensing::Clien
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -40,33 +40,33 @@ sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         try {
-            $self->setOperatingSystemInterface('org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance());
-            my $licenseInitInfo = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->read();
+            $self->setOperatingSystemInterface(($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance());
+            my $licenseInitInfo = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->read();
             $self->setLicenseId($licenseInitInfo->getLicenseId());
             $self->setLicenseServers($licenseInitInfo->getServerList());
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+            my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
             if ($stringValidationUtil->isEmpty($self->getLicenseId())) {
                 my $NONE = "No License Id";
                 $self->setLicenseId($NONE);
             }
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Special Name: ")->append($self->getSpecialName())), $self, $commonStrings->{CONSTRUCTOR});
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Special Name: ")->append($self->getSpecialName())), $self, $commonStrings->{CONSTRUCTOR});
         } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::business::init::LicenseInitInfo ();
+# lazy: use org::allbinary::business::init::LicenseInitInfoUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::system::security::licensing::ClientInformation ();
 
 1;

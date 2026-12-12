@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $title, $items, $border, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $items, 'org::allbinary::graphics::form::ItemPaintableFactory'->getInstance(), $border, -3, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor);
+    my $self = $class->SUPER::new($title, $items, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemPaintableFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemPaintableFactory'))->getInstance(), $border, -3, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->initAnimations();
@@ -49,7 +49,7 @@ sub updateMeasurement {
 sub initAnimations {
     my ($self) = @_;
     return $self->SUPER::initAnimations(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initAnimations');
-        my $nullAnimation = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+        my $nullAnimation = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
         for (my $index = scalar(@{$self->{selectedAnimationArray}}); --$index >= 0; ) {
             $self->{selectedAnimationArray}->[$index] = $nullAnimation;
         }
@@ -71,7 +71,7 @@ sub addAll {
 sub addAt {
     my ($self, $index, $item) = @_;
     return $self->SUPER::addAt(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::addAt');
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
+        my $basicColorFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
         my $buttonColor = $basicColorFactory->{TRANSPARENT_GREY};
         my $selectedButtonColor = $basicColorFactory->{TRANSPARENT_RED};
         my $width = $item->getMinimumWidth();
@@ -80,16 +80,16 @@ sub addAt {
         my $offset = -($self->{halfBorder} + $adjustedBorder);
         my $rectWidth = $width + $self->{border} - $adjustedBorder;
         my $rectHeight = $height + $self->{border} - $adjustedBorder;
-        if ('org::allbinary::J2MEUtil'->isJ2ME() || 'org::allbinary::J2MEUtil'->isHTML()) {
-            $self->{selectedAnimationArray}->[$index] = 'org::allbinary::animation::vector::RectangleAdjustedAnimation'->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor);
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
+            $self->{selectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor);
         } else {
-            $self->{selectedAnimationArray}->[$index] = 'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor);
+            $self->{selectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor);
         }
         $adjustedBorder = 4;
-        if ('org::allbinary::J2MEUtil'->isJ2ME() || 'org::allbinary::J2MEUtil'->isHTML()) {
-            $self->{unSelectedAnimationArray}->[$index] = 'org::allbinary::animation::vector::RectangleAdjustedAnimation'->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor);
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
+            $self->{unSelectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor);
         } else {
-            $self->{unSelectedAnimationArray}->[$index] = 'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor);
+            $self->{unSelectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor);
         }
 }
 
@@ -107,7 +107,7 @@ sub updateAll {
 sub updateAt {
     my ($self, $index, $item) = @_;
     return $self->SUPER::updateAt(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::updateAt');
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
+        my $basicColorFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
         my $buttonColor = $basicColorFactory->{TRANSPARENT_GREY};
         my $selectedButtonColor = $basicColorFactory->{TRANSPARENT_RED};
         my $width = $item->getMinimumWidth();
@@ -116,7 +116,7 @@ sub updateAt {
         my $offset = -($self->{halfBorder} + $adjustedBorder);
         my $rectWidth = $width + $self->{border} - $adjustedBorder;
         my $rectHeight = $height + $self->{border} - $adjustedBorder;
-        if ('org::allbinary::J2MEUtil'->isJ2ME() || 'org::allbinary::J2MEUtil'->isHTML()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             my $rectangleAdjustedAnimation = $self->{selectedAnimationArray}->[$index];
             $rectangleAdjustedAnimation->setWidth($rectWidth);
             $rectangleAdjustedAnimation->setHeight($rectHeight);
@@ -132,7 +132,7 @@ sub updateAt {
             $rectangleAdjustedAnimation->setBasicColorP($selectedButtonColor);
         }
         $adjustedBorder = 4;
-        if ('org::allbinary::J2MEUtil'->isJ2ME() || 'org::allbinary::J2MEUtil'->isHTML()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             my $rectangleAdjustedAnimation = $self->{unSelectedAnimationArray}->[$index];
             $rectangleAdjustedAnimation->setWidth($rectWidth);
             $rectangleAdjustedAnimation->setHeight($rectHeight);
@@ -223,20 +223,20 @@ sub paintUnselectedItem {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::animation::vector::RectangleAdjustedAnimation ();
-use org::allbinary::animation::vector::RectangleFilledAdjustedAnimation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::animation::vector::RectangleAdjustedAnimation ();
+# lazy: use org::allbinary::animation::vector::RectangleFilledAdjustedAnimation ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::form::item::CommandTextItem ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::form::item::CommandTextItem ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
 use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
-use org::allbinary::graphics::form::ItemPaintableFactory ();
+# lazy: use org::allbinary::graphics::form::ItemPaintableFactory ();
 
 1;
 

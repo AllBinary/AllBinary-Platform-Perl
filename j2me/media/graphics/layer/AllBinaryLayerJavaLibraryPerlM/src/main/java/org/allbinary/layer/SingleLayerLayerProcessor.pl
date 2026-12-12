@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::layer::LayerProcessor';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::layer::SingleLayerLayerManager'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::layer::SingleLayerLayerManager'} // java::lang::Object::jload('org::allbinary::layer::SingleLayerLayerManager'))->new());
         # super(...) made $self above
     return $self;
 }
@@ -39,7 +39,7 @@ sub process {
 
 use java::lang::Object ();
 use org::allbinary::layer::LayerProcessor ();
-use org::allbinary::layer::SingleLayerLayerManager ();
+# lazy: use org::allbinary::layer::SingleLayerLayerManager ();
 
 1;
 

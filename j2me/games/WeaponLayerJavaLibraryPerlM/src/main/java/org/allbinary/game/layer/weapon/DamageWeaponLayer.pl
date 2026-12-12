@@ -25,18 +25,18 @@ sub new {
     my ($class, $name, $remoteInfo, $movement, $animationInterface, $destroyedAnimationInterface, $rectangle, $viewPosition, $username, $actorSessionId, $id, $multiPlayerType) = @_;
     my $self = $class->SUPER::new($name, $remoteInfo, $multiPlayerType, $movement, $animationInterface, $destroyedAnimationInterface, $rectangle, $viewPosition);
         # super(...) made $self above
-        $self->setCollidableInferface('org::allbinary::game::layer::weapon::CollidableDamageWeaponBehavior'->new(1));
+        $self->setCollidableInferface(($java::lang::Object::jloaded{'org::allbinary::game::layer::weapon::CollidableDamageWeaponBehavior'} // java::lang::Object::jload('org::allbinary::game::layer::weapon::CollidableDamageWeaponBehavior'))->new(1));
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::physics::movement::Movement ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::game::multiplayer::layer::RemoteInfo ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::physics::movement::Movement ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::layer::weapon::WeaponLayer ();
-use org::allbinary::game::layer::weapon::CollidableDamageWeaponBehavior ();
+# lazy: use org::allbinary::game::layer::weapon::CollidableDamageWeaponBehavior ();
 
 1;
 

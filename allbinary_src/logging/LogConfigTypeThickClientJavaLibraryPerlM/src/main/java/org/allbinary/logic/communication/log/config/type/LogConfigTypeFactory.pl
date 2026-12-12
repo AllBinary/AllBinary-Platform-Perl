@@ -24,14 +24,14 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 sub _init_fields {
     my ($self) = @_;
     $self->{NO_DESCRIPTION} = "No Description";
-    $self->{OS} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Operating System", $self->{NO_DESCRIPTION});
-    $self->{FACTORYERROR} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Factory Error", $self->{NO_DESCRIPTION});
-    $self->{FILE} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("File", $self->{NO_DESCRIPTION});
-    $self->{FILEERROR} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("File Error", $self->{NO_DESCRIPTION});
-    $self->{IDLOGGING} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("ID Logging", $self->{NO_DESCRIPTION});
-    $self->{REPLACE} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Replace", $self->{NO_DESCRIPTION});
-    $self->{REPLACE_INFO} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Replace Info", $self->{NO_DESCRIPTION});
-    $self->{REPLACEERROR} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Replace Error", $self->{NO_DESCRIPTION});
+    $self->{OS} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Operating System", $self->{NO_DESCRIPTION});
+    $self->{FACTORYERROR} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Factory Error", $self->{NO_DESCRIPTION});
+    $self->{FILE} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("File", $self->{NO_DESCRIPTION});
+    $self->{FILEERROR} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("File Error", $self->{NO_DESCRIPTION});
+    $self->{IDLOGGING} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("ID Logging", $self->{NO_DESCRIPTION});
+    $self->{REPLACE} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Replace", $self->{NO_DESCRIPTION});
+    $self->{REPLACE_INFO} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Replace Info", $self->{NO_DESCRIPTION});
+    $self->{REPLACEERROR} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Replace Error", $self->{NO_DESCRIPTION});
 }
 
 
@@ -52,7 +52,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::config::type::LogConfigType ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigType ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

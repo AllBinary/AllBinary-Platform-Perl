@@ -17,11 +17,11 @@ sub new {
 
 sub getOpenGLESGraphicsInstance {
     my ($self) = @_;
-        return 'org::allbinary::device::OpenGLESNullGraphicsFactory'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::device::OpenGLESNullGraphicsFactory'} // java::lang::Object::jload('org::allbinary::device::OpenGLESNullGraphicsFactory'))->getInstance();
 }
 
 use java::lang::Object ();
-use org::allbinary::device::OpenGLESNullGraphicsFactory ();
+# lazy: use org::allbinary::device::OpenGLESNullGraphicsFactory ();
 
 1;
 

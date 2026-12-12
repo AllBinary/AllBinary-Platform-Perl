@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::cache::BaseBasicArrayListCac
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{size} = 0;
     $self->{index} = 0;
 }
@@ -105,7 +105,7 @@ sub clear {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 # use jsinterop::annotations::JsProperty ();

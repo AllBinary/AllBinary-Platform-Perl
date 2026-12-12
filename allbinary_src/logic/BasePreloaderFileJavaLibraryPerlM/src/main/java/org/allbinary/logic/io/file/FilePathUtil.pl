@@ -31,9 +31,9 @@ sub new {
 
 sub adjust {
     my ($class, $path) = @_;
-        my $abPathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        my $filePathData = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
+        my $abPathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
+        my $filePathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance();
         if ($stringValidationUtil->isEmpty($path)) {
             return $filePathData->{PATH_START};
         }
@@ -42,9 +42,9 @@ sub adjust {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
 
 1;
 

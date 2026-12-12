@@ -23,8 +23,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::configuration:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{swtJOGLProcessor} = 'org::allbinary::graphics::threed::SWTJOGLProcessor'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{swtJOGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance();
     $self->{firstTime} = 1;
 }
 
@@ -33,7 +33,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $gameInitializedEventHandler = 'org::allbinary::game::configuration::event::GameInitializedEventHandler'->getInstance();
+        my $gameInitializedEventHandler = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameInitializedEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameInitializedEventHandler'))->getInstance();
         $gameInitializedEventHandler->removeAllListeners();
         $gameInitializedEventHandler->addListenerInterface($self);
     return $self;
@@ -42,21 +42,21 @@ sub new {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 sub onGameInitialized {
     my ($self, $gameInitializedEvent) = @_;
         my $ON_GAME_INITIALIZED = "onGameInitialized";
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
             $self->{logUtil}->putF($commonStrings->{START}, $self, $ON_GAME_INITIALIZED);
             while (!($self->{swtJOGLProcessor}->isHolderCreated())) {
                 $self->{logUtil}->putF($commonStrings->{UPDATE}, $self, $ON_GAME_INITIALIZED);
                 'java::lang::Thread'->sleep(20);
             }
-            'org::allbinary::game::resource::FeatureResourceInitializationUtil'->getInstance()->init($gameInitializedEvent->getLevel());
+            ($java::lang::Object::jloaded{'org::allbinary::game::resource::FeatureResourceInitializationUtil'} // java::lang::Object::jload('org::allbinary::game::resource::FeatureResourceInitializationUtil'))->getInstance()->init($gameInitializedEvent->getLevel());
             if ($self->{firstTime}) {
                 $self->{firstTime} = 0;
             } else {
@@ -68,16 +68,16 @@ sub onGameInitialized {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::event::GameInitializedEvent ();
-use org::allbinary::game::configuration::event::GameInitializedEventHandler ();
+# lazy: use org::allbinary::game::configuration::event::GameInitializedEvent ();
+# lazy: use org::allbinary::game::configuration::event::GameInitializedEventHandler ();
 use org::allbinary::game::configuration::event::GameInitializedListenerInterface ();
-use org::allbinary::game::resource::FeatureResourceInitializationUtil ();
-use org::allbinary::graphics::threed::SWTJOGLProcessor ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::resource::FeatureResourceInitializationUtil ();
+# lazy: use org::allbinary::graphics::threed::SWTJOGLProcessor ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use java::lang::Thread ();
 
 1;

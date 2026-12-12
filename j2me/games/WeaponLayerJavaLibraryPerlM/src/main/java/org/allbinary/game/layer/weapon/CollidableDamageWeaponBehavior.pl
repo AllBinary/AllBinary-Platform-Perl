@@ -34,7 +34,7 @@ sub new {
         # super(...) made $self above
         $self->setCollided(0);
         $self->setCollidable(1);
-        $self->{collisionHelper} = 'org::allbinary::game::collision::CollidableHelperFactory'->getInstance();
+        $self->{collisionHelper} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollidableHelperFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollidableHelperFactory'))->getInstance();
     return $self;
 }
 
@@ -97,7 +97,7 @@ sub collideInterface {
 sub getCollisionTypeWith {
     my ($self, $layerInterface) = @_;
     return $self->SUPER::getCollisionTypeWith(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getCollisionTypeWith');
-        return 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance()->{COLLISION};
+        return ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionTypeFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionTypeFactory'))->getInstance()->{COLLISION};
 }
 
 
@@ -115,15 +115,15 @@ sub setCollided {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::collision::CollidableHelperFactory ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-use org::allbinary::game::collision::CollisionHelper ();
-use org::allbinary::game::collision::CollisionType ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
-use org::allbinary::game::combat::damage::DamageableInterface ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::game::collision::CollidableHelperFactory ();
+# lazy: use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::collision::CollisionHelper ();
+# lazy: use org::allbinary::game::collision::CollisionType ();
+# lazy: use org::allbinary::game::collision::CollisionTypeFactory ();
+# lazy: use org::allbinary::game::combat::damage::DamageableInterface ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
 use org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

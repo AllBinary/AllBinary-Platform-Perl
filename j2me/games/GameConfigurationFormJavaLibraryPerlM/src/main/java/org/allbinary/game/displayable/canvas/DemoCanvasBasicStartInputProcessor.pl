@@ -38,21 +38,21 @@ sub processInputList {
         my $gameKeyEvent = undef;
         for (my $index = 0; $index < $size; $index++) {
             $gameKeyEvent = $list->{objectArray}->[$index];
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Start GameKey: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($gameKeyEvent))), $self, 'org::allbinary::game::input::GameInputStrings'->getInstance()->{PROCESS_INPUT});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Start GameKey: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($gameKeyEvent))), $self, ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance()->{PROCESS_INPUT});
         }
-        $self->getCanvas()->getCustomCommandListener()->commandAction('org::allbinary::game::commands::GameCommandsFactory'->getInstance()->{START_COMMAND}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+        $self->getCanvas()->getCustomCommandListener()->commandAction(($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{START_COMMAND}, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
         return unpack('l', pack('L', ($size) & 0xffffffff));
 }
 
 use java::lang::Object ();
 use javax::microedition::lcdui::NullCanvas ();
-use org::allbinary::canvas::RunnableCanvas ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::canvas::RunnableCanvas ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::game::input::GameInputStrings ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::displayable::canvas::BasicMenuInputProcessor ();
 
 1;

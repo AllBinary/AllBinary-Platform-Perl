@@ -54,10 +54,10 @@ sub initKey {
 # throws Exception
 sub initKeyMapping {
     my ($self, $abeClientInformation, $portion) = @_;
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{INPUT_MAPPING})) {
-            'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance()->init($abeClientInformation);
-            'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance()->addNormalPortion(50, "Game Keys");
-            'org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->remove('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{INPUT_MAPPING});
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->isChangedFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->{INPUT_MAPPING})) {
+            ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance()->init($abeClientInformation);
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance()->addNormalPortion(50, "Game Keys");
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->remove(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->{INPUT_MAPPING});
         }
 }
 
@@ -65,7 +65,7 @@ sub initKeyMapping {
 # throws Exception
 sub init {
     my ($self, $abeClientInformation, $commandListener, $level) = @_;
-        my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
+        my $resourceLoadingLevelFactory = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance();
         if (!($self->isInitialized()) && ($level == $resourceLoadingLevelFactory->{LOAD_ALL}->getLevel() || $level == $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel())) {
             my $localPortion = 40;
             if ($level == $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel()) {
@@ -74,15 +74,15 @@ sub init {
             $self->setInitialized(1);
             $self->initKey($self->getPortion());
             $self->initKeyMapping($abeClientInformation, $self->getPortion());
-            'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance()->init();
-            my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance()->init();
+            my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
             $progressCanvas->addNormalPortion($localPortion, "Game Key Events");
-            'org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->init('org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance()->getInputMapping());
-            'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance()->init(($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance()->getInputMapping());
+            ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::CancelTouchButtonInputFactory'))->getInstance();
             $progressCanvas->addNormalPortion($localPortion, "Touch Input");
-            'org::allbinary::input::motion::CompleteMotionGestureInputToGameMotionGestureInput'->getInstance()->init();
+            ($java::lang::Object::jloaded{'org::allbinary::input::motion::CompleteMotionGestureInputToGameMotionGestureInput'} // java::lang::Object::jload('org::allbinary::input::motion::CompleteMotionGestureInputToGameMotionGestureInput'))->getInstance()->init();
             $progressCanvas->addNormalPortion($localPortion, "Motion Input");
-            'org::allbinary::image::GameFeatureImageCacheFactory'->init();
+            ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->init();
             $progressCanvas->addNormalPortion($localPortion, "Image Cache");
             $self->{resourceInitializationArray}->[$self->{EARLY_RESOURCES}]->init();
         }
@@ -92,7 +92,7 @@ sub init {
 # throws Exception
 sub resourceInitialization {
     my ($self, $level) = @_;
-        my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
+        my $resourceLoadingLevelFactory = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance();
         if ($self->resourceAnimationChange() && $level == $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel()) {
             $self->clearResources();
             $self->{resourceInitializationArray}->[$self->{EARLY_CHANGABLE_RESOURCES}]->init();
@@ -101,7 +101,7 @@ sub resourceInitialization {
             if ($self->{allLoaded}) {
                 $self->clearResources();
             }
-            if ('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->getList()->size() == 0) {
+            if (($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->getList()->size() == 0) {
                 $self->{resourceInitializationArray}->[$self->{EARLY_CHANGABLE_RESOURCES}]->init();
             }
             $self->{resourceInitializationArray}->[$self->{GAME_CHANGABLE_RESOURCES}]->init();
@@ -112,12 +112,12 @@ sub resourceInitialization {
 
 sub resourceAnimationChange {
     my ($self) = @_;
-        my $changedGameFeatureListener = 'org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance();
-        my $gameConfigurationCentral = 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance();
+        my $changedGameFeatureListener = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance();
+        my $gameConfigurationCentral = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance();
         if ($changedGameFeatureListener->isChangedGameConfiguration($gameConfigurationCentral->{SCALE})) {
             return 1;
         }
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{STATIC})) {
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->isChangedFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{STATIC})) {
             return 1;
         }
         return 0;
@@ -127,10 +127,10 @@ sub resourceAnimationChange {
 sub clearResources {
     my ($self) = @_;
         $self->{allLoaded} = 0;
-        'org::allbinary::image::GameFeatureImageCacheFactory'->releaseAll();
-        my $featuredAnimationInterfaceFactoryInterfaceFactory = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->releaseAll();
+        my $featuredAnimationInterfaceFactoryInterfaceFactory = ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance();
         $featuredAnimationInterfaceFactoryInterfaceFactory->clear();
-        'org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory'->getInstance()->clear();
+        ($java::lang::Object::jloaded{'org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory'} // java::lang::Object::jload('org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory'))->getInstance()->clear();
 }
 
 
@@ -165,24 +165,24 @@ sub isInitialized {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory ();
-use org::allbinary::game::resource::ResourceInitialization ();
-use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::input::motion::CompleteMotionGestureInputToGameMotionGestureInput ();
-use org::allbinary::input::motion::button::BasicTouchInputFactory ();
-use org::allbinary::input::motion::button::CancelTouchButtonInputFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::game::resource::FeaturedResourceRelativeRelationshipFactory ();
+# lazy: use org::allbinary::game::resource::ResourceInitialization ();
+# lazy: use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use org::allbinary::input::motion::CompleteMotionGestureInputToGameMotionGestureInput ();
+# lazy: use org::allbinary::input::motion::button::BasicTouchInputFactory ();
+# lazy: use org::allbinary::input::motion::button::CancelTouchButtonInputFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 use org::allbinary::game::init::GameInitializationInterface ();
 
 1;

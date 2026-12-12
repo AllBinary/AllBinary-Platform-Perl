@@ -23,13 +23,13 @@ use parent -norequire,'org::allbinary::game::paint::help::HelpPaintable';
 sub _init_fields {
     my ($self) = @_;
     $self->{gameInputMappingArray} = undef unless exists $self->{gameInputMappingArray};
-    $self->{NONE} = 'org::allbinary::game::input::GameKeyFactory'->getInstance()->{NONE};
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance()->{NONE};
 }
 
 
 sub new {
     my ($class, $gameInputMappingArray, $basicColor) = @_;
-    my $self = $class->SUPER::new("Help Screen", 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, $basicColor);
+    my $self = $class->SUPER::new("Help Screen", ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, $basicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{gameInputMappingArray} = $gameInputMappingArray;
@@ -41,9 +41,9 @@ sub new {
 sub update {
     my ($self, $selectedGameKey, $selectedInput) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::GameKey')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::Input'))) && __PACKAGE__->can('SUPER::update');
-        my $gameKeyMapping = 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance();
+        my $gameKeyMapping = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance();
         my $EQUAL = " = ";
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = scalar(@{$self->{gameInputMappingArray}});
         my $keyInfo = [(undef) x ($size)];
         my $gameInputMapping = undef;
@@ -63,8 +63,8 @@ sub update {
 sub get {
     my ($self, $keyList) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::get');
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $AND = "and ";
         my $key = undef;
         my $size = $keyList->size();
@@ -88,17 +88,17 @@ sub get {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::GameKey ();
-use org::allbinary::game::input::GameKeyFactory ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
-use org::allbinary::game::input::mapping::GameInputMapping ();
-use org::allbinary::game::input::mapping::PersistentInputMapping ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::GameKey ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use org::allbinary::game::input::mapping::GameInputMapping ();
+# lazy: use org::allbinary::game::input::mapping::PersistentInputMapping ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::paint::help::HelpPaintable ();
 
 1;

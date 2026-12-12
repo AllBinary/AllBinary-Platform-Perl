@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{HIGH_SCORE_COMMANDS} = undef unless exists $self->{HIGH_SCORE_COMMANDS};
 }
 
@@ -61,9 +61,9 @@ sub getIndex {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

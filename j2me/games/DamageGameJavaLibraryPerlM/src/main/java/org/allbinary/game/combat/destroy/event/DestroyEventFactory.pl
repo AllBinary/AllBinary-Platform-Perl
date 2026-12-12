@@ -37,14 +37,14 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::combat::destroy::event::DestroyedEvent'->new($self->{combatGameCanvas});
+        return ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyedEvent'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyedEvent'))->new($self->{combatGameCanvas});
 }
 
 use java::lang::Object ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::AllBinaryEventObjectFactoryInterface ();
-use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
 
 1;
 

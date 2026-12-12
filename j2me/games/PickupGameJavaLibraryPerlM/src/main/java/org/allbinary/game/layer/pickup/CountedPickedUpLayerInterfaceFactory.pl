@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactory','org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryInterface';
 
-tie our $NULL_COUNTED_PICKUP_LAYER_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory'->new('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance()->{NONE}, ($org::allbinary::game::layer::pickup::IconLayer::NULL_ICON_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::IconLayer', 'NULL_ICON_LAYER')), 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0)) };
+tie our $NULL_COUNTED_PICKUP_LAYER_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory'->new(($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'))->getInstance()->{NONE}, ($org::allbinary::game::layer::pickup::IconLayer::NULL_ICON_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::IconLayer', 'NULL_ICON_LAYER')), ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0)) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -32,7 +32,7 @@ sub new {
     my $self = $class->SUPER::new($pickeUpLayerType, $iconLayer, $animationInterface);
     _init_fields($self);
         # super(...) made $self above
-        my $list = 'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'->getInstance()->getList();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'))->getInstance()->getList();
         $self->{id} = $list->size();
         $list->add($self);
     return $self;
@@ -43,7 +43,7 @@ sub new {
 sub getNextInstance {
     my ($self, $hashtable, $x, $y, $z) = @_;
     return $self->SUPER::getNextInstance(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::getNextInstance');
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
+        die (($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
 }
 
 
@@ -62,17 +62,17 @@ sub getId {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactory ();
 use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryInterface ();
-use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
 use org::allbinary::game::layer::pickup::IconLayer ();
-use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool ();
+# lazy: use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool ();
 
 1;
 

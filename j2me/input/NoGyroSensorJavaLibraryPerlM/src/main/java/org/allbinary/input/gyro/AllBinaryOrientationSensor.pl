@@ -23,7 +23,7 @@ tie our $NULL_ALLBINARY_ORIENTATION_SENSOR, 'java::lang::LazyStatic', sub { 'org
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{listener} = 'org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'->getInstance();
+    $self->{listener} = ($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'))->getInstance();
 }
 
 
@@ -51,10 +51,10 @@ sub getOrientation {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::CompleteMotionGestureInputEventListenerInterface ();
-use org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener ();
+# lazy: use org::allbinary::game::input::CompleteMotionGestureInputEventListenerInterface ();
+# lazy: use org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener ();
 use org::allbinary::input::AllBinarySensor ();
-use org::allbinary::logic::math::Orientation ();
+# lazy: use org::allbinary::logic::math::Orientation ();
 
 1;
 

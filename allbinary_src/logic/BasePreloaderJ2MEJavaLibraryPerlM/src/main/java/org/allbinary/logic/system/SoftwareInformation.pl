@@ -34,7 +34,7 @@ sub new {
     _init_fields($self);
         $self->{name} = $name;
         $self->{version} = $version;
-        $self->{shortName} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($shortName)->append('org::allbinary::KotlinUtil'->getShortName()));
+        $self->{shortName} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($shortName)->append(($java::lang::Object::jloaded{'org::allbinary::KotlinUtil'} // java::lang::Object::jload('org::allbinary::KotlinUtil'))->getShortName()));
     return $self;
 }
 
@@ -61,19 +61,19 @@ sub toString {
     my ($self) = @_;
         my $NAME = "Name: ";
         my $VERSION = "Version: ";
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($NAME);
         $stringBuffer->append($self->getName());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($VERSION);
         $stringBuffer->append($self->getVersion());
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::KotlinUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::KotlinUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

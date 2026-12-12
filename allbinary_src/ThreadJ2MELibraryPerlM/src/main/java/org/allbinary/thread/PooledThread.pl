@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Thread';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{threadObjectUtil} = 'org::allbinary::thread::ThreadObjectUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{threadObjectUtil} = ($java::lang::Object::jloaded{'org::allbinary::thread::ThreadObjectUtil'} // java::lang::Object::jload('org::allbinary::thread::ThreadObjectUtil'))->getInstance();
     $self->{threadPool} = undef unless exists $self->{threadPool};
     $self->{INTERRUPT_EXCEPTION} = "Exit InterruptedException";
 }
@@ -52,7 +52,7 @@ sub run {
                 $self->{threadPool}->{runningTask} = 1;
                 $self->{threadPool}->startTask($task2);
             } catch ($ex) {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 $logUtil->putF($self->{INTERRUPT_EXCEPTION}, $self, $self->{commonStrings}->{RUN});
                 last;
             }
@@ -65,20 +65,20 @@ sub run {
                 $self->{threadPool}->completedTask($task2);
                 $self->{threadPool}->{runningTask} = 0;
             } catch ($e) {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                $logUtil->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($task2))), $self, $self->{commonStrings}->{RUN}, $e);
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                $logUtil->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($task2))), $self, $self->{commonStrings}->{RUN}, $e);
             }
         }
         $self->{threadPool}->threadStopped();
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use java::lang::Thread ();
-use org::allbinary::thread::ThreadObjectUtil ();
+# lazy: use org::allbinary::thread::ThreadObjectUtil ();
 
 1;
 

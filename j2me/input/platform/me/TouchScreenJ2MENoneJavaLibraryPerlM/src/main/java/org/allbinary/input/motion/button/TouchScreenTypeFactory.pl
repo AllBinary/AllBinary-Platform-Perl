@@ -31,14 +31,14 @@ sub getInstance {
 sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
-        my $touchScreenFactory = 'org::allbinary::input::motion::button::TouchScreenFactory'->getInstance();
+        my $touchScreenFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenFactory'))->getInstance();
         $touchScreenFactory->setTouch(0);
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::button::TouchScreenFactory ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenFactory ();
 
 1;
 

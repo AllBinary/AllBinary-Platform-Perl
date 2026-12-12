@@ -40,7 +40,7 @@ sub paintXY {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::graphics::paint::LocationPaintableInterface ();
 
 1;

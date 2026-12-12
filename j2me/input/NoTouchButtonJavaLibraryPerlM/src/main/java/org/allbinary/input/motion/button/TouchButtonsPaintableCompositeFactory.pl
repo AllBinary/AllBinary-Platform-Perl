@@ -29,13 +29,13 @@ sub new {
 
 sub getInstance {
     my ($class, $inputMappingInterface, $basicColor) = @_;
-        return 'org::allbinary::graphics::paint::ProcessPaintable'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::ProcessPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::ProcessPaintable'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::mapping::InputMappingInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::paint::ProcessPaintable ();
+# lazy: use org::allbinary::game::input::mapping::InputMappingInterface ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::paint::ProcessPaintable ();
 
 1;
 

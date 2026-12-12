@@ -57,7 +57,7 @@ sub getImageArray {
 
 sub getAngleInfoP {
     my ($self) = @_;
-        return 'org::allbinary::math::AngleInfo'->getInstance(((int($self->{angleIncrement}) + 32768) % 65536 - 32768));
+        return ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int($self->{angleIncrement}) + 32768) % 65536 - 32768));
 }
 
 
@@ -97,8 +97,8 @@ sub getDy {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::math::AngleInfo ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::math::AngleInfo ();
 
 1;
 

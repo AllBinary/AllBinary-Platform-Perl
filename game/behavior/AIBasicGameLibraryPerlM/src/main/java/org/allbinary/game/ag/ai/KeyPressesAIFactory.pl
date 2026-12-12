@@ -30,23 +30,23 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-        my $isSingleKeyProcessing = 'org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->isSingleKeyProcessing();
+        my $isSingleKeyProcessing = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->isSingleKeyProcessing();
         if ($isSingleKeyProcessing) {
-            return 'org::allbinary::game::ag::ai::KeyPressesAI'->new($hashtable, $ownerLayerInterface, $gameInput);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::KeyPressesAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::KeyPressesAI'))->new($hashtable, $ownerLayerInterface, $gameInput);
         } else {
-            return 'org::allbinary::game::ag::ai::MultiKeyPressesAI'->new($hashtable, $ownerLayerInterface, $gameInput);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::MultiKeyPressesAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::MultiKeyPressesAI'))->new($hashtable, $ownerLayerInterface, $gameInput);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::MultiKeyPressesAI ();
-use org::allbinary::game::ag::ai::KeyPressesAI ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeatureFactory ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::MultiKeyPressesAI ();
+# lazy: use org::allbinary::game::ag::ai::KeyPressesAI ();
 
 1;
 

@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::gr
 sub _init_fields {
     my ($self) = @_;
     $self->{newLine} = [map { [(0) x (2)] } 1 .. (2)];
-    $self->{tempLine} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY};
+    $self->{tempLine} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY};
     $self->{line} = [map { [(0) x (2)] } 1 .. (2)];
 }
 
@@ -92,12 +92,12 @@ sub setBasicColorP {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::color::ColorCompositeInterface ();
 use org::allbinary::layer::PositionInterface ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

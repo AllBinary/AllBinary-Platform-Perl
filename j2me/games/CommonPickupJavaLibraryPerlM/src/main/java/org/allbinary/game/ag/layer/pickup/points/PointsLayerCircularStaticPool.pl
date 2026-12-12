@@ -39,10 +39,10 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::score::ScoreableInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerCircularPool ();
-use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
 
 1;
 

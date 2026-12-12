@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::thirdparty::store::ThirdPartyStore';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         # super(...) made $self above
     return $self;
 }
@@ -36,8 +36,8 @@ sub authorize {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 use org::allbinary::thirdparty::store::ThirdPartyStore ();
 
 1;

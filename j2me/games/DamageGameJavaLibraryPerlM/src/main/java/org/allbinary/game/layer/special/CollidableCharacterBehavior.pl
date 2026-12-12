@@ -33,7 +33,7 @@ sub new {
 sub collide {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
     return $self->SUPER::collide(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::CollidableCompositeLayer'))) && __PACKAGE__->can('SUPER::collide');
-        my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
+        my $collisionTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionTypeFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionTypeFactory'))->getInstance();
         my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
         if (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{PICKUP})
             ) {
@@ -49,16 +49,16 @@ sub collide {
 sub collideInterface {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
     return $self->SUPER::collideInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::collideInterface');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
 }
 
 use java::lang::Object ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-use org::allbinary::game::collision::CollisionType ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::collision::CollisionType ();
+# lazy: use org::allbinary::game::collision::CollisionTypeFactory ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerInterface ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
 use org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior ();
 
 1;

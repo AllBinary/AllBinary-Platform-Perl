@@ -67,13 +67,13 @@ sub scale {
                 $scaledData->[$scaledIndex--] = $originalData->[($sourceWidth * $dy) + $dx];
             }
         }
-        my $scaledImage = 'javax::microedition::lcdui::Image'->createRGBImage($scaledData, $width, $height, 1);
+        my $scaledImage = ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createRGBImage($scaledData, $width, $height, 1);
         return $scaledImage;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 
 1;
 

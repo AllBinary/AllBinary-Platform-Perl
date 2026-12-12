@@ -22,11 +22,11 @@ use parent -norequire,'java::lang::Object','org::allbinary::graphics::font::Upda
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{LABEL} = undef unless exists $self->{LABEL};
     $self->{labelX} = 0 unless exists $self->{labelX};
     $self->{valueX} = 0 unless exists $self->{valueX};
-    $self->{value} = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
+    $self->{value} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::character::CharArrayFactory'} // java::lang::Object::jload('org::allbinary::logic::java::character::CharArrayFactory'))->getInstance()->getZeroCharArray();
     $self->{len} = 0 unless exists $self->{len};
 }
 
@@ -45,7 +45,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $labelWidth = $graphics->getFont()->stringWidth($self->{LABEL}) - length($self->{LABEL});
         $self->{valueX} = $labelWidth + $self->{labelX};
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -64,11 +64,11 @@ sub update {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::java::character::CharArrayFactory ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::java::character::CharArrayFactory ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 
 1;
 

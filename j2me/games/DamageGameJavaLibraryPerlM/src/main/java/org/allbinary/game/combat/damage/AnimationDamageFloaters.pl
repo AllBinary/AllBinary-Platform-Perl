@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::combat::damage::DamageFloaters';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{layerInterface} = undef unless exists $self->{layerInterface};
     $self->{animationInterfaceArray} = undef unless exists $self->{animationInterfaceArray};
     $self->{circularIndexUtil} = undef unless exists $self->{circularIndexUtil};
@@ -40,7 +40,7 @@ sub new {
             $self->{animationInterfaceArray}->[$index]->setFrame($self->{animationInterfaceArray}->[$index]->getSize() - 1);
         }
         $self->{layerInterface} = $layerInterface;
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(scalar(@{$self->{animationInterfaceArray}}));
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(scalar(@{$self->{animationInterfaceArray}}));
         $self->{dx} = $dx;
         $self->{dy} = $dy;
     return $self;
@@ -72,22 +72,22 @@ sub paint {
                 }
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            my $canvasStrings = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            my $canvasStrings = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $canvasStrings->{PAINT}, $e);
         }
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::CircularIndexUtil ();
-use org::allbinary::view::ViewPosition ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::combat::damage::DamageFloaters ();
 
 1;

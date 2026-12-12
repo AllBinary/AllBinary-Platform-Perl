@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{velocityProperties} = undef unless exists $self->{velocityProperties};
     $self->{speedBasicDecimal} = ($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL // java::lang::Object::jstatic('org::allbinary::logic::math::BasicDecimal', 'ZERO_BIGDECIMAL'));
-    $self->{axisMathVectorUtil} = 'org::allbinary::logic::math::vector::AxisMathVectorUtil'->getInstance();
+    $self->{axisMathVectorUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::vector::AxisMathVectorUtil'} // java::lang::Object::jload('org::allbinary::logic::math::vector::AxisMathVectorUtil'))->getInstance();
 }
 
 
@@ -42,7 +42,7 @@ sub init {
     my ($self, $speedBasicDecimal, $angle, $otherAngle) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::math::BasicDecimal'))) && __PACKAGE__->can('SUPER::init');
         $self->{speedBasicDecimal} = $speedBasicDecimal;
-        my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
+        my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
         $self->{velocityProperties}->setVelocityWithBigDecimal($speedBasicDecimal, $angleFactory->getAt($angle), $angleFactory->getAt($otherAngle));
 }
 
@@ -107,13 +107,13 @@ sub getSpeedBasicDecimal {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
 use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::math::vector::AxisMathVectorUtil ();
-use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::logic::math::vector::AxisMathVectorUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
 use org::allbinary::physics::movement::Movement ();
 
 1;

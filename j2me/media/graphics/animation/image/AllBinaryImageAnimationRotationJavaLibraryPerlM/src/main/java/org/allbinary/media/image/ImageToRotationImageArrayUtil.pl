@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub generate {
     my ($self, $image, $angleIncrement, $totalAngle) = @_;
-        my $imageRotationUtil = 'org::allbinary::media::image::ImageRotationUtil'->getInstance();
+        my $imageRotationUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageRotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageRotationUtil'))->getInstance();
         my $totalFrames = int($totalAngle / $angleIncrement);
         my $imageArray = [(undef) x ($totalFrames)];
         $imageArray->[0] = $image;
@@ -50,8 +50,8 @@ sub generate {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::media::image::ImageRotationUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::media::image::ImageRotationUtil ();
 
 1;
 

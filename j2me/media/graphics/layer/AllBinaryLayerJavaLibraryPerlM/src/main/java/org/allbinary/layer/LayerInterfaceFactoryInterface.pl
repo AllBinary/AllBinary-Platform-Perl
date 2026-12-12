@@ -27,7 +27,7 @@ sub getNextInstance {
     die "abstract method getNextInstance";
 }
 
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

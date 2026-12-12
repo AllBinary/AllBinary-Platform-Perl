@@ -39,18 +39,18 @@ sub new {
 sub run {
     my ($self) = @_;
     return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         my $highScoresCanvas = $self->{highScoresCanvas};
         try {
-            my $isHTML = 'org::allbinary::J2MEUtil'->isHTML();
+            my $isHTML = ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML();
             if (!($isHTML)) {
                 while (!($highScoresCanvas->{hasPainted})) {
                 }
                 $highScoresCanvas->{hasPainted} = 0;
             }
-            my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-            my $systemWrapper = 'org::allbinary::logic::ABSystemWrapper'->getInstance();
+            my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            my $systemWrapper = ($java::lang::Object::jloaded{'org::allbinary::logic::ABSystemWrapper'} // java::lang::Object::jload('org::allbinary::logic::ABSystemWrapper'))->getInstance();
             my $currentTimeMillis = $systemWrapper->currentTimeMillis();
             $logUtil->putF(java::lang::Object::jstring($stringMaker->append("HighScoresCanvas - Request repaint to be sure: ")->appendlong($currentTimeMillis)), $self, $commonStrings->{RUN});
             $highScoresCanvas->{repaintBehavior}->onChangeRepaint($highScoresCanvas);
@@ -67,11 +67,11 @@ sub run {
 }
 
 use java::lang::Object ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::logic::ABSystemWrapper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::logic::ABSystemWrapper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::thread::ARunnable ();
 
 1;

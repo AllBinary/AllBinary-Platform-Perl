@@ -22,16 +22,16 @@ use parent -norequire,'org::allbinary::layer::LayerManager';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{layerManagerEventHandler} = 'org::allbinary::layer::event::LayerManagerEventHandler'->getInstance();
-    $self->{createLayerManagerEvent} = 'org::allbinary::layer::event::LayerManagerEvent'->new($self, $self->{layerManagerEventHandler}->{CREATE});
-    $self->{deleteLayerManagerEvent} = 'org::allbinary::layer::event::LayerManagerEvent'->new($self, $self->{layerManagerEventHandler}->{DELETE});
+    $self->{layerManagerEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::layer::event::LayerManagerEventHandler'} // java::lang::Object::jload('org::allbinary::layer::event::LayerManagerEventHandler'))->getInstance();
+    $self->{createLayerManagerEvent} = ($java::lang::Object::jloaded{'org::allbinary::layer::event::LayerManagerEvent'} // java::lang::Object::jload('org::allbinary::layer::event::LayerManagerEvent'))->new($self, $self->{layerManagerEventHandler}->{CREATE});
+    $self->{deleteLayerManagerEvent} = ($java::lang::Object::jloaded{'org::allbinary::layer::event::LayerManagerEvent'} // java::lang::Object::jload('org::allbinary::layer::event::LayerManagerEvent'))->new($self, $self->{layerManagerEventHandler}->{DELETE});
     $self->{basicLayerProcessorArray} = [(undef) x (0)];
 }
 
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::layer::LayerManagerNoDebug'->getInstance());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::layer::LayerManagerNoDebug'} // java::lang::Object::jload('org::allbinary::layer::LayerManagerNoDebug'))->getInstance());
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -142,10 +142,10 @@ sub cleanup {
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::event::LayerManagerEvent ();
-use org::allbinary::layer::event::LayerManagerEventHandler ();
+# lazy: use org::allbinary::layer::event::LayerManagerEvent ();
+# lazy: use org::allbinary::layer::event::LayerManagerEventHandler ();
 use org::allbinary::layer::LayerManager ();
-use org::allbinary::layer::LayerManagerNoDebug ();
+# lazy: use org::allbinary::layer::LayerManagerNoDebug ();
 
 1;
 

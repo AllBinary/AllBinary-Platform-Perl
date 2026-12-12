@@ -19,18 +19,18 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::combat::damage::DamageFloaters';
 
-tie our $basicColorArrayIndexer, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::color::BasicColorArrayIndexer'->new(['org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{YELLOW}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLUE}]) };
+tie our $basicColorArrayIndexer, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorArrayIndexer'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorArrayIndexer'))->new([($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{YELLOW}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLUE}]) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicSetColorUtil} = 'org::allbinary::graphics::color::BasicColorSetUtil'->getInstance();
+    $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
     $self->{layerInterface} = undef unless exists $self->{layerInterface};
     $self->{lastDamage} = [(0) x (5)];
     $self->{lastDamageString} = [map { [("\0") x (0)] } 1 .. (5)];
     $self->{lastDamageStringSizeArray} = [(0) x (5)];
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(5);
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(5);
     $self->{primitiveLongUtil} = undef unless exists $self->{primitiveLongUtil};
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+    $self->{myRandomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
 }
 
 
@@ -38,9 +38,9 @@ sub new {
     my ($class, $layerInterface) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(100000);
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(100000);
         $self->{layerInterface} = $layerInterface;
-        my $CHAR_ARRAY = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
+        my $CHAR_ARRAY = ($java::lang::Object::jloaded{'org::allbinary::logic::java::character::CharArrayFactory'} // java::lang::Object::jload('org::allbinary::logic::java::character::CharArrayFactory'))->getInstance()->getZeroCharArray();
         for (my $index = scalar(@{$self->{lastDamageString}}) - 1; $index >= 0; $index--) {
             $self->{lastDamageString}->[$index] = $CHAR_ARRAY;
         }
@@ -78,18 +78,18 @@ sub paint {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorArrayIndexer ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::java::character::CharArrayFactory ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
-use org::allbinary::util::CircularIndexUtil ();
-use org::allbinary::view::ViewPosition ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorArrayIndexer ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::java::character::CharArrayFactory ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::combat::damage::DamageFloaters ();
 
 1;

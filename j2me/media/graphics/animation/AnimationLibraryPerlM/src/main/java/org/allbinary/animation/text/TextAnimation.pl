@@ -22,13 +22,13 @@ use parent -norequire,'org::allbinary::animation::IndexedAnimation','org::allbin
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{textArrayP} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{ONE_EMPTY_STRING_ARRAY};
+    $self->{textArrayP} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{ONE_EMPTY_STRING_ARRAY};
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{fontHeight} = 0;
     $self->{offsetY} = 0;
-    $self->{textChangeListener} = 'org::allbinary::animation::text::TextChangeListener'->getInstance();
+    $self->{textChangeListener} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextChangeListener'} // java::lang::Object::jload('org::allbinary::animation::text::TextChangeListener'))->getInstance();
 }
 
 
@@ -48,10 +48,10 @@ sub updateMeasurement {
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
         my $adjustedFontHeight = int(-($self->{fontHeight} * 2.00));
-        $self->{offsetY} = ('org::allbinary::graphics::threed::SWTJOGLProcessor'->getInstance()->isJOGL() ? $adjustedFontHeight : 0);
+        $self->{offsetY} = (($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->isJOGL() ? $adjustedFontHeight : 0);
         $self->{textChangeListener}->onMeasure();
-        $self->{textChangeListener} = 'org::allbinary::animation::text::TextChangeListener'->getInstance();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{textChangeListener} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextChangeListener'} // java::lang::Object::jload('org::allbinary::animation::text::TextChangeListener'))->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -92,7 +92,7 @@ sub setTextWithOnMeasure {
 sub setText {
     my ($self, $text) = @_;
     return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         if (length($text) > 0) {
             my $index = 0;
             my $startIndex = 0;
@@ -119,7 +119,7 @@ sub setText {
             }
             $self->{textArrayP} = $textArray;
         } else {
-            $self->{textArrayP} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{ONE_EMPTY_STRING_ARRAY};
+            $self->{textArrayP} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{ONE_EMPTY_STRING_ARRAY};
         }
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
@@ -139,20 +139,20 @@ sub getFontHeight {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::IndexedAnimation ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::threed::SWTJOGLProcessor ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::animation::text::TextChangeListener ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::threed::SWTJOGLProcessor ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::animation::text::TextChangeListener ();
 
 1;
 

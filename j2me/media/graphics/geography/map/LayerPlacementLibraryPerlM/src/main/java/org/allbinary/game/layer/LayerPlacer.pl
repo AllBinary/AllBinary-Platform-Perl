@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
+    $self->{enumerationUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::EnumerationUtil'} // java::lang::Object::jload('org::allbinary::util::EnumerationUtil'))->getInstance();
     $self->{layerInterfaceVisitor} = undef unless exists $self->{layerInterfaceVisitor};
     $self->{dimension} = undef unless exists $self->{dimension};
 }
@@ -54,7 +54,7 @@ sub processList {
 sub process {
     my ($self, $layerPlacementInterface) = @_;
         my $relativePoint = $self->getPoint($layerPlacementInterface);
-        my $layerInterfaceFactory = 'org::allbinary::layer::LayerInterfaceFactory'->getInstance();
+        my $layerInterfaceFactory = ($java::lang::Object::jloaded{'org::allbinary::layer::LayerInterfaceFactory'} // java::lang::Object::jload('org::allbinary::layer::LayerInterfaceFactory'))->getInstance();
         my $hashtable = $layerPlacementInterface->getInstance();
         my $enumeration = $hashtable->keys();
         my $point = undef;
@@ -78,16 +78,16 @@ sub process {
 # throws Exception
 sub getPoint {
     my ($self, $layerPlacementInterface) = @_;
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $layerPlacementType = $layerPlacementInterface->getLayerType();
-        if (java::lang::Object::jsame($layerPlacementType, 'org::allbinary::game::layer::LayerPlacementTypeFactory'->getInstance()->{MAP})
+        if (java::lang::Object::jsame($layerPlacementType, ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementTypeFactory'))->getInstance()->{MAP})
             ) {
             my $width = $layerPlacementInterface->getWidth();
             my $height = $layerPlacementInterface->getHeight();
             my $x = (($self->{dimension}->getX() - $width) / 2);
             my $y = (($self->{dimension}->getY() - $height) / 2);
             return $pointFactory->createXY($x, $y);
-        } elsif (java::lang::Object::jsame($layerPlacementType, 'org::allbinary::game::layer::LayerPlacementTypeFactory'->getInstance()->{UP})
+        } elsif (java::lang::Object::jsame($layerPlacementType, ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementTypeFactory'))->getInstance()->{UP})
             ) {
             my $width = $layerPlacementInterface->getWidth();
             my $height = $layerPlacementInterface->getHeight();
@@ -101,15 +101,15 @@ sub getPoint {
 
 use java::lang::Object ();
 use java::util::Enumeration ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::LayerInterfaceFactory ();
-use org::allbinary::layer::LayerInterfaceVisitor ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::game::layer::LayerPlacementTypeFactory ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::LayerInterfaceFactory ();
+# lazy: use org::allbinary::layer::LayerInterfaceVisitor ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::EnumerationUtil ();
+# lazy: use org::allbinary::game::layer::LayerPlacementTypeFactory ();
 
 1;
 

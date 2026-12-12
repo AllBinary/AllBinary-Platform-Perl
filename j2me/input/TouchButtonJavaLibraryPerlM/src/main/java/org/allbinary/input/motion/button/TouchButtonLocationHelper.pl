@@ -38,8 +38,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $buttonSize = 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE};
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $buttonSize = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE};
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         $self->{totalColumns} = POSIX::floor($displayInfo->getLastWidth() / $buttonSize + 0.5);
         $self->{totalRows} = POSIX::floor($displayInfo->getLastHeight() / $buttonSize + 0.5);
         $self->{columnsRemainder} = $displayInfo->getLastWidth() % $buttonSize;
@@ -88,7 +88,7 @@ sub getRowsRemainderHalf {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("totalColumns: ");
         $stringBuffer->appendint($self->{totalColumns});
         $stringBuffer->append(" totalRows: ");
@@ -105,9 +105,9 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::input::motion::button::CommonButtons ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::input::motion::button::CommonButtons ();
 
 1;
 

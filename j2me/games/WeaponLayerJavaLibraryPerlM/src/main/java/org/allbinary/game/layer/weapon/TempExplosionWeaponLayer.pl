@@ -10,8 +10,8 @@ use parent -norequire,'org::allbinary::game::layer::weapon::SimpleWeaponLayer';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{weaponProperties} = 'org::allbinary::game::combat::weapon::WeaponProperties'->new(-1, -1, 0, 1000, ((int(0) + 32768) % 65536 - 32768));
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
+    $self->{weaponProperties} = ($java::lang::Object::jloaded{'org::allbinary::game::combat::weapon::WeaponProperties'} // java::lang::Object::jload('org::allbinary::game::combat::weapon::WeaponProperties'))->new(-1, -1, 0, 1000, ((int(0) + 32768) % 65536 - 32768));
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
 }
 
 
@@ -29,7 +29,7 @@ sub new {
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
-        if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
+        if ($self->{timeDelayHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
             $self->getCollidableInferface()->collide($self, $self);
             $self->{totalDamage} = $self->getInitDamage() + 1;
         }
@@ -37,15 +37,15 @@ sub processTick {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::game::combat::weapon::WeaponProperties ();
 use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::physics::movement::Movement ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::physics::movement::Movement ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::layer::weapon::SimpleWeaponLayer ();
 
 1;

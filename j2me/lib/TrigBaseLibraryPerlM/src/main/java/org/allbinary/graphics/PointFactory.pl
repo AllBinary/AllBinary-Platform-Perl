@@ -48,13 +48,13 @@ sub new {
 
 sub createXY {
     my ($self, $x, $y) = @_;
-        return 'org::allbinary::graphics::GPoint'->new($x, $y, 0);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->new($x, $y, 0);
 }
 
 
 sub createXYZ {
     my ($self, $x, $y, $z) = @_;
-        return 'org::allbinary::graphics::GPoint'->new($x, $y, $z);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->new($x, $y, $z);
 }
 
 use java::lang::Object ();
@@ -63,7 +63,7 @@ use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 # use jsinterop::annotations::JsProperty ();
-use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GPoint ();
 
 1;
 

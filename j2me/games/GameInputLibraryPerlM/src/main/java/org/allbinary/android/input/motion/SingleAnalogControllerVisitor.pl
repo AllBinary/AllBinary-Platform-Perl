@@ -38,14 +38,14 @@ sub new {
 sub process {
     my ($self, $allbinaryLayerManager, $analogLocationInputProcessor) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::process');
-        my $analogLocationInput = 'org::allbinary::game::input::analog::AnalogLocationInputFactory'->getInstance()->getInstanceForPlayer($self->{playerInputId});
+        my $analogLocationInput = ($java::lang::Object::jloaded{'org::allbinary::game::input::analog::AnalogLocationInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::analog::AnalogLocationInputFactory'))->getInstance()->getInstanceForPlayer($self->{playerInputId});
         $analogLocationInputProcessor->process($allbinaryLayerManager, $analogLocationInput);
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::analog::AnalogLocationInput ();
-use org::allbinary::game::input::analog::AnalogLocationInputFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::analog::AnalogLocationInput ();
+# lazy: use org::allbinary::game::input::analog::AnalogLocationInputFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::android::input::motion::AnalogControllerVisitor ();
 
 1;

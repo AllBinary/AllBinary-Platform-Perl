@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::layer::LayerProcessor';
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::collision::layer::CollidableInterfaceLayerManager'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::collision::layer::CollidableInterfaceLayerManager'} // java::lang::Object::jload('org::allbinary::game::collision::layer::CollidableInterfaceLayerManager'))->new());
         # super(...) made $self above
     return $self;
 }
@@ -35,7 +35,7 @@ sub processAt {
     return $self->SUPER::processAt(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::processAt');
         my $collidableInterfaceCompositeInterface = $layerInterface;
         if ($collidableInterfaceCompositeInterface->getCollidableInferface()->isCollidable($collidableInterfaceCompositeInterface)) {
-            'org::allbinary::game::collision::layer::AllBinaryCollisionManager'->getInstance()->process($self->getLayerManager(), $collidableInterfaceCompositeInterface, $index);
+            ($java::lang::Object::jloaded{'org::allbinary::game::collision::layer::AllBinaryCollisionManager'} // java::lang::Object::jload('org::allbinary::game::collision::layer::AllBinaryCollisionManager'))->getInstance()->process($self->getLayerManager(), $collidableInterfaceCompositeInterface, $index);
         }
 }
 
@@ -51,13 +51,13 @@ sub isProcessorLayer {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::layer::LayerProcessor ();
-use org::allbinary::game::collision::layer::CollidableInterfaceLayerManager ();
-use org::allbinary::game::collision::layer::AllBinaryCollisionManager ();
+# lazy: use org::allbinary::game::collision::layer::CollidableInterfaceLayerManager ();
+# lazy: use org::allbinary::game::collision::layer::AllBinaryCollisionManager ();
 
 1;
 

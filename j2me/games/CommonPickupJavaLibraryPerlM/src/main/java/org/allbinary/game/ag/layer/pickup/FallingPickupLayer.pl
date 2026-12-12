@@ -24,7 +24,7 @@ our $NAME = "FallingPickupLayer";
 
 sub new {
     my ($class, $remoteInfo) = @_;
-    my $self = $class->SUPER::new($org::allbinary::game::ag::layer::pickup::FallingPickupLayer::NAME, $remoteInfo, 0, ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0), 'org::allbinary::view::ViewPosition'->getInstanceD());
+    my $self = $class->SUPER::new($org::allbinary::game::ag::layer::pickup::FallingPickupLayer::NAME, $remoteInfo, 0, ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0), ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, 0, 0), ($java::lang::Object::jloaded{'org::allbinary::view::ViewPosition'} // java::lang::Object::jload('org::allbinary::view::ViewPosition'))->getInstanceD());
         # super(...) made $self above
     return $self;
 }
@@ -44,15 +44,15 @@ sub implmentsTickableInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
 use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
 use org::allbinary::game::layer::pickup::PickupLayer ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
+# lazy: use org::allbinary::game::multiplayer::layer::RemoteInfo ();
 use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::view::ViewPosition ();
 
 1;
 

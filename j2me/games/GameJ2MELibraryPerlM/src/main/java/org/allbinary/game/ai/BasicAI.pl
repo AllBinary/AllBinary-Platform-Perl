@@ -19,14 +19,14 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::ai::ArtificialIntelligence','org::allbinary::game::input::GameKeyEventSourceInterface';
 
-tie our $AI_VISITOR, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(2) };
-tie our $ID, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(1) };
+tie our $AI_VISITOR, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(2) };
+tie our $ID, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(1) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{gameKeyEventFactory} = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{gameKeyEventFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance();
     $self->{ownerLayerInterface} = undef unless exists $self->{ownerLayerInterface};
     $self->{gameInput} = undef unless exists $self->{gameInput};
     $self->{lastKey} = -1;
@@ -99,11 +99,11 @@ sub getName {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append($self->getName());
         $stringBuffer->append(" LastKey: ");
-        $stringBuffer->append('org::allbinary::game::displayable::canvas::CanvasUtil'->getKeyName($self->getLastKey()));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::CanvasUtil'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::CanvasUtil'))->getKeyName($self->getLastKey()));
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -117,17 +117,17 @@ sub getSourceId {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::ai::ArtificialIntelligence ();
-use org::allbinary::game::displayable::canvas::CanvasUtil ();
-use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::displayable::canvas::CanvasUtil ();
+# lazy: use org::allbinary::game::input::GameInput ();
 use org::allbinary::game::input::GameKeyEventSourceInterface ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

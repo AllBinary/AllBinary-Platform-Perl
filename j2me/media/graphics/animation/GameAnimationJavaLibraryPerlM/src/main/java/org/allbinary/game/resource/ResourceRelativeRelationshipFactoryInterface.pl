@@ -38,8 +38,8 @@ sub addResourceRelativeRelationship {
 }
 
 use org::allbinary::game::configuration::feature::GameFeatureControlledInterface ();
-use org::allbinary::graphics::RelativeRelationship ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::RelativeRelationship ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

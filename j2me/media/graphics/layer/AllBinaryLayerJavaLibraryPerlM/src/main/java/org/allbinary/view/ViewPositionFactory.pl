@@ -29,12 +29,12 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::view::ViewPosition'->getInstanceD();
+        return ($java::lang::Object::jloaded{'org::allbinary::view::ViewPosition'} // java::lang::Object::jload('org::allbinary::view::ViewPosition'))->getInstanceD();
 }
 
 use java::lang::Object ();
 use org::allbinary::view::ViewPositionFactoryInterface ();
-use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::view::ViewPosition ();
 
 1;
 

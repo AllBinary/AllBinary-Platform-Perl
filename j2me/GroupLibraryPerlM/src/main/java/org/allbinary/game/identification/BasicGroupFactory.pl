@@ -19,16 +19,16 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
     $self->{NAME} = "GROUP_NAME";
     $self->{NO_SUCH_GROUP} = "No Such Group: ";
-    $self->{GOOD} = 'org::allbinary::game::identification::Group'->new("Good Guys", ((int(0) + 32768) % 65536 - 32768));
-    $self->{ENEMY} = 'org::allbinary::game::identification::Group'->new("Bad Guys", ((int(1) + 32768) % 65536 - 32768));
-    $self->{ENEMY_ON_LEVEL} = 'org::allbinary::game::identification::Group'->new("Bad Guys on Level", ((int(2) + 32768) % 65536 - 32768));
-    $self->{NONE} = 'org::allbinary::game::identification::Group'->new("Not On A Team", ((int(3) + 32768) % 65536 - 32768));
+    $self->{GOOD} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new("Good Guys", ((int(0) + 32768) % 65536 - 32768));
+    $self->{ENEMY} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new("Bad Guys", ((int(1) + 32768) % 65536 - 32768));
+    $self->{ENEMY_ON_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new("Bad Guys on Level", ((int(2) + 32768) % 65536 - 32768));
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new("Not On A Team", ((int(3) + 32768) % 65536 - 32768));
     $self->{GOOD_ARRAY} = [$self->{GOOD}];
     $self->{ENEMY_ARRAY} = [$self->{ENEMY}];
     $self->{ENEMY_ON_LEVEL_ARRAY} = [$self->{ENEMY}, $self->{ENEMY_ON_LEVEL}];
@@ -45,7 +45,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::identification::BasicGroupFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::identification::BasicGroupFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::identification::BasicGroupFactory::instance = 'org::allbinary::game::identification::BasicGroupFactory'->new();
         }
@@ -54,8 +54,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::game::identification::Group ();
 
 1;
 

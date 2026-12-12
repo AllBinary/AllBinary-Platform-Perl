@@ -23,12 +23,12 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::audio::Audio
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{MIME_AUDIO_TONE} = 'org::allbinary::audio::AudioContentTypeData'->new("audio/x-tone-seq");
-    $self->{MIME_AUDIO_AMR} = 'org::allbinary::audio::AudioContentTypeData'->new("audio/amr");
-    $self->{MIME_AUDIO_AMR_WB} = 'org::allbinary::audio::AudioContentTypeData'->new("audio/amr-wb");
-    $self->{MIME_AUDIO_WAV} = 'org::allbinary::audio::AudioContentTypeData'->new("audio/x-wav");
-    $self->{MIME_AUDIO_MIDI} = 'org::allbinary::audio::AudioContentTypeData'->new("audio/midi");
-    $self->{MIME_AUDIO_SP_MIDI} = 'org::allbinary::audio::AudioContentTypeData'->new("audio/sp-midi");
+    $self->{MIME_AUDIO_TONE} = ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeData'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeData'))->new("audio/x-tone-seq");
+    $self->{MIME_AUDIO_AMR} = ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeData'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeData'))->new("audio/amr");
+    $self->{MIME_AUDIO_AMR_WB} = ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeData'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeData'))->new("audio/amr-wb");
+    $self->{MIME_AUDIO_WAV} = ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeData'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeData'))->new("audio/x-wav");
+    $self->{MIME_AUDIO_MIDI} = ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeData'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeData'))->new("audio/midi");
+    $self->{MIME_AUDIO_SP_MIDI} = ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeData'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeData'))->new("audio/sp-midi");
 }
 
 
@@ -47,7 +47,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::audio::AudioContentTypeData ();
+# lazy: use org::allbinary::audio::AudioContentTypeData ();
 
 1;
 

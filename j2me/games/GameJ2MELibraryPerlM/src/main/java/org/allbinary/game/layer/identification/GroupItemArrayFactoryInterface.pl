@@ -27,8 +27,8 @@ sub getInstance {
     die "abstract method getInstance";
 }
 
-use org::allbinary::game::identification::Group ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
 
 1;
 

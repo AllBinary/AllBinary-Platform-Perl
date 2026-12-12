@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $hashtable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
+tie our $hashtable, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable() };
 
 sub _init_fields {
     my ($self) = @_;
@@ -33,7 +33,7 @@ sub new {
     _init_fields($self);
         $self->{name} = $name;
         'org::allbinary::game::configuration::feature::Feature'->add($name, $self);
-        'org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->add($self);
     return $self;
 }
 
@@ -63,9 +63,9 @@ sub getName {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

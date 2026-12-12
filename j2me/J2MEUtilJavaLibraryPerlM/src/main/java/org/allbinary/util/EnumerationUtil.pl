@@ -49,7 +49,7 @@ sub nextElement {
 
 sub getAsArray {
     my ($self, $enumeration) = @_;
-        my $basicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $basicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         while ($self->hasMoreElements($enumeration)) {
             $basicArrayList->add($self->nextElement($enumeration));
         }
@@ -61,7 +61,7 @@ use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
 use java::util::Enumeration ();
 # use jsinterop::annotations::JsMethod ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

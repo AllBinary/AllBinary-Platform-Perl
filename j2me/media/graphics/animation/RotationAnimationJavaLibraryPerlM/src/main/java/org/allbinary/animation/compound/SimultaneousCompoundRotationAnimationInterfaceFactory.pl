@@ -25,9 +25,9 @@ sub new {
     my ($class, $basicAnimationInterfaceFactoryInterfaceArray, $animationBehaviorFactory) = @_;
     my $self = $class->SUPER::new($basicAnimationInterfaceFactoryInterfaceArray, $animationBehaviorFactory);
         # super(...) made $self above
-        if (java::lang::Object::jsame($animationBehaviorFactory, 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance())
+        if (java::lang::Object::jsame($animationBehaviorFactory, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehaviorFactory'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehaviorFactory'))->getInstance())
             ) {
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
         }
     return $self;
 }
@@ -43,17 +43,17 @@ sub createArray {
 sub createAnimation {
     my ($self, $animationInterfaceArray) = @_;
     return $self->SUPER::createAnimation(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createAnimation');
-        return 'org::allbinary::animation::compound::SimultaneousCompoundRotationAnimation'->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::compound::SimultaneousCompoundRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::compound::SimultaneousCompoundRotationAnimation'))->new($animationInterfaceArray, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::RotationAnimation ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
 use org::allbinary::animation::compound::CompoundAnimationInterfaceFactory ();
-use org::allbinary::animation::compound::SimultaneousCompoundRotationAnimation ();
+# lazy: use org::allbinary::animation::compound::SimultaneousCompoundRotationAnimation ();
 
 1;
 

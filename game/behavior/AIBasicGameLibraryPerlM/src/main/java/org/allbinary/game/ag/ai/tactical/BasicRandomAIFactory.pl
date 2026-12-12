@@ -35,19 +35,19 @@ sub getInstance {
             die ("No Visitor Provided");
         }
         my $inputProbability = $hashtable->get(($org::allbinary::game::ag::ai::InputProbability::INPUT_PROBABILITY // java::lang::Object::jstatic('org::allbinary::game::ag::ai::InputProbability', 'INPUT_PROBABILITY')));
-        return 'org::allbinary::game::ag::ai::tactical::BasicRandomAI'->new($ownerLayerInterface, $gameInput, $inputProbability, $visitor);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::tactical::BasicRandomAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::tactical::BasicRandomAI'))->new($ownerLayerInterface, $gameInput, $inputProbability, $visitor);
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
 use org::allbinary::game::ai::BasicAI ();
 use org::allbinary::game::ag::ai::InputProbability ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::tactical::BasicRandomAI ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::tactical::BasicRandomAI ();
 
 1;
 

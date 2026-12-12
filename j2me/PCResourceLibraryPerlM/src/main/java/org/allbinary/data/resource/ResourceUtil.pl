@@ -24,9 +24,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::resour
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{path} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{ext} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{path} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{ext} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -63,7 +63,7 @@ sub getResourceAsStream {
         if (!defined($inputStream)) {
             $inputStream = $self->getResourceAsStreamAtStart($resource, 1);
             if (!defined($inputStream)) {
-                die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Unable to obtain: ")->append($resource)));
+                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Unable to obtain: ")->append($resource)));
             }
         }
         return $inputStream;
@@ -73,10 +73,10 @@ sub getResourceAsStream {
 # throws Exception
 sub getResourceAsStreamAtStart {
     my ($self, $resource, $startIndex) = @_;
-        my $inputStream = 'java::io::FileInputStream'->new(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{path})->append($resource)->append($self->{ext})));
+        my $inputStream = 'java::io::FileInputStream'->new(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{path})->append($resource)->append($self->{ext})));
         if (defined($inputStream)) {
             my $byteArray = [(0) x ($inputStream->available())];
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->getByteArray($inputStream, 'java::io::ByteArrayOutputStream'->new(), $byteArray);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->getByteArray($inputStream, 'java::io::ByteArrayOutputStream'->new(), $byteArray);
             return 'java::io::ByteArrayInputStream'->new($byteArray);
         }
         return $inputStream;
@@ -93,10 +93,10 @@ use java::io::ByteArrayInputStream ();
 use java::io::ByteArrayOutputStream ();
 use java::io::FileInputStream ();
 use java::io::InputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

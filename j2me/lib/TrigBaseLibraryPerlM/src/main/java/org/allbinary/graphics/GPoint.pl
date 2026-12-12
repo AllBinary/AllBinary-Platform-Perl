@@ -90,15 +90,15 @@ sub toString {
 
 sub toStringStatic {
     my ($class, $x, $y, $z) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $positionStrings = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
         $stringBuffer->append($org::allbinary::graphics::GPoint::POINT_LABEL);
         $stringBuffer->append($positionStrings->{X_LABEL});
         $stringBuffer->appendint($x);
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Y_LABEL});
         $stringBuffer->appendint($y);
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($positionStrings->{Z_LABEL});
         $stringBuffer->appendint($z);
         return java::lang::Object::jstring($stringBuffer);
@@ -108,9 +108,9 @@ use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

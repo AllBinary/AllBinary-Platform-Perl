@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::score:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{NO_HIGH_SCORES} = [(undef) x (0)];
 }
 
@@ -53,15 +53,15 @@ sub fetchHighScores {
 sub createHighScoresHelper {
     my ($self) = @_;
     return $self->SUPER::createHighScoresHelper(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHighScoresHelper');
-        return 'org::allbinary::game::score::HighScoresHelperBase'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoresHelperBase'} // java::lang::Object::jload('org::allbinary::game::score::HighScoresHelperBase'))->new();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::game::score::HighScoresBase ();
-use org::allbinary::game::score::HighScoresHelperBase ();
+# lazy: use org::allbinary::game::score::HighScoresHelperBase ();
 
 1;
 

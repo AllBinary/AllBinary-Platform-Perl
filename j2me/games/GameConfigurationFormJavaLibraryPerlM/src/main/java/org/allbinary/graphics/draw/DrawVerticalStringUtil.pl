@@ -24,11 +24,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::dr
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{charHeight} = 0 unless exists $self->{charHeight};
     $self->{offsetY} = 0 unless exists $self->{offsetY};
-    $self->{offsetXArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
+    $self->{offsetXArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY};
 }
 
 sub new {
@@ -47,15 +47,15 @@ sub getInstance {
 
 sub updateMeasurement {
     my ($self, $graphics, $string) = @_;
-        my $openGLFeatureUtil = 'org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance();
+        my $openGLFeatureUtil = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance();
         my $font = $graphics->getFont();
         $self->{charHeight} = $font->getHeight();
         $self->{offsetY} = 0;
-        if ('org::allbinary::J2MEUtil'->isHTML()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             $self->{charHeight} += 1;
         } elsif ($openGLFeatureUtil->isAnyThreed()) {
             $self->{charHeight} += 2;
-            if ('org::allbinary::AndroidUtil'->isAndroid()) {
+            if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
             } else {
                 $self->{offsetY} = 2 + (int($self->{charHeight} * 2 / 3));
             }
@@ -90,7 +90,7 @@ sub drawCenterString {
         try {
             $graphics->drawSubstring($string, $offset, $length, $x - $width, $y, $self->{anchor});
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Exception: stringLength: ")->appendint(length($string))->append(" offset: ")->appendint($offset)->append(" currentLength: ")->appendint($length)), $self, "drawCenterString");
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Exception: stringLength: ")->appendint(length($string))->append(" offset: ")->appendint($offset)->append(" currentLength: ")->appendint($length)), $self, "drawCenterString");
         }
 }
 
@@ -133,16 +133,16 @@ sub drawCenterStrings {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::J2MEUtil ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::AndroidUtil ();
+# lazy: use org::allbinary::J2MEUtil ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

@@ -23,9 +23,9 @@ tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub {
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{weaponLayerCircularStaticPool} = 'org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool'->getInstance();
-    $self->{weaponProperties} = 'org::allbinary::game::combat::weapon::WeaponProperties'->new(-1, -1, 0, 8000, ((int(10) + 32768) % 65536 - 32768));
-    $self->{smallIntegerSingletonFactory} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+    $self->{weaponLayerCircularStaticPool} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool'))->getInstance();
+    $self->{weaponProperties} = ($java::lang::Object::jloaded{'org::allbinary::game::combat::weapon::WeaponProperties'} // java::lang::Object::jload('org::allbinary::game::combat::weapon::WeaponProperties'))->new(-1, -1, 0, 8000, ((int(10) + 32768) % 65536 - 32768));
+    $self->{smallIntegerSingletonFactory} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
 }
 
 
@@ -38,7 +38,7 @@ sub init {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'->getInstance()->{MINE}, 'org::allbinary::game::layer::pickup::IconLayerFactory'->getInstance('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'->getInstance()->{DROP_ICON_RESOURCE})->getInstance(0), 10, 10), 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'->getInstance()->{DROP_RESOURCE})->getInstance(0));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory'))->getInstance()->{MINE}, ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::IconLayerFactory'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::IconLayerFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'))->getInstance()->{DROP_ICON_RESOURCE})->getInstance(0), 10, 10), ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'))->getInstance()->{DROP_RESOURCE})->getInstance(0));
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -70,19 +70,19 @@ sub getNextInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::game::combat::weapon::WeaponProperties ();
 use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
-use org::allbinary::game::layer::pickup::IconLayerFactory ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
-use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
-use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
-use org::allbinary::game::score::ScoreableInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool ();
-use org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources ();
+# lazy: use org::allbinary::game::layer::pickup::IconLayerFactory ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
+# lazy: use org::allbinary::game::layer::pickup::PickedUpLayerTypeFactory ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::layer::weapon::mine::MineLayerCircularStaticPool ();
+# lazy: use org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources ();
 
 1;
 

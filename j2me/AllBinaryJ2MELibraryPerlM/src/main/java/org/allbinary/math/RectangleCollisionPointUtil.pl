@@ -30,7 +30,7 @@ sub new {
 
 sub allPointsInside {
     my ($class, $rectX1, $rectY1, $rectX2, $rectY2, $list) = @_;
-        my $rectangleCollisionUtil = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
+        my $rectangleCollisionUtil = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
         my $point = undef;
         for (my $index = $list->size(); --$index >= 0; ) {
             $point = $list->{objectArray}->[$index];
@@ -44,7 +44,7 @@ sub allPointsInside {
 
 sub allPointsInsideCell {
     my ($class, $rectX1, $rectY1, $rectX2, $rectY2, $list, $xCellSize, $yCellSize) = @_;
-        my $rectangleCollisionUtil = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
+        my $rectangleCollisionUtil = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
         my $point = undef;
         for (my $index = $list->size(); --$index >= 0; ) {
             $point = $list->{objectArray}->[$index];
@@ -56,9 +56,9 @@ sub allPointsInsideCell {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::math::RectangleCollisionUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::math::RectangleCollisionUtil ();
 
 1;
 

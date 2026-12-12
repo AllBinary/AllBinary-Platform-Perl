@@ -19,21 +19,21 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{TOUCH_BUTTON_SOURCE_ID} = 2;
     $self->{MOTION_GESTURE_SOURCE_ID} = 3;
     $self->{MAX_SOURCES} = 4;
-    $self->{ARRAY} = [map { [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})] } 1 .. ($self->{MAX_SOURCES})];
+    $self->{ARRAY} = [map { [(undef) x (($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX})] } 1 .. ($self->{MAX_SOURCES})];
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::event::GameKeyEventFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::input::event::GameKeyEventFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::event::GameKeyEventFactory::instance = 'org::allbinary::game::input::event::GameKeyEventFactory'->new();
         }
@@ -51,11 +51,11 @@ sub new {
 
 sub init {
     my ($self) = @_;
-        my $nullUtil = 'org::allbinary::logic::NullUtil'->getInstance();
-        my $size = 'org::allbinary::game::input::InputFactory'->getInstance()->{MAX};
+        my $nullUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
+        my $size = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX};
         for (my $index = $self->{MAX_SOURCES}; --$index >= 0; ) {
             for (my $index2 = $size; --$index2 >= 0; ) {
-                $self->{ARRAY}->[$index]->[$index2] = 'org::allbinary::game::input::event::GameKeyEvent'->createEvent($nullUtil->{NULL_OBJECT}, $index, $index2);
+                $self->{ARRAY}->[$index]->[$index2] = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEvent'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEvent'))->createEvent($nullUtil->{NULL_OBJECT}, $index, $index2);
             }
         }
 }
@@ -78,12 +78,12 @@ sub getInstanceForInput {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::GameKeyEventSourceInterface ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::GameKeyEventSourceInterface ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
 
 1;
 

@@ -23,17 +23,17 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{adminRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{storeAdminRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{storeManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{productManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{reviewManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{customerManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{workflowManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{orderManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{adjusterManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{shippingManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{webManagementRoles} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{adminRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{storeAdminRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{storeManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{productManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{reviewManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{customerManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{workflowManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{orderManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{adjusterManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{shippingManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{webManagementRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -47,7 +47,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $basicUserRoleFactory = 'org::allbinary::business::user::role::BasicUserRoleFactory'->getInstance();
+        my $basicUserRoleFactory = ($java::lang::Object::jloaded{'org::allbinary::business::user::role::BasicUserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::BasicUserRoleFactory'))->getInstance();
         $self->{adminRoles}->add($basicUserRoleFactory->{ADMINISTRATOR});
         $self->{storeAdminRoles}->add($basicUserRoleFactory->{ADMINISTRATOR});
         $self->{storeAdminRoles}->add($basicUserRoleFactory->{STOREMANAGER});
@@ -154,9 +154,9 @@ sub getOrderManagementRoles {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::role::BasicUserRoleFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::role::BasicUserRoleFactory ();
 
 1;
 

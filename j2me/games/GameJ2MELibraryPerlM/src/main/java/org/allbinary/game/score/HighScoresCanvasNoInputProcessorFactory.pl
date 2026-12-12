@@ -29,13 +29,13 @@ sub new {
 
 sub getInstance {
     my ($self, $highScoresCanvas) = @_;
-        return 'org::allbinary::game::score::HighScoresCanvasInputProcessor'->new($highScoresCanvas);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoresCanvasInputProcessor'} // java::lang::Object::jload('org::allbinary::game::score::HighScoresCanvasInputProcessor'))->new($highScoresCanvas);
 }
 
 use java::lang::Object ();
-use org::allbinary::game::score::displayable::HighScoresCanvas ();
+# lazy: use org::allbinary::game::score::displayable::HighScoresCanvas ();
 use org::allbinary::game::score::HighScoresCanvasInputProcessorFactoryInterface ();
-use org::allbinary::game::score::HighScoresCanvasInputProcessor ();
+# lazy: use org::allbinary::game::score::HighScoresCanvasInputProcessor ();
 
 1;
 

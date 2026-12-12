@@ -29,17 +29,17 @@ sub new {
 
 sub getInstanceMaxLevel {
     my ($class, $gameInfo, $maxLevel) = @_;
-        return 'org::allbinary::game::GameInfo'->new($gameInfo->getGameType(), $gameInfo->getGameMode(), $gameInfo->getPlayerType(), $maxLevel, $gameInfo->getCurrentLevel());
+        return ($java::lang::Object::jloaded{'org::allbinary::game::GameInfo'} // java::lang::Object::jload('org::allbinary::game::GameInfo'))->new($gameInfo->getGameType(), $gameInfo->getGameMode(), $gameInfo->getPlayerType(), $maxLevel, $gameInfo->getCurrentLevel());
 }
 
 
 sub getInstance {
     my ($class, $gameInfo) = @_;
-        return 'org::allbinary::game::GameInfo'->new($gameInfo->getGameType(), $gameInfo->getGameMode(), $gameInfo->getPlayerType(), $gameInfo->getHighestLevel(), $gameInfo->getCurrentLevel());
+        return ($java::lang::Object::jloaded{'org::allbinary::game::GameInfo'} // java::lang::Object::jload('org::allbinary::game::GameInfo'))->new($gameInfo->getGameType(), $gameInfo->getGameMode(), $gameInfo->getPlayerType(), $gameInfo->getHighestLevel(), $gameInfo->getCurrentLevel());
 }
 
 use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::game::GameInfo ();
 
 1;
 

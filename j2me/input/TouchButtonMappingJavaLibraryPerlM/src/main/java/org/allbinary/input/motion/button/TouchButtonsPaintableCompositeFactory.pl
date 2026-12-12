@@ -29,14 +29,14 @@ sub new {
 
 sub getInstance {
     my ($class, $inputMappingInterface, $basicColor) = @_;
-        return 'org::allbinary::input::motion::button::TouchButtonsPaintableComposite'->new($inputMappingInterface, $basicColor);
+        return ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonsPaintableComposite'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonsPaintableComposite'))->new($inputMappingInterface, $basicColor);
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::mapping::InputMappingInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::paint::ProcessPaintable ();
-use org::allbinary::input::motion::button::TouchButtonsPaintableComposite ();
+# lazy: use org::allbinary::game::input::mapping::InputMappingInterface ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::paint::ProcessPaintable ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonsPaintableComposite ();
 
 1;
 

@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::physics::movement::BasicConstantVelocityM
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new(($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL // java::lang::Object::jstatic('org::allbinary::logic::math::BasicDecimal', 'ZERO_BIGDECIMAL')), 'org::allbinary::game::physics::velocity::BasicVelocityProperties'->new());
+    my $self = $class->SUPER::new(($org::allbinary::logic::math::BasicDecimal::ZERO_BIGDECIMAL // java::lang::Object::jstatic('org::allbinary::logic::math::BasicDecimal', 'ZERO_BIGDECIMAL')), ($java::lang::Object::jloaded{'org::allbinary::game::physics::velocity::BasicVelocityProperties'} // java::lang::Object::jload('org::allbinary::game::physics::velocity::BasicVelocityProperties'))->new());
         # super(...) made $self above
     return $self;
 }
@@ -36,8 +36,8 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayer ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayer ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
 use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::physics::movement::BasicConstantVelocityMovement ();
 

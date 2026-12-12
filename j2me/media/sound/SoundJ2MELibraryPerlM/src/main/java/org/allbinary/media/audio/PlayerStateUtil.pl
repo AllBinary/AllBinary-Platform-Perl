@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{UNREALIZED} = "UNREALIZED";
     $self->{REALIZED} = "REALIZED";
     $self->{PREFETCHED} = "PREFETCHED";
@@ -64,7 +64,7 @@ sub convert {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::media::Player ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

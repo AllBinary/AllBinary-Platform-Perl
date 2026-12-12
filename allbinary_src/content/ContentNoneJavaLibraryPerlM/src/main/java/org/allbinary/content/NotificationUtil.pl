@@ -40,7 +40,7 @@ sub notify {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Command ();
 
 1;
 

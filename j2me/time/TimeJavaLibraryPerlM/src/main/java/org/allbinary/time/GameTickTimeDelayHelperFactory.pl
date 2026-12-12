@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::time::GameTickTimeDelayHelper'->new(-1) };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelper'))->new(-1) };
 
 
 sub getInstance {
@@ -36,7 +36,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
 
 1;
 

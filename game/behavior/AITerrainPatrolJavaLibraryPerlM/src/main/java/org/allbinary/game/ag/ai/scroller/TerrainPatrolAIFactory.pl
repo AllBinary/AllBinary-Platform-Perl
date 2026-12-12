@@ -30,19 +30,19 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-        $hashtable->put(($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE // java::lang::Object::jstatic('org::allbinary::game::ag::ai::scroller::BasePatrolAI', 'MAX_DISTANCE')), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(220));
-        return 'org::allbinary::game::ag::ai::scroller::TerrainPatrolAI'->new($hashtable, $ownerLayerInterface, $gameInput);
+        $hashtable->put(($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE // java::lang::Object::jstatic('org::allbinary::game::ag::ai::scroller::BasePatrolAI', 'MAX_DISTANCE')), ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(220));
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::scroller::TerrainPatrolAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::scroller::TerrainPatrolAI'))->new($hashtable, $ownerLayerInterface, $gameInput);
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::game::ag::ai::scroller::BasePatrolAI ();
-use org::allbinary::game::ag::ai::scroller::TerrainPatrolAI ();
+# lazy: use org::allbinary::game::ag::ai::scroller::TerrainPatrolAI ();
 
 1;
 

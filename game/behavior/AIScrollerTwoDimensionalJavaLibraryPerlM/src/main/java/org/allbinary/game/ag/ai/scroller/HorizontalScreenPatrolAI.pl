@@ -20,17 +20,17 @@ no warnings 'experimental::try';
 use POSIX ();
 use parent -norequire,'org::allbinary::game::ai::BasicAI';
 
-tie our $SOUND, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(433) };
+tie our $SOUND, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(433) };
 
 sub _init_fields {
     my ($self) = @_;
     $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
     $self->{firingX} = $self->{displayInfoSingleton}->getLastHalfWidth();
     $self->{firedIndex} = 0;
     $self->{MAX_FIRE} = 28;
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(240);
-    $self->{secondaryPlayerQueue} = 'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance();
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(240);
+    $self->{secondaryPlayerQueue} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance();
     $self->{sound} = undef unless exists $self->{sound};
 }
 
@@ -57,10 +57,10 @@ sub processAI {
             my $layerInterface = $self->getOwnerLayerInterface();
             my $currentOwnerLayerX = $layerInterface->getXP();
             if ($currentOwnerLayerX < -$layerInterface->getWidth()) {
-                my $y = 'org::allbinary::game::rand::MyRandomFactory'->getInstance()->getAbsoluteNextIntAllowZero(50);
+                my $y = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getAbsoluteNextIntAllowZero(50);
                 $layerInterface->setPosition($self->{displayInfoSingleton}->getLastWidth() + $layerInterface->getWidth() + 50, $y, $layerInterface->getZP());
                 $self->{firedIndex} = 0;
-                $self->{firingX} = $self->{displayInfoSingleton}->getLastHalfWidth() + 'org::allbinary::game::rand::MyRandomFactory'->getInstance()->getNextInt($self->{displayInfoSingleton}->getLastHalfWidth());
+                $self->{firingX} = $self->{displayInfoSingleton}->getLastHalfWidth() + ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getNextInt($self->{displayInfoSingleton}->getLastHalfWidth());
                 $self->{secondaryPlayerQueue}->add($self->{sound});
             }
             if ($currentOwnerLayerX < $self->{firingX} && $currentOwnerLayerX > -$layerInterface->getWidth()) {
@@ -89,18 +89,18 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::audio::PlayerQueue ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::media::audio::PlayerQueue ();
+# lazy: use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
+# lazy: use org::allbinary::media::audio::Sound ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

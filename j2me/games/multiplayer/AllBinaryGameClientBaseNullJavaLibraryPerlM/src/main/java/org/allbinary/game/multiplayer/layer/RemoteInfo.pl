@@ -12,7 +12,7 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $NEW_PLAYER_ID = 0;
-tie our $REMOTE_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::multiplayer::layer::RemoteInfo'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, -1, -1, $org::allbinary::game::multiplayer::layer::RemoteInfo::NEW_PLAYER_ID) };
+tie our $REMOTE_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::multiplayer::layer::RemoteInfo'->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, -1, -1, $org::allbinary::game::multiplayer::layer::RemoteInfo::NEW_PLAYER_ID) };
 
 
 sub new {
@@ -23,7 +23,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

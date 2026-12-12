@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::identification
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{teamId} = 0 unless exists $self->{teamId};
-    $self->{string} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{string} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -47,8 +47,8 @@ sub getGroupName {
 sub setName {
     my ($self, $name) = @_;
         $self->{name} = $name;
-        my $groupCommonFactory = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $groupCommonFactory = ($java::lang::Object::jloaded{'org::allbinary::game::identification::GroupCommonFactory'} // java::lang::Object::jload('org::allbinary::game::identification::GroupCommonFactory'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($groupCommonFactory->{GROUP_NAME_LABEL});
         $stringBuffer->append($self->{name});
         $stringBuffer->append($groupCommonFactory->{ID_LABEL});
@@ -69,10 +69,10 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::identification::GroupInterface ();
-use org::allbinary::game::identification::GroupCommonFactory ();
+# lazy: use org::allbinary::game::identification::GroupCommonFactory ();
 
 1;
 

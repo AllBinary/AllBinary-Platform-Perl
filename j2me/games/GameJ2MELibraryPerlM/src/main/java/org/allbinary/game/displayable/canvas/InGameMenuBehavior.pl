@@ -45,7 +45,7 @@ sub onDisplayChangeEvent {
 sub initSpecialPaint {
     my ($self, $allBinaryGameCanvas) = @_;
     return $self->SUPER::initSpecialPaint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initSpecialPaint');
-        $allBinaryGameCanvas->setNonBotPaintableP('org::allbinary::game::displayable::canvas::GameCanvasNonBotPaintable'->new($allBinaryGameCanvas));
+        $allBinaryGameCanvas->setNonBotPaintableP(($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::GameCanvasNonBotPaintable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::GameCanvasNonBotPaintable'))->new($allBinaryGameCanvas));
 }
 
 
@@ -81,9 +81,9 @@ sub closeMenu {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
 use org::allbinary::game::displayable::canvas::BaseMenuBehavior ();
-use org::allbinary::game::displayable::canvas::GameCanvasNonBotPaintable ();
+# lazy: use org::allbinary::game::displayable::canvas::GameCanvasNonBotPaintable ();
 
 1;
 

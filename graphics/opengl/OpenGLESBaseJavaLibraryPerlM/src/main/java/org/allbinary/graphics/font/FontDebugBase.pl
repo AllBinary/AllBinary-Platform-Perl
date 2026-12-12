@@ -45,8 +45,8 @@ sub debugDimension {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

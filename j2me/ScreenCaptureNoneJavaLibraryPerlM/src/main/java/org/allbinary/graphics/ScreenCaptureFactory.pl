@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::ScreenCaptureNoneFactory'->getInstance() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::graphics::ScreenCaptureNoneFactory'} // java::lang::Object::jload('org::allbinary::graphics::ScreenCaptureNoneFactory'))->getInstance() };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::ScreenCaptureNoneFactory ();
+# lazy: use org::allbinary::graphics::ScreenCaptureNoneFactory ();
 
 1;
 

@@ -40,12 +40,12 @@ sub new {
         # super(...) made $self above
         $self->{prependString} = $prependString;
         $self->{PREPEND_STRING} = [split(//, $prependString)];
-        $self->{valueString} = 'org::allbinary::logic::math::PrimitiveLongSingleton'->getInstance()->{NUMBER_CHAR_ARRAYS}->[0];
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen($max + 1);
+        $self->{valueString} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongSingleton'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongSingleton'))->getInstance()->{NUMBER_CHAR_ARRAYS}->[0];
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen($max + 1);
         $self->{max} = $max;
         $self->{value} = 0;
         if ($direction == 0) {
-            die ('org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance()->{DIRECTION_EXCEPTION});
+            die (($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance()->{DIRECTION_EXCEPTION});
         }
     return $self;
 }
@@ -55,7 +55,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{offset} = $font->stringWidth($self->{prependString}) + 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font);
+        $self->{offset} = $font->stringWidth($self->{prependString}) + ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font);
         $self->SUPER::updateMeasurement($graphics);
 }
 
@@ -120,15 +120,15 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::game::graphics::hud::BasicHudFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::logic::math::PrimitiveLongSingleton ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongSingleton ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
 
 1;
 

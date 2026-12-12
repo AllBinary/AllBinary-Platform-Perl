@@ -32,27 +32,27 @@ sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
         my $visitorCanBeNull = $hashtable->get(($org::allbinary::game::ai::BasicAI::AI_VISITOR // java::lang::Object::jstatic('org::allbinary::game::ai::BasicAI', 'AI_VISITOR')));
         if (!defined($visitorCanBeNull)) {
-            $visitorCanBeNull = 'org::allbinary::game::ag::ai::ThrustAIVisitorFactory'->getInstance();
+            $visitorCanBeNull = ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::ThrustAIVisitorFactory'} // java::lang::Object::jload('org::allbinary::game::ag::ai::ThrustAIVisitorFactory'))->getInstance();
         }
-        my $hashtable2 = 'org::allbinary::game::ag::ai::BasicProbabilityAIDataFactory'->new()->getInstance();
-        $hashtable2->put(($org::allbinary::game::ai::BasicAI::AI_VISITOR // java::lang::Object::jstatic('org::allbinary::game::ai::BasicAI', 'AI_VISITOR')), 'org::allbinary::game::ag::ai::LastKeyAIVisitorFactory'->getInstance());
-        my $artificialIntelligenceInterface = 'org::allbinary::game::ag::ai::tactical::BasicRandomAIFactory'->new()->getInstance($hashtable2, $ownerLayerInterface, $gameInput);
-        return 'org::allbinary::game::ag::ai::DiveAndDirectionalTrackingAI'->new($ownerLayerInterface, $artificialIntelligenceInterface, $gameInput, $visitorCanBeNull);
+        my $hashtable2 = ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::BasicProbabilityAIDataFactory'} // java::lang::Object::jload('org::allbinary::game::ag::ai::BasicProbabilityAIDataFactory'))->new()->getInstance();
+        $hashtable2->put(($org::allbinary::game::ai::BasicAI::AI_VISITOR // java::lang::Object::jstatic('org::allbinary::game::ai::BasicAI', 'AI_VISITOR')), ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::LastKeyAIVisitorFactory'} // java::lang::Object::jload('org::allbinary::game::ag::ai::LastKeyAIVisitorFactory'))->getInstance());
+        my $artificialIntelligenceInterface = ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::tactical::BasicRandomAIFactory'} // java::lang::Object::jload('org::allbinary::game::ag::ai::tactical::BasicRandomAIFactory'))->new()->getInstance($hashtable2, $ownerLayerInterface, $gameInput);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::DiveAndDirectionalTrackingAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::DiveAndDirectionalTrackingAI'))->new($ownerLayerInterface, $artificialIntelligenceInterface, $gameInput, $visitorCanBeNull);
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
-use org::allbinary::game::ag::ai::tactical::BasicRandomAIFactory ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::game::ag::ai::tactical::BasicRandomAIFactory ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::ThrustAIVisitorFactory ();
-use org::allbinary::game::ag::ai::BasicProbabilityAIDataFactory ();
-use org::allbinary::game::ag::ai::LastKeyAIVisitorFactory ();
-use org::allbinary::game::ag::ai::DiveAndDirectionalTrackingAI ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::ThrustAIVisitorFactory ();
+# lazy: use org::allbinary::game::ag::ai::BasicProbabilityAIDataFactory ();
+# lazy: use org::allbinary::game::ag::ai::LastKeyAIVisitorFactory ();
+# lazy: use org::allbinary::game::ag::ai::DiveAndDirectionalTrackingAI ();
 
 1;
 

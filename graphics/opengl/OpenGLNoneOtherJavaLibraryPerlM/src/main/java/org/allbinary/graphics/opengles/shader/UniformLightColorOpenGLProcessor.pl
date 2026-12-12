@@ -34,7 +34,7 @@ sub process {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
 use org::allbinary::graphics::opengles::shader::OpenGLObject3dProcessor ();
 
 1;

@@ -59,7 +59,7 @@ sub getRecord {
             $data = [(0) x ($recordStore->getRecordSize($recordId))];
             $recordStore->getRecord($recordId, $data, 0);
         }
-        return (scalar(@{$data}) < 1 ? 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY} : $data);
+        return (scalar(@{$data}) < 1 ? ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY} : $data);
 }
 
 
@@ -121,13 +121,13 @@ sub gc {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Displayable ();
-use javax::microedition::lcdui::Form ();
-use javax::microedition::rms::InvalidRecordIDException ();
-use javax::microedition::rms::RecordStore ();
-use javax::microedition::rms::RecordStoreException ();
-use javax::microedition::rms::RecordStoreNotOpenException ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use javax::microedition::lcdui::Displayable ();
+# lazy: use javax::microedition::lcdui::Form ();
+# lazy: use javax::microedition::rms::InvalidRecordIDException ();
+# lazy: use javax::microedition::rms::RecordStore ();
+# lazy: use javax::microedition::rms::RecordStoreException ();
+# lazy: use javax::microedition::rms::RecordStoreNotOpenException ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use java::lang::System ();
 
 1;

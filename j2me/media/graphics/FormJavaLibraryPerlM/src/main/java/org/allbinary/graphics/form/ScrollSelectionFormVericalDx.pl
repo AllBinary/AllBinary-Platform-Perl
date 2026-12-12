@@ -43,7 +43,7 @@ sub getDx {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
 use org::allbinary::graphics::form::ItemIndexDx ();
 
 1;

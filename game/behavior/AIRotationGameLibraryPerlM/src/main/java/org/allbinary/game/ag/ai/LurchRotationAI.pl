@@ -63,13 +63,13 @@ sub update {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::RotationAnimationInterface ();
-use org::allbinary::animation::RotationAnimationInterfaceCompositeInterface ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::animation::RotationAnimationInterface ();
+# lazy: use org::allbinary::animation::RotationAnimationInterfaceCompositeInterface ();
 use org::allbinary::game::ag::ai::tactical::LurchAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::math::AngleIncrementInfo ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::math::AngleIncrementInfo ();
 
 1;
 

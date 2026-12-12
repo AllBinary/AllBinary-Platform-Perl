@@ -21,7 +21,7 @@ sub isCollision {
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

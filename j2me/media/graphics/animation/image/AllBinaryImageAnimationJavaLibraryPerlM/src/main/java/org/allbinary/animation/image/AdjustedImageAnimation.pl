@@ -81,9 +81,9 @@ sub getDy {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::image::ImageAnimation ();
 
 1;

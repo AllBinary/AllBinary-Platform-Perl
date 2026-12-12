@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
 }
 
 
@@ -53,9 +53,9 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
 
 1;
 

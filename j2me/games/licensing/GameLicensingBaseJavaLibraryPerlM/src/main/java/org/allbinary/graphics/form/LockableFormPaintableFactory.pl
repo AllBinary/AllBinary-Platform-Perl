@@ -39,12 +39,12 @@ sub new {
 sub getInstanceItemPaintable {
     my ($self, $paintableForm) = @_;
     return $self->SUPER::getInstanceItemPaintable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstanceItemPaintable');
-        return 'org::allbinary::graphics::form::LockablePaintable'->new($self->{lockedIndex});
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::form::LockablePaintable'} // java::lang::Object::jload('org::allbinary::graphics::form::LockablePaintable'))->new($self->{lockedIndex});
 }
 
 use java::lang::Object ();
 use org::allbinary::graphics::form::ItemPaintableFactory ();
-use org::allbinary::graphics::form::LockablePaintable ();
+# lazy: use org::allbinary::graphics::form::LockablePaintable ();
 
 1;
 

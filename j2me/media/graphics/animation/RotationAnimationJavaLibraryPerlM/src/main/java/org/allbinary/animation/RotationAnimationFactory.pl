@@ -29,8 +29,8 @@ sub _init_fields {
 
 sub createFactory {
     my ($class) = @_;
-        my $totalAngle = 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE};
-        return 'org::allbinary::animation::RotationAnimationFactory'->new($totalAngle, ((int(($totalAngle / 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->getGameControlFidelity())) + 32768) % 65536 - 32768));
+        my $totalAngle = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
+        return 'org::allbinary::animation::RotationAnimationFactory'->new($totalAngle, ((int(($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity())) + 32768) % 65536 - 32768));
 }
 
 
@@ -47,14 +47,14 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::NullRotationAnimation'->createTotalAngle('org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), $self->{totalAngle}, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::NullRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::NullRotationAnimation'))->createTotalAngle(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance($self->{angleIncrement}), $self->{totalAngle}, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
 }
 
 
 # throws Exception
 sub getInstanceAnimation {
     my ($self, $animationInterface) = @_;
-        return 'org::allbinary::animation::NullRotationAnimation'->createTotalAngle('org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), $self->{totalAngle}, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::NullRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::NullRotationAnimation'))->createTotalAngle(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance($self->{angleIncrement}), $self->{totalAngle}, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
 }
 
 
@@ -63,14 +63,14 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullRotationAnimation ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::NullRotationAnimation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 
 1;
 

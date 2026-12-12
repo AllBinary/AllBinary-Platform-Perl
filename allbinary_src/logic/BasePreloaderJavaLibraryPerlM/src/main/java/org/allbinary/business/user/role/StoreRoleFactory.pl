@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{roles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{subscriberRoles} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{wholesaleRoles} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{roles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{subscriberRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{wholesaleRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -39,7 +39,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $basicUserRoleFactory = 'org::allbinary::business::user::role::BasicUserRoleFactory'->getInstance();
+        my $basicUserRoleFactory = ($java::lang::Object::jloaded{'org::allbinary::business::user::role::BasicUserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::BasicUserRoleFactory'))->getInstance();
         $self->{roles}->add($basicUserRoleFactory->{CUSTOMER});
         $self->{roles}->add($basicUserRoleFactory->{SUBSCRIBERCUSTOMER});
         $self->{roles}->add($basicUserRoleFactory->{WHOLESALECUSTOMER});
@@ -68,9 +68,9 @@ sub getWholesaleRoles {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::role::BasicUserRoleFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::role::BasicUserRoleFactory ();
 
 1;
 

@@ -31,20 +31,20 @@ sub new {
 sub getInstance {
     my ($self, $hashtable, $ownerLayerInterface, $gameInput) = @_;
         my $artificialIntelligenceInterface = [(undef) x (2)];
-        $artificialIntelligenceInterface->[0] = 'org::allbinary::game::ag::ai::scroller::RandomPatrolAI'->new($hashtable, $ownerLayerInterface, $gameInput);
-        $artificialIntelligenceInterface->[1] = 'org::allbinary::game::ag::ai::scroller::TimedFireAI'->new(1800, $ownerLayerInterface, $gameInput);
-        return 'org::allbinary::game::ag::ai::ArrayAI'->new($artificialIntelligenceInterface, $ownerLayerInterface, $gameInput);
+        $artificialIntelligenceInterface->[0] = ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::scroller::RandomPatrolAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::scroller::RandomPatrolAI'))->new($hashtable, $ownerLayerInterface, $gameInput);
+        $artificialIntelligenceInterface->[1] = ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::scroller::TimedFireAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::scroller::TimedFireAI'))->new(1800, $ownerLayerInterface, $gameInput);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::ArrayAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::ArrayAI'))->new($artificialIntelligenceInterface, $ownerLayerInterface, $gameInput);
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
-use org::allbinary::game::ag::ai::ArrayAI ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::game::ag::ai::ArrayAI ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::scroller::RandomPatrolAI ();
-use org::allbinary::game::ag::ai::scroller::TimedFireAI ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::scroller::RandomPatrolAI ();
+# lazy: use org::allbinary::game::ag::ai::scroller::TimedFireAI ();
 
 1;
 

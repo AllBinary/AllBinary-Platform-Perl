@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{animationFactoryImageScaleUtil} = 'org::allbinary::image::AnimationFactoryImageScaleUtil'->getInstance();
+    $self->{animationFactoryImageScaleUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::AnimationFactoryImageScaleUtil'} // java::lang::Object::jload('org::allbinary::image::AnimationFactoryImageScaleUtil'))->getInstance();
     $self->{image} = undef unless exists $self->{image};
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
     $self->{sequenceArray} = undef unless exists $self->{sequenceArray};
@@ -42,7 +42,7 @@ sub new {
     my ($class, $image, $sequenceArray, $width, $height, $dx, $dy, $animationBehaviorFactory) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{animationFactoryInitializationVisitor} = 'org::allbinary::animation::image::AnimationFactoryInitializationVisitor'->new();
+        $self->{animationFactoryInitializationVisitor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::AnimationFactoryInitializationVisitor'} // java::lang::Object::jload('org::allbinary::animation::image::AnimationFactoryInitializationVisitor'))->new();
         $self->{image} = $image;
         $self->{animationFactoryInitializationVisitor}->{width} = $width;
         $self->{animationFactoryInitializationVisitor}->{height} = $height;
@@ -57,7 +57,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        return 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance($instanceId);
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance($instanceId);
 }
 
 
@@ -98,9 +98,9 @@ sub getScalePropertiesP {
 
 sub toString {
     my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
         $stringBuffer->appendint(int($self->{image}->getHeight()));
@@ -110,18 +110,18 @@ sub toString {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::image::AnimationFactoryImageScaleUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::image::AnimationFactoryImageScaleUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::media::ScaleProperties ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::animation::image::AnimationFactoryInitializationVisitor ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::animation::image::AnimationFactoryInitializationVisitor ();
 
 1;
 

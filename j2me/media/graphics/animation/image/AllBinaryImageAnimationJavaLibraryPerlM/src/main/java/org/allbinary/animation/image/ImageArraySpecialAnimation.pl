@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::image::ImageArrayAnimation','o
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(270);
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(270);
     $self->{loopCount} = 0;
     $self->{loopCountTotal} = 1;
 }
@@ -65,7 +65,7 @@ sub nextFrame {
     my ($self) = @_;
     return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         if ($self->getFrame() > 0) {
-            if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
+            if ($self->{timeDelayHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
                 $self->previousFrame();
                 if ($self->getFrame() == 0) {
                     $self->{loopCount}++;
@@ -89,19 +89,19 @@ sub isComplete {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $x = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHalfWidth() - (POSIX::floor(($self->getImage($self->{circularIndexUtil}->getIndex())->getWidth()) / (2 ** (1))));
+        $x = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHalfWidth() - (POSIX::floor(($self->getImage($self->{circularIndexUtil}->getIndex())->getWidth()) / (2 ** (1))));
         $y = 5;
         $self->SUPER::paintXY($graphics, $x, $y);
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::special::SpecialAnimationInterface ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 use org::allbinary::animation::image::ImageArrayAnimation ();
 
 1;

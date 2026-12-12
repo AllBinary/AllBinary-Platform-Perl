@@ -43,7 +43,7 @@ sub new {
     _init_fields($self);
         $self->{name} = $name;
         my $tempValue = 0;
-        my $basicColorUtil = 'org::allbinary::graphics::color::BasicColorUtil'->getInstance();
+        my $basicColorUtil = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance();
         if ($basicColorUtil->{isAlpha}) {
             if ($basicColorUtil->{ffOpaque}) {
                 $tempValue = $alphaValue | $value;
@@ -84,7 +84,7 @@ sub toInt {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("BasicColor: ");
         $stringBuffer->append("Alpha: ");
         $stringBuffer->appendshort($self->{alpha});
@@ -131,11 +131,11 @@ sub getAlphaComponent {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 # use jsinterop::annotations::JsProperty ();
-use org::allbinary::graphics::color::BasicColorUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColorUtil ();
 
 1;
 

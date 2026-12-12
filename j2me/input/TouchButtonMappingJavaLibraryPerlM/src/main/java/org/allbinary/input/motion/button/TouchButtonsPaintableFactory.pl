@@ -29,13 +29,13 @@ sub new {
 
 sub getInstance {
     my ($class, $basicColor) = @_;
-        return 'org::allbinary::input::motion::button::TouchButtonsPaintable'->new($basicColor);
+        return ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonsPaintable'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonsPaintable'))->new($basicColor);
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::input::motion::button::TouchButtonsPaintable ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonsPaintable ();
 
 1;
 

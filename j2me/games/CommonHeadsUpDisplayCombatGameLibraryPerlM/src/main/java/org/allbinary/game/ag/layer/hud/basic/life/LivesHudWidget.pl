@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $animationInterface, $lifeInterface, $location, $direction) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
+    my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
     _init_fields($self);
         # super(...) made $self above
         $self->{lifeInterface} = $lifeInterface;
@@ -93,12 +93,12 @@ sub getLifeInterface {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::game::ag::life::Life ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::game::ag::life::Life ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
 use org::allbinary::graphics::paint::PaintableInterface ();
 
 1;

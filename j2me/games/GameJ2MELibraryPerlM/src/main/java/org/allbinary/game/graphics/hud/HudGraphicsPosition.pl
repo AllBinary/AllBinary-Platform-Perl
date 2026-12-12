@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_HUD_GRAPHICS_POSITION, 'java::lang::LazyStatic', sub { 'org::allbinary::game::graphics::hud::HudGraphicsPosition'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 9) };
+tie our $NULL_HUD_GRAPHICS_POSITION, 'java::lang::LazyStatic', sub { 'org::allbinary::game::graphics::hud::HudGraphicsPosition'->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, 9) };
 
 sub _init_fields {
     my ($self) = @_;
     $self->{anchor} = 0 unless exists $self->{anchor};
-    $self->{point} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+    $self->{point} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
 }
 
 
@@ -63,8 +63,8 @@ sub setPoint {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
 
 1;
 

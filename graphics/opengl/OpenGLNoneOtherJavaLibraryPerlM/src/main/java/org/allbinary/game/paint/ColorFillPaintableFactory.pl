@@ -36,11 +36,11 @@ sub getInstance_j0 {
 
 sub getInstance_j2 {
     my ($self, $basicColor, $forThreedCanvas) = @_;
-        my $operatingSystem = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
+        my $operatingSystem = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
         if ($operatingSystem->isOverScan()) {
-            return 'org::allbinary::game::paint::OverScanColorFillPaintable'->new($basicColor);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::paint::OverScanColorFillPaintable'} // java::lang::Object::jload('org::allbinary::game::paint::OverScanColorFillPaintable'))->new($basicColor);
         } else {
-            return 'org::allbinary::game::paint::ColorFillPaintable'->new($basicColor);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::paint::ColorFillPaintable'} // java::lang::Object::jload('org::allbinary::game::paint::ColorFillPaintable'))->new($basicColor);
         }
 }
 
@@ -53,11 +53,11 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
-use org::allbinary::game::paint::ColorFillPaintable ();
-use org::allbinary::game::paint::OverScanColorFillPaintable ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::game::paint::ColorFillPaintable ();
+# lazy: use org::allbinary::game::paint::OverScanColorFillPaintable ();
 
 1;
 

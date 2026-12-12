@@ -23,17 +23,17 @@ use parent -norequire,'org::allbinary::graphics::displayable::MyCanvas','org::al
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{nullUtil} = 'org::allbinary::logic::NullUtil'->getInstance();
-    $self->{stdUtil} = 'org::allbinary::logic::StdUtil'->getInstance();
-    $self->{systemWrapper} = 'org::allbinary::logic::ABSystemWrapper'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{nullUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
+    $self->{stdUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance();
+    $self->{systemWrapper} = ($java::lang::Object::jloaded{'org::allbinary::logic::ABSystemWrapper'} // java::lang::Object::jload('org::allbinary::logic::ABSystemWrapper'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
     $self->{thread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
     $self->{currentThread} = ($org::allbinary::thread::NullThread::NULL_THREAD // java::lang::Object::jstatic('org::allbinary::thread::NullThread', 'NULL_THREAD'));
     $self->{running} = 0 unless exists $self->{running};
-    $self->{loopTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'->getInstance()->{WAIT});
-    $self->{runnableCanvasRefreshHelper} = 'org::allbinary::canvas::Processor'->getInstance();
-    $self->{commonLabels} = 'org::allbinary::string::CommonLabels'->getInstance();
-    $self->{threadObjectUtil} = 'org::allbinary::thread::ThreadObjectUtil'->getInstance();
+    $self->{loopTimeHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance()->{WAIT});
+    $self->{runnableCanvasRefreshHelper} = ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
+    $self->{commonLabels} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+    $self->{threadObjectUtil} = ($java::lang::Object::jloaded{'org::allbinary::thread::ThreadObjectUtil'} // java::lang::Object::jload('org::allbinary::thread::ThreadObjectUtil'))->getInstance();
     $self->{SET_RUNNING} = "setRunning";
     $self->{IS_RUNNING} = "isRunning";
     $self->{THREAD} = "Thread: ";
@@ -49,11 +49,11 @@ sub _init_fields {
 
 sub new {
     my ($class, $commandListener, $childNameList, $hasParam) = @_;
-    my $self = $class->SUPER::new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN}, $childNameList);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN}, $childNameList);
     _init_fields($self);
         # super(...) made $self above
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("RunnableCanvas delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{runnableCanvasRefreshHelper} = 'org::allbinary::canvas::RunnableCanvasRefreshHelper'->new($self);
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("RunnableCanvas delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{runnableCanvasRefreshHelper} = ($java::lang::Object::jloaded{'org::allbinary::canvas::RunnableCanvasRefreshHelper'} // java::lang::Object::jload('org::allbinary::canvas::RunnableCanvasRefreshHelper'))->new($self);
         if (defined($commandListener)) {
             $self->initCommands($commandListener);
         } elsif ($hasParam) {
@@ -98,7 +98,7 @@ sub setRunning {
                 $self->{threadObjectUtil}->notifyObject($self);
             }
         }
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{IS_RUNNING})->appendboolean($self->{running})), $self, $self->{SET_RUNNING});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{IS_RUNNING})->appendboolean($self->{running})), $self, $self->{SET_RUNNING});
 }
 
 
@@ -109,14 +109,14 @@ sub isRunning {
             ) {
             return $self->{running};
         } else {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{THREAD});
             if (defined($self->{thread})) {
                 $stringBuffer->append(java::lang::Object::jstring($self->{thread}));
             }
             $stringBuffer->append($self->{NOT_EQUAL});
             if (defined($self->{currentThread})) {
-                $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{currentThread}));
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->{currentThread}));
             }
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{IS_RUNNING});
             return 0;
@@ -136,7 +136,7 @@ sub setWait {
     return $self->SUPER::setWait(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWait');
         $self->{loopTimeHelper}->{delay} = $wait;
         $self->{pauseWait} = $wait * 3;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("setWait - delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("setWait - delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
 }
 
 
@@ -227,7 +227,7 @@ sub processLoopSleep {
     return $self->SUPER::processLoopSleep(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processLoopSleep');
         $self->{runnableCanvasRefreshHelper}->process();
         if ($self->isPaused()) {
-            my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             if ($self->isRunning() && !($self->isSingleThread())) {
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                 my $currentTimeMillis = $self->{systemWrapper}->currentTimeMillis();
@@ -280,24 +280,24 @@ sub getType {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::CommandListener ();
-use org::allbinary::TsUtil ();
-use org::allbinary::game::displayable::canvas::NullWaitGameRunnable ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::game::displayable::canvas::NullWaitGameRunnable ();
 use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::logic::ABSystemWrapper ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::ABSystemWrapper ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::thread::NullThread ();
 use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::thread::ThreadObjectUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::canvas::RunnableCanvasRefreshHelper ();
+# lazy: use org::allbinary::thread::ThreadObjectUtil ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::canvas::RunnableCanvasRefreshHelper ();
 use java::lang::Thread ();
 
 1;

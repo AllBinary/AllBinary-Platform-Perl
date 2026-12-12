@@ -55,14 +55,14 @@ sub processAI {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::bounds::BoundsVisitorInterface ();
-use org::allbinary::bounds::LayerBounds ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::bounds::BoundsVisitorInterface ();
+# lazy: use org::allbinary::bounds::LayerBounds ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

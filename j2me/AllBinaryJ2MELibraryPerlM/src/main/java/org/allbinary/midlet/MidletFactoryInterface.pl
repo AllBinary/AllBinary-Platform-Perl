@@ -29,12 +29,12 @@ sub new {
 
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::midlet::AllBinaryMidlet'->getNullInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::midlet::AllBinaryMidlet'} // java::lang::Object::jload('org::allbinary::midlet::AllBinaryMidlet'))->getNullInstance();
 }
 
 use java::lang::Object ();
-use javax::microedition::midlet::MIDlet ();
-use org::allbinary::midlet::AllBinaryMidlet ();
+# lazy: use javax::microedition::midlet::MIDlet ();
+# lazy: use org::allbinary::midlet::AllBinaryMidlet ();
 
 1;
 

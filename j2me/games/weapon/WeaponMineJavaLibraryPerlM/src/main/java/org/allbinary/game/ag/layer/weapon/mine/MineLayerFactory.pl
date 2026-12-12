@@ -38,14 +38,14 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::ag::layer::weapon::mine::MineLayer'->new($self->{viewPositionFactoryInterface}->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineLayer'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineLayer'))->new($self->{viewPositionFactoryInterface}->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::view::ViewPositionFactoryInterface ();
-use org::allbinary::game::ag::layer::weapon::mine::MineLayer ();
+# lazy: use org::allbinary::view::ViewPositionFactoryInterface ();
+# lazy: use org::allbinary::game::ag::layer::weapon::mine::MineLayer ();
 
 1;
 

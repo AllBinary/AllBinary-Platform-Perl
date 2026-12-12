@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','javax::microedition::lcdui::ItemComm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{gameOptionsForm} = undef unless exists $self->{gameOptionsForm};
 }
 
@@ -41,28 +41,28 @@ sub commandAction {
     my ($self, $command, $item) = @_;
         try {
             my $itemLabel = $item->getLabel();
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{ITEM_LABEL})->append($itemLabel)), $self, 'org::allbinary::midlet::MidletStrings'->getInstance()->{COMMAND_ACTION});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ITEM_LABEL})->append($itemLabel)), $self, ($java::lang::Object::jloaded{'org::allbinary::midlet::MidletStrings'} // java::lang::Object::jload('org::allbinary::midlet::MidletStrings'))->getInstance()->{COMMAND_ACTION});
             if ((Scalar::Util::blessed($item) && $item->isa('org::allbinary::game::configuration::GameConfigurationGauge'))) {
-                'org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->change($self->{gameOptionsForm}, $item);
+                ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->change($self->{gameOptionsForm}, $item);
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, 'org::allbinary::midlet::MidletStrings'->getInstance()->{COMMAND_ACTION}, $e);
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::midlet::MidletStrings'} // java::lang::Object::jload('org::allbinary::midlet::MidletStrings'))->getInstance()->{COMMAND_ACTION}, $e);
         }
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::Item ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Item ();
 use javax::microedition::lcdui::ItemCommandListener ();
-use org::allbinary::game::configuration::GameConfigurationGauge ();
-use org::allbinary::game::configuration::GameConfigurationUtil ();
-use org::allbinary::game::configuration::GameOptionsForm ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::midlet::MidletStrings ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationGauge ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationUtil ();
+# lazy: use org::allbinary::game::configuration::GameOptionsForm ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::midlet::MidletStrings ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

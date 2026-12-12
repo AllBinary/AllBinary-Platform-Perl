@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $config, 'java::lang::LazyStatic', sub { 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration'->new() };
+tie our $config, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration'))->new() };
 
 
 sub new {
@@ -36,7 +36,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
 
 1;
 

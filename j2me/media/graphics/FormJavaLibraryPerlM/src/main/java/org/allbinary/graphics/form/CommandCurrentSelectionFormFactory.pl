@@ -30,23 +30,23 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $title, $items, $rectangle, $formType, $border, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor) = @_;
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::TouchFeatureFactory'->getInstance()->{TOUCH_ENABLED})) {
-            my $scrollSelectionForm = 'org::allbinary::graphics::form::CommandCurrentSelectionForm'->new($title, $items, $border, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor);
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::TouchFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::TouchFeatureFactory'))->getInstance()->{TOUCH_ENABLED})) {
+            my $scrollSelectionForm = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::CommandCurrentSelectionForm'} // java::lang::Object::jload('org::allbinary::graphics::form::CommandCurrentSelectionForm'))->new($title, $items, $border, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor);
             $scrollSelectionForm->init($rectangle, $formType);
             return $scrollSelectionForm;
         } else {
-            return 'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionFormNoneFactory'))->getInstance();
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::TouchFeatureFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::form::ScrollSelectionFormNoneFactory ();
-use org::allbinary::graphics::form::CommandCurrentSelectionForm ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::TouchFeatureFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionFormNoneFactory ();
+# lazy: use org::allbinary::graphics::form::CommandCurrentSelectionForm ();
 
 1;
 

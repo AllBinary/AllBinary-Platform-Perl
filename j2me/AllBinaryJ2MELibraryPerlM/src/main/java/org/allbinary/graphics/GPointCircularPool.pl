@@ -24,18 +24,18 @@ use parent -norequire,'org::allbinary::logic::util::cache::BaseCircularPool';
 sub new {
     my ($class, $size) = @_;
     my $self = $class->SUPER::new();
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($size);
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($size);
         $self->{OBJECT_ARRAY} = [(undef) x ($size)];
         for (my $index = $size - 1; $index >= 0; $index--) {
-            $self->{OBJECT_ARRAY}->[$index] = 'org::allbinary::graphics::CustomGPoint'->getInstance3(0, 0);
+            $self->{OBJECT_ARRAY}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::graphics::CustomGPoint'} // java::lang::Object::jload('org::allbinary::graphics::CustomGPoint'))->getInstance3(0, 0);
         }
     return $self;
 }
 
 use java::lang::Object ();
 use org::allbinary::logic::util::cache::BaseCircularPool ();
-use org::allbinary::util::CircularIndexUtil ();
-use org::allbinary::graphics::CustomGPoint ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::graphics::CustomGPoint ();
 
 1;
 

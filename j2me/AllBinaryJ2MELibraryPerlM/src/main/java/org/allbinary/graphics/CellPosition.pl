@@ -68,8 +68,8 @@ sub toStringCellPosition {
 
 sub toStringColRow {
     my ($class, $i_column, $i_row) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $stringBuffer->append($commonSeps->{PARENTHESIS_OPEN});
         $stringBuffer->appendint($i_column);
         $stringBuffer->append($commonSeps->{COMMA});
@@ -87,8 +87,8 @@ sub getId {
 
 use java::lang::Object ();
 use org::allbinary::graph::V ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

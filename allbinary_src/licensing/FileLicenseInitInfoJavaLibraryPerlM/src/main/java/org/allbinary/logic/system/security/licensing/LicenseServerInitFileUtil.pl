@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{NULL_OUTPUT_STREAM} = 'org::allbinary::logic::io::file::SimpleFileUtil'->nullOutputStream();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{NULL_OUTPUT_STREAM} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::SimpleFileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::SimpleFileUtil'))->nullOutputStream();
 }
 
 sub new {
@@ -38,9 +38,9 @@ sub new {
 sub init {
     my ($self) = @_;
         try {
-            my $filePath = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->{INITFILENAME};
-            'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-            if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($filePath)) {
+            my $filePath = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->{INITFILENAME};
+            ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->setFilePath(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileFactory'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileFactory'))->getInstance()->isFile($filePath)) {
                 $self->{logUtil}->putF("Using Existing License File", $self, $self->{commonStrings}->{INIT});
             } else {
                 $self->write();
@@ -55,12 +55,12 @@ sub write {
     my ($self) = @_;
         my $fileOutputStream = $self->{NULL_OUTPUT_STREAM};
         try {
-            my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-            my $filePath = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->{INITFILENAME};
+            my $resourceUtil = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
+            my $filePath = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->{INITFILENAME};
             my $inputStream = $resourceUtil->getResourceAsStream($filePath);
             $self->{logUtil}->putF("Writing Default License File", $self, $self->{commonStrings}->{INIT});
-            my $fileStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-            $fileOutputStream = $fileStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $filePath);
+            my $fileStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
+            $fileOutputStream = $fileStreamFactory->getFileOutputStreamInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $filePath);
             my $b = 0;
             my $index = 0;
             while (1) {
@@ -76,22 +76,22 @@ sub write {
         } catch ($e) {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
         } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($fileOutputStream);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($fileOutputStream);
         }
 }
 
 use java::lang::Object ();
 use java::io::InputStream ();
 # use java::io::OutputStream ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::FileStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::logic::io::file::SimpleFileUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::business::init::LicenseInitInfoUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::FileStreamFactory ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::FileFactory ();
+# lazy: use org::allbinary::logic::io::file::SimpleFileUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

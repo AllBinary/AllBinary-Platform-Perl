@@ -48,14 +48,14 @@ sub setDestroyed {
     return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{destroyed} = $destroyed;
         if ($self->isDestroyed()) {
-            'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'->getInstance()->add($self->{ownerLayer});
+            ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyedLayerProcessor'))->getInstance()->add($self->{ownerLayer});
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
 use org::allbinary::game::combat::destroy::DestroyableBaseBehavior ();
-use org::allbinary::game::combat::destroy::DestroyedLayerProcessor ();
+# lazy: use org::allbinary::game::combat::destroy::DestroyedLayerProcessor ();
 
 1;
 

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::Thre
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -54,16 +54,16 @@ sub getInstanceForRunnable {
 
 sub getInstanceType {
     my ($self, $runnable, $type) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        if ('org::allbinary::J2MEUtil'->isHTML()) {
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             if ($type == ($org::allbinary::game::displayable::canvas::DemoCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::DemoCanvas', 'TYPE')) || $type == ($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::AllBinaryGameCanvas', 'TYPE'))) {
-                my $demoGameSingleThreadStartRunnable = 'org::allbinary::game::displayable::canvas::RunnableCanvasSingleThreadStartRunnable'->new($runnable);
-                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($runnable))), $self, $commonStrings->{CONSTRUCTOR});
-                my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();
+                my $demoGameSingleThreadStartRunnable = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::RunnableCanvasSingleThreadStartRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::RunnableCanvasSingleThreadStartRunnable'))->new($runnable);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($runnable))), $self, $commonStrings->{CONSTRUCTOR});
+                my $primaryThreadPool = ($java::lang::Object::jloaded{'org::allbinary::thread::PrimaryThreadPool'} // java::lang::Object::jload('org::allbinary::thread::PrimaryThreadPool'))->getInstance();
                 $primaryThreadPool->runTask($demoGameSingleThreadStartRunnable);
             } else {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Using Pseudo Thread for Runnable under PlayN/HTML5: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($runnable))), $self, $commonStrings->{CONSTRUCTOR});
-                my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Using Pseudo Thread for Runnable under PlayN/HTML5: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($runnable))), $self, $commonStrings->{CONSTRUCTOR});
+                my $primaryThreadPool = ($java::lang::Object::jloaded{'org::allbinary::thread::PrimaryThreadPool'} // java::lang::Object::jload('org::allbinary::thread::PrimaryThreadPool'))->getInstance();
                 $primaryThreadPool->runTask($runnable);
             }
         }
@@ -80,18 +80,18 @@ sub start {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::canvas::RunnableCanvas ();
+# lazy: use org::allbinary::J2MEUtil ();
+# lazy: use org::allbinary::canvas::RunnableCanvas ();
 use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
 use org::allbinary::game::displayable::canvas::DemoCanvas ();
-use org::allbinary::game::displayable::canvas::GameCanvasRunnableInterface ();
-use org::allbinary::game::displayable::canvas::RunnableCanvasSingleThreadStartRunnable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::PrimaryThreadPool ();
+# lazy: use org::allbinary::game::displayable::canvas::GameCanvasRunnableInterface ();
+# lazy: use org::allbinary::game::displayable::canvas::RunnableCanvasSingleThreadStartRunnable ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::thread::PrimaryThreadPool ();
 use java::lang::Thread ();
 
 1;

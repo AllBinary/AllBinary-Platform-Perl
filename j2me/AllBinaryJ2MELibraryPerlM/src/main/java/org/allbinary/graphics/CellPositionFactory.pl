@@ -23,8 +23,8 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::C
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{NONE} = 'org::allbinary::graphics::CellPosition'->new(-1, -1, -1, -1);
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPosition'} // java::lang::Object::jload('org::allbinary::graphics::CellPosition'))->new(-1, -1, -1, -1);
     $self->{cellPositionArray} = [map { [(undef) x (0)] } 1 .. (0)];
     $self->{columns} = 0 unless exists $self->{columns};
     $self->{rows} = 0 unless exists $self->{rows};
@@ -47,8 +47,8 @@ sub new {
 
 sub init {
     my ($self, $columns, $rows) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Init: columns: ");
         $stringBuffer->appendint($columns);
         $stringBuffer->append(" rows: ");
@@ -70,8 +70,8 @@ sub getInstanceColRow {
         try {
             return $self->{cellPositionArray}->[$i_column]->[$i_row];
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("columns: ")->appendint($self->getColumns())->append(" rows: ")->appendint($self->getRows())->append(" col: ")->appendint($i_column)->append(" row: ")->appendint($i_row)), $self, $commonStrings->{GET_INSTANCE}, $e);
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            $self->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("columns: ")->appendint($self->getColumns())->append(" rows: ")->appendint($self->getRows())->append(" col: ")->appendint($i_column)->append(" row: ")->appendint($i_row)), $self, $commonStrings->{GET_INSTANCE}, $e);
             return $self->{NONE};
         }
 }
@@ -81,7 +81,7 @@ sub createInstance {
     my ($self, $i_column, $i_row) = @_;
         my $cellPositionCanBeNull = $self->{cellPositionArray}->[$i_column]->[$i_row];
         if (!defined($cellPositionCanBeNull)) {
-            $cellPositionCanBeNull = 'org::allbinary::graphics::CellPosition'->new($i_column, $i_row, $self->{columns}, $self->{rows});
+            $cellPositionCanBeNull = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPosition'} // java::lang::Object::jload('org::allbinary::graphics::CellPosition'))->new($i_column, $i_row, $self->{columns}, $self->{rows});
             $self->{cellPositionArray}->[$i_column]->[$i_row] = $cellPositionCanBeNull;
         }
         return $cellPositionCanBeNull;
@@ -101,10 +101,10 @@ sub getRows {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::CellPosition ();
 
 1;
 

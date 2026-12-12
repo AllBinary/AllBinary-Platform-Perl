@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::score::HighScoresHelperBase';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstanceAt(0, 0);
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstanceAt(0, 0);
     $self->{lastIndex} = -1;
 }
 
@@ -75,7 +75,7 @@ sub isAnyHighScores {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::game::score::HighScoresHelperBase ();
 
 1;

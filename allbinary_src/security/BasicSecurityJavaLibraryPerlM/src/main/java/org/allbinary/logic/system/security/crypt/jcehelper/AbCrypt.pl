@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::init::crypt::jcehelp
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
     $self->{secretComposite} = ($org::allbinary::logic::system::security::crypt::jcehelper::BaseSecretComposite::NULL_SECRET_COMPOSITE // java::lang::Object::jstatic('org::allbinary::logic::system::security::crypt::jcehelper::BaseSecretComposite', 'NULL_SECRET_COMPOSITE'));
     $self->{algorithm} = undef unless exists $self->{algorithm};
 }
@@ -39,21 +39,21 @@ sub new {
 
 sub init {
     my ($self, $keyAsString) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
             try {
-                'java::security::Security'->addProvider('org::bouncycastle::jce::provider::BouncyCastleProvider'->new());
+                'java::security::Security'->addProvider(($java::lang::Object::jloaded{'org::bouncycastle::jce::provider::BouncyCastleProvider'} // java::lang::Object::jload('org::bouncycastle::jce::provider::BouncyCastleProvider'))->new());
             } catch ($e) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
             }
             my $key = $self->{tsUtil}->getByteArray($keyAsString);
-            my $keySpec = 'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'->getInstance()->getInstance($self->{algorithm}, $key);
+            my $keySpec = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'))->getInstance()->getInstance($self->{algorithm}, $key);
             my $keyFactory = 'javax::crypto::SecretKeyFactory'->getInstance($self->{algorithm});
             my $secretKey = $keyFactory->generateSecret($keySpec);
             my $cipher = 'javax::crypto::Cipher'->getInstance($self->{algorithm});
-            $self->{secretComposite} = 'org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite'->new($secretKey, $cipher, $key);
+            $self->{secretComposite} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite'))->new($secretKey, $cipher, $key);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("init Failed", $self, $commonStrings->{INIT}, $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("init Failed", $self, $commonStrings->{INIT}, $e);
         }
 }
 
@@ -63,8 +63,8 @@ sub encrypt {
         try {
             return $self->{secretComposite}->encrypt($array);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Encrypt Failed", $self, "encrypt", $e);
-            return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Encrypt Failed", $self, "encrypt", $e);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
         }
 }
 
@@ -74,8 +74,8 @@ sub decrypt {
         try {
             return $self->{secretComposite}->decrypt($array);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("decrypt Failed", $self, "decrypt", $e);
-            return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY};
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("decrypt Failed", $self, "decrypt", $e);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
         }
 }
 
@@ -85,15 +85,15 @@ use java::lang::Object ();
 # use javax::crypto::Cipher ();
 # use javax::crypto::SecretKey ();
 # use javax::crypto::SecretKeyFactory ();
-use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::TsUtil ();
 use org::allbinary::init::crypt::jcehelper::CryptInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::bouncycastle::jce::provider::BouncyCastleProvider ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::bouncycastle::jce::provider::BouncyCastleProvider ();
 use org::allbinary::logic::system::security::crypt::jcehelper::BaseSecretComposite ();
-use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
-use org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite ();
 
 1;
 

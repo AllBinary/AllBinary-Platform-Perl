@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::device::Open
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{openGLESGraphicsFactory} = 'org::allbinary::device::OpenGLESGraphicsFactory'->new();
+    $self->{openGLESGraphicsFactory} = ($java::lang::Object::jloaded{'org::allbinary::device::OpenGLESGraphicsFactory'} // java::lang::Object::jload('org::allbinary::device::OpenGLESGraphicsFactory'))->new();
 }
 
 sub new {
@@ -53,7 +53,7 @@ sub get {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::device::OpenGLESGraphicsFactory ();
+# lazy: use org::allbinary::device::OpenGLESGraphicsFactory ();
 
 1;
 

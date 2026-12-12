@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::input::CompleteMotionGestureInputEv
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameKeyEventFactory} = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
+    $self->{gameKeyEventFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance();
     $self->{SOURCE_ID} = $self->{gameKeyEventFactory}->{MOTION_GESTURE_SOURCE_ID};
     $self->{gameKey} = ($org::allbinary::game::input::GameKey::NULL_GAME_KEY // java::lang::Object::jstatic('org::allbinary::game::input::GameKey', 'NULL_GAME_KEY'));
     $self->{gameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
@@ -36,7 +36,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{inputToGameKeyMapping} = $inputToGameKeyMapping;
-        'org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEventFactory'->getInstance()->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEventFactory'))->getInstance()->add($self);
         $self->update();
     return $self;
 }
@@ -56,7 +56,7 @@ sub update {
             $self->setGameKey($self->{inputToGameKeyMapping}->getInstance($self->getMotionGestureInput()->getId()));
             $self->setGameKeyEvent($self->{gameKeyEventFactory}->getInstanceForInput($self, $self->getGameKey()));
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{UPDATE}, $e);
         }
 }
@@ -94,11 +94,11 @@ use org::allbinary::game::input::CompleteMotionGestureInputEvent ();
 use org::allbinary::game::input::GameKey ();
 use org::allbinary::game::input::GameKeyEventSourceInterface ();
 use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEventFactory ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEventFactory ();
 
 1;
 

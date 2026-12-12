@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::displayable::canvas::CommandFormInp
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(25);
+    $self->{timeHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(25);
     $self->{gameCommandCanvas} = undef unless exists $self->{gameCommandCanvas};
 }
 
@@ -97,11 +97,11 @@ sub onMotionGestureEvent {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::displayable::canvas::CommandFormInputProcessor ();
 
 1;

@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::android::inp
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{SCALE_FACTOR} = 'org::allbinary::logic::math::ScaleFactorFactory'->getInstance()->{DEFAULT_SCALE_FACTOR};
-    $self->{SCALE_VALUE} = 'org::allbinary::logic::math::ScaleFactorFactory'->getInstance()->{DEFAULT_SCALE_VALUE};
+    $self->{SCALE_FACTOR} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::ScaleFactorFactory'} // java::lang::Object::jload('org::allbinary::logic::math::ScaleFactorFactory'))->getInstance()->{DEFAULT_SCALE_FACTOR};
+    $self->{SCALE_VALUE} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::ScaleFactorFactory'} // java::lang::Object::jload('org::allbinary::logic::math::ScaleFactorFactory'))->getInstance()->{DEFAULT_SCALE_VALUE};
     $self->{available} = 0 unless exists $self->{available};
-    $self->{analogControllerConfigurationEvent} = 'org::allbinary::android::input::motion::event::AnalogControllerConfigurationEvent'->new($self);
+    $self->{analogControllerConfigurationEvent} = ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::event::AnalogControllerConfigurationEvent'} // java::lang::Object::jload('org::allbinary::android::input::motion::event::AnalogControllerConfigurationEvent'))->new($self);
 }
 
 
@@ -54,14 +54,14 @@ sub isAvailable {
 sub setAvailable {
     my ($self, $available) = @_;
         $self->{available} = $available;
-        'org::allbinary::android::input::motion::event::AnalogControllerConfigurationEventHandler'->getInstance()->fireEvent($self->{analogControllerConfigurationEvent});
+        ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::event::AnalogControllerConfigurationEventHandler'} // java::lang::Object::jload('org::allbinary::android::input::motion::event::AnalogControllerConfigurationEventHandler'))->getInstance()->fireEvent($self->{analogControllerConfigurationEvent});
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::android::input::motion::event::AnalogControllerConfigurationEvent ();
-use org::allbinary::android::input::motion::event::AnalogControllerConfigurationEventHandler ();
-use org::allbinary::logic::math::ScaleFactorFactory ();
+# lazy: use org::allbinary::android::input::motion::event::AnalogControllerConfigurationEvent ();
+# lazy: use org::allbinary::android::input::motion::event::AnalogControllerConfigurationEventHandler ();
+# lazy: use org::allbinary::logic::math::ScaleFactorFactory ();
 
 1;
 

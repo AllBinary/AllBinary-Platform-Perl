@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gameInputStrings} = 'org::allbinary::game::input::GameInputStrings'->getInstance();
+    $self->{gameInputStrings} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance();
 }
 
 sub new {
@@ -43,8 +43,8 @@ sub keyReleasedByDevice {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::input::GameInputStrings ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use org::allbinary::game::input::GameInputStrings ();
 
 1;
 

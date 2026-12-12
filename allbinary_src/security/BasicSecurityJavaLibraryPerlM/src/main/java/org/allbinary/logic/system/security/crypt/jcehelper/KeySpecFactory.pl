@@ -46,7 +46,7 @@ sub new {
 sub getInstance_j2 {
     my ($self, $algorithm, $keyData) = @_;
         try {
-            my $tsUtil = 'org::allbinary::TsUtil'->getInstance();
+            my $tsUtil = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
             if ($tsUtil->compareTo($algorithm, $self->{DES}) == 0) {
                 return 'javax::crypto::spec::DESKeySpec'->new($keyData);
             } elsif ($tsUtil->compareTo($algorithm, $self->{DESEDE}) == 0) {
@@ -55,8 +55,8 @@ sub getInstance_j2 {
                 die ("RuntimeException");
             }
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             die ("RuntimeException");
         }
 }
@@ -73,9 +73,9 @@ use java::lang::LazyStatic ();
 # use java::security::spec::KeySpec ();
 # use javax::crypto::spec::DESKeySpec ();
 # use javax::crypto::spec::DESedeKeySpec ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

@@ -22,14 +22,14 @@ use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{allBinaryGameCanvas} = 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance();
+    $self->{allBinaryGameCanvas} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullGameCanvas'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullGameCanvas'))->getInstance();
     $self->{allBinaryLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
 }
 
 
 sub new {
     my ($class, $combatGameCanvas) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyedEventHandler'))->getInstance());
     _init_fields($self);
         # super(...) made $self above
         $self->setAllBinaryGameCanvas($combatGameCanvas);
@@ -68,23 +68,23 @@ sub setLayerInterfaceForCircularStaticPool {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("DestroyedEvent: \n");
         $stringBuffer->append("AllBinaryLayerInterface: ");
         $stringBuffer->append(java::lang::Object::jstring($self->{allBinaryLayerInterface}));
         $stringBuffer->append("\nAllBinaryGameCanvas: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getAllBinaryGameCanvas()));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->getAllBinaryGameCanvas()));
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::displayable::canvas::NullGameCanvas ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::game::displayable::canvas::NullGameCanvas ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::game::combat::destroy::event::DestroyedEventHandler ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEventHandler ();
 
 1;
 

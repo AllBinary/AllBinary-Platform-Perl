@@ -37,7 +37,7 @@ sub getInstance {
 
 sub init {
     my ($class) = @_;
-        if (int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{VIBRATION}->getValue()) == 0) {
+        if (int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{VIBRATION}->getValue()) == 0) {
             $org::allbinary::media::AllBinaryVibration::VIBRATION = ($org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION // java::lang::Object::jstatic('org::allbinary::media::AllBinaryNoVibration', 'NO_VIBRATION'));
         } else {
             $org::allbinary::media::AllBinaryVibration::VIBRATION = 'org::allbinary::media::AllBinaryVibration'->new();
@@ -52,7 +52,7 @@ sub vibrate {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
 use org::allbinary::media::AllBinaryVibrationME ();
 use org::allbinary::media::AllBinaryNoVibration ();
 

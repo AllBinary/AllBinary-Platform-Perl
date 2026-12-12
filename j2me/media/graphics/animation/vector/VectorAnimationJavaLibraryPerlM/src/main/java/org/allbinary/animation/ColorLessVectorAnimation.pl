@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::VectorAnimation';
 
 sub new {
     my ($class, $currentPoints, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($currentPoints, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}, $animationBehavior);
+    my $self = $class->SUPER::new($currentPoints, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}, $animationBehavior);
         # super(...) made $self above
     return $self;
 }
@@ -36,8 +36,8 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::animation::VectorAnimation ();
 
 1;

@@ -30,19 +30,19 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $vector, $howMuch) = @_;
-        my $myRandomFactory = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+        my $myRandomFactory = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
         my $x = -$myRandomFactory->getNextInt($howMuch);
         my $y = $myRandomFactory->getNextInt($howMuch);
-        my $graphicsPipe = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($vector);
+        my $graphicsPipe = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($vector);
         $graphicsPipe->createMatrix();
         $graphicsPipe->translate($x, $y);
         return $graphicsPipe->getMatrix();
 }
 
 use java::lang::Object ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
 
 1;
 

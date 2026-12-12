@@ -24,15 +24,15 @@ tie our $NORMAL_PRIORITY, 'java::lang::LazyStatic', sub { ($java::lang::Thread::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{NULL_RUNNABLE} = 'org::allbinary::thread::NullRunnable'->getInstance();
-    $self->{threadPoolStrings} = 'org::allbinary::thread::ThreadPoolStrings'->getInstance();
-    $self->{threadObjectUtil} = 'org::allbinary::thread::ThreadObjectUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{NULL_RUNNABLE} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullRunnable'))->getInstance();
+    $self->{threadPoolStrings} = ($java::lang::Object::jloaded{'org::allbinary::thread::ThreadPoolStrings'} // java::lang::Object::jload('org::allbinary::thread::ThreadPoolStrings'))->getInstance();
+    $self->{threadObjectUtil} = ($java::lang::Object::jloaded{'org::allbinary::thread::ThreadObjectUtil'} // java::lang::Object::jload('org::allbinary::thread::ThreadObjectUtil'))->getInstance();
     $self->{poolName} = undef unless exists $self->{poolName};
     $self->{priority} = 0 unless exists $self->{priority};
     $self->{isAlive} = 0;
-    $self->{taskQueue} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{taskQueue} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
     $self->{threadID} = 0 unless exists $self->{threadID};
     $self->{numThreads} = 0 unless exists $self->{numThreads};
     $self->{runningTask} = 0 unless exists $self->{runningTask};
@@ -54,10 +54,10 @@ sub init {
     my ($self) = @_;
         if (!($self->{isAlive})) {
             $self->{isAlive} = 1;
-            $self->{taskQueue} = 'org::allbinary::util::BasicArrayListD'->new();
+            $self->{taskQueue} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $pooledThread = undef;
             for (my $i = 0; $i < $self->{numThreads}; $i++) {
-                $pooledThread = 'org::allbinary::thread::PooledThread'->new($self);
+                $pooledThread = ($java::lang::Object::jloaded{'org::allbinary::thread::PooledThread'} // java::lang::Object::jload('org::allbinary::thread::PooledThread'))->new($self);
                 $pooledThread->setPriority($self->{priority});
                 $pooledThread->start();
             }
@@ -204,22 +204,22 @@ sub completedTask {
 
 sub createName {
     my ($self) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{poolName})->append($org::allbinary::thread::ThreadPool::ROOT_NAME)->appendint($self->{threadID}++));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{poolName})->append($org::allbinary::thread::ThreadPool::ROOT_NAME)->appendint($self->{threadID}++));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use java::lang::Thread ();
-use org::allbinary::thread::NullRunnable ();
-use org::allbinary::thread::ThreadPoolStrings ();
-use org::allbinary::thread::ThreadObjectUtil ();
-use org::allbinary::thread::PooledThread ();
+# lazy: use org::allbinary::thread::NullRunnable ();
+# lazy: use org::allbinary::thread::ThreadPoolStrings ();
+# lazy: use org::allbinary::thread::ThreadObjectUtil ();
+# lazy: use org::allbinary::thread::PooledThread ();
 
 1;
 

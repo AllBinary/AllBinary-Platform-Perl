@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::util::Hashta
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
+    $self->{enumerationUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::EnumerationUtil'} // java::lang::Object::jload('org::allbinary::util::EnumerationUtil'))->getInstance();
 }
 
 sub new {
@@ -70,7 +70,7 @@ sub getKeysAsArray {
 
 sub getKeysAsList {
     my ($self, $hashtable) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListS'->new($hashtable->size());
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($hashtable->size());
         my $enumeration = $hashtable->keys();
         while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
             $list->add($self->{enumerationUtil}->nextElement($enumeration));
@@ -82,8 +82,8 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::Enumeration ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::util::EnumerationUtil ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 
 1;
 

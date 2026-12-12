@@ -29,8 +29,8 @@ sub new {
 
 sub init {
     my ($class, $inputProcessorArray) = @_;
-        my $noInputProcessor = 'org::allbinary::game::input::GameInputProcessor'->getInstance();
-        my $total = 'org::allbinary::game::input::InputFactory'->getInstance()->{MAX};
+        my $noInputProcessor = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::input::GameInputProcessor'))->getInstance();
+        my $total = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX};
         for (my $index = 0; $index < $total; $index++) {
             my $inputProcessorCanBeNull = $inputProcessorArray->[$index];
             if (!defined($inputProcessorCanBeNull)) {
@@ -40,8 +40,8 @@ sub init {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::GameInputProcessor ();
-use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::GameInputProcessor ();
+# lazy: use org::allbinary::game::input::InputFactory ();
 
 1;
 

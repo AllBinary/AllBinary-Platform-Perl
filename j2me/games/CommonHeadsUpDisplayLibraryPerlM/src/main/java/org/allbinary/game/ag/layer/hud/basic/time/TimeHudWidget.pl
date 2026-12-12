@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{TIME_STRING} = "Time ";
     $self->{TIME_CHAR_ARRAY} = ["T", "i", "m", "e", " "];
     $self->{offset} = 0 unless exists $self->{offset};
-    $self->{string} = 'org::allbinary::logic::math::PrimitiveLongSingleton'->getInstance()->{ZERO};
+    $self->{string} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongSingleton'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongSingleton'))->getInstance()->{ZERO};
     $self->{totalDigits} = 1;
     $self->{timer} = undef unless exists $self->{timer};
 }
@@ -55,7 +55,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{updateMaxWidth} = $font->getSize() * 5;
-        $self->{offset} = $font->stringWidth($self->{TIME_STRING}) + 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, 3);
+        $self->{offset} = $font->stringWidth($self->{TIME_STRING}) + ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultStringWidth($font, 3);
         $self->SUPER::updateMeasurement($graphics);
 }
 
@@ -90,12 +90,12 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::logic::math::PrimitiveLongSingleton ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongSingleton ();
 
 1;
 

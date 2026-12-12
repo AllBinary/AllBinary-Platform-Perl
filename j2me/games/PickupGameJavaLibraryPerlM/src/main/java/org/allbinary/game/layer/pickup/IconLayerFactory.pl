@@ -30,12 +30,12 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $animationInterface, $width, $height) = @_;
-        return 'org::allbinary::game::layer::pickup::IconLayer'->new($animationInterface, $width, $height);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::IconLayer'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::IconLayer'))->new($animationInterface, $width, $height);
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::game::layer::pickup::IconLayer ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::game::layer::pickup::IconLayer ();
 
 1;
 

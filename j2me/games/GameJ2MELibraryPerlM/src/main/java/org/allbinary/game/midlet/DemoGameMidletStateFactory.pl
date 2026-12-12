@@ -23,10 +23,10 @@ tie our $STATE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::midlet::D
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NONE} = 'org::allbinary::game::midlet::DemoGameMidletState'->new();
-    $self->{START_DEMO} = 'org::allbinary::game::midlet::DemoGameMidletState'->new();
-    $self->{START_GAME} = 'org::allbinary::game::midlet::DemoGameMidletState'->new();
-    $self->{START_INPUT_MAPPING} = 'org::allbinary::game::midlet::DemoGameMidletState'->new();
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletState'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletState'))->new();
+    $self->{START_DEMO} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletState'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletState'))->new();
+    $self->{START_GAME} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletState'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletState'))->new();
+    $self->{START_INPUT_MAPPING} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletState'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletState'))->new();
 }
 
 
@@ -45,7 +45,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::midlet::DemoGameMidletState ();
+# lazy: use org::allbinary::game::midlet::DemoGameMidletState ();
 
 1;
 

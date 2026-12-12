@@ -23,7 +23,7 @@ our $PERFORMANCE_MESSAGE = "Use Custom onEvent Methods for needed optimization";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{eventListenerInterfaceList} = undef unless exists $self->{eventListenerInterfaceList};
 }
 
@@ -32,14 +32,14 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{eventListenerInterfaceList} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{eventListenerInterfaceList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $LISTENER = " Listener: ";
         $stringBuffer->append("Total Listeners: ");
         $stringBuffer->appendint($self->{eventListenerInterfaceList}->size());
@@ -49,9 +49,9 @@ sub toString {
             try {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->{objectArray}->[$index];
                 $stringBuffer->append($LISTENER);
-                $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($eventListenerInterface));
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($eventListenerInterface));
             } catch ($e) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{TOSTRING}, $e);
             }
             $index++;
@@ -62,7 +62,7 @@ sub toString {
 
 sub removeAllListeners {
     my ($self) = @_;
-        $self->{eventListenerInterfaceList} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{eventListenerInterfaceList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -104,8 +104,8 @@ sub fireEvent {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->{objectArray}->[$index];
                 $self->process($eventObject, $eventListenerInterface);
             } catch ($e) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
             }
             $index++;
         }
@@ -125,15 +125,15 @@ sub getEventListenerInterfaceListP {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::logic::util::event::handler::BasicEventHandlerInterface ();
 
 1;

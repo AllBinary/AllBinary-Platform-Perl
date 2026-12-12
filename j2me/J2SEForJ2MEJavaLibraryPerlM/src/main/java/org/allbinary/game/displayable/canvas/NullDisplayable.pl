@@ -12,7 +12,7 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::displ
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{baseGameStatistics} = 'org::allbinary::canvas::GameStatisticsFactory'->getInstance();
+    $self->{baseGameStatistics} = ($java::lang::Object::jloaded{'org::allbinary::canvas::GameStatisticsFactory'} // java::lang::Object::jload('org::allbinary::canvas::GameStatisticsFactory'))->getInstance();
 }
 
 
@@ -39,9 +39,9 @@ sub paint {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::canvas::BaseGameStatistics ();
-use org::allbinary::canvas::GameStatisticsFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::canvas::BaseGameStatistics ();
+# lazy: use org::allbinary::canvas::GameStatisticsFactory ();
 
 1;
 

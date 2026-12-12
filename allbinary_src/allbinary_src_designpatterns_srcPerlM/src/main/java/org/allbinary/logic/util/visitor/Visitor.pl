@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::util:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{nullUtil} = 'org::allbinary::logic::NullUtil'->getInstance();
+    $self->{nullUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
 }
 
 sub new {
@@ -47,7 +47,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::allbinary::logic::util::visitor::VisitorInterface ();
 
 1;

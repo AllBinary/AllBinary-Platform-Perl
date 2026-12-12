@@ -30,7 +30,7 @@ sub new {
     my ($class, $file) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{tmpIn} = 'java::io::BufferedReader'->new('java::io::FileReader'->new('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file)));
+        $self->{tmpIn} = 'java::io::BufferedReader'->new('java::io::FileReader'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file)));
     return $self;
 }
 
@@ -68,8 +68,8 @@ sub getCurrent {
 use java::lang::Object ();
 use java::io::BufferedReader ();
 # use java::io::FileReader ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
 
 1;
 

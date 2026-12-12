@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::displayable::canvas::GameCommandCan
 sub _init_fields {
     my ($self) = @_;
     $self->{textFieldItem} = undef unless exists $self->{textFieldItem};
-    $self->{inputFactory} = 'org::allbinary::game::input::InputFactory'->getInstance();
+    $self->{inputFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance();
 }
 
 
@@ -32,8 +32,8 @@ sub new {
     my $self = $class->SUPER::new($cmdListener, $label, $backgroundBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $textFieldItem = 'org::allbinary::graphics::form::item::ABTextFieldItem'->new($self, 'org::allbinary::graphics::form::item::validation::TextItemVisitor'->new(), $stringUtil->{EMPTY_STRING}, $stringUtil->{EMPTY_STRING}, $maxSize, 0, $stringUtil->{EMPTY_STRING}, $font, $backgroundBasicColor, $foregroundBasicColor);
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+        my $textFieldItem = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABTextFieldItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABTextFieldItem'))->new($self, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::validation::TextItemVisitor'} // java::lang::Object::jload('org::allbinary::graphics::form::item::validation::TextItemVisitor'))->new(), $stringUtil->{EMPTY_STRING}, $stringUtil->{EMPTY_STRING}, $maxSize, 0, $stringUtil->{EMPTY_STRING}, $font, $backgroundBasicColor, $foregroundBasicColor);
         $textFieldItem->setString($text);
         $self->{textFieldItem} = $textFieldItem;
         $self->setTitle($label);
@@ -50,7 +50,7 @@ sub submit {
 sub onEventRaw {
     my ($self, $keyCode, $deviceId, $repeated) = @_;
     return $self->SUPER::onEventRaw(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::onEventRaw');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{START})->appendint($keyCode)), $self, "onEvent");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->appendint($keyCode)), $self, "onEvent");
         $self->keyPressedByDevice($keyCode, $deviceId);
 }
 
@@ -80,8 +80,8 @@ sub keyPressedByDevice {
     my ($self, $keyCode, $deviceId) = @_;
     return $self->SUPER::keyPressedByDevice(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::keyPressedByDevice');
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->appendint($keyCode)), $self, $self->{gameInputStrings}->{KEY_PRESSED});
-            my $platformKeyFactory = 'org::allbinary::game::input::PlatformKeyFactory'->getInstance();
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->appendint($keyCode)), $self, $self->{gameInputStrings}->{KEY_PRESSED});
+            my $platformKeyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformKeyFactory'))->getInstance();
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             if ($platformKeyFactory->isSubmission($input)) {
                 $self->submit();
@@ -106,7 +106,7 @@ sub paint {
         $graphics->setColor($self->{backgroundColor});
         $graphics->fillRect(0, 0, $self->{displayInfo}->getLastWidth(), $self->{displayInfo}->getLastHeight());
         $graphics->setColor($self->{foregroundColor});
-        if (!('org::allbinary::J2MEUtil'->isJ2ME())) {
+        if (!(($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME())) {
             $graphics->drawString($self->getTitle(), 8, 1, 0);
         }
         $self->paintXY($graphics, 8, $graphics->getFont()->getHeight() + 2);
@@ -128,21 +128,21 @@ sub getTextFieldItem {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::J2MEUtil ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::J2MEUtil ();
 use org::allbinary::game::displayable::canvas::GameCommandCanvas ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::PlatformKeyFactory ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::PlatformKeyFactory ();
 use org::allbinary::game::input::event::RawKeyEventListener ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::form::item::validation::TextItemVisitor ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::graphics::form::item::ABTextFieldItem ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::form::item::validation::TextItemVisitor ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::graphics::form::item::ABTextFieldItem ();
 
 1;
 

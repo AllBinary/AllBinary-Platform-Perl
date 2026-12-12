@@ -51,7 +51,7 @@ sub processAI {
             $self->reverse();
             $self->drop();
         }
-        if ($ownerLayerInterface->getX2() + $self->{currentSpeed} > 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastWidth()) {
+        if ($ownerLayerInterface->getX2() + $self->{currentSpeed} > ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastWidth()) {
             $self->reverse();
             $self->accelerate();
             $self->drop();
@@ -95,7 +95,7 @@ sub drop {
     return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $y = $ownerLayerInterface->getYP();
-        if ($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight() > 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHeight()) {
+        if ($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight() > ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHeight()) {
             $y = 0;
         } else {
             $y += $ownerLayerInterface->getHeight() + 1;
@@ -106,10 +106,10 @@ sub drop {
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

@@ -102,7 +102,7 @@ sub getComponent {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -114,7 +114,7 @@ sub compareTo {
 
 sub difference {
     my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 
@@ -124,22 +124,22 @@ sub isNextHardware {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

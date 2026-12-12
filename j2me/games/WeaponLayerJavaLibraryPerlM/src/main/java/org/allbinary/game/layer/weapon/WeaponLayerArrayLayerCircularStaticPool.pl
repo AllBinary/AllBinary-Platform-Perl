@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 sub _init_fields {
     my ($self) = @_;
     $self->{MAX} = 5;
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($self->{MAX});
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($self->{MAX});
     $self->{WEAPONLAYER_ARRAY} = [(undef) x ($self->{MAX} * 2)];
     $self->{TWO_WEAPONLAYER_ARRAY} = [(undef) x ($self->{MAX})];
     $self->{THREE_WEAPONLAYER_ARRAY} = [(undef) x ($self->{MAX})];
@@ -80,7 +80,7 @@ sub getInstanceArray {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

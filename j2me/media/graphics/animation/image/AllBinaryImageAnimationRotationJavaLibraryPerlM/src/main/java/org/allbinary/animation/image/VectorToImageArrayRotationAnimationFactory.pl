@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $vectorInfo, $basicColor, $animationBehaviorFactory) = @_;
-    my $self = $class->SUPER::new('org::allbinary::image::AnimationFrameToImageUtil'->getInstance()->getInstanceTranslate($vectorInfo->getWidth(), $vectorInfo->getHeight(), 'org::allbinary::animation::VectorAnimation'->createVectorAnimation($vectorInfo->getPoints(), $basicColor, $animationBehaviorFactory->getOrCreateInstance())), 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), 0, 0, 0, 0, $animationBehaviorFactory);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::image::AnimationFrameToImageUtil'} // java::lang::Object::jload('org::allbinary::image::AnimationFrameToImageUtil'))->getInstance()->getInstanceTranslate($vectorInfo->getWidth(), $vectorInfo->getHeight(), ($java::lang::Object::jloaded{'org::allbinary::animation::VectorAnimation'} // java::lang::Object::jload('org::allbinary::animation::VectorAnimation'))->createVectorAnimation($vectorInfo->getPoints(), $basicColor, $animationBehaviorFactory->getOrCreateInstance())), ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), 0, 0, 0, 0, $animationBehaviorFactory);
     _init_fields($self);
         # super(...) made $self above
         $self->init();
@@ -41,9 +41,9 @@ sub new {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
-        $self->{angleIncrement} = $angleFactory->{TOTAL_ANGLE} / 'org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->getGameControlFidelity();
-        $self->{imageArray} = 'org::allbinary::media::image::ImageToRotationImageArrayUtil'->getInstance()->generate($self->getImage(), $self->getAngleIncrement(), int($angleFactory->{TOTAL_ANGLE}));
+        my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
+        $self->{angleIncrement} = $angleFactory->{TOTAL_ANGLE} / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity();
+        $self->{imageArray} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageToRotationImageArrayUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageToRotationImageArrayUtil'))->getInstance()->generate($self->getImage(), $self->getAngleIncrement(), int($angleFactory->{TOTAL_ANGLE}));
 }
 
 
@@ -52,9 +52,9 @@ sub getInstance {
     my ($self, $instanceId) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
-            return 'org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'->new($self->{imageArray}, 'org::allbinary::math::AngleInfo'->getInstance(((int($self->getAngleIncrement()) + 32768) % 65536 - 32768)), int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}), $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'))->new($self->{imageArray}, ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int($self->getAngleIncrement()) + 32768) % 65536 - 32768)), int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE}), $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
-            return 'org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'->createAnimation($self->{imageArray}, 'org::allbinary::math::AngleInfo'->getInstance(((int($self->{angleIncrement}) + 32768) % 65536 - 32768)), int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}), $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::AdjustedImageArrayRotationAnimation'))->createAnimation($self->{imageArray}, ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int($self->{angleIncrement}) + 32768) % 65536 - 32768)), int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE}), $self->{animationBehaviorFactory}->getOrCreateInstance());
         }
 }
 
@@ -72,22 +72,22 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::VectorAnimation ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::image::AnimationFrameToImageUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::media::image::ImageToRotationImageArrayUtil ();
-use org::allbinary::vector::VectorInfo ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::VectorAnimation ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::image::AnimationFrameToImageUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::media::image::ImageToRotationImageArrayUtil ();
+# lazy: use org::allbinary::vector::VectorInfo ();
 use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::AdjustedImageArrayRotationAnimation ();
+# lazy: use org::allbinary::animation::image::AdjustedImageArrayRotationAnimation ();
 
 1;
 

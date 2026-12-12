@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::part::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{list} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
 }
 
 sub new {
@@ -44,23 +44,23 @@ sub getInstance {
 # throws Exception
 sub getUpdated {
     my ($self, $partInterfaceArray) = @_;
-        $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         for (my $index = 0; $index < scalar(@{$partInterfaceArray}); $index++) {
             $self->{list}->add($partInterfaceArray->[$index]);
         }
-        my $countedBasicArrayList = 'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'->getInstance()->getList();
+        my $countedBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'))->getInstance()->getList();
         my $layerInterfaceFactoryInterface = undef;
         my $size = $countedBasicArrayList->size();
         for (my $index = 0; $index < $size; $index++) {
             $layerInterfaceFactoryInterface = $countedBasicArrayList->{objectArray}->[$index];
-            $self->{list}->add('org::allbinary::game::part::CountedLayerInterfaceFactoryPart'->new(0, $layerInterfaceFactoryInterface));
+            $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::game::part::CountedLayerInterfaceFactoryPart'} // java::lang::Object::jload('org::allbinary::game::part::CountedLayerInterfaceFactoryPart'))->new(0, $layerInterfaceFactoryInterface));
         }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Total Parts: ");
         $stringBuffer->appendint($self->{list}->size());
         $stringBuffer->append(" Counted: ");
         $stringBuffer->appendint($countedBasicArrayList->size());
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE});
         my $newPartInterfaceArray = [(undef) x ($self->{list}->size())];
         my $newSize = scalar(@{$newPartInterfaceArray});
@@ -72,15 +72,15 @@ sub getUpdated {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
-use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::game::part::CountedLayerInterfaceFactoryPart ();
+# lazy: use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
+# lazy: use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::game::part::CountedLayerInterfaceFactoryPart ();
 
 1;
 

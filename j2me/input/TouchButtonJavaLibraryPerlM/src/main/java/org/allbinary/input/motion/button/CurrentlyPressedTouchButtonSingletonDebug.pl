@@ -23,9 +23,9 @@ tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::input::moti
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{string} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{listString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{appendText} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{string} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{listString} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{appendText} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{PRESSED_AND_FIRED} = "pressed & fired";
     $self->{PRESSED_AND_NOT_FIRED} = "pressed in button but not fired";
     $self->{ASSOCIATED_RELEASED_AND_FIRED} = "assoc. rel & fired";
@@ -51,28 +51,28 @@ sub getInstance {
 sub appendTouchButtonInput {
     my ($self, $append, $touchButtonInput) = @_;
     return $self->SUPER::appendTouchButtonInput(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::appendTouchButtonInput');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(java::lang::Object::jstring($touchButtonInput));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($append);
         $self->{appendText} = java::lang::Object::jstring($stringBuffer);
-        $self->{string} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{listString})->append($self->{appendText}));
+        $self->{string} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{listString})->append($self->{appendText}));
 }
 
 
 sub append {
     my ($self, $append) = @_;
     return $self->SUPER::append(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::append');
-        $self->{appendText} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{appendText})->append($append));
-        $self->{string} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{listString})->append($self->{appendText}));
+        $self->{appendText} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{appendText})->append($append));
+        $self->{string} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{listString})->append($self->{appendText}));
 }
 
 
 sub clearLog {
     my ($self, $x, $y) = @_;
     return $self->SUPER::clearLog(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::clearLog');
-        $self->{appendText} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::graphics::GPoint'->toStringStatic($x, $y, 0))->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}));
-        $self->{string} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{listString})->append($self->{appendText}));
+        $self->{appendText} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->toStringStatic($x, $y, 0))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE}));
+        $self->{string} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{listString})->append($self->{appendText}));
 }
 
 
@@ -123,7 +123,7 @@ sub removeAt {
     return $self->SUPER::removeAt(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeAt');
         my $touchButtonInput = $self->SUPER::removeAt($index);
         $self->{listString} = java::lang::Object::jstring($self->{list});
-        $self->{string} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{listString})->append($self->{appendText}));
+        $self->{string} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{listString})->append($self->{appendText}));
         return $touchButtonInput;
 }
 
@@ -133,7 +133,7 @@ sub remove {
     return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $isRemoved = $self->SUPER::remove($touchButtonInput);
         $self->{listString} = java::lang::Object::jstring($self->{list});
-        $self->{string} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{listString})->append($self->{appendText}));
+        $self->{string} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{listString})->append($self->{appendText}));
         return $isRemoved;
 }
 
@@ -143,7 +143,7 @@ sub add {
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         $self->SUPER::add($touchButtonInput);
         $self->{listString} = java::lang::Object::jstring($self->{list});
-        $self->{string} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{listString})->append($self->{appendText}));
+        $self->{string} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{listString})->append($self->{appendText}));
 }
 
 
@@ -155,10 +155,10 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton ();
 
 1;

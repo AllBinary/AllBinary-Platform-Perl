@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::paint::ProcessPaintable'->new() };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::ProcessPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::ProcessPaintable'))->new() };
 
 
 sub new {
@@ -36,7 +36,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::paint::ProcessPaintable ();
+# lazy: use org::allbinary::graphics::paint::ProcessPaintable ();
 
 1;
 

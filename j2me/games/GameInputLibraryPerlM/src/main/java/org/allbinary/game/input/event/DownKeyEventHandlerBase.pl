@@ -24,7 +24,7 @@ our $LISTENER_LABEL = " PlayerGameInput Listener: ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -78,7 +78,7 @@ sub fireEventI {
                 my $playerGameInput = $self->{list}->{objectArray}->[$index];
                 $playerGameInput->onDownKey($eventObject);
             } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
             }
         }
         my $index = 0;
@@ -88,7 +88,7 @@ sub fireEventI {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $self->processI($eventObject, $eventListenerInterface);
             } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
             }
             $index++;
         }
@@ -105,7 +105,7 @@ sub fireEventForGameKeyEvent {
                 my $playerGameInput = $self->{list}->{objectArray}->[$index];
                 $playerGameInput->onDownKeyEvent($eventObject);
             } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
             }
         }
         my $index = 0;
@@ -115,7 +115,7 @@ sub fireEventForGameKeyEvent {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $self->processEvent($eventObject, $eventListenerInterface);
             } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
             }
             $index++;
         }
@@ -143,7 +143,7 @@ sub processEvent {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append($org::allbinary::game::input::event::DownKeyEventHandlerBase::TOTAL_LISTENERS);
         $stringBuffer->appendint($self->{list}->size());
@@ -161,13 +161,13 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::game::input::PlayerGameInput ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

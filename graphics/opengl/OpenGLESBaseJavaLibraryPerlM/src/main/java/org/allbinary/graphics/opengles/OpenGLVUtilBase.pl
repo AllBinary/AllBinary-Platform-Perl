@@ -42,7 +42,7 @@ sub glGenerateMipmap {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
 
 1;
 

@@ -62,8 +62,8 @@ sub createImageFromInputStream {
 use java::lang::Object ();
 # use java::io::IOException ();
 use java::io::InputStream ();
-use org::allbinary::graphics::OpenGLBitmap ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::OpenGLBitmap ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 
 1;
 

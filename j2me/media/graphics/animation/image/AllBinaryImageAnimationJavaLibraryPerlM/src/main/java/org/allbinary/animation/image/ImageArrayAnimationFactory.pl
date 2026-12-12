@@ -45,9 +45,9 @@ sub new {
 sub getInstance {
     my ($self, $instanceId) = @_;
         if ($self->{dx} != 0 || $self->{dy} != 0) {
-            return 'org::allbinary::animation::image::AdjustedImageArrayAnimation'->new($self->{imageArray}, $self->{dx}, $self->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::AdjustedImageArrayAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::AdjustedImageArrayAnimation'))->new($self->{imageArray}, $self->{dx}, $self->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
-            return 'org::allbinary::animation::image::ImageArrayAnimation'->new($self->{imageArray}, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageArrayAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::ImageArrayAnimation'))->new($self->{imageArray}, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
         }
 }
 
@@ -57,15 +57,15 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::image::ImageArrayAnimation ();
-use org::allbinary::animation::image::AdjustedImageArrayAnimation ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::image::ImageArrayAnimation ();
+# lazy: use org::allbinary::animation::image::AdjustedImageArrayAnimation ();
 
 1;
 

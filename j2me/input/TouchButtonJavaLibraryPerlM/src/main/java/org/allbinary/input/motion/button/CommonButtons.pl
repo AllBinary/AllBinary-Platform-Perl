@@ -40,7 +40,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $commonButtonSize = 128;
         while ($commonButtonSize > 64) {
             my $totalColumns = $displayInfo->getLastWidth() / $commonButtonSize;
@@ -55,16 +55,16 @@ sub new {
             $commonButtonSize = POSIX::floor(($commonButtonSize) / (2 ** (1)));
         }
         $self->{STANDARD_BUTTON_SIZE} = $commonButtonSize;
-        $self->{NORMAL_BUTTON} = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, $self->{STANDARD_BUTTON_SIZE}, $self->{STANDARD_BUTTON_SIZE});
-        $self->{LARGE_BUTTON} = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, $self->{STANDARD_BUTTON_SIZE} << 1, $self->{STANDARD_BUTTON_SIZE} << 1);
+        $self->{NORMAL_BUTTON} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, $self->{STANDARD_BUTTON_SIZE}, $self->{STANDARD_BUTTON_SIZE});
+        $self->{LARGE_BUTTON} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, $self->{STANDARD_BUTTON_SIZE} << 1, $self->{STANDARD_BUTTON_SIZE} << 1);
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 
 1;
 

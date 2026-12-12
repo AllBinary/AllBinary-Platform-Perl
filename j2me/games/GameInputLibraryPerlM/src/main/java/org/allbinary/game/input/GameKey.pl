@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::input::Input';
 
-tie our $NULL_GAME_KEY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::GameKey'->new(-1, 'org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING}) };
+tie our $NULL_GAME_KEY, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::GameKey'->new(-1, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING}) };
 
 
 sub new {
@@ -33,13 +33,13 @@ sub new {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("GameKey ")->append($self->SUPER::toString()));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("GameKey ")->append($self->SUPER::toString()));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::input::Input ();
 
 1;

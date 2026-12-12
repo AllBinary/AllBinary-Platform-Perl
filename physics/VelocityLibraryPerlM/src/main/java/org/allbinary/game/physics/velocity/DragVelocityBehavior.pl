@@ -67,7 +67,7 @@ sub reduceY {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::game::physics::velocity::VelocityBehaviorBase ();
 
 1;

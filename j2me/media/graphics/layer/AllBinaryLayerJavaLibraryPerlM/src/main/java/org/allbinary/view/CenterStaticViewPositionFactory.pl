@@ -31,13 +31,13 @@ sub new {
 
 sub getInstance {
     my ($self, $z) = @_;
-        my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        return 'org::allbinary::view::StaticViewPosition'->new((POSIX::floor(($displayInfoSingleton->getLastWidth()) / (2 ** (1)))), (POSIX::floor(($displayInfoSingleton->getLastHeight()) / (2 ** (1)))), $z);
+        my $displayInfoSingleton = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::view::StaticViewPosition'} // java::lang::Object::jload('org::allbinary::view::StaticViewPosition'))->new((POSIX::floor(($displayInfoSingleton->getLastWidth()) / (2 ** (1)))), (POSIX::floor(($displayInfoSingleton->getLastHeight()) / (2 ** (1)))), $z);
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::view::StaticViewPosition ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::view::StaticViewPosition ();
 
 1;
 

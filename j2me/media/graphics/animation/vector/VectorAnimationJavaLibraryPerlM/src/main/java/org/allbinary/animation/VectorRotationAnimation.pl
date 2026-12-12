@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::VectorBaseRotationAnimation';
 
 sub new {
     my ($class, $currentPoints, $basicColor, $animationBehavior) = @_;
-    my $self = $class->SUPER::new('org::allbinary::math::AngleInfo'->getInstance(((int(('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE} / scalar(@{$currentPoints}))) + 32768) % 65536 - 32768)), $currentPoints, $basicColor, $animationBehavior);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int((($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE} / scalar(@{$currentPoints}))) + 32768) % 65536 - 32768)), $currentPoints, $basicColor, $animationBehavior);
         # super(...) made $self above
         $self->{angleInfo}->adjustAngle($self->getFrame());
     return $self;
@@ -67,11 +67,11 @@ sub adjustFrameToAngle {
 }
 
 use java::lang::Object ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
 use org::allbinary::animation::VectorBaseRotationAnimation ();
 
 1;

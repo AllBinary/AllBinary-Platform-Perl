@@ -20,12 +20,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $classLoader, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $classLoader, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::resource::ResourceUtil'->new() };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -45,13 +45,13 @@ sub new {
 
 sub setLoadingPaths {
     my ($self, $path, $ext) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
+        $self->{logUtil}->putF(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
 }
 
 
 sub setClassLoader {
     my ($self, $classLoader) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($classLoader))), $self, "setClassLoader");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Resource Loader: ")->append(ref($classLoader))), $self, "setClassLoader");
         $org::allbinary::data::resource::ResourceUtil::classLoader = $classLoader;
 }
 
@@ -63,7 +63,7 @@ sub getResourceAsStream {
         if (!defined($inputStream)) {
             $inputStream = $self->getResourceAsStreamAtStart($resource, 1);
             if (!defined($inputStream)) {
-                die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Unable to obtain: ")->append($resource)));
+                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Unable to obtain: ")->append($resource)));
             }
         }
         return $inputStream;
@@ -73,7 +73,7 @@ sub getResourceAsStream {
 # throws Exception
 sub getResourceAsStreamAtStart {
     my ($self, $resource, $startIndex) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $index = index($resource, $commonSeps->{COLON});
         my $resourcePath = substr($resource, $index + $startIndex);
         my $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
@@ -100,11 +100,11 @@ sub addResource {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::InputStream ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use java::lang::Thread ();
 
 1;

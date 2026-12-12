@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::RotationAnimation';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
+    $self->{imageModifierUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageModifierUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageModifierUtil'))->getInstanceOrCreate();
     $self->{originalImageArray} = undef unless exists $self->{originalImageArray};
     $self->{imageArray} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY'));
     $self->{currentImage} = undef unless exists $self->{currentImage};
@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $originalImageArray, $angleInfo, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($angleInfo, 'org::allbinary::util::CircularIndexUtil'->createInstance(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{originalImageArray} = $originalImageArray;
@@ -102,7 +102,7 @@ sub setSequence {
 sub getSequence {
     my ($self) = @_;
     return $self->SUPER::getSequence(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSequence');
-        return 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance();
 }
 
 
@@ -111,7 +111,7 @@ sub setImageArray {
     return $self->SUPER::setImageArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setImageArray');
         $self->{imageArray} = $imageArray;
         $self->{totalFrames} = scalar(@{$imageArray});
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($self->{totalFrames});
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($self->{totalFrames});
 }
 
 
@@ -126,7 +126,7 @@ sub paintXY {
 sub close {
     my ($self) = @_;
     return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
-        my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
+        my $disposalUtil = ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance();
         my $size2 = scalar(@{$self->{imageArray}});
         for (my $index = 0; $index < $size2; $index++) {
             $disposalUtil->disposeImage($self->{imageArray}->[$index]);
@@ -143,7 +143,7 @@ sub close {
 sub finalize {
     my ($self) = @_;
     return $self->SUPER::finalize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finalize');
-        my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
+        my $disposalUtil = ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance();
         my $size2 = scalar(@{$self->{imageArray}});
         for (my $index = 0; $index < $size2; $index++) {
             $disposalUtil->disposeImage($self->{imageArray}->[$index]);
@@ -156,17 +156,17 @@ sub finalize {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::DisposalUtil ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::DisposalUtil ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::animation::RotationAnimation ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::image::ImageModifierUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

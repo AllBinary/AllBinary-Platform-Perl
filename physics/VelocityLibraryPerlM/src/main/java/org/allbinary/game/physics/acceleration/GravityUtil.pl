@@ -48,7 +48,7 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
+# lazy: use org::allbinary::game::physics::velocity::BasicVelocityProperties ();
 
 1;
 

@@ -23,13 +23,13 @@ use parent -norequire,'org::allbinary::game::input::mapping::PersistentInputMapp
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::configuration::persistance::GamePersistanceStrings'->getInstance()->{DEFAULT_INPUT_MAPPING_RECORD_ID});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GamePersistanceStrings'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GamePersistanceStrings'))->getInstance()->{DEFAULT_INPUT_MAPPING_RECORD_ID});
         # super(...) made $self above
-        my $pcKeyFactory = 'org::allbinary::game::input::PCKeyFactory'->getInstance();
+        my $pcKeyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance();
         my $inputToGameKeyMapping = $self->getInputMapping();
-        my $gameKeyFactory = 'org::allbinary::game::input::GameKeyFactory'->getInstance();
-        my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
-        my $basicTouchInputFactory = 'org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance();
+        my $gameKeyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::GameKeyFactory'))->getInstance();
+        my $touchMotionGestureFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
+        my $basicTouchInputFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance();
         $inputToGameKeyMapping->add($gameKeyFactory->{FIRE}, $pcKeyFactory->{ENTER});
         $inputToGameKeyMapping->add($gameKeyFactory->{KEY_NUM1}, $pcKeyFactory->{FOUR});
         $inputToGameKeyMapping->add($gameKeyFactory->{KEY_NUM1}, $pcKeyFactory->{_P});
@@ -94,13 +94,13 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
 use org::allbinary::game::input::mapping::PersistentInputMapping ();
-use org::allbinary::input::motion::button::BasicTouchInputFactory ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::game::input::PCKeyFactory ();
-use org::allbinary::game::input::GameKeyFactory ();
+# lazy: use org::allbinary::input::motion::button::BasicTouchInputFactory ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::game::input::PCKeyFactory ();
+# lazy: use org::allbinary::game::input::GameKeyFactory ();
 
 1;
 

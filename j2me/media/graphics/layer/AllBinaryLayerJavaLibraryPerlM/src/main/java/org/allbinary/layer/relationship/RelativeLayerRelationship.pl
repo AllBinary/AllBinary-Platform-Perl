@@ -57,10 +57,10 @@ sub getZ {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GPoint ();
 use org::allbinary::graphics::RelativeRelationship ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

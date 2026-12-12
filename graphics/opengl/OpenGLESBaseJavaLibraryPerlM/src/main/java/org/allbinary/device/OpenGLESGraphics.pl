@@ -10,7 +10,7 @@ use parent -norequire,'javax::microedition::lcdui::Graphics','org::allbinary::im
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{gl} = ($org::allbinary::device::NullGL10::NULL_GL10 // java::lang::Object::jstatic('org::allbinary::device::NullGL10', 'NULL_GL10'));
 }
 
@@ -75,13 +75,13 @@ sub setFontDebug {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Font ();
 use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::font::FontDebugBase ();
+# lazy: use org::allbinary::graphics::font::FontDebugBase ();
 use org::allbinary::image::opengles::OpenGLSurfaceChangedInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::device::GraphicsInterface ();
 use org::allbinary::device::NullGL10 ();
 

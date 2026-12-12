@@ -68,7 +68,7 @@ sub paintThreedXYZ {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::animation::Animation ();
 
 1;

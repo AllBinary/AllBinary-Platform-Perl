@@ -40,13 +40,13 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->appendboolean($self->{shouldScale})->append("scaleX: ")->appendfloat($self->{scaleX})->append("scaleY: ")->appendfloat($self->{scaleY})->append("scaleWidth: ")->appendint($self->{scaleWidth})->append("scaleHeight: ")->appendint($self->{scaleHeight}));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP})->appendboolean($self->{shouldScale})->append("scaleX: ")->appendfloat($self->{scaleX})->append("scaleY: ")->appendfloat($self->{scaleY})->append("scaleWidth: ")->appendint($self->{scaleWidth})->append("scaleHeight: ")->appendint($self->{scaleHeight}));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

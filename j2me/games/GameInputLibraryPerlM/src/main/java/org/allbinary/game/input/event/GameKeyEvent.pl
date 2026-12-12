@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
 
-tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::event::GameKeyEvent'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, -1, -1, -1, -1, 0) };
+tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::event::GameKeyEvent'->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}, -1, -1, -1, -1, 0) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -82,7 +82,7 @@ sub getKey {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("\nKey: ");
         $stringBuffer->appendint($self->getKey());
         return java::lang::Object::jstring($stringBuffer);
@@ -125,8 +125,8 @@ sub getSourceId {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;

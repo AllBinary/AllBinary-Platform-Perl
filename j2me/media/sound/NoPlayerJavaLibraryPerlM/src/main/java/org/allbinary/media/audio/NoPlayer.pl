@@ -38,14 +38,14 @@ sub close {
 sub getContentType {
     my ($self) = @_;
     return $self->SUPER::getContentType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getContentType');
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING};
 }
 
 
 sub getControl {
     my ($self, $controlType) = @_;
     return $self->SUPER::getControl(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getControl');
-        return 'org::allbinary::media::audio::NullControl'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::media::audio::NullControl'} // java::lang::Object::jload('org::allbinary::media::audio::NullControl'))->new();
 }
 
 
@@ -57,10 +57,10 @@ sub getControls {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::media::Control ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use javax::microedition::media::Control ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::media::audio::BasicPlayer ();
-use org::allbinary::media::audio::NullControl ();
+# lazy: use org::allbinary::media::audio::NullControl ();
 
 1;
 

@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::sprit
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageCache} = 'org::allbinary::image::ImageCacheFactory'->getInstance();
-    $self->{imageScaleUtil} = 'org::allbinary::media::image::ImageScaleUtil'->getInstance();
-    $self->{openGLUtil} = 'org::allbinary::graphics::opengles::OpenGLUtil'->getInstance();
-    $self->{j2seMath} = 'org::allbinary::logic::math::J2SEMath'->getInstance();
-    $self->{openGLESImageExclusionUtil} = 'org::allbinary::image::opengles::OpenGLESImageExclusionUtil'->getInstance();
+    $self->{imageCache} = ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance();
+    $self->{imageScaleUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance();
+    $self->{openGLUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLUtil'))->getInstance();
+    $self->{j2seMath} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::J2SEMath'} // java::lang::Object::jload('org::allbinary::logic::math::J2SEMath'))->getInstance();
+    $self->{openGLESImageExclusionUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESImageExclusionUtil'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESImageExclusionUtil'))->getInstance();
 }
 
 sub new {
@@ -47,7 +47,7 @@ sub getInstance {
 # throws Exception
 sub createImage {
     my ($self, $image, $width, $height, $scaleWidth, $scaleHeight) = @_;
-        my $spriteFactory = 'org::allbinary::game::layer::SpriteFactory'->getInstance();
+        my $spriteFactory = ($java::lang::Object::jloaded{'org::allbinary::game::layer::SpriteFactory'} // java::lang::Object::jload('org::allbinary::game::layer::SpriteFactory'))->getInstance();
         my $sprite = undef;
         my $scaledImage = undef;
         if ($scaleWidth != 0 && $scaleHeight != 0) {
@@ -85,19 +85,19 @@ sub createImage {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::game::layer::SpriteFactory ();
-use org::allbinary::graphics::opengles::OpenGLUtil ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::J2SEMath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::ImageScaleUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
+# lazy: use org::allbinary::game::layer::SpriteFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLUtil ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::J2SEMath ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::image::ImageScaleUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

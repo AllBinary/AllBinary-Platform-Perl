@@ -22,23 +22,23 @@ use parent -norequire,'org::allbinary::graphics::form::item::CustomTextBox';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{virtualKeyboardEventHandler} = 'org::allbinary::input::event::VirtualKeyboardEventHandler'->getInstance();
+    $self->{virtualKeyboardEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::input::event::VirtualKeyboardEventHandler'} // java::lang::Object::jload('org::allbinary::input::event::VirtualKeyboardEventHandler'))->getInstance();
     $self->{highScoreUtil} = undef unless exists $self->{highScoreUtil};
-    $self->{pleaseWait} = 'org::allbinary::graphics::paint::SimpleTextPaintable'->new($self->{commonStrings}->{PLEASE_WAIT}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
-    $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+    $self->{pleaseWait} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::SimpleTextPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::SimpleTextPaintable'))->new($self->{commonStrings}->{PLEASE_WAIT}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
+    $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
     $self->{submitted} = 0;
 }
 
 
 sub new {
     my ($class, $highScoresFactoryInterface, $highScoresHelper, $abeClientInformation, $gameInfo, $cmdListener, $name, $highScore, $backgrounBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($cmdListener, "New High Score Enter Name:", $name, 12, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), 'javax::microedition::lcdui::Font'->getDefaultFont(), $backgrounBasicColor, $foregroundBasicColor);
+    my $self = $class->SUPER::new($cmdListener, "New High Score Enter Name:", $name, 12, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), ($java::lang::Object::jloaded{'javax::microedition::lcdui::Font'} // java::lang::Object::jload('javax::microedition::lcdui::Font'))->getDefaultFont(), $backgrounBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{highScoreUtil} = 'org::allbinary::game::score::displayable::HighScoreUtil'->new($highScoresFactoryInterface, $highScoresHelper, $abeClientInformation, $gameInfo, $cmdListener, $name, $highScore);
-        my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
+        my $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
         if ($operatingSystemInterface->isOverScan()) {
-            my $username = 'org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'->getInstance()->getUserName();
+            my $username = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory'))->getInstance()->getUserName();
             $self->getTextFieldItem()->setString($username);
         }
     return $self;
@@ -49,7 +49,7 @@ sub initCommands {
     my ($self, $cmdListener) = @_;
     return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
         $self->removeAllCommands();
-        'org::allbinary::PostGameCommandFactory'->getInstance()->addCommands($self);
+        ($java::lang::Object::jloaded{'org::allbinary::PostGameCommandFactory'} // java::lang::Object::jload('org::allbinary::PostGameCommandFactory'))->getInstance()->addCommands($self);
         $self->addCommand(($org::allbinary::game::score::displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND // java::lang::Object::jstatic('org::allbinary::game::score::displayable::HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND')));
         $self->setCommandListener($cmdListener);
 }
@@ -59,7 +59,7 @@ sub open {
     my ($self) = @_;
     return $self->SUPER::open(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::open');
         $self->{virtualKeyboardEventHandler}->open();
-        $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
         $self->SUPER::open();
 }
 
@@ -78,7 +78,7 @@ sub close {
             $self->{highScoreUtil}->saveHighScore();
         } else {
         }
-        $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
         $self->{repaintBehavior}->onChangeRepaint($self);
 }
 
@@ -115,26 +115,26 @@ sub submit {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::CommandListener ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use javax::microedition::lcdui::TextField ();
-use org::allbinary::PostGameCommandFactory ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::score::HighScore ();
-use org::allbinary::game::score::HighScoresHelperBaseInterface ();
-use org::allbinary::game::score::HighScoresFactoryInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::PostGameCommandFactory ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::game::score::HighScore ();
+# lazy: use org::allbinary::game::score::HighScoresHelperBaseInterface ();
+# lazy: use org::allbinary::game::score::HighScoresFactoryInterface ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::graphics::form::item::CustomTextBox ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::graphics::paint::SimpleTextPaintable ();
-use org::allbinary::input::event::VirtualKeyboardEventHandler ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::graphics::paint::SimpleTextPaintable ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEventHandler ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::InApplicationPurchaseFactory ();
 use org::allbinary::game::score::displayable::HighScoreUtil ();
 
 1;

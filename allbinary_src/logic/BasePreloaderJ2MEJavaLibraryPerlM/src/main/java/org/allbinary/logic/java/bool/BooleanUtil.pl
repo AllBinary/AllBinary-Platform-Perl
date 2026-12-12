@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::java:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
 }
 
 
@@ -44,8 +44,8 @@ sub new {
 # throws Exception
 sub getFromString {
     my ($self, $booleanString) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
+        my $booleanFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance();
         if ($stringValidationUtil->isEmpty($booleanString)) {
             return 0;
         }
@@ -63,7 +63,7 @@ sub getFromString {
 # throws Exception
 sub isStringBoolean {
     my ($self, $booleanString) = @_;
-        my $booleanFactory = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
+        my $booleanFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance();
         my $booleanStringLowerCase = lc($booleanString);
         if (($booleanStringLowerCase cmp $booleanFactory->{TRUE_STRING}) == 0 || ($booleanStringLowerCase cmp $booleanFactory->{FALSE_STRING}) == 0) {
             return 1;
@@ -74,7 +74,7 @@ sub isStringBoolean {
 
 sub toStringFromBooleanArray {
     my ($self, $booleanArray) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = scalar(@{$booleanArray});
         for (my $index = 0; $index < $size; $index++) {
             $stringMaker->appendboolean($booleanArray->[$index]);
@@ -84,10 +84,10 @@ sub toStringFromBooleanArray {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
 
 1;
 

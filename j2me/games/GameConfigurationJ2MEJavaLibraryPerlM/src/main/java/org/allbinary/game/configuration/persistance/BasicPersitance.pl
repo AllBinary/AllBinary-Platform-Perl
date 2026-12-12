@@ -22,13 +22,13 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{persistanceStrings} = 'org::allbinary::game::configuration::persistance::PersistanceStrings'->getInstance();
-    $self->{platformRecordIdUtil} = 'org::allbinary::persistance::PlatformRecordIdUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{persistanceStrings} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::PersistanceStrings'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::PersistanceStrings'))->getInstance();
+    $self->{platformRecordIdUtil} = ($java::lang::Object::jloaded{'org::allbinary::persistance::PlatformRecordIdUtil'} // java::lang::Object::jload('org::allbinary::persistance::PlatformRecordIdUtil'))->getInstance();
     $self->{recordId} = undef unless exists $self->{recordId};
-    $self->{valueList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{idList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{valueList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{idList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -44,7 +44,7 @@ sub new {
 # throws Exception
 sub deleteRecoreStore {
     my ($self, $abeClientInformation) = @_;
-        'javax::microedition::rms::RecordStore'->deleteRecordStore($self->getRecordId($abeClientInformation));
+        ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->deleteRecordStore($self->getRecordId($abeClientInformation));
 }
 
 
@@ -65,14 +65,14 @@ sub delete {
     my ($self, $abeClientInformation, $deleteId) = @_;
         my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{persistanceStrings}->{DELETING_WITH_ID})->appendint($deleteId)), $self, $self->{commonStrings}->{delete});
-            $recordStore = 'javax::microedition::rms::RecordStore'->openRecordStore($self->getRecordId($abeClientInformation), 1);
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{persistanceStrings}->{DELETING_WITH_ID})->appendint($deleteId)), $self, $self->{commonStrings}->{delete});
+            $recordStore = ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->openRecordStore($self->getRecordId($abeClientInformation), 1);
             $recordStore->deleteRecord($deleteId);
         } catch ($e) {
             die $e;
         } finally {
             if (defined($recordStore)) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{persistanceStrings}->{CLOSING_RECORDSTORE}, $self, $self->{commonStrings}->{delete});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{persistanceStrings}->{CLOSING_RECORDSTORE}, $self, $self->{commonStrings}->{delete});
                 $recordStore->closeRecordStore();
             }
         }
@@ -104,16 +104,16 @@ sub clear {
 }
 
 use java::lang::Object ();
-use javax::microedition::rms::RecordStore ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::persistance::PlatformRecordIdUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::configuration::persistance::PersistanceStrings ();
+# lazy: use javax::microedition::rms::RecordStore ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::persistance::PlatformRecordIdUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::configuration::persistance::PersistanceStrings ();
 use org::allbinary::game::configuration::persistance::NullRecordStore ();
 
 1;

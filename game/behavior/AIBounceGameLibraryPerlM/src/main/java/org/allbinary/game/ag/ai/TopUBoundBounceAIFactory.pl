@@ -36,27 +36,27 @@ sub getInstance {
         my $maxDistancePerTick = (POSIX::floor(($velocityInterface->getMaxForwardVelocity()) / (2 ** ($velocityInterface->getVelocityXBasicDecimalP()->getScaledFactor()))));
         my $halfWidth = $ownerLayerInterface->getWidth() * 2 + $maxDistancePerTick + 1;
         my $halfHeight = $ownerLayerInterface->getHeight() * 2 + $maxDistancePerTick + 1;
-        my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($halfWidth, $halfHeight + 60);
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $rectangle = 'org::allbinary::graphics::Rectangle'->new($point, ($displayInfo->getLastWidth() - $halfWidth - $point->getX()), ($displayInfo->getLastHeight() - $halfHeight - $point->getY()));
-        return 'org::allbinary::game::ag::ai::BoundBounceAI'->new($ownerLayerInterface, $gameInput, 'org::allbinary::bounds::TopULayerBounds'->new($rectangle), 'org::allbinary::game::ag::ai::ReverseVelocityBoundsVisitor'->new($ownerLayerInterface));
+        my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($halfWidth, $halfHeight + 60);
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        my $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($point, ($displayInfo->getLastWidth() - $halfWidth - $point->getX()), ($displayInfo->getLastHeight() - $halfHeight - $point->getY()));
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::BoundBounceAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::BoundBounceAI'))->new($ownerLayerInterface, $gameInput, ($java::lang::Object::jloaded{'org::allbinary::bounds::TopULayerBounds'} // java::lang::Object::jload('org::allbinary::bounds::TopULayerBounds'))->new($rectangle), ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::ReverseVelocityBoundsVisitor'} // java::lang::Object::jload('org::allbinary::game::ag::ai::ReverseVelocityBoundsVisitor'))->new($ownerLayerInterface));
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
-use org::allbinary::bounds::TopULayerBounds ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::bounds::TopULayerBounds ();
 use org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::physics::velocity::VelocityInterface ();
-use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::ag::ai::BoundBounceAI ();
-use org::allbinary::game::ag::ai::ReverseVelocityBoundsVisitor ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterface ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::ag::ai::BoundBounceAI ();
+# lazy: use org::allbinary::game::ag::ai::ReverseVelocityBoundsVisitor ();
 
 1;
 

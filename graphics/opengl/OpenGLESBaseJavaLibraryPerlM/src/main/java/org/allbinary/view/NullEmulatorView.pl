@@ -44,8 +44,8 @@ sub onSetDisplayable {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Displayable ();
-use javax::microedition::midlet::MIDlet ();
+# lazy: use javax::microedition::lcdui::Displayable ();
+# lazy: use javax::microedition::midlet::MIDlet ();
 use org::allbinary::view::EmulatorViewInterface ();
 
 1;

@@ -29,14 +29,14 @@ sub new {
 
 sub getInstance {
     my ($self, $numberOfEnemiesLeft, $artificialIntelligenceInterface, $ownerLayerInterface, $gameInput) = @_;
-        return 'org::allbinary::game::ag::ai::sequence::NumberLayersSequenceAI'->new($numberOfEnemiesLeft, $artificialIntelligenceInterface, $ownerLayerInterface, $gameInput);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::ai::sequence::NumberLayersSequenceAI'} // java::lang::Object::jload('org::allbinary::game::ag::ai::sequence::NumberLayersSequenceAI'))->new($numberOfEnemiesLeft, $artificialIntelligenceInterface, $ownerLayerInterface, $gameInput);
 }
 
 use java::lang::Object ();
-use org::allbinary::ai::ArtificialIntelligenceInterface ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::game::ag::ai::sequence::NumberLayersSequenceAI ();
+# lazy: use org::allbinary::ai::ArtificialIntelligenceInterface ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::ag::ai::sequence::NumberLayersSequenceAI ();
 
 1;
 

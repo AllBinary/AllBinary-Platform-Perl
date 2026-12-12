@@ -22,11 +22,11 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Procedura
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{framePoints} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
+    $self->{framePoints} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
     $self->{vectorInfo} = undef unless exists $self->{vectorInfo};
     $self->{basicColor} = undef unless exists $self->{basicColor};
     $self->{vectorAnimationFactoryInterface} = undef unless exists $self->{vectorAnimationFactoryInterface};
-    $self->{vectorExplosionGenerator} = 'org::allbinary::animation::VectorExplosionGenerator'->getInstance();
+    $self->{vectorExplosionGenerator} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorExplosionGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorExplosionGenerator'))->getInstance();
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
-        $self->{framePoints} = 'org::allbinary::animation::VectorRotationGenerator'->getInstance()->getInstance($self->{vectorInfo});
+        $self->{framePoints} = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorRotationGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorRotationGenerator'))->getInstance()->getInstance($self->{vectorInfo});
 }
 
 
@@ -62,12 +62,12 @@ sub getInstanceAnimation {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::vector::VectorInfo ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::vector::VectorInfo ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::VectorRotationGenerator ();
-use org::allbinary::animation::VectorExplosionGenerator ();
+# lazy: use org::allbinary::animation::VectorRotationGenerator ();
+# lazy: use org::allbinary::animation::VectorExplosionGenerator ();
 
 1;
 

@@ -24,10 +24,10 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::d
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonLabels} = 'org::allbinary::string::CommonLabels'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonLabels} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{ORIENTATION} = "ORIENTATION";
     $self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT} = "Adjusting for Scaling in portrait display ratio: ";
     $self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE} = "Adjusting for Scaling in landscape display ratio: ";
@@ -43,7 +43,7 @@ sub _init_fields {
     $self->{HEIGHT} = 1;
     $self->{CUSTOM_WIDTH} = 2;
     $self->{CUSTOM_HEIGHT} = 3;
-    $self->{scalableListener} = 'org::allbinary::graphics::displayable::BaseScalable'->new();
+    $self->{scalableListener} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::BaseScalable'} // java::lang::Object::jload('org::allbinary::graphics::displayable::BaseScalable'))->new();
     $self->{displayRatio} = 0.0 unless exists $self->{displayRatio};
     $self->{ratio} = 1.0;
     $self->{SET_LAST_SIZE_METHOD_NAME} = "setLastSize";
@@ -53,11 +53,11 @@ sub _init_fields {
     $self->{LAST_HEIGHT} = " LastHeight: ";
     $self->{PORTRAIT} = "Portrait";
     $self->{LANDSCAPE} = "Landscape";
-    $self->{displayChangeEvent} = 'org::allbinary::graphics::displayable::event::DisplayChangeEvent'->new($self);
+    $self->{displayChangeEvent} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEvent'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEvent'))->new($self);
     $self->{FIRE_METHOD_NAME} = "fire";
     $self->{REASON} = "reason: ";
     $self->{UPDATE_FROM_ORIENTATION_CHANGE} = "Updating from Orientation Change ";
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{DISPLAY_INFO} = "Display Info: ";
     $self->{FULL} = "full";
     $self->{LAST} = "last";
@@ -81,7 +81,7 @@ sub new {
             $self->{lastHalf}->[$index] = 0;
             $self->{full}->[$index] = 0;
         }
-        if ('org::allbinary::AndroidUtil'->isAndroid()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
             $self->{scaleLargestTo} = 640.0;
         } else {
             $self->{scaleLargestTo} = 1080.0;
@@ -130,13 +130,13 @@ sub setLastSize {
 
 sub setLastSizeForce {
     my ($self, $aLastWidth, $aLastHeight, $reason) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($reason)), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append($reason)), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
         my $aFullWidth = $aLastWidth;
         my $aFullHeight = $aLastHeight;
         $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
         $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{FULL_WIDTH})->appendint($aFullWidth)->append($self->{FULL_HEIGHT})->appendint($aFullHeight)->append(java::lang::Object::jstring($self))), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
-        my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
+        my $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
         if ($operatingSystemInterface->isOverScan()) {
             $aLastWidth = $aLastWidth * $operatingSystemInterface->getOverScanXPercent() / 100;
             $aLastHeight = $aLastHeight * $operatingSystemInterface->getOverScanYPercent() / 100;
@@ -182,7 +182,7 @@ sub setLastSizeForce {
         $self->{lastHalf}->[$self->{WIDTH}] = (POSIX::floor(($self->{last}->[$self->{WIDTH}]) / (2 ** (1))));
         $self->{last}->[$self->{HEIGHT}] = $aLastHeight;
         $self->{lastHalf}->[$self->{HEIGHT}] = (POSIX::floor(($self->{last}->[$self->{HEIGHT}]) / (2 ** (1))));
-        'org::allbinary::graphics::threed::SWTJOGLProcessor'->getInstance()->setCustom($aLastWidth, $aLastHeight, $self->{ratio});
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->setCustom($aLastWidth, $aLastHeight, $self->{ratio});
         $self->add($self->{SET_LAST_SIZE_METHOD_NAME});
 }
 
@@ -205,7 +205,7 @@ sub isPortrait {
 
 sub add {
     my ($self, $reason) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{REASON})->append($reason)), $self, $self->{FIRE_METHOD_NAME});
         $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
         $self->{logUtil}->putF($self->toStringAppend($stringMaker), $self, $self->{FIRE_METHOD_NAME});
@@ -221,7 +221,7 @@ sub process {
             }
             $self->{list}->clear();
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{FIRE_METHOD_NAME}, $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{FIRE_METHOD_NAME}, $e);
         }
 }
 
@@ -229,13 +229,13 @@ sub process {
 sub processForced {
     my ($self) = @_;
         try {
-            my $swtJOGLProcessor = 'org::allbinary::graphics::threed::SWTJOGLProcessor'->getInstance();
+            my $swtJOGLProcessor = ($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance();
             $swtJOGLProcessor->clear();
-            'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance()->fireEvent($self->{displayChangeEvent});
-            'org::allbinary::graphics::displayable::event::LastDisplayChangeEventHandler'->getInstance()->fireEvent($self->{displayChangeEvent});
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance()->fireEvent($self->{displayChangeEvent});
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::LastDisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::LastDisplayChangeEventHandler'))->getInstance()->fireEvent($self->{displayChangeEvent});
             $swtJOGLProcessor->onSurfaceChanged();
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{FIRE_METHOD_NAME}, $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{FIRE_METHOD_NAME}, $e);
         }
 }
 
@@ -246,15 +246,15 @@ sub update {
         my $aLastHeight = $displayable->getHeight();
         my $aFullWidth = $aLastWidth;
         my $aFullHeight = $aLastHeight;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL})->append($reason)->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)->append($self->{commonSeps}->{SPACE})->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{UPDATE});
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append($reason)->append($self->{LAST_WIDTH})->appendint($aLastWidth)->append($self->{LAST_HEIGHT})->appendint($aLastHeight)->append($self->{commonSeps}->{SPACE})->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{UPDATE});
         if ($aLastWidth > 0 && $aLastHeight > 0) {
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-            my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+            my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+            my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
             if (!($features->isDefault($openGLFeatureFactory->{OPENGL})) || $self->{last}->[$self->{WIDTH}] != $aLastWidth || $self->{last}->[$self->{HEIGHT}] != $aLastHeight) {
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{UPDATE_FROM_ORIENTATION_CHANGE})), $self, $self->{commonStrings}->{UPDATE});
-                my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
+                my $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
                 if ($operatingSystemInterface->isOverScan()) {
                     $aLastWidth = $aLastWidth * $operatingSystemInterface->getOverScanXPercent() / 100;
                     $aLastHeight = $aLastHeight * $operatingSystemInterface->getOverScanYPercent() / 100;
@@ -300,7 +300,7 @@ sub update {
                 $self->{lastHalf}->[$self->{WIDTH}] = (POSIX::floor(($self->{last}->[$self->{WIDTH}]) / (2 ** (1))));
                 $self->{last}->[$self->{HEIGHT}] = $aLastHeight;
                 $self->{lastHalf}->[$self->{HEIGHT}] = (POSIX::floor(($self->{last}->[$self->{HEIGHT}]) / (2 ** (1))));
-                'org::allbinary::graphics::threed::SWTJOGLProcessor'->getInstance()->setCustom($aLastWidth, $aLastHeight, $self->{ratio});
+                ($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->setCustom($aLastWidth, $aLastHeight, $self->{ratio});
                 $self->add($self->{commonStrings}->{UPDATE});
             }
         }
@@ -309,7 +309,7 @@ sub update {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         return $self->toStringAppend($stringBuffer);
 }
 
@@ -458,25 +458,25 @@ sub getyOffset {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Displayable ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
-use org::allbinary::graphics::displayable::event::LastDisplayChangeEventHandler ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::graphics::threed::SWTJOGLProcessor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::displayable::BaseScalable ();
+# lazy: use javax::microedition::lcdui::Displayable ();
+# lazy: use org::allbinary::AndroidUtil ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
+# lazy: use org::allbinary::graphics::displayable::event::LastDisplayChangeEventHandler ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::graphics::threed::SWTJOGLProcessor ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::displayable::BaseScalable ();
 
 1;
 

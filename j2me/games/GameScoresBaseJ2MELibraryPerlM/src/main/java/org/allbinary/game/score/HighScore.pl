@@ -92,16 +92,16 @@ sub setName {
 
 sub toString {
     my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{name})->append($commonSeps->{COLON})->appendlong($self->{score})->append($commonSeps->{FORWARD_SLASH})->append($self->{scoreString}));
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{name})->append($commonSeps->{COLON})->appendlong($self->{score})->append($commonSeps->{FORWARD_SLASH})->append($self->{scoreString}));
 }
 
 use java::lang::Object ();
 use java::io::ByteArrayOutputStream ();
 use java::io::DataOutputStream ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

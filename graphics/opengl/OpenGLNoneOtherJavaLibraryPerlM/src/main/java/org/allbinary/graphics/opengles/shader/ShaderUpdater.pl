@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{rendererStrings} = 'org::allbinary::graphics::opengles::renderer::RendererStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{rendererStrings} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::renderer::RendererStrings'} // java::lang::Object::jload('org::allbinary::graphics::opengles::renderer::RendererStrings'))->getInstance();
 }
 
 sub new {
@@ -47,10 +47,10 @@ sub onSurfaceCreated {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::egl::EGLConfig ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::opengles::renderer::RendererStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::khronos::egl::EGLConfig ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::graphics::opengles::renderer::RendererStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

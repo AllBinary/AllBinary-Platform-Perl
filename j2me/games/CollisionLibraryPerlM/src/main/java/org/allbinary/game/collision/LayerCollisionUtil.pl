@@ -37,12 +37,12 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $gameFeatureFactory = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-        if ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed() && !($features->isFeature($gameFeatureFactory->{COLLISIONS_FORCED_TWO_DIMENSIONAL}))) {
-            $self->{collisionProcessor} = 'org::allbinary::game::collision::CollisionThreedProcessor'->new();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $gameFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed() && !($features->isFeature($gameFeatureFactory->{COLLISIONS_FORCED_TWO_DIMENSIONAL}))) {
+            $self->{collisionProcessor} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionThreedProcessor'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionThreedProcessor'))->new();
         } else {
-            $self->{collisionProcessor} = 'org::allbinary::game::collision::Collision2DProcessor'->new();
+            $self->{collisionProcessor} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::Collision2DProcessor'} // java::lang::Object::jload('org::allbinary::game::collision::Collision2DProcessor'))->new();
         }
     return $self;
 }
@@ -55,12 +55,12 @@ sub isCollision {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::game::collision::Collision2DProcessor ();
-use org::allbinary::game::collision::CollisionThreedProcessor ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::collision::Collision2DProcessor ();
+# lazy: use org::allbinary::game::collision::CollisionThreedProcessor ();
 
 1;
 

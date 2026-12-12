@@ -30,16 +30,16 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new(['org::allbinary::game::score::HighScoreCommands'->getInstance()->{PERSONAL}, 'org::allbinary::game::score::HighScoreCommands'->getInstance()->{WORLD}]);
+    my $self = $class->SUPER::new([($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoreCommands'} // java::lang::Object::jload('org::allbinary::game::score::HighScoreCommands'))->getInstance()->{PERSONAL}, ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScoreCommands'} // java::lang::Object::jload('org::allbinary::game::score::HighScoreCommands'))->getInstance()->{WORLD}]);
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Command ();
 use org::allbinary::game::score::HighScoreCommandsBaseFactory ();
-use org::allbinary::game::score::HighScoreCommands ();
+# lazy: use org::allbinary::game::score::HighScoreCommands ();
 
 1;
 

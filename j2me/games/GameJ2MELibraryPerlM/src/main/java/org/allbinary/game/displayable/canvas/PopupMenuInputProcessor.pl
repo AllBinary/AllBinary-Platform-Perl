@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::game::displayable::canvas::BasicMenuInput
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{rectangleCollisionUtil} = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
+    $self->{rectangleCollisionUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
     $self->{CLICK_DELAY} = 120;
-    $self->{clickTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new($self->{CLICK_DELAY});
+    $self->{clickTimeHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new($self->{CLICK_DELAY});
     $self->{rectangle} = undef unless exists $self->{rectangle};
 }
 
@@ -85,7 +85,7 @@ sub processInputList {
                 return unpack('l', pack('L', (-1) & 0xffffffff));
             }
         } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::game::input::GameInputStrings'->getInstance()->{PROCESS_INPUT}, $e);
+            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance()->{PROCESS_INPUT}, $e);
             return unpack('l', pack('L', (-1) & 0xffffffff));
         }
 }
@@ -113,7 +113,7 @@ sub processMotionInput {
             $self->{logUtil}->putF("Exception: Bug", $self, $self->{gameInputStrings}->{PROCESS_MOTION_INPUT});
             return;
         }
-        my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
+        my $touchMotionGestureFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
         my $motionGestureInput = $motionGestureEvent->getMotionGesture();
         if (java::lang::Object::jsame($motionGestureInput, $touchMotionGestureFactory->{RELEASED})
             ) {
@@ -130,20 +130,20 @@ sub processMotionInput {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::RectangleCollisionUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::GameInputStrings ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::math::RectangleCollisionUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::displayable::canvas::BasicMenuInputProcessor ();
 
 1;

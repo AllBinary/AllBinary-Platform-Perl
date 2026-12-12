@@ -30,7 +30,7 @@ sub processAI {
 }
 
 use org::allbinary::graphics::IdentifierInterface ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

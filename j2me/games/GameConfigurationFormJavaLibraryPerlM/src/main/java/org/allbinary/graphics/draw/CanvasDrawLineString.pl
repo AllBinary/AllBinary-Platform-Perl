@@ -23,8 +23,8 @@ tie our $NULL_CANVAS_DRAW_LINE_STRING, 'java::lang::LazyStatic', sub { 'org::all
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{drawStringUtil} = 'org::allbinary::graphics::draw::DrawStringUtil'->getInstance();
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{drawStringUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::DrawStringUtil'} // java::lang::Object::jload('org::allbinary::graphics::draw::DrawStringUtil'))->getInstance();
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{x} = 0 unless exists $self->{x};
     $self->{y} = 0 unless exists $self->{y};
     $self->{fontHeight} = 0;
@@ -45,7 +45,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -57,12 +57,12 @@ sub paint {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::draw::DrawStringUtil ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::draw::DrawStringUtil ();
 
 1;
 

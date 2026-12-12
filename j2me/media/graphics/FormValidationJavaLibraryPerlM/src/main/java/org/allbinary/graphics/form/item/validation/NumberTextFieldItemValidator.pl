@@ -44,34 +44,34 @@ sub new {
 sub isNumberValid {
     my ($self, $value) = @_;
     return $self->SUPER::isNumberValid(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isNumberValid');
-        return 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
 }
 
 
 sub toNumberVector {
     my ($self, $value) = @_;
     return $self->SUPER::toNumberVector(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::toNumberVector');
-        return 'org::allbinary::util::BasicArrayListD'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
 sub isValid {
     my ($self) = @_;
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
-        my $result = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE};
+        my $result = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
         my $string = $self->{textFieldItem}->getString();
         my $textLength = length($string);
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
             try {
                 java::lang::Object::jparse_int($self->{textFieldItem}->getString());
             } catch ($e) {
-                $result = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
+                $result = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
             }
         } else {
             if ($textLength < 1) {
-                $result = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
+                $result = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
             } elsif ($textLength > $self->{maxChars}) {
-                $result = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE};
+                $result = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
             }
         }
         return $result;
@@ -81,13 +81,13 @@ sub isValid {
 sub toList {
     my ($self) = @_;
     return $self->SUPER::toList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toList');
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $string = $self->{textFieldItem}->getString();
         my $textLength = length($string);
         my $label = $self->{textFieldItem}->getLabel();
         my $name = substr($label, 0, (length($label) - 2) - (0));
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
             try {
                 my $number = $smallIntegerSingletonFactory->createInstance(java::lang::Object::jparse_int($self->{textFieldItem}->getString()));
@@ -115,13 +115,13 @@ sub toList {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::form::item::ABTextFieldItem ();
+# lazy: use org::allbinary::graphics::form::item::ABTextFieldItem ();
 use org::allbinary::logic::control::validate::ValidatorBase ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

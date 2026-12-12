@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::PlayerQueue'->new(4) };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::media::audio::PlayerQueue'} // java::lang::Object::jload('org::allbinary::media::audio::PlayerQueue'))->new(4) };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::audio::PlayerQueue ();
+# lazy: use org::allbinary::media::audio::PlayerQueue ();
 
 1;
 

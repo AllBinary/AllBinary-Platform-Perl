@@ -47,8 +47,8 @@ sub process {
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::process');
         my $list = $self->getList();
         my $size = $list->size();
-        my $destroyedEventHandler = 'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance();
-        my $destroyEventCircularStaticPool = 'org::allbinary::game::combat::destroy::event::DestroyEventCircularStaticPool'->getInstance();
+        my $destroyedEventHandler = ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyedEventHandler'))->getInstance();
+        my $destroyEventCircularStaticPool = ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyEventCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyEventCircularStaticPool'))->getInstance();
         my $destroyedEvent = undef;
         my $layerInterface = undef;
         for (my $index = 0; $index < $size; $index++) {
@@ -59,7 +59,7 @@ sub process {
                 $destroyedEvent = $destroyEventCircularStaticPool->getInstanceForLayer($layerInterface);
                 $destroyedEventHandler->fireEvent($destroyedEvent);
             } else {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             }
         }
         $list->clear();
@@ -67,16 +67,16 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::combat::destroy::event::DestroyEventCircularStaticPool ();
-use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
-use org::allbinary::game::combat::destroy::event::DestroyedEventHandler ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyEventCircularStaticPool ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEventHandler ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::layer::BasicLayerProcessor ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

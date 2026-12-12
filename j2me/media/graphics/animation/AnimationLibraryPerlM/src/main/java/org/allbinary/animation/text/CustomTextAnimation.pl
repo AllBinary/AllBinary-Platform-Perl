@@ -22,10 +22,10 @@ use parent -norequire,'org::allbinary::animation::text::TextAnimation','org::all
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{fontDebugFactory} = 'org::allbinary::graphics::font::FontDebugFactory'->getInstance();
+    $self->{fontDebugFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::FontDebugFactory'} // java::lang::Object::jload('org::allbinary::graphics::font::FontDebugFactory'))->getInstance();
     $self->{fontSize} = 0 unless exists $self->{fontSize};
     $self->{font} = undef unless exists $self->{font};
-    $self->{lastText} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{INIT_STRING};
+    $self->{lastText} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{INIT_STRING};
     $self->{hasChanged} = 1;
     $self->{textWidth} = 0 unless exists $self->{textWidth};
 }
@@ -108,10 +108,10 @@ sub getFontHeight {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::graphics::font::FontDebugFactory ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::graphics::font::FontDebugFactory ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::animation::text::TextAnimation ();
 use org::allbinary::animation::text::TextInterface ();
 

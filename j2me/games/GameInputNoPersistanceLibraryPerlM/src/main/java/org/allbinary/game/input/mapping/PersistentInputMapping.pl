@@ -20,25 +20,25 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
-    $self->{inputMapping} = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{enumerationUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::EnumerationUtil'} // java::lang::Object::jload('org::allbinary::util::EnumerationUtil'))->getInstance();
+    $self->{inputMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->new();
     $self->{inputMappingEventListenerInterface} = ($org::allbinary::game::input::mapping::event::NullInputMappingEventListener::NULL_INPUT_MAPPING_EVENT_LISTENER // java::lang::Object::jstatic('org::allbinary::game::input::mapping::event::NullInputMappingEventListener', 'NULL_INPUT_MAPPING_EVENT_LISTENER'));
     $self->{inputPersistance} = undef unless exists $self->{inputPersistance};
-    $self->{inputMappingEvent} = 'org::allbinary::game::input::mapping::event::InputMappingEvent'->new($self);
+    $self->{inputMappingEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::event::InputMappingEvent'} // java::lang::Object::jload('org::allbinary::game::input::mapping::event::InputMappingEvent'))->new($self);
 }
 
 
 sub getNullInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::mapping::PersistentInputMapping::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::game::input::mapping::PersistentInputMapping::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::game::input::mapping::PersistentInputMapping::instance = 'org::allbinary::game::input::mapping::PersistentInputMapping'->new('org::allbinary::game::configuration::persistance::GamePersistanceStrings'->getInstance()->{SAVED_INPUT_CONFIGURATION_RECORD_ID});
+            $org::allbinary::game::input::mapping::PersistentInputMapping::instance = 'org::allbinary::game::input::mapping::PersistentInputMapping'->new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GamePersistanceStrings'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GamePersistanceStrings'))->getInstance()->{SAVED_INPUT_CONFIGURATION_RECORD_ID});
         }
         return $org::allbinary::game::input::mapping::PersistentInputMapping::instance;
 }
@@ -48,7 +48,7 @@ sub new {
     my ($class, $name) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{inputPersistance} = 'org::allbinary::game::input::InputPersistance'->new($name);
+        $self->{inputPersistance} = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputPersistance'} // java::lang::Object::jload('org::allbinary::game::input::InputPersistance'))->new($name);
     return $self;
 }
 
@@ -67,7 +67,7 @@ sub isDefaultNew {
 
 sub getDefault {
     my ($self) = @_;
-        return 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->getNullInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->getNullInstance();
 }
 
 
@@ -106,7 +106,7 @@ sub init {
         try {
             $self->{inputPersistance}->loadAll($abeClientInformation);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
             $self->{inputPersistance}->deleteRecoreStore($abeClientInformation);
             $self->setDefault($abeClientInformation);
             $self->{inputPersistance}->loadAll($abeClientInformation);
@@ -128,7 +128,7 @@ sub init {
                 $self->getInputMapping()->add($gameActionInput, $mappedToInput);
             }
         }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("End - Total Loaded Keys Mapped: ");
         $stringBuffer->appendint($self->getTotalMapped());
         $stringBuffer->append(" to: ");
@@ -171,22 +171,22 @@ sub isSystemInput {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::Enumeration ();
-use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputPersistance ();
-use org::allbinary::game::input::mapping::event::InputMappingEvent ();
-use org::allbinary::game::input::mapping::event::InputMappingEventListenerInterface ();
+# lazy: use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::InputPersistance ();
+# lazy: use org::allbinary::game::input::mapping::event::InputMappingEvent ();
+# lazy: use org::allbinary::game::input::mapping::event::InputMappingEventListenerInterface ();
 use org::allbinary::game::input::mapping::event::NullInputMappingEventListener ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::EnumerationUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
 
 1;
 

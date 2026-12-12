@@ -40,7 +40,7 @@ sub new {
         $self->{startY} = 0;
         $self->{drawWidth} = $self->getImage()->getWidth();
         $self->{drawHeight} = $self->getImage()->getHeight();
-        $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance($self->{drawHeight});
+        $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($self->{drawHeight});
         $self->{sequenceArray} = $sequenceArray;
     return $self;
 }
@@ -157,10 +157,10 @@ sub setDrawHeight {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::animation::image::ImageAnimation ();
 
 1;

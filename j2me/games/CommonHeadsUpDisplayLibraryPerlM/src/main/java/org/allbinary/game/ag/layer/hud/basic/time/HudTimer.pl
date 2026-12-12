@@ -26,11 +26,11 @@ sub _init_fields {
     $self->{hundredthTime} = 0 unless exists $self->{hundredthTime};
     $self->{maxTime} = 0 unless exists $self->{maxTime};
     $self->{modifier} = 0 unless exists $self->{modifier};
-    $self->{hundrethsString} = 'org::allbinary::logic::math::PrimitiveLongSingleton'->getInstance()->{ZERO};
+    $self->{hundrethsString} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongSingleton'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongSingleton'))->getInstance()->{ZERO};
     $self->{totalDigits} = 1;
     $self->{primitiveLongUtil} = undef unless exists $self->{primitiveLongUtil};
     $self->{MAX} = ["L", "O", "L"];
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
 }
 
 
@@ -38,7 +38,7 @@ sub new {
     my ($class, $maxTime) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen($maxTime);
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen($maxTime);
         $self->{maxTime} = $maxTime;
     return $self;
 }
@@ -100,10 +100,10 @@ sub getCurrentTotalDigits {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::PrimitiveLongSingleton ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongSingleton ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
 
 1;
 

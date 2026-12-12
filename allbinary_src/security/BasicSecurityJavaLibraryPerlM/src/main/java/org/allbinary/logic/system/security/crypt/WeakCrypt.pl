@@ -24,8 +24,8 @@ tie our $KEYMAX, 'java::lang::LazyStatic', sub { scalar(@{$org::allbinary::logic
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
-    $self->{abCrypt} = 'org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'->new('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'->getInstance()->{DES});
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
+    $self->{abCrypt} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'))->getInstance()->{DES});
 }
 
 
@@ -36,8 +36,8 @@ sub new {
         try {
             $self->{abCrypt}->init($org::allbinary::logic::system::security::crypt::WeakCrypt::keys->[$key]);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, "SuperCrypt(key)", $e);
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, "SuperCrypt(key)", $e);
         }
     return $self;
 }
@@ -47,10 +47,10 @@ sub encrypt {
     my ($self, $value) = @_;
         try {
             my $crypted = $self->{abCrypt}->encrypt($self->{tsUtil}->getByteArray($value));
-            return 'org::allbinary::logic::system::security::crypt::DatabaseEncoder'->encode($crypted);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->encode($crypted);
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Encrypt Failed", $self, "encrypt", $e);
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Encrypt Failed", $self, "encrypt", $e);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
@@ -58,23 +58,23 @@ sub encrypt {
 sub decrypt {
     my ($self, $value) = @_;
         try {
-            my $decrypted = $self->{abCrypt}->decrypt('org::allbinary::logic::system::security::crypt::DatabaseEncoder'->decode($value));
+            my $decrypted = $self->{abCrypt}->decrypt(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->decode($value));
             return pack("C*", @{$decrypted});
         } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("decrypt Failed", $self, "decrypt", $e);
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("decrypt Failed", $self, "decrypt", $e);
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt ();
-use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::crypt::DatabaseEncoder ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::security::crypt::DatabaseEncoder ();
 
 1;
 

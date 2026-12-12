@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::Sc
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{screenListenerInterface} = 'org::allbinary::graphics::ScreenEmptyListener'->new();
+    $self->{screenListenerInterface} = ($java::lang::Object::jloaded{'org::allbinary::graphics::ScreenEmptyListener'} // java::lang::Object::jload('org::allbinary::graphics::ScreenEmptyListener'))->new();
 }
 
 sub new {
@@ -59,7 +59,7 @@ sub fire {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::ScreenEmptyListener ();
+# lazy: use org::allbinary::graphics::ScreenEmptyListener ();
 
 1;
 

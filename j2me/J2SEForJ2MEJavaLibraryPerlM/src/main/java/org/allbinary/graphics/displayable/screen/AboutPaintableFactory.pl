@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::di
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{paintableArray} = ['org::allbinary::graphics::paint::NullPaintable'->getInstance()];
+    $self->{paintableArray} = [($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance()];
 }
 
 
@@ -37,18 +37,18 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $INFO = ["Built with the", "AllBinary Platform", 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, "Comments or Questions:", "support\@allbinary.com"];
+        my $INFO = ["Built with the", "AllBinary Platform", ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, "Comments or Questions:", "support\@allbinary.com"];
         my $DEVELOPERS = ["Developed By:", "Travis Berthelot"];
-        $self->{paintableArray} = 'org::allbinary::game::paint::AboutPaintable'->getInstance($INFO, $DEVELOPERS)->getPaintableArrayInstance();
+        $self->{paintableArray} = ($java::lang::Object::jloaded{'org::allbinary::game::paint::AboutPaintable'} // java::lang::Object::jload('org::allbinary::game::paint::AboutPaintable'))->getInstance($INFO, $DEVELOPERS)->getPaintableArrayInstance();
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::paint::AboutPaintable ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::game::paint::AboutPaintable ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

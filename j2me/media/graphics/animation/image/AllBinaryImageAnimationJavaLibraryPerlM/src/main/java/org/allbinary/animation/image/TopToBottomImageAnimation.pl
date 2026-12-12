@@ -86,10 +86,10 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
 use org::allbinary::graphics::Anchor ();
 use org::allbinary::animation::image::ImageSegmentAnimation ();
 

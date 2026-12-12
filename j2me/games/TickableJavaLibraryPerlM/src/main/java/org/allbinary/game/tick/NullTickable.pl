@@ -53,7 +53,7 @@ sub getName {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 use org::allbinary::game::tick::TickableInterface ();
 
 1;

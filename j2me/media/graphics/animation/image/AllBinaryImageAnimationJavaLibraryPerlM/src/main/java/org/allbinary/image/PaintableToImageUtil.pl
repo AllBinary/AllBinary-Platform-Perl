@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getImage {
     my ($class, $paintableInterface, $width, $height) = @_;
-        my $image = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->get(ref($org::allbinary::image::PaintableToImageUtil::instance), $width, $height);
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($org::allbinary::image::PaintableToImageUtil::instance), $width, $height);
         my $graphics = $image->getGraphics();
         $paintableInterface->paint($graphics);
         return $image;
@@ -39,10 +39,10 @@ sub getImage {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::paint::PaintableInterface ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
 
 1;
 

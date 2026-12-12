@@ -30,7 +30,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::game::configuration::persistance::GamePersistanceStrings'->getInstance()->{SAVED_GAME_RECORD_ID});
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GamePersistanceStrings'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GamePersistanceStrings'))->getInstance()->{SAVED_GAME_RECORD_ID});
         # super(...) made $self above
     return $self;
 }
@@ -38,7 +38,7 @@ sub new {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::configuration::persistance::KeyValuePersistance ();
-use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
+# lazy: use org::allbinary::game::configuration::persistance::GamePersistanceStrings ();
 
 1;
 

@@ -32,7 +32,7 @@ sub new {
 # throws FileNotFoundException
 sub createFromAbFile {
     my ($class, $file) = @_;
-        return 'org::allbinary::logic::io::AbFileInputStream'->new('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file)->getPath());
+        return 'org::allbinary::logic::io::AbFileInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file)->getPath());
 }
 
 
@@ -46,8 +46,8 @@ use java::lang::Object ();
 use java::io::File ();
 use java::io::FileInputStream ();
 # use java::io::FileNotFoundException ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
 
 1;
 

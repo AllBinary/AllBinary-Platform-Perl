@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{hardwareInterface} = 'org::allbinary::logic::system::hardware::NoHardware'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{hardwareInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::NoHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::NoHardware'))->getInstance();
 }
 
 
@@ -46,9 +46,9 @@ sub new {
 sub getInstance_j1 {
     my ($self, $operatingSystemInterface) = @_;
         try {
-            if (java::lang::Object::jsame($self->{hardwareInterface}, 'org::allbinary::logic::system::hardware::NoHardware'->getInstance())
+            if (java::lang::Object::jsame($self->{hardwareInterface}, ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::NoHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::NoHardware'))->getInstance())
             ) {
-                $self->{hardwareInterface} = 'org::allbinary::logic::system::hardware::HardwareFactory'->getInstance()->getInstance($operatingSystemInterface);
+                $self->{hardwareInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::HardwareFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::HardwareFactory'))->getInstance()->getInstance($operatingSystemInterface);
             }
             $self->{logUtil}->putF("Found Hardware", $self, $self->{commonStrings}->{CONSTRUCTOR});
         } catch ($e) {
@@ -68,25 +68,25 @@ sub getInstance {
 sub static_toString {
     my ($class) = @_;
         my $systemHardwareFactory = 'org::allbinary::logic::system::hardware::SystemHardwareFactory'->getInstance();
-        my $osBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $osBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $osBuffer->append("Hardware Info: \n");
         if (defined($systemHardwareFactory->{hardwareInterface})) {
             $osBuffer->append(java::lang::Object::jstring($systemHardwareFactory->{hardwareInterface}));
         } else {
-            $osBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING});
+            $osBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING});
         }
         return java::lang::Object::jstring($osBuffer);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::hardware::NoHardware ();
-use org::allbinary::logic::system::hardware::HardwareFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::hardware::NoHardware ();
+# lazy: use org::allbinary::logic::system::hardware::HardwareFactory ();
 
 1;
 

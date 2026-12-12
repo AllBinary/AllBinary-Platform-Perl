@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::terrai
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EVENT_POOL} = 'org::allbinary::logic::util::event::AllBinaryEventCircularPool'->new(20);
+    $self->{EVENT_POOL} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventCircularPool'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventCircularPool'))->new(20);
 }
 
 sub new {
@@ -42,7 +42,7 @@ sub getInstance {
 
 sub init {
     my ($self) = @_;
-        $self->{EVENT_POOL}->initAllBinaryEventCircularPool('org::allbinary::game::terrain::TerrainEventFactory'->new());
+        $self->{EVENT_POOL}->initAllBinaryEventCircularPool(($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEventFactory'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEventFactory'))->new());
 }
 
 
@@ -56,8 +56,8 @@ sub getNext {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
-use org::allbinary::game::terrain::TerrainEventFactory ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventCircularPool ();
+# lazy: use org::allbinary::game::terrain::TerrainEventFactory ();
 
 1;
 

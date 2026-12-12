@@ -32,7 +32,7 @@ sub _init_fields {
 # throws Exception
 sub createHealthIncludingLifeBar {
     my ($class, $layerInterface, $life, $healthInterface, $location, $direction) = @_;
-        return 'org::allbinary::game::ag::life::HealthIncludingLifeBar'->new($layerInterface, $life, $healthInterface, 'org::allbinary::game::health::HealthBarTwodAnimation'->new($layerInterface, $location), $direction);
+        return 'org::allbinary::game::ag::life::HealthIncludingLifeBar'->new($layerInterface, $life, $healthInterface, ($java::lang::Object::jloaded{'org::allbinary::game::health::HealthBarTwodAnimation'} // java::lang::Object::jload('org::allbinary::game::health::HealthBarTwodAnimation'))->new($layerInterface, $location), $direction);
 }
 
 
@@ -71,14 +71,14 @@ sub paintThreed {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::health::Health ();
-use org::allbinary::game::health::HealthBarAnimation ();
-use org::allbinary::game::health::HealthBarTwodAnimation ();
-use org::allbinary::game::health::HealthInterface ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::health::Health ();
+# lazy: use org::allbinary::game::health::HealthBarAnimation ();
+# lazy: use org::allbinary::game::health::HealthBarTwodAnimation ();
+# lazy: use org::allbinary::game::health::HealthInterface ();
 use org::allbinary::game::health::HealthListenerInterface ();
 use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

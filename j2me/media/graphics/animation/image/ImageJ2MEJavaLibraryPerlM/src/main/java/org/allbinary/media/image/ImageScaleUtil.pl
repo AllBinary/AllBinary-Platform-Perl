@@ -50,8 +50,8 @@ sub createImage3 {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::ImageCache ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::ImageCache ();
 
 1;
 

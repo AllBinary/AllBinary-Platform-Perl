@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{inputSensor} = 'org::allbinary::input::NoAllBinarySensor'->getInstance();
+    $self->{inputSensor} = ($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance();
 }
 
 sub new {
@@ -59,7 +59,7 @@ sub sendNotifications {
 
 sub isAnySensor {
     my ($self) = @_;
-        if (java::lang::Object::jsame($self->{inputSensor}, 'org::allbinary::input::NoAllBinarySensor'->getInstance())
+        if (java::lang::Object::jsame($self->{inputSensor}, ($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance())
             ) {
             return 0;
         } else {
@@ -70,12 +70,12 @@ sub isAnySensor {
 
 sub setNoSensors {
     my ($self) = @_;
-        $self->setInputSensor('org::allbinary::input::NoAllBinarySensor'->getInstance());
+        $self->setInputSensor(($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::input::AllBinarySensor ();
-use org::allbinary::input::NoAllBinarySensor ();
+# lazy: use org::allbinary::input::AllBinarySensor ();
+# lazy: use org::allbinary::input::NoAllBinarySensor ();
 
 1;
 

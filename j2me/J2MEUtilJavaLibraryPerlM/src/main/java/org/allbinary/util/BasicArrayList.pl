@@ -13,7 +13,7 @@ our $SIZE = ", Size: ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{arrayUtil} = 'org::allbinary::util::ArrayUtil'->getInstance();
+    $self->{arrayUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::ArrayUtil'} // java::lang::Object::jload('org::allbinary::util::ArrayUtil'))->getInstance();
     $self->{objectArray} = undef unless exists $self->{objectArray};
     $self->{currentIndex} = 0;
 }
@@ -31,8 +31,8 @@ sub new {
 sub addAt {
     my ($self, $index, $element) = @_;
         if ($index > $self->{currentIndex} || $index < 0) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL});
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{INDEX_LABEL});
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
@@ -56,8 +56,8 @@ sub add {
 sub removeAt {
     my ($self, $index) = @_;
         if ($index >= $self->{currentIndex}) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL});
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{INDEX_LABEL});
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
@@ -208,8 +208,8 @@ sub lastIndexOf {
 sub get {
     my ($self, $index) = @_;
         if ($index >= $self->{currentIndex}) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL});
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{INDEX_LABEL});
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
@@ -222,8 +222,8 @@ sub get {
 sub set {
     my ($self, $index, $element) = @_;
         if ($index >= $self->{currentIndex}) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL});
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{INDEX_LABEL});
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
@@ -284,7 +284,7 @@ sub toArrayType {
 sub clone {
     my ($self) = @_;
         my $size = $self->size();
-        my $list = 'org::allbinary::util::BasicArrayListS'->new($size);
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($size);
         my $anyType = undef;
         for (my $index = 0; $index < $size; $index++) {
             $anyType = $self->{objectArray}->[$index];
@@ -296,8 +296,8 @@ sub clone {
 
 sub toString {
     my ($self) = @_;
-        my $COMMA_SEP = 'org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP};
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $COMMA_SEP = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA_SEP};
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $index = 0; $index < $self->{currentIndex}; $index++) {
             $stringBuffer->append(java::lang::Object::jstring($self->{objectArray}->[$index]));
             $stringBuffer->append($COMMA_SEP);
@@ -307,15 +307,15 @@ sub toString {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
 # use jsinterop::annotations::JsProperty ();
-use org::allbinary::util::ArrayUtil ();
+# lazy: use org::allbinary::util::ArrayUtil ();
 use java::lang::System ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 
 1;
 

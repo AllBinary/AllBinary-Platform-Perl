@@ -23,14 +23,14 @@ use parent -norequire,'org::allbinary::animation::image::BaseImageAnimationFacto
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{animationFactorySpriteScaleUtil} = 'org::allbinary::image::sprite::AnimationFactorySpriteScaleUtil'->getInstance();
+    $self->{animationFactorySpriteScaleUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::sprite::AnimationFactorySpriteScaleUtil'} // java::lang::Object::jload('org::allbinary::image::sprite::AnimationFactorySpriteScaleUtil'))->getInstance();
 }
 
 
 # throws Exception
 sub createFactoryDX {
     my ($class, $image, $dx, $animationBehaviorFactory) = @_;
-        my $oneRowSpriteIndexedAnimationFactory = 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $image->getHeight(), $image->getHeight(), 0, 0, $animationBehaviorFactory);
+        my $oneRowSpriteIndexedAnimationFactory = 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $image->getHeight(), $image->getHeight(), 0, 0, $animationBehaviorFactory);
         $oneRowSpriteIndexedAnimationFactory->initW($dx);
         return $oneRowSpriteIndexedAnimationFactory;
 }
@@ -39,7 +39,7 @@ sub createFactoryDX {
 # throws Exception
 sub createFactoryDXY {
     my ($class, $image, $dx, $dy, $animationBehaviorFactory) = @_;
-        my $oneRowSpriteIndexedAnimationFactory = 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $image->getHeight(), $image->getHeight(), 0, 0, $animationBehaviorFactory);
+        my $oneRowSpriteIndexedAnimationFactory = 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $image->getHeight(), $image->getHeight(), 0, 0, $animationBehaviorFactory);
         $oneRowSpriteIndexedAnimationFactory->init($dx, $dy);
         return $oneRowSpriteIndexedAnimationFactory;
 }
@@ -48,14 +48,14 @@ sub createFactoryDXY {
 # throws Exception
 sub createFactoryWH {
     my ($class, $image, $width, $height, $animationBehaviorFactory) = @_;
-        return 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
+        return 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
 }
 
 
 # throws Exception
 sub createFactory {
     my ($class, $image, $animationBehaviorFactory) = @_;
-        return 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), $image->getHeight(), $image->getHeight(), 0, 0, $animationBehaviorFactory);
+        return 'org::allbinary::animation::image::sprite::OneRowSpriteIndexedAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $image->getHeight(), $image->getHeight(), 0, 0, $animationBehaviorFactory);
 }
 
 
@@ -90,23 +90,23 @@ sub getInstance {
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         my $sprite = $self->{animationFactorySpriteScaleUtil}->createImage($self->getImage(), $self->{animationFactoryInitializationVisitor}->{width}, $self->{animationFactoryInitializationVisitor}->{height}, $self->{scaleProperties}->{scaleWidth}, $self->{scaleProperties}->{scaleHeight});
         if ($self->{animationFactoryInitializationVisitor}->{dx} != 0 || $self->{animationFactoryInitializationVisitor}->{dy} != 0) {
-            return 'org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation'->new($sprite, $self->getImage(), 'org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ZERO_ARRAY}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation'))->new($sprite, $self->getImage(), ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ZERO_ARRAY}, $self->{animationFactoryInitializationVisitor}->{dx}, $self->{animationFactoryInitializationVisitor}->{dy}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         } else {
-            return 'org::allbinary::animation::image::sprite::SpriteIndexedAnimation'->new($sprite, $self->getImage(), 'org::allbinary::graphics::color::BasicColorUtil'->getInstance()->{ZERO_ARRAY}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+            return ($java::lang::Object::jloaded{'org::allbinary::animation::image::sprite::SpriteIndexedAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::sprite::SpriteIndexedAnimation'))->new($sprite, $self->getImage(), ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ZERO_ARRAY}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         }
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::graphics::color::BasicColorUtil ();
-use org::allbinary::image::sprite::AnimationFactorySpriteScaleUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::animation::image::sprite::SpriteIndexedAnimation ();
-use org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation ();
+# lazy: use org::allbinary::graphics::color::BasicColorUtil ();
+# lazy: use org::allbinary::image::sprite::AnimationFactorySpriteScaleUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::animation::image::sprite::SpriteIndexedAnimation ();
+# lazy: use org::allbinary::animation::image::sprite::AdjustedSpriteIndexedAnimation ();
 
 1;
 

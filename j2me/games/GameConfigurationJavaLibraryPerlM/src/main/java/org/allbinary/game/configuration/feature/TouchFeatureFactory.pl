@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::config
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{TOUCH_ENABLED} = 'org::allbinary::game::configuration::feature::TouchFeature'->new("Touch Enabled");
-    $self->{SHOW_SCREEN_BUTTONS} = 'org::allbinary::game::configuration::feature::TouchFeature'->new("Show");
-    $self->{AUTO_HIDE_SHOW_SCREEN_BUTTONS} = 'org::allbinary::game::configuration::feature::TouchFeature'->new("Auto Hide (One Level)");
-    $self->{HIDE_SCREEN_BUTTONS} = 'org::allbinary::game::configuration::feature::TouchFeature'->new("Hide");
+    $self->{TOUCH_ENABLED} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::TouchFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::TouchFeature'))->new("Touch Enabled");
+    $self->{SHOW_SCREEN_BUTTONS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::TouchFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::TouchFeature'))->new("Show");
+    $self->{AUTO_HIDE_SHOW_SCREEN_BUTTONS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::TouchFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::TouchFeature'))->new("Auto Hide (One Level)");
+    $self->{HIDE_SCREEN_BUTTONS} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::TouchFeature'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::TouchFeature'))->new("Hide");
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::TouchFeature ();
+# lazy: use org::allbinary::game::configuration::feature::TouchFeature ();
 
 1;
 

@@ -31,9 +31,9 @@ sub _init_fields {
     $self->{VERSION_3_1} = "3.1";
     $self->{VERSION_3_2} = "3.2";
     $self->{VERSION_HIGHER_THAN_EXISTS} = "999.999";
-    $self->{glVersion} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{glVersion} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{shaderVersion} = 0;
-    $self->{glInstanceVersion} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{glInstanceVersion} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{maxTextureSize} = 64;
 }
 
@@ -88,7 +88,7 @@ sub isTextureSizeValid {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

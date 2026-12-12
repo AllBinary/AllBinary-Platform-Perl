@@ -19,13 +19,13 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameMode'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING}) };
+tie our $NONE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameMode'->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING}) };
 tie our $SERVER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameMode'->new("Server") };
 tie our $CLIENT, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameMode'->new("Client") };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -57,7 +57,7 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

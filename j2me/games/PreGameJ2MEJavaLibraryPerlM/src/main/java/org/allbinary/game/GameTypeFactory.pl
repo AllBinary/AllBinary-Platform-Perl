@@ -24,10 +24,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::GameTy
 sub _init_fields {
     my ($self) = @_;
     $self->{NULL_GAME_TYPE_ARRAY} = [(undef) x (0)];
-    $self->{NONE} = 'org::allbinary::game::GameType'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING});
-    $self->{SINGLE_PLAYER} = 'org::allbinary::game::GameType'->new("Single Player");
-    $self->{MULTI_PLAYER} = 'org::allbinary::game::GameType'->new("Multi Player");
-    $self->{BOT} = 'org::allbinary::game::GameType'->new("Artificial Player");
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::GameType'} // java::lang::Object::jload('org::allbinary::game::GameType'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING});
+    $self->{SINGLE_PLAYER} = ($java::lang::Object::jloaded{'org::allbinary::game::GameType'} // java::lang::Object::jload('org::allbinary::game::GameType'))->new("Single Player");
+    $self->{MULTI_PLAYER} = ($java::lang::Object::jloaded{'org::allbinary::game::GameType'} // java::lang::Object::jload('org::allbinary::game::GameType'))->new("Multi Player");
+    $self->{BOT} = ($java::lang::Object::jloaded{'org::allbinary::game::GameType'} // java::lang::Object::jload('org::allbinary::game::GameType'))->new("Artificial Player");
 }
 
 sub new {
@@ -45,8 +45,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::GameType ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::game::GameType ();
 
 1;
 

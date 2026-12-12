@@ -22,24 +22,24 @@ use parent -norequire,'org::allbinary::game::multiplayer::layer::MultiPlayerGame
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+    $self->{animationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
     $self->{initAnimationInterface} = undef unless exists $self->{initAnimationInterface};
     $self->{destroyedAnimationInterface} = undef unless exists $self->{destroyedAnimationInterface};
     $self->{sourceLayerInterface} = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
     $self->{totalDamage} = 0 unless exists $self->{totalDamage};
     $self->{initDamage} = 0 unless exists $self->{initDamage};
     $self->{destroyed} = 1;
-    $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
+    $self->{scoreableInterface} = ($java::lang::Object::jloaded{'org::allbinary::game::score::NoScoreable'} // java::lang::Object::jload('org::allbinary::game::score::NoScoreable'))->getInstance();
     $self->{movement} = undef unless exists $self->{movement};
     $self->{weaponProperties} = ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES'));
     $self->{multiPlayerType} = 0 unless exists $self->{multiPlayerType};
-    $self->{collidableWeaponBehavior} = 'org::allbinary::game::layer::weapon::CollidableWeaponBehavior'->getNullInstance();
+    $self->{collidableWeaponBehavior} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::weapon::CollidableWeaponBehavior'} // java::lang::Object::jload('org::allbinary::game::layer::weapon::CollidableWeaponBehavior'))->getNullInstance();
 }
 
 
 sub new {
     my ($class, $name, $remoteInfo, $multiPlayerType, $movement, $animationInterface, $destroyedAnimationInterface, $rectangle, $viewPosition) = @_;
-    my $self = $class->SUPER::new($remoteInfo, 'org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY}, $name, $rectangle, $viewPosition);
+    my $self = $class->SUPER::new($remoteInfo, ($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY}, $name, $rectangle, $viewPosition);
     _init_fields($self);
         # super(...) made $self above
         $self->{initAnimationInterface} = $animationInterface;
@@ -92,7 +92,7 @@ sub init {
 sub setGroupInterfaces {
     my ($self) = @_;
     return $self->SUPER::setGroupInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setGroupInterfaces');
-        my $basicGroupFactory = 'org::allbinary::game::identification::BasicGroupFactory'->getInstance();
+        my $basicGroupFactory = ($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance();
         if (java::lang::Object::jsame($self->{sourceLayerInterface}->getGroupInterface()->[0], $basicGroupFactory->{ENEMY})
             ) {
             $self->setGroupInterface($basicGroupFactory->{ENEMY_ARRAY});
@@ -148,7 +148,7 @@ sub damage {
 sub givePoints {
     my ($self, $total) = @_;
     return $self->SUPER::givePoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::givePoints');
-        $self->{scoreableInterface}->addPoints('org::allbinary::game::configuration::GameConfigurationUtil'->getInstance()->getCompetitionValue() * $total);
+        $self->{scoreableInterface}->addPoints(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->getCompetitionValue() * $total);
 }
 
 
@@ -180,8 +180,8 @@ sub setDestroyed {
     return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->{destroyed} = $destroyed;
         if ($self->isDestroyed()) {
-            $self->{scoreableInterface} = 'org::allbinary::game::score::NoScoreable'->getInstance();
-            'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'->getInstance()->add($self);
+            $self->{scoreableInterface} = ($java::lang::Object::jloaded{'org::allbinary::game::score::NoScoreable'} // java::lang::Object::jload('org::allbinary::game::score::NoScoreable'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyedLayerProcessor'))->getInstance()->add($self);
         }
 }
 
@@ -321,28 +321,28 @@ sub set {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::game::collision::CollidableBaseBehavior ();
-use org::allbinary::game::combat::destroy::DestroyedLayerProcessor ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::game::collision::CollidableBaseBehavior ();
+# lazy: use org::allbinary::game::combat::destroy::DestroyedLayerProcessor ();
 use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::configuration::GameConfigurationUtil ();
-use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationUtil ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
 use org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::score::NoScoreable ();
-use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::game::multiplayer::layer::RemoteInfo ();
+# lazy: use org::allbinary::game::score::NoScoreable ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
 use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::physics::movement::Movement ();
-use org::allbinary::view::ViewPosition ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::game::layer::weapon::CollidableWeaponBehavior ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::physics::movement::Movement ();
+# lazy: use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::game::layer::weapon::CollidableWeaponBehavior ();
 
 1;
 

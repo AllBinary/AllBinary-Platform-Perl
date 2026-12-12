@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::resource::Reso
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
     $self->{initialized} = 0 unless exists $self->{initialized};
 }
 
@@ -59,7 +59,7 @@ sub addResourceRelativeRelationship {
         my $list = $self->getResourceRelativeRelationshipList($resource);
         if (java::lang::Object::jsame($list, $self->{basicArrayListUtil}->getImmutableInstance())
             ) {
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         }
         $list->add($hardPoint);
         $self->{hashtable}->put($resource, $list);
@@ -90,12 +90,12 @@ sub isInitialized {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::RelativeRelationship ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::graphics::RelativeRelationship ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::game::resource::ResourceRelativeRelationshipFactoryInterface ();
 
 1;

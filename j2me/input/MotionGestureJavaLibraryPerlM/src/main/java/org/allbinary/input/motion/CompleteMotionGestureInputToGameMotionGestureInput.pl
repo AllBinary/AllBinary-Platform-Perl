@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::input::motio
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -42,38 +42,38 @@ sub getInstance {
 
 sub init {
     my ($self) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Compound Motion Gestures", $self, $commonStrings->{INIT});
-            my $motionGestureConfiguration = 'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'->getInstance();
-            my $touchMotionGestureFactory = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
-            my $list = 'org::allbinary::util::BasicArrayListD'->new();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Compound Motion Gestures", $self, $commonStrings->{INIT});
+            my $motionGestureConfiguration = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'))->getInstance();
+            my $touchMotionGestureFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
+            my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{DIAGONAL_DOWN_LEFT});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::DiagonalDownLeftTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::DiagonalDownLeftTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::DiagonalDownLeftTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{DIAGONAL_DOWN_RIGHT});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::DiagonalDownRightTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::DiagonalDownRightTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::DiagonalDownRightTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{DIAGONAL_UP_LEFT});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::DiagonalUpLeftTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::DiagonalUpLeftTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::DiagonalUpLeftTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{DIAGONAL_UP_RIGHT});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{LEFT});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::LeftTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::LeftTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::LeftTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{RIGHT});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::RightTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::RightTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::RightTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{DOWN});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::DownTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::DownTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::DownTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{UP});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::UpTouchInputToGameKeyEventAction'->getInstance());
-            $list = 'org::allbinary::util::BasicArrayListD'->new();
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::UpTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::UpTouchInputToGameKeyEventAction'))->getInstance());
+            $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{RELEASED});
-            $motionGestureConfiguration->addMotionGestureAction($list, 'org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction'->getInstance());
+            $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction'))->getInstance());
         } catch ($e) {
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
         }
@@ -81,23 +81,23 @@ sub init {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
-use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
-use org::allbinary::input::motion::touch::action::DiagonalDownLeftTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::DiagonalDownRightTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::DiagonalUpLeftTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::DownTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::LeftTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::RightTouchInputToGameKeyEventAction ();
-use org::allbinary::input::motion::touch::action::UpTouchInputToGameKeyEventAction ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfiguration ();
+# lazy: use org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory ();
+# lazy: use org::allbinary::input::motion::touch::action::DiagonalDownLeftTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::DiagonalDownRightTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::DiagonalUpLeftTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::DiagonalUpRightTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::DownTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::LeftTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::RightTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::input::motion::touch::action::UpTouchInputToGameKeyEventAction ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

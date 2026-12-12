@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::Animation';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicColorFactory} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
+    $self->{basicColorFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
     $self->{x2} = 0 unless exists $self->{x2};
     $self->{thickness} = 0 unless exists $self->{thickness};
     $self->{location} = 0 unless exists $self->{location};
@@ -37,7 +37,7 @@ sub new {
     _init_fields($self);
         $self->{allbinaryLayer} = $layerInterface;
         $self->{location} = $location;
-        my $basicHudFactory = 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance();
+        my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
         if ($self->{location} != $basicHudFactory->{TOPLEFT} && $self->{location} != $basicHudFactory->{BOTTOMLEFT}) {
             die ("Location Not Valid");
         }
@@ -76,7 +76,7 @@ sub onHealthChange {
 sub getY {
     my ($self) = @_;
     return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
-        my $basicHudFactory = 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance();
+        my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
         if ($self->{location} == $basicHudFactory->{TOPLEFT}) {
             return unpack('l', pack('L', ($self->{allbinaryLayer}->getViewPosition()->getY() - 4) & 0xffffffff));
         } elsif ($self->{location} == $basicHudFactory->{BOTTOMLEFT}) {
@@ -87,9 +87,9 @@ sub getY {
 
 use java::lang::Object ();
 use org::allbinary::animation::Animation ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::graphics::hud::BasicHudFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 
 1;
 

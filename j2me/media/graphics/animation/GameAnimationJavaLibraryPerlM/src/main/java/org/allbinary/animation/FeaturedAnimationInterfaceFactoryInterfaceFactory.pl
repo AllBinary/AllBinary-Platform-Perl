@@ -48,9 +48,9 @@ sub getRectangle {
 sub getRectangleXY {
     my ($self, $resource, $x, $y) = @_;
     return $self->SUPER::getRectangleXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::getRectangleXY');
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $list = $self->getList();
-        my $scale = int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{SCALE}->getValue());
+        my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue());
         my $size = $self->getList()->size();
         for (my $index = 0; $index < $size; $index++) {
             my $featureInterface = $list->{objectArray}->[$index];
@@ -58,11 +58,11 @@ sub getRectangleXY {
                 my $rectangle = $featureInterface->getRectangle($resource);
                 if (!java::lang::Object::jsame($rectangle, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')))
             ) {
-                    return 'org::allbinary::graphics::Rectangle'->new($pointFactory->createXY($x, $y), (POSIX::floor((($rectangle->getWidth() * $scale)) / (2 ** (1)))), (POSIX::floor((($rectangle->getHeight() * $scale)) / (2 ** (1)))));
+                    return ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY($x, $y), (POSIX::floor((($rectangle->getWidth() * $scale)) / (2 ** (1)))), (POSIX::floor((($rectangle->getHeight() * $scale)) / (2 ** (1)))));
                 }
             }
         }
-        die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("No rectangle available for current feature selection or Resource: ")->append($resource)));
+        die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("No rectangle available for current feature selection or Resource: ")->append($resource)));
 }
 
 
@@ -87,7 +87,7 @@ sub getBasicAnimationInterfaceFactoryInstance {
     my ($self, $resource) = @_;
     return $self->SUPER::getBasicAnimationInterfaceFactoryInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getBasicAnimationInterfaceFactoryInstance');
         my $list = $self->getList();
-        my $resourceTypeAvailableList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $resourceTypeAvailableList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $self->getList()->size();
         my $featureInterface = undef;
         my $animationInterfaceFactoryInterface = undef;
@@ -108,24 +108,24 @@ sub getBasicAnimationInterfaceFactoryInstance {
             my $FOR_RESOURCE = " for Resource: ";
             my $HAS_KEY = " has: ";
             my $RESOURCES_LABEL = " resources ";
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($NO_ANIMATION_AVAILABLE_FROM);
             $stringBuffer->appendint($resourceTypeAvailableList->size());
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH});
             $stringBuffer->appendint($size);
             $stringBuffer->append($FOR_FACTORIES);
             my $size2 = $resourceTypeAvailableList->size();
             for (my $index = 0; $index < $size2; $index++) {
                 $stringBuffer->append(java::lang::Object::jstring($resourceTypeAvailableList->get($index)));
-                $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP});
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA_SEP});
             }
             $stringBuffer->append($FOR_RESOURCE);
             $stringBuffer->append($resource);
             for (my $index = 0; $index < $size; $index++) {
-                $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
                 $featureInterface = $list->{objectArray}->[$index];
                 if ($featureInterface->isFeature()) {
-                    $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($featureInterface));
+                    $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($featureInterface));
                     $stringBuffer->append($HAS_KEY);
                     $stringBuffer->appendint($featureInterface->getHashtable()->size());
                     $stringBuffer->append($RESOURCES_LABEL);
@@ -133,11 +133,11 @@ sub getBasicAnimationInterfaceFactoryInstance {
             }
             die (java::lang::Object::jstring($stringBuffer));
         } else {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             for (my $index = 0; $index < $size; $index++) {
                 $featureInterface = $list->{objectArray}->[$index];
                 $stringBuffer->append(java::lang::Object::jstring($featureInterface));
-                $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
             }
             my $result = java::lang::Object::jstring($stringBuffer);
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
@@ -147,17 +147,17 @@ sub getBasicAnimationInterfaceFactoryInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::resource::FeatureResourceAnimationInterfaceFactoryInterface ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::animation::resource::FeatureResourceAnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
 use org::allbinary::game::resource::FeaturedResourceFactory ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::animation::NullAnimationFactory ();
 
 1;

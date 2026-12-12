@@ -77,8 +77,8 @@ sub isMotionGestureArrayEquals {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::CompleteMotionGestureInputEvent ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::CompleteMotionGestureInputEvent ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

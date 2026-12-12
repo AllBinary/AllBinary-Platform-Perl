@@ -117,9 +117,9 @@ sub special5 {
     die "abstract method special5";
 }
 
-use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
 use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
 
 1;
 

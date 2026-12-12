@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::input::Input','org::allbinary::game
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{gameKeyEventFactory} = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{gameKeyEventFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance();
     $self->{TOUCH_BUTTON_SOURCE_ID} = $self->{gameKeyEventFactory}->{TOUCH_BUTTON_SOURCE_ID};
     $self->{gameKeyEvent} = ($org::allbinary::game::input::event::GameKeyEvent::NONE // java::lang::Object::jstatic('org::allbinary::game::input::event::GameKeyEvent', 'NONE'));
 }
@@ -34,7 +34,7 @@ sub new {
     my $self = $class->SUPER::new($id, $name);
     _init_fields($self);
         # super(...) made $self above
-        my $inputFactory = 'org::allbinary::game::input::InputFactory'->getInstance();
+        my $inputFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance();
         $inputFactory->add($self->getId(), $self);
     return $self;
 }
@@ -47,7 +47,7 @@ sub update {
             my $gameKey = $inputToGameKeyMapping->getInstance($self->getId());
             $self->{gameKeyEvent} = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{UPDATE}, $e);
         }
 }
@@ -67,15 +67,15 @@ sub getGameKeyEvent {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::GameKey ();
+# lazy: use org::allbinary::game::input::GameKey ();
 use org::allbinary::game::input::GameKeyEventSourceInterface ();
 use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::InputFactory ();
 use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::game::input::mapping::InputToGameKeyMapping ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

@@ -34,31 +34,31 @@ sub new {
     _init_fields($self);
         $self->{source} = $source;
         $self->{id} = $id;
-        $org::allbinary::input::motion::gesture::observer::MotionEventFactory::index = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{LAST_MOTION}->getId();
+        $org::allbinary::input::motion::gesture::observer::MotionEventFactory::index = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{LAST_MOTION}->getId();
     return $self;
 }
 
 
 sub getInstance {
     my ($self) = @_;
-        my $inputFactory = 'org::allbinary::game::input::InputFactory'->getInstance();
+        my $inputFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance();
         my $input = $inputFactory->getInstanceById($org::allbinary::input::motion::gesture::observer::MotionEventFactory::index++);
         if (java::lang::Object::jsame($input, $inputFactory->{NO_INPUT})
             ) {
-            return 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'->new($self->{source}, $self->{id}, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{NO_MOTION});
+            return ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))->new($self->{source}, $self->{id}, ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{NO_MOTION});
         } else {
-            return 'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'->new($self->{source}, $self->{id}, $input);
+            return ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionGestureEvent'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionGestureEvent'))->new($self->{source}, $self->{id}, $input);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::Input ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::game::input::Input ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::AllBinaryEventObjectFactoryInterface ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
 
 1;
 

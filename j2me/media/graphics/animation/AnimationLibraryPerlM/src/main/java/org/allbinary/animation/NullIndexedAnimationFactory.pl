@@ -24,7 +24,7 @@ tie our $NULL_INDEXED_ANIMATION_FACTORY, 'java::lang::LazyStatic', sub { 'org::a
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NULL_ANIMATION} = 'org::allbinary::animation::NullIndexedAnimationInner'->new();
+    $self->{NULL_ANIMATION} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullIndexedAnimationInner'} // java::lang::Object::jload('org::allbinary::animation::NullIndexedAnimationInner'))->new();
 }
 
 
@@ -62,10 +62,10 @@ sub setInitialScale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::media::ScaleProperties ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullIndexedAnimationInner ();
+# lazy: use org::allbinary::animation::NullIndexedAnimationInner ();
 
 1;
 

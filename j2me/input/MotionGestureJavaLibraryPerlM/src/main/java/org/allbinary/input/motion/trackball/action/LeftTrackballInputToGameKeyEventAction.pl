@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::input::motion::trackball::action::LeftTrackballInputToGameKeyEventAction::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::input::motion::trackball::action::LeftTrackballInputToGameKeyEventAction::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::input::motion::trackball::action::LeftTrackballInputToGameKeyEventAction::instance = 'org::allbinary::input::motion::trackball::action::LeftTrackballInputToGameKeyEventAction'->new();
         }
@@ -34,17 +34,17 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new("Left Action", 'org::allbinary::input::motion::gesture::TrackballMotionGestureFactory'->getInstance()->{LEFT}, 'org::allbinary::game::input::PlatformInputMappingFactory'->getInstance()->getPersistentInputMappingInstance()->getInputMapping());
+    my $self = $class->SUPER::new("Left Action", ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TrackballMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TrackballMotionGestureFactory'))->getInstance()->{LEFT}, ($java::lang::Object::jloaded{'org::allbinary::game::input::PlatformInputMappingFactory'} // java::lang::Object::jload('org::allbinary::game::input::PlatformInputMappingFactory'))->getInstance()->getPersistentInputMappingInstance()->getInputMapping());
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::PlatformInputMappingFactory ();
+# lazy: use org::allbinary::game::input::PlatformInputMappingFactory ();
 use org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent ();
-use org::allbinary::input::motion::gesture::TrackballMotionGestureFactory ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::input::motion::gesture::TrackballMotionGestureFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

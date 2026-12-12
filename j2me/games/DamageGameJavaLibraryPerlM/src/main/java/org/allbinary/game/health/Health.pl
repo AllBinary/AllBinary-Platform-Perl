@@ -72,12 +72,12 @@ sub isDamaged {
 sub damage {
     my ($self, $ahealth) = @_;
         if ($ahealth < 0) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("******* Trying to heal when damaging. Damage: ");
             $stringBuffer->appendint($ahealth);
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
             $stringBuffer->append(java::lang::Object::jstring($self));
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log(java::lang::Object::jstring($stringBuffer), $self);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(java::lang::Object::jstring($stringBuffer), $self);
             return;
         }
         my $health = $self->getHealth() - $ahealth;
@@ -136,7 +136,7 @@ sub addListener {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($org::allbinary::game::health::Health::HEALTH_LABEL);
         $stringBuffer->appendint($self->{health});
         $stringBuffer->append($org::allbinary::game::health::Health::MAX_HEALTH_LABEL);
@@ -146,9 +146,9 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::game::health::HealthInterface ();
 use org::allbinary::game::health::NullHealthListener ();
 

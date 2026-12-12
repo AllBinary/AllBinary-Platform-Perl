@@ -23,10 +23,10 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::colli
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NONE} = 'org::allbinary::game::collision::CollisionType'->new("None");
-    $self->{DAMAGE} = 'org::allbinary::game::collision::CollisionType'->new("Damage");
-    $self->{PICKUP} = 'org::allbinary::game::collision::CollisionType'->new("Pickup");
-    $self->{COLLISION} = 'org::allbinary::game::collision::CollisionType'->new("Collision");
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionType'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionType'))->new("None");
+    $self->{DAMAGE} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionType'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionType'))->new("Damage");
+    $self->{PICKUP} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionType'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionType'))->new("Pickup");
+    $self->{COLLISION} = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionType'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionType'))->new("Collision");
 }
 
 sub new {
@@ -44,7 +44,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::collision::CollisionType ();
+# lazy: use org::allbinary::game::collision::CollisionType ();
 
 1;
 

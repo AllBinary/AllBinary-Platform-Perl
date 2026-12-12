@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::displayable::screen::CommandFor
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{meUtil} = 'org::allbinary::MIDPUtil'->getInstance();
+    $self->{meUtil} = ($java::lang::Object::jloaded{'org::allbinary::MIDPUtil'} // java::lang::Object::jload('org::allbinary::MIDPUtil'))->getInstance();
     $self->{list} = undef unless exists $self->{list};
 }
 
@@ -36,7 +36,7 @@ sub new {
         $self->{list} = $list;
         $self->update();
         $self->initCommands($commandListener);
-        my $gameDifficultyFactory = 'org::allbinary::game::configuration::persistance::GameDifficultyFactory'->getInstance();
+        my $gameDifficultyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GameDifficultyFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GameDifficultyFactory'))->getInstance();
         $self->setSelectedId($gameDifficultyFactory->getLevel());
     return $self;
 }
@@ -62,7 +62,7 @@ sub close {
 sub save {
     my ($self) = @_;
     return $self->SUPER::save(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::save');
-        my $gameDifficultyFactory = 'org::allbinary::game::configuration::persistance::GameDifficultyFactory'->getInstance();
+        my $gameDifficultyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GameDifficultyFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GameDifficultyFactory'))->getInstance();
         $gameDifficultyFactory->setLevel($self->getSelectedId());
 }
 
@@ -70,7 +70,7 @@ sub save {
 sub initCommands {
     my ($self, $cmdListener) = @_;
     return $self->SUPER::initCommands(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initCommands');
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
         $self->removeAllCommands();
         $self->addCommand($gameCommandsFactory->{CLOSE_AND_SHOW_GAME_CANVAS});
         $self->setCommandListener($cmdListener);
@@ -103,12 +103,12 @@ sub getChoiceGroup {
     return $self->SUPER::getChoiceGroup(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::getChoiceGroup');
         my $METHOD_NAME = "addChoiceGroup";
         my $NAME = "Adding Choice: ";
-        my $choiceGroup = 'javax::microedition::lcdui::ChoiceGroup'->new($name, $option, 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance(), ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY')));
+        my $choiceGroup = ($java::lang::Object::jloaded{'javax::microedition::lcdui::ChoiceGroup'} // java::lang::Object::jload('javax::microedition::lcdui::ChoiceGroup'))->new($name, $option, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getArrayInstance(), ($javax::microedition::lcdui::NullImage::NULL_IMAGE_ARRAY // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE_ARRAY')));
         my $size = $list->size();
         my $anyType = undef;
         for (my $index = 0; $index < $size; $index++) {
             $anyType = $list->{objectArray}->[$index];
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($NAME)->append(java::lang::Object::jstring($anyType))), $self, $METHOD_NAME);
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($NAME)->append(java::lang::Object::jstring($anyType))), $self, $METHOD_NAME);
             $choiceGroup->append(java::lang::Object::jstring($anyType), ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')));
         }
         return $choiceGroup;
@@ -141,17 +141,17 @@ sub getSelectedText {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Choice ();
-use javax::microedition::lcdui::ChoiceGroup ();
-use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::ChoiceGroup ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::MIDPUtil ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::game::configuration::persistance::GameDifficultyFactory ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::MIDPUtil ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::game::configuration::persistance::GameDifficultyFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::displayable::screen::CommandForm ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

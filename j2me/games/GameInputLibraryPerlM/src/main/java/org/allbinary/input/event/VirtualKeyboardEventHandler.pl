@@ -24,8 +24,8 @@ tie our $gameKeyEventHandler, 'java::lang::LazyStatic', sub { 'org::allbinary::i
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{SHOW_EVENT} = 'org::allbinary::input::event::VirtualKeyboardEvent'->new('org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE});
-    $self->{HIDE_EVENT} = 'org::allbinary::input::event::VirtualKeyboardEvent'->new('org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
+    $self->{SHOW_EVENT} = ($java::lang::Object::jloaded{'org::allbinary::input::event::VirtualKeyboardEvent'} // java::lang::Object::jload('org::allbinary::input::event::VirtualKeyboardEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE});
+    $self->{HIDE_EVENT} = ($java::lang::Object::jloaded{'org::allbinary::input::event::VirtualKeyboardEvent'} // java::lang::Object::jload('org::allbinary::input::event::VirtualKeyboardEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE});
 }
 
 
@@ -78,11 +78,11 @@ sub close {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::input::event::VirtualKeyboardEvent ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEvent ();
 use java::lang::Thread ();
 
 1;

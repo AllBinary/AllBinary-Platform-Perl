@@ -64,8 +64,8 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::form::item::CustomCustomItem ();
 use org::allbinary::graphics::form::item::ABCustomItemInterface ();
 use org::allbinary::graphics::form::item::ABStringComponent ();

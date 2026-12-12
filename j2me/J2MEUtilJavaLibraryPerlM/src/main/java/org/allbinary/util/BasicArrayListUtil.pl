@@ -24,8 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicA
 sub _init_fields {
     my ($self) = @_;
     $self->{NULL_ARRAY_OF_ARRAY} = [map { [(undef) x (0)] } 1 .. (0)];
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
-    $self->{immutableInstance} = 'org::allbinary::util::ImmutableBasicArrayList'->new("Immutable", 0);
+    $self->{myRandomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
+    $self->{immutableInstance} = ($java::lang::Object::jloaded{'org::allbinary::util::ImmutableBasicArrayList'} // java::lang::Object::jload('org::allbinary::util::ImmutableBasicArrayList'))->new("Immutable", 0);
 }
 
 sub new {
@@ -74,8 +74,8 @@ sub log {
     my ($self, $list) = @_;
         my $S_LABEL = " s: ";
         my $size = $list->size();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL});
         $stringBuffer->appendint($size);
         for (my $index = $size - 1; $index >= 0; $index--) {
             my $usedList = $list->{objectArray}->[$index];
@@ -94,8 +94,8 @@ sub getImmutableInstance {
 
 sub main {
     my ($class, $args) = @_;
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $commonPhoneStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $list->add($commonPhoneStrings->{ONE});
         $list->add($commonPhoneStrings->{TWO});
         $list->add($commonPhoneStrings->{THREE});
@@ -112,14 +112,14 @@ sub main {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsProperty ();
-use org::allbinary::util::ImmutableBasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::ImmutableBasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use java::lang::System ();
 
 1;

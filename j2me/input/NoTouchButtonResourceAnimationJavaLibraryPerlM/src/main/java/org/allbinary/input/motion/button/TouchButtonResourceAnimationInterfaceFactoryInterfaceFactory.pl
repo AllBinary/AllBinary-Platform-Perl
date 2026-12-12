@@ -29,7 +29,7 @@ sub createFactory {
 
 sub new {
     my ($class, $name) = @_;
-    my $self = $class->SUPER::new($name, 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable(), 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable(), 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable());
+    my $self = $class->SUPER::new($name, ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable(), ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable(), ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable());
         # super(...) made $self above
     return $self;
 }
@@ -39,7 +39,7 @@ sub new {
 sub init {
     my ($self, $level) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
-        $self->initImageCache('org::allbinary::image::ImageCacheFactory'->getInstance(), $level);
+        $self->initImageCache(($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance(), $level);
 }
 
 
@@ -57,7 +57,7 @@ sub initImageCache {
 sub isLoadingLevel {
     my ($self, $level) = @_;
     return $self->SUPER::isLoadingLevel(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isLoadingLevel');
-        my $resourceLoadingLevelFactory = 'org::allbinary::game::resource::ResourceLoadingLevelFactory'->getInstance();
+        my $resourceLoadingLevelFactory = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevelFactory'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevelFactory'))->getInstance();
         if ($level == $resourceLoadingLevelFactory->{LOAD_TOUCH}->getLevel()) {
             return 1;
         } else {
@@ -69,7 +69,7 @@ sub isLoadingLevel {
 sub isFeature {
     my ($self) = @_;
     return $self->SUPER::isFeature(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isFeature');
-        if (!('org::allbinary::game::configuration::feature::Features'->getInstance()->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
+        if (!(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL}))) {
             return 1;
         } else {
             return 0;
@@ -78,12 +78,12 @@ sub isFeature {
 
 use java::lang::Object ();
 use org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::resource::ResourceLoadingLevelFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

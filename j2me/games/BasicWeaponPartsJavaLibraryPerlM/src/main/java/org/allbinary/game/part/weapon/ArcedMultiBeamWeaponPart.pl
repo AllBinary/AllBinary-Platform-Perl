@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{weaponLayerCircularStaticPool} = undef unless exists $self->{weaponLayerCircularStaticPool};
     $self->{total} = 0 unless exists $self->{total};
-    $self->{TOTAL_ANGLE} = int('org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE});
+    $self->{TOTAL_ANGLE} = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
 }
 
 
@@ -56,15 +56,15 @@ sub processScore {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::layer::weapon::WeaponLayer ();
-use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
-use org::allbinary::game::score::ScoreableInterface ();
-use org::allbinary::graphics::RelativeRelationship ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::game::combat::weapon::WeaponProperties ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayer ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::graphics::RelativeRelationship ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::math::AngleFactory ();
 use org::allbinary::game::part::weapon::BasicWeaponPart ();
 
 1;

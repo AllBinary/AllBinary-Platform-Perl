@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::game::ag::ai::scroller::PacePatrolAI';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{terrainEventListener} = 'org::allbinary::game::terrain::TerrainEventListener'->new();
-    $self->{DOWN} = 'org::allbinary::math::AngleFactory'->getInstance()->{DOWN};
-    $self->{CLIFF} = 'org::allbinary::game::terrain::BasicTerrainInfo'->new($self->{DOWN});
+    $self->{terrainEventListener} = ($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEventListener'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEventListener'))->new();
+    $self->{DOWN} = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{DOWN};
+    $self->{CLIFF} = ($java::lang::Object::jloaded{'org::allbinary::game::terrain::BasicTerrainInfo'} // java::lang::Object::jload('org::allbinary::game::terrain::BasicTerrainInfo'))->new($self->{DOWN});
 }
 
 
@@ -33,8 +33,8 @@ sub new {
     my $self = $class->SUPER::new($hashtable, $ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
-        'org::allbinary::game::terrain::TerrainEventHandler'->getInstance($ownerLayerInterface)->addListener($self->{terrainEventListener});
-        $self->{terrainEventListener}->onTerrainEvent('org::allbinary::game::terrain::TerrainEventCircularStaticPool'->getInstance()->getNext($self->{CLIFF}));
+        ($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEventHandler'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEventHandler'))->getInstance($ownerLayerInterface)->addListener($self->{terrainEventListener});
+        $self->{terrainEventListener}->onTerrainEvent(($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEventCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEventCircularStaticPool'))->getInstance()->getNext($self->{CLIFF}));
     return $self;
 }
 
@@ -68,17 +68,17 @@ sub changeDirectionIfCliffReached {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::terrain::BasicTerrainInfo ();
-use org::allbinary::game::terrain::TerrainEvent ();
-use org::allbinary::game::terrain::TerrainEventCircularStaticPool ();
-use org::allbinary::game::terrain::TerrainEventHandler ();
-use org::allbinary::game::terrain::TerrainEventListener ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::terrain::BasicTerrainInfo ();
+# lazy: use org::allbinary::game::terrain::TerrainEvent ();
+# lazy: use org::allbinary::game::terrain::TerrainEventCircularStaticPool ();
+# lazy: use org::allbinary::game::terrain::TerrainEventHandler ();
+# lazy: use org::allbinary::game::terrain::TerrainEventListener ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::ag::ai::scroller::PacePatrolAI ();
 
 1;

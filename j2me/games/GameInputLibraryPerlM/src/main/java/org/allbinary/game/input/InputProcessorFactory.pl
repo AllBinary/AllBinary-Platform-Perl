@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{inputProcessor} = 'org::allbinary::game::input::InputProcessor'->new();
+    $self->{inputProcessor} = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputProcessor'} // java::lang::Object::jload('org::allbinary::game::input::InputProcessor'))->new();
 }
 
 sub new {
@@ -47,7 +47,7 @@ sub getInputProcessor {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::input::InputProcessor ();
+# lazy: use org::allbinary::game::input::InputProcessor ();
 
 1;
 

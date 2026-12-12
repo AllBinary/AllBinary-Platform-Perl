@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::co
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
 }
 
 
@@ -51,7 +51,7 @@ sub getAndOrCreate {
     my ($self, $integer) = @_;
         my $basicColor = $self->{hashtable}->get($integer);
         if (!defined($basicColor)) {
-            $basicColor = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->createInstance(int($integer));
+            $basicColor = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->createInstance(int($integer));
             $self->{hashtable}->put($integer, $basicColor);
         }
         return $basicColor;
@@ -59,9 +59,9 @@ sub getAndOrCreate {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

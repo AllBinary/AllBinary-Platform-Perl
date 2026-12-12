@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object','org::allbinary::input::motion::gestu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{motionGestureCollection} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{touchGestureCollection} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{motionGestureCollection} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{touchGestureCollection} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{signed} = undef unless exists $self->{signed};
 }
 
@@ -42,7 +42,7 @@ sub new {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
 }
 
 
@@ -107,9 +107,9 @@ sub released {
             $self->{signed}->onMotionGestureCompleted($self->{touchGestureCollection});
             $self->{touchGestureCollection}->clear();
         } catch ($e) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{commonStrings}->{EXCEPTION_LABEL});
-            $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($ev->getMotionGesture()));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($ev->getMotionGesture()));
             $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "release", $e);
         }
 }
@@ -124,10 +124,10 @@ sub onMotionGestureEvent {
     my ($self, $ev) = @_;
         try {
             my $motionGestureInput = $ev->getMotionGesture();
-            if (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{PRESSED})
+            if (java::lang::Object::jsame($motionGestureInput, ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{PRESSED})
             ) {
                 $self->onPressedMotionGestureEvent($ev);
-            } elsif (java::lang::Object::jsame($motionGestureInput, 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance()->{RELEASED})
+            } elsif (java::lang::Object::jsame($motionGestureInput, ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{RELEASED})
             ) {
                 $self->released($ev);
             } else {
@@ -137,24 +137,24 @@ sub onMotionGestureEvent {
                 $self->{touchGestureCollection}->clear();
             }
         } catch ($e) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{commonStrings}->{EXCEPTION_LABEL});
-            $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($ev->getMotionGesture()));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($ev->getMotionGesture()));
             $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "onMotionGestureEvent", $e);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::input::motion::gesture::observer::MotionGestureEventListener ();
 
 1;

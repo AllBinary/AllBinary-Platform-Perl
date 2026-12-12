@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($self, $diveBombAI) = @_;
-        return 'org::allbinary::logic::util::visitor::Visitor'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::util::visitor::Visitor'} // java::lang::Object::jload('org::allbinary::logic::util::visitor::Visitor'))->getInstance();
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
 
 1;
 

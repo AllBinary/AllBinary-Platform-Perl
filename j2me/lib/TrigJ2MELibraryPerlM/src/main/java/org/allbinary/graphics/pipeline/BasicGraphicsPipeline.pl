@@ -24,7 +24,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{pointBasicArrayList} = undef unless exists $self->{pointBasicArrayList};
-    $self->{noDecimalTrigTable} = 'org::allbinary::math::NoDecimalTrigTable'->getInstance();
+    $self->{noDecimalTrigTable} = ($java::lang::Object::jloaded{'org::allbinary::math::NoDecimalTrigTable'} // java::lang::Object::jload('org::allbinary::math::NoDecimalTrigTable'))->getInstance();
 }
 
 
@@ -51,9 +51,9 @@ sub createMatrix {
 # throws Exception
 sub translate {
     my ($self, $x, $y) = @_;
-        my $newBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $newBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $self->{pointBasicArrayList}->size();
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $secondPoint = undef;
         for (my $index = 0; $index < $size; $index++) {
             $secondPoint = $self->{pointBasicArrayList}->{objectArray}->[$index];
@@ -77,13 +77,13 @@ sub rotateToAngle {
 # throws Exception
 sub rotate {
     my ($self, $angle) = @_;
-        my $newBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $newBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $secondPoint = undef;
         my $y = 0;
         my $secondX = 0;
         my $secondY = 0;
         my $point = undef;
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $size = $self->{pointBasicArrayList}->size();
         my $sin = 0;
         my $cos = 0;
@@ -108,9 +108,9 @@ sub rotate {
 # throws Exception
 sub mirror {
     my ($self, $width) = @_;
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $halfWidth = (POSIX::floor(($width) / (2 ** (1))));
-        my $newBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $newBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $secondPoint = undef;
         my $newX = 0;
         my $point = undef;
@@ -140,12 +140,12 @@ sub getMatrix {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::math::Angle ();
-use org::allbinary::math::NoDecimalTrigTable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::math::Angle ();
+# lazy: use org::allbinary::math::NoDecimalTrigTable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

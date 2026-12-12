@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageFactory} = 'org::allbinary::image::ImageFactory'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageFactory} = ($java::lang::Object::jloaded{'org::allbinary::image::ImageFactory'} // java::lang::Object::jload('org::allbinary::image::ImageFactory'))->getInstance();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
     $self->{SIZE} = 128;
     $self->{widths} = [(0) x ($self->{SIZE})];
     $self->{heights} = [(0) x ($self->{SIZE})];
@@ -40,10 +40,10 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         for (my $index = scalar(@{$self->{listOfList}}) - 1; $index >= 0; $index--) {
-            $self->{listOfList}->[$index] = 'org::allbinary::util::BasicArrayListD'->new();
+            $self->{listOfList}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         }
         for (my $index = scalar(@{$self->{availableListOfList}}) - 1; $index >= 0; $index--) {
-            $self->{availableListOfList}->[$index] = 'org::allbinary::util::BasicArrayListD'->new();
+            $self->{availableListOfList}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         }
     return $self;
 }
@@ -65,7 +65,7 @@ sub releaseAll {
             $self->{availableListOfList}->[$index]->clear();
             $self->{availableListOfList}->[$index]->addAllList($self->{listOfList}->[$index]);
         }
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("ImageCache: ")->append(java::lang::Object::jstring($self))), $self, "releaseAll");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("ImageCache: ")->append(java::lang::Object::jstring($self))), $self, "releaseAll");
 }
 
 
@@ -125,7 +125,7 @@ sub createImageFromInputStream {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $index = $self->{nextIndex} - 1; $index >= 0; $index--) {
             my $width = $self->{widths}->[$index];
             my $height = $self->{heights}->[$index];
@@ -135,8 +135,8 @@ sub toString {
             $stringBuffer->appendint($width);
             $stringBuffer->append(" h: ");
             $stringBuffer->appendint($height);
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-            $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL});
             $stringBuffer->appendint($total);
             $stringBuffer->append(" available: ");
             $stringBuffer->appendint($totalAvailable);
@@ -162,17 +162,17 @@ sub initProgress {
 
 use java::lang::Object ();
 use java::io::InputStream ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::image::ImageFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::image::ImageFactory ();
 
 1;
 

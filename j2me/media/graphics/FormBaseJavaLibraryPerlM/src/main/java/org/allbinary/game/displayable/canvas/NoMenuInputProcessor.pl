@@ -30,7 +30,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance(), -1, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance(), -1, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')));
         # super(...) made $self above
     return $self;
 }
@@ -56,9 +56,9 @@ sub onMotionGestureEvent {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::lcdui::NullCanvas ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::game::displayable::canvas::BasicMenuInputProcessor ();
 
 1;

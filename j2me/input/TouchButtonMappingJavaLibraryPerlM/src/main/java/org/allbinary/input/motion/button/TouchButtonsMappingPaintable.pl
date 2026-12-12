@@ -22,10 +22,10 @@ use parent -norequire,'org::allbinary::graphics::paint::Paintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{foregroundColor} = 0 unless exists $self->{foregroundColor};
     $self->{paintableTable} = [map { [(undef) x (0)] } 1 .. (0)];
-    $self->{touchButtonLocationHelper} = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
+    $self->{touchButtonLocationHelper} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonLocationHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonLocationHelper'))->new();
 }
 
 
@@ -45,7 +45,7 @@ sub init {
         try {
             $self->{paintableTable} = $self->createPaintableTable();
         } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "updateRectangle", $e);
         }
 }
@@ -58,11 +58,11 @@ sub createPaintableTable {
         my $totalColumns = $self->{touchButtonLocationHelper}->getTotalColumns();
         my $totalRows = $self->{touchButtonLocationHelper}->getTotalRows();
         my $paintableTable = [map { [(undef) x ($totalRows)] } 1 .. ($totalColumns)];
-        my $cellPositionFactory = 'org::allbinary::graphics::CellPositionFactory'->getInstance();
-        my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
+        my $cellPositionFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPositionFactory'} // java::lang::Object::jload('org::allbinary::graphics::CellPositionFactory'))->getInstance();
+        my $commonButtons = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance();
         for (my $index = $totalColumns - 1; $index >= 0; $index--) {
             for (my $rowIndex = $totalRows - 1; $rowIndex >= 0; $rowIndex--) {
-                $self->{paintableTable}->[$index]->[$rowIndex] = 'org::allbinary::input::motion::button::TouchButton'->createButton('org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{NONE}, 'org::allbinary::input::motion::button::TouchButtonBlankResource'->getInstance(), $commonButtons->{NORMAL_BUTTON}, $cellPositionFactory->getInstanceColRow($index, $rowIndex), $self->{touchButtonLocationHelper}->getColumnsRemainderHalf(), $self->{touchButtonLocationHelper}->getRowsRemainderHalf());
+                $self->{paintableTable}->[$index]->[$rowIndex] = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButton'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButton'))->createButton(($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance()->{NONE}, ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonBlankResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonBlankResource'))->getInstance(), $commonButtons->{NORMAL_BUTTON}, $cellPositionFactory->getInstanceColRow($index, $rowIndex), $self->{touchButtonLocationHelper}->getColumnsRemainderHalf(), $self->{touchButtonLocationHelper}->getRowsRemainderHalf());
             }
         }
         return $paintableTable;
@@ -82,17 +82,17 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::CellPositionFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButton ();
-use org::allbinary::input::motion::button::BasicTouchInputFactory ();
-use org::allbinary::input::motion::button::TouchButtonBlankResource ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
+# lazy: use org::allbinary::input::motion::button::CommonButtons ();
+# lazy: use org::allbinary::input::motion::button::TouchButton ();
+# lazy: use org::allbinary::input::motion::button::BasicTouchInputFactory ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonBlankResource ();
 
 1;
 

@@ -38,13 +38,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::ag::layer::pickup::points::PointsLayer'->new($self->{points});
+        return ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayer'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayer'))->new($self->{points});
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::game::ag::layer::pickup::points::PointsLayer ();
+# lazy: use org::allbinary::game::ag::layer::pickup::points::PointsLayer ();
 
 1;
 

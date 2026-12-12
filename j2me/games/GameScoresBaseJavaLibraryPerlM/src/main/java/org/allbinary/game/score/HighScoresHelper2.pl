@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::score::HighScoresHelperBase';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{circularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstanceAt(0, 0);
-    $self->{selectedHighScores} = 'org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance();
+    $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstanceAt(0, 0);
+    $self->{selectedHighScores} = ($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance();
 }
 
 sub new {
@@ -61,7 +61,7 @@ sub selectHighScores {
     my ($self) = @_;
     return $self->SUPER::selectHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::selectHighScores');
         if (scalar(@{$self->{highScoresArrayP}}) == 0) {
-            $self->setSelectedHighScores('org::allbinary::game::score::NullHighScoresSingletonFactory'->getInstance());
+            $self->setSelectedHighScores(($java::lang::Object::jloaded{'org::allbinary::game::score::NullHighScoresSingletonFactory'} // java::lang::Object::jload('org::allbinary::game::score::NullHighScoresSingletonFactory'))->getInstance());
             return;
         }
         $self->{circularIndexUtil}->next();
@@ -75,9 +75,9 @@ sub selectHighScores {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::game::score::HighScoresHelperBase ();
-use org::allbinary::game::score::NullHighScoresSingletonFactory ();
+# lazy: use org::allbinary::game::score::NullHighScoresSingletonFactory ();
 
 1;
 

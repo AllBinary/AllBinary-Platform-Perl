@@ -43,14 +43,14 @@ sub processAI {
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         my $maxDistance = 0;
         my $farAllbinaryLayer = ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER'));
-        my $groupLayerManagerListener = 'org::allbinary::game::layer::identification::GroupLayerManagerListener'->getInstance();
-        my $list = $groupLayerManagerListener->getList('org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{ENEMY});
+        my $groupLayerManagerListener = ($java::lang::Object::jloaded{'org::allbinary::game::layer::identification::GroupLayerManagerListener'} // java::lang::Object::jload('org::allbinary::game::layer::identification::GroupLayerManagerListener'))->getInstance();
+        my $list = $groupLayerManagerListener->getList(($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{ENEMY});
         my $size = $list->size();
         my $allBinaryLayer = undef;
         my $ownerLayerInterface = undef;
         for (my $index = 0; $index < $size; $index++) {
             $allBinaryLayer = $list->get($index);
-            if (!java::lang::Object::jsame($allBinaryLayer->getType(), 'org::allbinary::game::layer::weapon::WeaponLayer'->getStaticType())
+            if (!java::lang::Object::jsame($allBinaryLayer->getType(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::weapon::WeaponLayer'} // java::lang::Object::jload('org::allbinary::game::layer::weapon::WeaponLayer'))->getStaticType())
             ) {
                 my $distance = $self->getXYDistance($allBinaryLayer);
                 if ($distance > $maxDistance) {
@@ -86,7 +86,7 @@ sub getXYDistance {
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $xTotalDistance = ($allBinaryLayer->getXP() + $allBinaryLayer->getHalfWidth()) - ($ownerLayerInterface->getXP() + $ownerLayerInterface->getHalfWidth());
         my $yTotalDistance = ($allBinaryLayer->getYP() + $allBinaryLayer->getHalfHeight()) - ($ownerLayerInterface->getYP() + $ownerLayerInterface->getHalfHeight());
-        my $mathUtil = 'org::allbinary::logic::math::MathUtil'->getInstance();
+        my $mathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
         my $totalDistance = $mathUtil->abs($xTotalDistance) + $mathUtil->abs($yTotalDistance);
         return unpack('l', pack('L', ($totalDistance) & 0xffffffff));
 }
@@ -94,15 +94,15 @@ sub getXYDistance {
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::layer::identification::GroupLayerManagerListener ();
-use org::allbinary::game::layer::weapon::WeaponLayer ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::layer::identification::GroupLayerManagerListener ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayer ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::ag::ai::scroller::BasePatrolAI ();
 
 1;

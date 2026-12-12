@@ -15,7 +15,7 @@ sub set {
     die "abstract method set";
 }
 
-use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
 
 1;
 

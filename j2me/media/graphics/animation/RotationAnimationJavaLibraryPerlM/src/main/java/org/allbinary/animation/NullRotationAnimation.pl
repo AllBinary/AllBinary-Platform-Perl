@@ -11,13 +11,13 @@ use parent -norequire,'org::allbinary::animation::RotationAnimation';
 
 sub createTotalAngle {
     my ($class, $angleInfo, $totalAngle, $animationBehavior) = @_;
-        return 'org::allbinary::animation::NullRotationAnimation'->new($angleInfo, 'org::allbinary::util::CircularIndexUtil'->createInstance($totalAngle / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+        return 'org::allbinary::animation::NullRotationAnimation'->new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($totalAngle / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
 }
 
 
 sub createQuarter {
     my ($class, $animationBehavior) = @_;
-        return 'org::allbinary::animation::NullRotationAnimation'->new('org::allbinary::math::AngleInfo'->getInstance('org::allbinary::math::AngleFactory'->getInstance()->{QUARTER_TOTAL_ANGLE}), 'org::allbinary::util::CircularIndexUtil'->createInstance(4), $animationBehavior);
+        return 'org::allbinary::animation::NullRotationAnimation'->new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{QUARTER_TOTAL_ANGLE}), ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(4), $animationBehavior);
 }
 
 
@@ -37,9 +37,9 @@ sub getAnimationSize {
 }
 
 use java::lang::Object ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 use org::allbinary::animation::RotationAnimation ();
 
 1;

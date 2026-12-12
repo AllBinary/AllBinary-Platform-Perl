@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{inputProbability} = undef unless exists $self->{inputProbability};
     $self->{visitor} = undef unless exists $self->{visitor};
     $self->{keyArray} = [($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')), ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN')), ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')), ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')), ($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')), ($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7')), ($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9'))];
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+    $self->{myRandomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
-        if ($self->{inputProbability}->getTimeDelayHelper()->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
+        if ($self->{inputProbability}->getTimeDelayHelper()->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
             $self->{i_random} = $self->{myRandomFactory}->getAbsoluteNextInt($self->{inputProbability}->getMax());
             my $repeat = 0;
             my $repeatLikelyhoodIntegerArray = $self->{inputProbability}->getRepeatLikelyhoodIntegerArray();
@@ -75,13 +75,13 @@ sub processAI {
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
 use org::allbinary::game::ai::BasicAI ();
-use org::allbinary::game::ag::ai::InputProbability ();
-use org::allbinary::game::input::GameInput ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::game::ag::ai::InputProbability ();
+# lazy: use org::allbinary::game::input::GameInput ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
 
 1;
 

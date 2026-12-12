@@ -25,13 +25,13 @@ sub _init_fields {
     my ($self) = @_;
     $self->{weaponLayerCircularStaticPool} = undef unless exists $self->{weaponLayerCircularStaticPool};
     $self->{total} = 0 unless exists $self->{total};
-    $self->{noDecimalTrigTable} = 'org::allbinary::math::NoDecimalTrigTable'->getInstance();
+    $self->{noDecimalTrigTable} = ($java::lang::Object::jloaded{'org::allbinary::math::NoDecimalTrigTable'} // java::lang::Object::jload('org::allbinary::math::NoDecimalTrigTable'))->getInstance();
 }
 
 
 sub createStraightMultiProjectileWeaponPart {
     my ($class, $animationInterface, $weaponLayerCircularStaticPool) = @_;
-        return 'org::allbinary::game::part::weapon::StraightMultiProjectileWeaponPart'->new($animationInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), $weaponLayerCircularStaticPool, 2, ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES')), 'org::allbinary::game::score::NoScoreable'->getInstance(), ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP')));
+        return 'org::allbinary::game::part::weapon::StraightMultiProjectileWeaponPart'->new($animationInterface, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')), $weaponLayerCircularStaticPool, 2, ($org::allbinary::game::combat::weapon::WeaponProperties::NULL_WEAPON_PROPERTIES // java::lang::Object::jstatic('org::allbinary::game::combat::weapon::WeaponProperties', 'NULL_WEAPON_PROPERTIES')), ($java::lang::Object::jloaded{'org::allbinary::game::score::NoScoreable'} // java::lang::Object::jload('org::allbinary::game::score::NoScoreable'))->getInstance(), ($org::allbinary::graphics::RelativeRelationship::NULL_RELATIVE_RELATIONSHIP // java::lang::Object::jstatic('org::allbinary::graphics::RelativeRelationship', 'NULL_RELATIVE_RELATIONSHIP')));
 }
 
 
@@ -74,16 +74,16 @@ sub processScore {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::Animation ();
 use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::layer::weapon::WeaponLayer ();
-use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
-use org::allbinary::game::score::NoScoreable ();
-use org::allbinary::game::score::ScoreableInterface ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayer ();
+# lazy: use org::allbinary::game::layer::weapon::WeaponLayerCircularPool ();
+# lazy: use org::allbinary::game::score::NoScoreable ();
+# lazy: use org::allbinary::game::score::ScoreableInterface ();
 use org::allbinary::graphics::RelativeRelationship ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::math::NoDecimalTrigTable ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::math::NoDecimalTrigTable ();
 use org::allbinary::game::part::weapon::BasicWeaponPart ();
 
 1;

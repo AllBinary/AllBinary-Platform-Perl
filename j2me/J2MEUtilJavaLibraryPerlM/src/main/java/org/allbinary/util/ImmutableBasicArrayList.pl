@@ -39,7 +39,7 @@ sub new {
 sub add {
     my ($self, $e) = @_;
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{name}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{name}, $self);
         return 1;
 }
 
@@ -47,7 +47,7 @@ sub add {
 sub addAt {
     my ($self, $index, $element) = @_;
     return $self->SUPER::addAt(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addAt');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{name}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{name}, $self);
 }
 
 
@@ -59,7 +59,7 @@ sub toString {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
 use org::allbinary::util::BasicArrayListS ();
 
 1;

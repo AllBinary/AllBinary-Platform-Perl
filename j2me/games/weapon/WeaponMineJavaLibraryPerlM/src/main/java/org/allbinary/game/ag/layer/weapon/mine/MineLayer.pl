@@ -23,13 +23,13 @@ our $NAME = "MineLayer";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{viewPositionEventHandler} = 'org::allbinary::view::event::ViewPositionEventHandler'->getInstance();
+    $self->{viewPositionEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::view::event::ViewPositionEventHandler'} // java::lang::Object::jload('org::allbinary::view::event::ViewPositionEventHandler'))->getInstance();
 }
 
 
 sub new {
     my ($class, $viewPosition) = @_;
-    my $self = $class->SUPER::new($org::allbinary::game::ag::layer::weapon::mine::MineLayer::NAME, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), -1, 'org::allbinary::physics::movement::NoMovementFactory'->getInstance()->getMovmentInstance(), 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'->getInstance()->{RESOURCE})->getInstance(0), 'org::allbinary::game::layer::weapon::SimpleWeaponLayer'->createDestroyed(), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 10, 10), $viewPosition);
+    my $self = $class->SUPER::new($org::allbinary::game::ag::layer::weapon::mine::MineLayer::NAME, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), -1, ($java::lang::Object::jloaded{'org::allbinary::physics::movement::NoMovementFactory'} // java::lang::Object::jload('org::allbinary::physics::movement::NoMovementFactory'))->getInstance()->getMovmentInstance(), ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'} // java::lang::Object::jload('org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources'))->getInstance()->{RESOURCE})->getInstance(0), 'org::allbinary::game::layer::weapon::SimpleWeaponLayer'->createDestroyed(), ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, 10, 10), $viewPosition);
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -41,7 +41,7 @@ sub initXYZ {
     return $self->SUPER::initXYZ(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::initXYZ');
         $self->setPosition($x + 5, $y + 5, $z);
         $self->{viewPositionEventHandler}->addListener($self);
-        'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::DropWeaponSound'->getInstance());
+        ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::ag::weapon::media::audio::DropWeaponSound'} // java::lang::Object::jload('org::allbinary::ag::weapon::media::audio::DropWeaponSound'))->getInstance());
 }
 
 
@@ -70,18 +70,18 @@ sub setDestroyed {
 }
 
 use java::lang::Object ();
-use org::allbinary::ag::weapon::media::audio::DropWeaponSound ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::ag::weapon::media::audio::DropWeaponSound ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
 use org::allbinary::game::layer::weapon::SimpleWeaponLayer ();
 use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::physics::movement::NoMovementFactory ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::view::event::ViewPositionEventHandler ();
-use org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
+# lazy: use org::allbinary::physics::movement::NoMovementFactory ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::view::event::ViewPositionEventHandler ();
+# lazy: use org::allbinary::game::ag::layer::weapon::mine::MineWeaponResources ();
 
 1;
 

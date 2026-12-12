@@ -30,12 +30,12 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $key) = @_;
-        return 'org::allbinary::logic::util::cache::BasicArrayListCacheable'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::BasicArrayListCacheable'} // java::lang::Object::jload('org::allbinary::logic::util::cache::BasicArrayListCacheable'))->new();
 }
 
 use java::lang::Object ();
 use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::logic::util::cache::BasicArrayListCacheable ();
+# lazy: use org::allbinary::logic::util::cache::BasicArrayListCacheable ();
 
 1;
 

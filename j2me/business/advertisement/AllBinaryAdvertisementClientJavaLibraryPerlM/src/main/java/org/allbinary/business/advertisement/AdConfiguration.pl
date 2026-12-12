@@ -71,8 +71,8 @@ sub isShowAds {
 }
 
 use java::lang::Object ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::game::state::GameState ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::game::state::GameState ();
 
 1;
 
